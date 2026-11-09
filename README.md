@@ -19,6 +19,7 @@ uv sync                          # creates .venv with runtime + dev deps
 uv tool install pre-commit && pre-commit install
 
 python3 scripts/fetch_data.py    # Swiss Ephemeris + GeoNames into data/ (~1 GB)
+uv run python scripts/build_place_index.py   # place-search index (en + hi), ~10 s
 docker compose up --build        # postgres, redis, mlflow, api, worker, beat
 ```
 
@@ -36,3 +37,8 @@ uv run ruff check . && uv run black --check .
 uv run mypy --strict engine && uv run mypy .
 uv run pytest
 ```
+
+## Golden reference charts
+
+See `docs/GOLDEN_CHARTS.md` for how to fill `tests/golden/reference_template.csv`
+and import it with `scripts/import_reference_csv.py`.

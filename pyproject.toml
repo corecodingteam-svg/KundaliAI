@@ -121,7 +121,7 @@ exclude = ["^data/", "^db/migrations/versions/"]
 # `engine/` is additionally checked with `mypy --strict engine` (CI + pre-commit).
 
 [[tool.mypy.overrides]]
-module = ["swisseph", "celery", "celery.*", "kombu.*", "timezonefinder"]
+module = ["swisseph", "celery", "celery.*", "kombu.*", "timezonefinder", "pytest_benchmark.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- tests

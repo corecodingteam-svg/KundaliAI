@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "self-01-lucknow",
+      "name": "Sample A",
+      "place": "Lucknow",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "UTC 1990-05-15T05:00:00+00:00",
+      "input": {
+        "date": "1990-05-15",
+        "time": "10:30",
+        "tz": "Asia/Kolkata",
+        "lat": 26.8467,
+        "lng": 80.9462,
+        "ayanamsa": "lahiri",
+        "node_type": "mean"
+      },
+      "expected": {
+        "lagna": {
+          "sign": 4,
+          "longitude": 102.40038333333334,
+          "precision_arcsec": 0.01,
+          "nakshatra": 8,
+          "pada": 3
+        },
+        "sun": {
+          "sign": 2,
+          "longitude": 30.38907222222222,
+          "precision_arcsec": 0.01,
+          "nakshatra": 3,
+          "pada": 2
+        },
+        "moon": {
+          "sign": 9,
+          "longitude": 269.84244722222223,
+          "precision_arcsec": 0.01,
+          "nakshatra": 21,
+          "pada": 1
+        },
+        "mars": {
+          "sign": 11,
+          "longitude": 324.39141666666666,
+          "precision_arcsec": 0.01,
+          "nakshatra": 25,
+          "pada": 2
+        },
+        "mercury": {
+          "sign": 1,
+          "longitude": 14.324952777777778,
+          "precision_arcsec": 0.01,
+          "nakshatra": 2,
+          "pada": 1
+        },
+        "jupiter": {
+          "sign": 3,
+          "longitude": 75.760825,
+          "precision_arcsec": 0.01,
+          "nakshatra": 6,
+          "pada": 3
+        },
+        "venus": {
+          "sign": 12,
+          "longitude": 348.7599055555556,
+          "precision_arcsec": 0.01,
+          "nakshatra": 27,
+          "pada": 1
+        },
+        "saturn": {
+          "sign": 10,
+          "longitude": 271.5284805555556,
+          "precision_arcsec": 0.01,
+          "nakshatra": 21,
+          "pada": 2
+        },
+        "rahu": {
+          "sign": 10,
+          "longitude": 287.62879444444445,
+          "precision_arcsec": 0.01,
+          "nakshatra": 22,
+          "pada": 3
+        },
+        "ketu": {
+          "sign": 4,
+          "longitude": 107.62879444444445,
+          "precision_arcsec": 0.01,
+          "nakshatra": 9,
+          "pada": 1
+        }
+      }
+    },
+    {
+      "id": "self-02-mumbai",
+      "name": "Sample B",
+      "place": "Mumbai",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "UTC 1975-11-03T18:15:00+00:00",
+      "input": {
+        "date": "1975-11-03",
+        "time": "23:45",
+        "tz": "Asia/Kolkata",
+        "lat": 19.0728,
+        "lng": 72.8826,
+        "ayanamsa": "true_chitra",
+        "node_type": "true"
+      },
+      "expected": {
+        "lagna": {
+          "sign": 4,
+          "longitude": 100.16735833333334,
+          "precision_arcsec": 0.01,
+          "nakshatra": 8,
+          "pada": 3
+        },
+        "sun": {
+          "sign": 7,
+          "longitude": 197.20150555555557,
+          "precision_arcsec": 0.01,
+          "nakshatra": 15,
+          "pada": 4
+        },
+        "moon": {
+          "sign": 7,
+          "longitude": 200.16398333333333,
+          "precision_arcsec": 0.01,
+          "nakshatra": 16,
+          "pada": 1
+        },
+        "mars": {
+          "sign": 3,
+          "longitude": 69.10945277777778,
+          "precision_arcsec": 0.01,
+          "nakshatra": 6,
+          "pada": 1
+        },
+        "mercury": {
+          "sign": 7,
+          "longitude": 182.37286111111112,
+          "precision_arcsec": 0.01,
+          "nakshatra": 14,
+          "pada": 3
+        },
+        "jupiter": {
+          "sign": 12,
+          "longitude": 353.4630305555556,
+          "precision_arcsec": 0.01,
+          "nakshatra": 27,
+          "pada": 3
+        },
+        "venus": {
+          "sign": 6,
+          "longitude": 150.67898333333332,
+          "precision_arcsec": 0.01,
+          "nakshatra": 12,
+          "pada": 2
+        },
+        "saturn": {
+          "sign": 4,
+          "longitude": 99.359125,
+          "precision_arcsec": 0.01,
+          "nakshatra": 8,
+          "pada": 2
+        },
+        "rahu": {
+          "sign": 7,
+          "longitude": 208.25680555555556,
+          "precision_arcsec": 0.01,
+          "nakshatra": 16,
+          "pada": 3
+        },
+        "ketu": {
+          "sign": 1,
+          "longitude": 28.256805555555555,
+          "precision_arcsec": 0.01,
+          "nakshatra": 3,
+          "pada": 1
+        }
+      }
+    },
+    {
+      "id": "self-03-chennai",
+      "name": "Sample C",
+      "place": "Chennai",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "UTC 2001-01-25T23:45:00+00:00",
+      "input": {
+        "date": "2001-01-26",
+        "time": "05:15",
+        "tz": "Asia/Kolkata",
+        "lat": 13.0878,
+        "lng": 80.2785,
+        "ayanamsa": "raman",
+        "node_type": "mean"
+      },
+      "expected": {
+        "lagna": {
+          "sign": 9,
+          "longitude": 262.6152,
+          "precision_arcsec": 0.01,
+          "nakshatra": 20,
+          "pada": 3
+        },
+        "sun": {
+          "sign": 10,
+          "longitude": 283.66173888888886,
+          "precision_arcsec": 0.01,
+          "nakshatra": 22,
+          "pada": 2
+        },
+        "moon": {
+          "sign": 10,
+          "longitude": 299.2346861111111,
+          "precision_arcsec": 0.01,
+          "nakshatra": 23,
+          "pada": 2
+        },
+        "mars": {
+          "sign": 7,
+          "longitude": 206.82206666666667,
+          "precision_arcsec": 0.01,
+          "nakshatra": 16,
+          "pada": 3
+        },
+        "mercury": {
+          "sign": 11,
+          "longitude": 301.7533583333333,
+          "precision_arcsec": 0.01,
+          "nakshatra": 23,
+          "pada": 3
+        },
+        "jupiter": {
+          "sign": 2,
+          "longitude": 38.766841666666664,
+          "precision_arcsec": 0.01,
+          "nakshatra": 3,
+          "pada": 4
+        },
+        "venus": {
+          "sign": 12,
+          "longitude": 330.4761472222222,
+          "precision_arcsec": 0.01,
+          "nakshatra": 25,
+          "pada": 4
+        },
+        "saturn": {
+          "sign": 2,
+          "longitude": 31.638930555555554,
+          "precision_arcsec": 0.01,
+          "nakshatra": 3,
+          "pada": 2
+        },
+        "rahu": {
+          "sign": 3,
+          "longitude": 81.94089722222222,
+          "precision_arcsec": 0.01,
+          "nakshatra": 7,
+          "pada": 1
+        },
+        "ketu": {
+          "sign": 9,
+          "longitude": 261.94089722222225,
+          "precision_arcsec": 0.01,
+          "nakshatra": 20,
+          "pada": 3
+        }
+      }
+    },
+    {
+      "id": "self-04-kolkata-1942",
+      "name": "Sample D (war time +06:30)",
+      "place": "Kolkata",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "UTC 1942-10-14T23:30:00+00:00",
+      "input": {
+        "date": "1942-10-15",
+        "time": "06:00",
+        "tz": "Asia/Kolkata",
+        "lat": 22.5626,
+        "lng": 88.363,
+        "ayanamsa": "lahiri",
+        "node_type": "mean"
+      },
+      "expected": {
+        "lagna": {
+          "sign": 6,
+          "longitude": 169.61031944444446,
+          "precision_arcsec": 0.01,
+          "nakshatra": 13,
+          "pada": 3
+        },
+        "sun": {
+          "sign": 6,
+          "longitude": 177.93028333333334,
+          "precision_arcsec": 0.01,
+          "nakshatra": 14,
+          "pada": 2
+        },
+        "moon": {
+          "sign": 9,
+          "longitude": 241.73448611111112,
+          "precision_arcsec": 0.01,
+          "nakshatra": 19,
+          "pada": 1
+        },
+        "mars": {
+          "sign": 6,
+          "longitude": 174.97068611111112,
+          "precision_arcsec": 0.01,
+          "nakshatra": 14,
+          "pada": 1
+        },
+        "mercury": {
+          "sign": 6,
+          "longitude": 169.84771388888888,
+          "precision_arcsec": 0.01,
+          "nakshatra": 13,
+          "pada": 3
+        },
+        "jupiter": {
+          "sign": 4,
+          "longitude": 90.87253611111112,
+          "precision_arcsec": 0.01,
+          "nakshatra": 7,
+          "pada": 4
+        },
+        "venus": {
+          "sign": 6,
+          "longitude": 169.6680472222222,
+          "precision_arcsec": 0.01,
+          "nakshatra": 13,
+          "pada": 3
+        },
+        "saturn": {
+          "sign": 2,
+          "longitude": 49.11577222222222,
+          "precision_arcsec": 0.01,
+          "nakshatra": 4,
+          "pada": 3
+        },
+        "rahu": {
+          "sign": 5,
+          "longitude": 128.58967777777778,
+          "precision_arcsec": 0.01,
+          "nakshatra": 10,
+          "pada": 3
+        },
+        "ketu": {
+          "sign": 11,
+          "longitude": 308.58967777777775,
+          "precision_arcsec": 0.01,
+          "nakshatra": 24,
+          "pada": 1
+        }
+      }
+    },
+    {
+      "id": "self-05-new-york-dst",
+      "name": "Sample E (EDT)",
+      "place": "New York",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "UTC 1985-07-04T18:20:00+00:00",
+      "input": {
+        "date": "1985-07-04",
+        "time": "14:20",
+        "tz": "America/New_York",
+        "lat": 40.7143,
+        "lng": -74.006,
+        "ayanamsa": "kp",
+        "node_type": "mean"
+      },
+      "expected": {
+        "lagna": {
+          "sign": 7,
+          "longitude": 183.09183055555556,
+          "precision_arcsec": 0.01,
+          "nakshatra": 14,
+          "pada": 3
+        },
+        "sun": {
+          "sign": 3,
+          "longitude": 79.14289166666667,
+          "precision_arcsec": 0.01,
+          "nakshatra": 6,
+          "pada": 4
+        },
+        "moon": {
+          "sign": 10,
+          "longitude": 288.17699166666665,
+          "precision_arcsec": 0.01,
+          "nakshatra": 22,
+          "pada": 3
+        },
+        "mars": {
+          "sign": 3,
+          "longitude": 83.17334444444444,
+          "precision_arcsec": 0.01,
+          "nakshatra": 7,
+          "pada": 1
+        },
+        "mercury": {
+          "sign": 4,
+          "longitude": 103.69541111111111,
+          "precision_arcsec": 0.01,
+          "nakshatra": 8,
+          "pada": 4
+        },
+        "jupiter": {
+          "sign": 10,
+          "longitude": 292.03310555555555,
+          "precision_arcsec": 0.01,
+          "nakshatra": 22,
+          "pada": 4
+        },
+        "venus": {
+          "sign": 2,
+          "longitude": 34.76804444444444,
+          "precision_arcsec": 0.01,
+          "nakshatra": 3,
+          "pada": 3
+        },
+        "saturn": {
+          "sign": 7,
+          "longitude": 208.2671222222222,
+          "precision_arcsec": 0.01,
+          "nakshatra": 16,
+          "pada": 3
+        },
+        "rahu": {
+          "sign": 1,
+          "longitude": 21.810041666666667,
+          "precision_arcsec": 0.01,
+          "nakshatra": 2,
+          "pada": 3
+        },
+        "ketu": {
+          "sign": 7,
+          "longitude": 201.81004166666668,
+          "precision_arcsec": 0.01,
+          "nakshatra": 16,
+          "pada": 1
+        }
+      }
+    }
+  ]
+}

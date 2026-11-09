@@ -6,4 +6,4 @@ Same input + same versions = byte-identical output.
 ``__version__`` is bumped whenever any calculation output could change.
 """
 
-__version__ = "0.0.1"
+__version__ = "0.1.0"

@@ -1,0 +1,216 @@
+{
+  "$defs": {
+    "ExpectedBody": {
+      "additionalProperties": false,
+      "description": "Reference values for one body.",
+      "properties": {
+        "sign": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Sign",
+          "type": "integer"
+        },
+        "longitude": {
+          "description": "Absolute sidereal longitude, degrees",
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "precision_arcsec": {
+          "description": "Resolution of the reference value (1 = whole seconds, 60 = minutes)",
+          "exclusiveMinimum": 0,
+          "title": "Precision Arcsec",
+          "type": "number"
+        },
+        "nakshatra": {
+          "anyOf": [
+            {
+              "maximum": 27,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nakshatra"
+        },
+        "pada": {
+          "anyOf": [
+            {
+              "maximum": 4,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pada"
+        }
+      },
+      "required": [
+        "sign",
+        "longitude",
+        "precision_arcsec"
+      ],
+      "title": "ExpectedBody",
+      "type": "object"
+    },
+    "GoldenCase": {
+      "additionalProperties": false,
+      "description": "One reference chart.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "place": {
+          "default": "",
+          "title": "Place",
+          "type": "string"
+        },
+        "source": {
+          "description": "Software/site and version the values came from",
+          "title": "Source",
+          "type": "string"
+        },
+        "self_generated": {
+          "default": false,
+          "title": "Self Generated",
+          "type": "boolean"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "input": {
+          "$ref": "#/$defs/GoldenInput"
+        },
+        "expected": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ExpectedBody"
+          },
+          "title": "Expected",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "input",
+        "expected"
+      ],
+      "title": "GoldenCase",
+      "type": "object"
+    },
+    "GoldenInput": {
+      "additionalProperties": false,
+      "description": "Birth data exactly as entered in the reference software.",
+      "properties": {
+        "date": {
+          "description": "YYYY-MM-DD local date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Date",
+          "type": "string"
+        },
+        "time": {
+          "description": "HH:MM[:SS] local 24h time",
+          "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$",
+          "title": "Time",
+          "type": "string"
+        },
+        "tz": {
+          "description": "IANA time zone",
+          "title": "Tz",
+          "type": "string"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lng": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lng",
+          "type": "number"
+        },
+        "utc_offset": {
+          "anyOf": [
+            {
+              "pattern": "^[+-]\\d{2}:\\d{2}(:\\d{2})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Overrides tzdata",
+          "title": "Utc Offset"
+        },
+        "ayanamsa": {
+          "default": "lahiri",
+          "enum": [
+            "lahiri",
+            "raman",
+            "kp",
+            "true_chitra"
+          ],
+          "title": "Ayanamsa",
+          "type": "string"
+        },
+        "node_type": {
+          "default": "mean",
+          "enum": [
+            "mean",
+            "true"
+          ],
+          "title": "Node Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "time",
+        "tz",
+        "lat",
+        "lng"
+      ],
+      "title": "GoldenInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Top-level file.",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/GoldenCase"
+      },
+      "title": "Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "cases"
+  ],
+  "title": "GoldenFile",
+  "type": "object"
+}

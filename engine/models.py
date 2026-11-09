@@ -1,0 +1,261 @@
+"""Pydantic models for every engine input and output.
+
+All models are frozen (immutable) so results can be cached and compared.
+Angles are in decimal degrees; sidereal longitudes are in [0, 360).
+"""
+
+from datetime import date, datetime, time, timedelta
+from enum import StrEnum
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class _Frozen(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+# ---------------------------------------------------------------- enums
+
+
+class BirthTimeAccuracy(StrEnum):
+    """How precisely the birth time is known."""
+
+    EXACT = "exact"
+    APPROX_15MIN = "approx_15min"
+    APPROX_1HR = "approx_1hr"
+    UNKNOWN = "unknown"
+
+
+class Ayanamsa(StrEnum):
+    """Supported sidereal ayanamsas (Swiss Ephemeris modes in engine/ephemeris.py)."""
+
+    LAHIRI = "lahiri"
+    RAMAN = "raman"
+    KP = "kp"
+    TRUE_CHITRA = "true_chitra"
+
+
+class HouseSystem(StrEnum):
+    """Supported house systems."""
+
+    WHOLE_SIGN = "whole_sign"
+    EQUAL = "equal"
+    SRIPATI = "sripati"
+
+
+class NodeType(StrEnum):
+    """Lunar node calculation."""
+
+    MEAN = "mean"
+    TRUE = "true"
+
+
+class Planet(StrEnum):
+    """Bodies used by the engine."""
+
+    SUN = "sun"
+    MOON = "moon"
+    MARS = "mars"
+    MERCURY = "mercury"
+    JUPITER = "jupiter"
+    VENUS = "venus"
+    SATURN = "saturn"
+    RAHU = "rahu"
+    KETU = "ketu"
+    URANUS = "uranus"
+    NEPTUNE = "neptune"
+    PLUTO = "pluto"
+
+
+class Relationship(StrEnum):
+    """Five-fold (panchadha) planetary relationship."""
+
+    GREAT_FRIEND = "great_friend"
+    FRIEND = "friend"
+    NEUTRAL = "neutral"
+    ENEMY = "enemy"
+    GREAT_ENEMY = "great_enemy"
+
+
+class Dignity(StrEnum):
+    """Dignity of a planet in its sign."""
+
+    EXALTED = "exalted"
+    MOOLATRIKONA = "moolatrikona"
+    OWN_SIGN = "own_sign"
+    GREAT_FRIEND = "great_friend"
+    FRIEND = "friend"
+    NEUTRAL = "neutral"
+    ENEMY = "enemy"
+    GREAT_ENEMY = "great_enemy"
+    DEBILITATED = "debilitated"
+
+
+# ---------------------------------------------------------------- place & time
+
+
+class PlaceResult(_Frozen):
+    """One place-search hit."""
+
+    geoname_id: int
+    name: str = Field(description="Display name in the requested language (English fallback)")
+    matched_name: str = Field(description="The name or alias the query matched")
+    admin1: str | None = Field(description="State / province in the requested language")
+    country_code: str
+    country: str
+    latitude: float
+    longitude: float
+    timezone: str = Field(description="IANA time zone (timezonefinder; GeoNames as fallback)")
+    population: int
+
+
+class BirthMoment(_Frozen):
+    """A local birth date/time resolved to UTC and Julian Day."""
+
+    local_datetime: datetime = Field(description="Naive local wall-clock time as entered")
+    tz_name: str
+    utc_datetime: datetime
+    utc_offset: timedelta = Field(description="Offset actually applied (local = UTC + offset)")
+    jd_ut: float = Field(description="Julian Day in Universal Time (UT1)")
+    dst_ambiguous: bool = Field(description="Local time occurred twice (clocks set back)")
+    dst_nonexistent: bool = Field(description="Local time was skipped (clocks set forward)")
+    historical_offset_used: bool = Field(
+        description="Offset differs from the zone's modern standard/DST offsets (e.g. 1942 India war time)"
+    )
+    manual_offset_used: bool
+    india_local_time_warning: bool = Field(
+        description="Indian birth before 1955: records may use Bombay/Calcutta local time or war time"
+    )
+    alternate_utc_datetime: datetime | None = Field(
+        default=None, description="Other valid reading of an ambiguous or skipped local time"
+    )
+
+
+# ---------------------------------------------------------------- chart I/O
+
+
+class BirthInput(_Frozen):
+    """Everything needed to cast a chart. Contains no names (privacy)."""
+
+    local_date: date
+    local_time: time
+    tz_name: str = Field(description="IANA time zone, e.g. Asia/Kolkata")
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    manual_utc_offset: timedelta | None = Field(
+        default=None, description="Overrides tzdata, e.g. +04:51 for pre-1955 Bombay Time"
+    )
+    accuracy: BirthTimeAccuracy = BirthTimeAccuracy.EXACT
+
+
+class ChartSettings(_Frozen):
+    """Calculation options. Defaults follow ADR 0001."""
+
+    ayanamsa: Ayanamsa = Ayanamsa.LAHIRI
+    house_system: HouseSystem = HouseSystem.WHOLE_SIGN
+    node_type: NodeType = NodeType.MEAN
+    include_outer_planets: bool = False
+    node_aspects: tuple[int, ...] = Field(
+        default=(5, 7, 9), description="Sign aspects of Rahu/Ketu, counted inclusively"
+    )
+    node_exaltation: Literal["none", "taurus", "gemini"] = Field(
+        default="taurus",
+        description="Rahu exalted in Taurus (Ketu Scorpio) or Gemini (Ketu Sagittarius)",
+    )
+
+
+class BodyPosition(_Frozen):
+    """Raw sidereal ephemeris output for one body."""
+
+    planet: Planet
+    longitude: float
+    latitude: float
+    speed: float = Field(description="Longitude speed, degrees/day")
+    retrograde: bool
+
+
+class Placement(_Frozen):
+    """Zodiacal placement shared by planets and the Lagna."""
+
+    longitude: float
+    sign: int = Field(ge=1, le=12)
+    degree_in_sign: float
+    nakshatra: int = Field(ge=1, le=27)
+    pada: int = Field(ge=1, le=4)
+    nakshatra_lord: Planet
+    sign_lord: Planet
+    house: int = Field(ge=1, le=12)
+
+
+class PlanetPlacement(Placement):
+    """A planet in the D1 chart."""
+
+    planet: Planet
+    latitude: float
+    speed: float
+    retrograde: bool
+    dignity: Dignity | None = Field(description="None for outer planets (and nodes when disabled)")
+    combust: bool
+    distance_from_sun: float | None
+    aspected_signs: tuple[int, ...]
+    aspected_planets: tuple[Planet, ...]
+
+
+class House(_Frozen):
+    """A bhava. ``start`` is the sandhi (beginning) and ``madhya`` the middle."""
+
+    number: int = Field(ge=1, le=12)
+    sign: int = Field(ge=1, le=12, description="Sign of the house madhya")
+    lord: Planet
+    start: float
+    madhya: float
+    occupants: tuple[Planet, ...]
+
+
+class Conjunction(_Frozen):
+    """Two or more grahas in the same sign."""
+
+    sign: int
+    planets: tuple[Planet, ...]
+
+
+class PlanetaryWar(_Frozen):
+    """Graha yuddha between two of Mars, Mercury, Jupiter, Venus, Saturn."""
+
+    planets: tuple[Planet, Planet]
+    separation: float
+    winner: Planet
+
+
+class Friendship(_Frozen):
+    """How ``planet`` regards ``other`` (relationships are not symmetric)."""
+
+    planet: Planet
+    other: Planet
+    natural: Relationship
+    temporal: Relationship
+    compound: Relationship
+
+
+class Chart(_Frozen):
+    """A complete D1 (Rashi) chart."""
+
+    engine_version: str
+    settings: ChartSettings
+    birth: BirthInput
+    moment: BirthMoment
+    ayanamsa_degrees: float
+    lagna: Placement
+    planets: tuple[PlanetPlacement, ...]
+    houses: tuple[House, ...]
+    conjunctions: tuple[Conjunction, ...]
+    planetary_wars: tuple[PlanetaryWar, ...]
+    friendships: tuple[Friendship, ...]
+
+    def planet(self, p: Planet) -> PlanetPlacement:
+        """Look up one planet's placement."""
+        for pp in self.planets:
+            if pp.planet == p:
+                return pp
+        raise KeyError(p)

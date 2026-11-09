@@ -1,0 +1,71 @@
+# Golden D1 reference charts: how to add them
+
+The golden set checks the engine against **independent** software: Jagannatha
+Hora (JHora), Drik Panchang or AstroSage. Acceptance for Steps 2–3 is 50
+charts: planets within 1″ and Lagna within 1′, with nakshatra and pada exact.
+
+The 5 `self-*` cases already in `tests/golden/charts_d1.json` are
+**self-generated** from Swiss Ephemeris. They check our code, not astronomical
+truth, and the test summary always labels them as such.
+
+## Privacy
+
+Use **public figures or made-up birth data only**. Never use app users' or
+private individuals' birth details: this file is committed to git.
+
+## 1. Pick reference software and settings
+
+Use the same settings for every chart you copy, and record them in the CSV:
+
+| CSV column | JHora | Drik Panchang / AstroSage |
+| --- | --- | --- |
+| `ayanamsa` | Lahiri (Chitrapaksha) → `lahiri` | Lahiri is the default → `lahiri` |
+| `node_type` | Mean or True node → `mean` / `true` | Usually mean → `mean` (check the settings) |
+| `source` | e.g. `JHora 8.0` | e.g. `Drik Panchang web, 2026-11` |
+
+JHora shows seconds, which is best for the 1″ check. If a site shows only
+degrees and minutes, enter `15°23'` and the test widens the tolerance to 60″
+for that value automatically.
+
+## 2. Fill the CSV
+
+1. Copy `tests/golden/reference_template.csv` to e.g.
+   `tests/golden/reference_charts.csv`. Keep the header and the `#example` row
+   (rows whose id starts with `#` are ignored).
+2. One row per chart:
+   - `id`: unique and stable, e.g. `jh-001`.
+   - `date` as `YYYY-MM-DD`; `time` as 24-hour local `HH:MM` or `HH:MM:SS`.
+   - `lat` / `lng`: **exactly the coordinates the software used**, from its
+     place screen, as decimals (`26.8467`) or `26°51'N` / `80°57'E`.
+   - `tz`: IANA name, e.g. `Asia/Kolkata`, `America/New_York`.
+   - `utc_offset`: leave blank, **unless** the software used a different offset
+     from tzdata (for example JHora's war-time or Bombay-Time handling). Then
+     enter the offset it shows, e.g. `+06:30` or `+04:51`.
+   - For `lagna`, `sun` … `rahu` (and optionally `ketu`):
+     - `*_sign`: name (`Taurus` or `Vrishabha`) or number 1–12.
+     - `*_dms`: degrees **within the sign**, e.g. `15°23'45"`, `15:23:45`
+       or `15 23 45`. A trailing `R` is ignored.
+     - `*_nakshatra`: name (common spellings accepted) or number 1–27.
+     - `*_pada`: 1–4.
+   - Leave all four cells of a body blank to skip it.
+
+## 3. Import and test
+
+```bash
+uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv --dry-run
+uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv
+uv run pytest tests/golden -v
+```
+
+The importer reports every bad cell with its line number. Re-importing replaces
+cases with the same `id`, so you can fix and re-run freely.
+
+## 4. Reading failures
+
+| Symptom | Usual cause |
+| --- | --- |
+| Every planet off by the same few arc-minutes | Different ayanamsa variant (e.g. KP old vs new) |
+| Only Rahu/Ketu off (≈ 0.5–1.5°) | Mean vs true node mismatch |
+| Moon off by a lot, others slightly, Lagna by degrees | Wrong time zone, offset or birth time (check `utc_offset`) |
+| Lagna off by minutes, planets fine | Coordinates differ from the ones the software used |
+| Sign/nakshatra mismatch with a tiny longitude difference | Value sits on a boundary; check the source's rounding |
