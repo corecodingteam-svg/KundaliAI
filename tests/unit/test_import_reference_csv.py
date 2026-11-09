@@ -117,3 +117,36 @@ def test_errors_are_reported_with_line_numbers(tmp_path: Path) -> None:
         w.writerow(row)
     with pytest.raises(SystemExit, match="line 2"):
         read_csv(path)
+
+
+def test_dasha_year_days_imported_and_used(tmp_path: Path) -> None:
+    """Owner decision (ADR 0003): each golden dasha comparison uses the
+    reference software's own year length from the dasha_year_days column."""
+    from datetime import UTC, datetime
+
+    from engine.dasha.vimshottari import vimshottari_from_moon
+    from engine.models import DashaSettings
+
+    row = {c: "" for c in COLUMNS}
+    row.update(
+        id="y360",
+        date="1990-05-15",
+        time="10:30",
+        lat="26.8467",
+        lng="80.9462",
+        tz="Asia/Kolkata",
+        source="unit test",
+        dasha_year_days="360",
+        moon_sign="Aries",
+        moon_dms="0°00'00\"",
+    )
+    path = tmp_path / "r.csv"
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w.writeheader()
+        w.writerow(row)
+    (case,) = read_csv(path)
+    assert case.dasha_year_days == 360.0
+    birth = datetime(1990, 1, 1, tzinfo=UTC)
+    d = vimshottari_from_moon(0.0, birth, DashaSettings(year_days=case.dasha_year_days))
+    assert (d.periods[0].end - d.periods[0].start).days == 7 * 360

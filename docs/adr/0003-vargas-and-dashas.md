@@ -1,6 +1,6 @@
 # ADR 0003: Divisional charts and dashas
 
-- **Status:** Accepted for development. Items marked **[CONFIRM]** await the owner/astrologer.
+- **Status:** Accepted. All open method choices were approved by the owner on 2026-11-10 (marked below).
 - **Date:** 2026-11-10 (Stage 2)
 - **Code:** `engine/vargas.py`, `engine/dasha/` (`base.py`, `vimshottari.py`, `yogini.py`, `chara.py`)
 - **Source:** *Brihat Parashara Hora Shastra* (BPHS), R. Santhanam translation:
@@ -45,12 +45,13 @@ fixed = Taurus, Leo, Scorpio, Aquarius; dual = the rest.
 | D3 | `parashari` | `parivritti` (36 drekkanas cyclic) | Jagannatha, Somanatha drekkana |
 | D30 | `parashari` | `parivritti` (360 one-degree parts cyclic) | — |
 
-**[CONFIRM] D2, D3, D30.** These are the Parashari defaults. JHora and many
-apps also default to Parashari; some KP and Tajika users expect parivritti.
+**Approved by owner (2026-11-10).** **D2, D3, D30:** Parashari stays the
+default and parivritti stays a configurable option. JHora and many apps also
+default to Parashari; some KP and Tajika users expect parivritti.
 
-**[CONFIRM] D60.** We count from the sign itself, as BPHS says. Some
-software counts from Aries ("parivritti D60"). Making this configurable is a
-one-line change.
+**Approved by owner (2026-11-10).** **D60:** count from the sign itself, as
+BPHS says. Some software counts from Aries ("parivritti D60"); that is not
+offered.
 
 ### Vargottama
 
@@ -94,10 +95,11 @@ totals 20.
   ayanamsa changes the dasha dates, as in all software.
 - 5 levels: Maha, Antar, Pratyantar, Sookshma, Prana.
 
-**[CONFIRM] Year length.** 365.25 days is the most common choice (AstroSage,
-Drik Panchang). JHora offers several, including a 360-day savana year and the
-365.2422-day tropical year. Golden references record `dasha_year_days`, so we
-can match whichever the reference used.
+**Approved by owner (2026-11-10).** **Year length:** the default is 365.25
+days, the most common choice (AstroSage, Drik Panchang). JHora offers others,
+including a 360-day savana year and the 365.2422-day tropical year. Every
+golden reference records the `dasha_year_days` its software used, and the
+golden dasha test compares using that year length.
 
 ### Yogini (BPHS ch. 46)
 
@@ -111,8 +113,9 @@ can match whichever the reference used.
 - 2 levels (Maha + Antar). Antars start with the Maha's yogini and are
   proportional (`maha × years / 36`).
 
-**[CONFIRM] Yogini antar order.** Some texts start the antars from the Maha
-yogini (implemented); others start from Mangala.
+**Approved by owner (2026-11-10).** **Yogini antar order:** antars start
+from the Mahadasha's own yogini. Some texts start from Mangala instead; that is
+not offered.
 
 ### Chara (post-launch)
 

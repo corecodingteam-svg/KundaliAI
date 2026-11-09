@@ -19,6 +19,29 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 
 ---
 
+## Owner decisions (2026-11-10)
+
+All open method choices are **closed** and marked "Approved by owner" in the ADRs.
+
+| ADR | Decision |
+| --- | --- |
+| 0002 | Equal houses: the Lagna is the middle (madhya) of house 1 |
+| 0002 | Moon/Mercury exaltation: BPHS degree split (Moon 0–3° Taurus, Mercury 0–15° Virgo) |
+| 0002 | Rahu/Ketu exaltation: Taurus/Scorpio by default; `gemini`/`none` stay configurable |
+| 0002 | Moon combustion: included, 12° orb |
+| 0002 | Graha yuddha: the five planets Mars–Saturn, within 1°; winner = more northern latitude |
+| 0002 | KP ayanamsa: original KP (`SE_SIDM_KRISHNAMURTI`) |
+| 0003 | D2, D3, D30: BPHS Parashari by default; parivritti stays an option |
+| 0003 | D60: counted from the sign itself |
+| 0003 | Dasha year: 365.25 days by default; golden comparisons use each reference's own `dasha_year_days` (tested) |
+| 0003 | Yogini antars start from the Mahadasha's own yogini |
+
+Alternatives that were already configurable stay so (`node_exaltation`,
+`node_aspects`, `VargaMethods`, `DashaSettings.year_days`, ayanamsa, node
+type, house system). No new options were added.
+
+---
+
 ## Stage 2: Divisional charts, dashas, draft API contract (2026-11-10)
 
 ### Done
@@ -115,9 +138,8 @@ The OpenAPI drift check compares with a 1e-9 float tolerance.
 1. **Independent golden references (blocking Steps 2–4 acceptance):** fill
    the extended `reference_template.csv` (D1 + D9/D10) and
    `dasha_reference_template.csv`. See `docs/GOLDEN_CHARTS.md`.
-2. **Astrology choices to confirm** (ADR 0003 [CONFIRM], plus ADR 0002's list):
-   D2/D3/D30 Parashari defaults; D60 counted from the sign; dasha year
-   365.25 days; Yogini antar order.
+2. ~~Astrology choices to confirm~~ **Closed 2026-11-10:** the owner approved
+   every open choice in ADR 0002 and ADR 0003 (see "Owner decisions" below).
 3. **Hindi place names:** GeoNames sometimes has no Hindi name or an outdated
    one. I fixed 3 of the top 40 cities. A content review of the top ~500
    Indian places belongs in Stage 5.
@@ -204,10 +226,8 @@ was placed in Ashlesha instead of Magha). The code now multiplies before dividin
 1. **Independent golden references (blocking Step 2 acceptance):** fill
    `tests/golden/reference_template.csv` for 50 charts from JHora, Drik Panchang
    or AstroSage (public figures or made-up data only). See `docs/GOLDEN_CHARTS.md`.
-2. **Astrology choices to confirm** (ADR 0002, marked [CONFIRM]):
-   equal-house definition; BPHS degree split for Moon (Taurus) and Mercury
-   (Virgo) exaltation; Rahu/Ketu exaltation scheme; Moon combustion; planetary-war
-   participants and winner rule; KP ayanamsa variant.
+2. ~~Astrology choices to confirm~~ **Closed 2026-11-10:** all approved by the
+   owner (ADR 0002).
 3. Place index loads in about 1.5 s on first use (once per process). That's fine
    for the API; revisit only if worker cold starts matter.
 4. `pre-commit` and `gh` are still not installed on the host

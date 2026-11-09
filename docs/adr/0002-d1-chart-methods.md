@@ -1,6 +1,6 @@
 # ADR 0002: Place/time resolution and D1 chart methods
 
-- **Status:** Accepted for development. Items marked **[CONFIRM]** await the owner/astrologer.
+- **Status:** Accepted. All open method choices were approved by the owner on 2026-11-10 (marked below).
 - **Date:** 2026-11-10 (Stage 1)
 - **Code:** `engine/geo.py`, `engine/ephemeris.py`, `engine/chart.py`, `engine/constants.py`
 
@@ -44,7 +44,7 @@ verse numbers during the Stage 4 rule review.
 | Thread safety | pyswisseph's sidereal mode is global; all calls hold one lock. |
 | Ayanamsa: `lahiri` (default) | `SE_SIDM_LAHIRI` (1): the Indian Astronomical Ephemeris / Calendar Reform Committee value, Chitrapaksha. |
 | `raman` | `SE_SIDM_RAMAN` (3), B. V. Raman. |
-| `kp` | `SE_SIDM_KRISHNAMURTI` (5): the original KP ayanamsa. **[CONFIRM]** Some KP software uses "KP new" (`SE_SIDM_KRISHNAMURTI_VP291`). |
+| `kp` | `SE_SIDM_KRISHNAMURTI` (5): the original KP ayanamsa. **Approved by owner (2026-11-10).** Some KP software uses "KP new" (`SE_SIDM_KRISHNAMURTI_VP291`). |
 | `true_chitra` | `SE_SIDM_TRUE_CITRA` (27): Spica fixed at 180° sidereal on each date. |
 | Reported ayanamsa | Mean value (no nutation). Sidereal longitudes are unaffected because nutation cancels. |
 | Nodes | Mean Rahu by default, true node optional; Ketu = Rahu + 180° exactly, latitude mirrored, same speed. |
@@ -61,7 +61,7 @@ The Lagna is always the sidereal ascendant (Swiss Ephemeris `houses_ex`).
 | `equal` | Lagna degree is the **madhya (middle) of house 1** (Parashari bhava). Madhya n = Asc + 30°(n−1); sandhis ±15° | By sandhi boundaries |
 | `sripati` | Porphyry trisection of each quadrant gives the **madhyas** (Asc, IC, Desc, MC are the madhyas of 1, 4, 7, 10); sandhis are midpoints of consecutive madhyas. Identical to Swiss Ephemeris `'S'` (tested) | By sandhi boundaries |
 
-**[CONFIRM] Equal houses.** We treat the Lagna as the *middle* of house 1
+**Approved by owner (2026-11-10).** **Equal houses.** We treat the Lagna as the *middle* of house 1
 (Parashari bhava). Western "Equal" software puts the Lagna at the *start* of
 house 1, which shifts planets near cusps by one house. Adding that as a second
 option is cheap if wanted.
@@ -89,11 +89,11 @@ relationship with the sign lord**.
 | Venus | Pisces (27) | Virgo | Libra 0–15° | Taurus, Libra |
 | Saturn | Libra (20) | Aries | Aquarius 0–20° | Capricorn, Aquarius |
 
-**[CONFIRM] Moon and Mercury.** BPHS splits Taurus (Moon) and Virgo (Mercury)
+**Approved by owner (2026-11-10).** **Moon and Mercury.** BPHS splits Taurus (Moon) and Virgo (Mercury)
 by degree, as above. Many apps simply call the Moon "exalted" anywhere in
 Taurus. Ours follows BPHS.
 
-**[CONFIRM] Rahu/Ketu.** The texts disagree. Default `node_exaltation="taurus"`:
+**Approved by owner (2026-11-10).** **Rahu/Ketu.** The texts disagree. Default `node_exaltation="taurus"`:
 Rahu exalted in Taurus and debilitated in Scorpio, Ketu the reverse. Options:
 `"gemini"` (Rahu Gemini, Ketu Sagittarius) or `"none"`. Nodes get no
 moolatrikona, own-sign or friendship dignity.
@@ -121,7 +121,7 @@ Longitude distance from the Sun, inclusive (≤). Orbs: Moon 12°, Mars 17°,
 Mercury 14° (12° when retrograde), Jupiter 11°, Venus 10° (8° when retrograde),
 Saturn 15°. Nodes and outer planets are never combust.
 
-**[CONFIRM] Moon.** Some astrologers do not treat the Moon as combust (they
+**Approved by owner (2026-11-10).** **Moon combustion.** Some astrologers do not treat the Moon as combust (they
 handle it under amavasya/paksha bala instead). We include it with a 12° orb.
 
 ## 9. Planetary war (graha yuddha; Surya Siddhanta ch. 7)
@@ -131,7 +131,7 @@ handle it under amavasya/paksha bala instead). We include it with a 12° orb.
   Mars to Saturn", which is the classical rule.
 - Winner: the planet with the **greater (more northern) ecliptic latitude**.
 
-**[CONFIRM] Winner rule.** Alternatives: Venus usually wins (also Surya
+**Approved by owner (2026-11-10).** **Winner rule.** Alternatives: Venus usually wins (also Surya
 Siddhanta), the brighter planet wins, or the lower longitude wins (some modern
 texts).
 
@@ -149,6 +149,7 @@ texts).
 
 ## Consequences
 
-- Each [CONFIRM] item is a configuration or table change, not a redesign.
+- Each owner-approved choice is a configuration or table change, not a redesign, if it
+  ever needs revisiting.
 - Golden references must record the ayanamsa and node type they used, because
   these change every longitude.
