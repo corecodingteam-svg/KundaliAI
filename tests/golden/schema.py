@@ -11,6 +11,7 @@ labelled as such.
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Literal
 
@@ -18,7 +19,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 GOLDEN_DIR = Path(__file__).resolve().parent
 CHARTS_D1 = GOLDEN_DIR / "charts_d1.json"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+SUPPORTED_SCHEMA_VERSIONS = (1, 2)
 
 BODIES = (
     "lagna",
@@ -63,6 +65,21 @@ class ExpectedBody(_Strict):
     )
     nakshatra: int | None = Field(default=None, ge=1, le=27)
     pada: int | None = Field(default=None, ge=1, le=4)
+    vargas: dict[int, int] = Field(
+        default_factory=dict, description="Division (e.g. 9, 10) -> varga sign 1-12"
+    )
+
+
+class ExpectedDasha(_Strict):
+    """A Vimshottari Maha or Antar start date from the reference."""
+
+    level: Literal["maha", "antar"]
+    maha: str = Field(description="Mahadasha lord key, e.g. jupiter")
+    antar: str | None = Field(default=None, description="Antardasha lord key (antar rows only)")
+    start: datetime = Field(description="Start instant, timezone-aware (stored as UTC)")
+    precision_seconds: float = Field(
+        gt=0, description="Resolution of the reference (60 = minutes, 86400 = date only)"
+    )
 
 
 class GoldenCase(_Strict):
@@ -76,6 +93,8 @@ class GoldenCase(_Strict):
     notes: str = ""
     input: GoldenInput
     expected: dict[str, ExpectedBody]
+    dasha_year_days: float = Field(default=365.25, description="Year length the reference used")
+    dashas: list[ExpectedDasha] = Field(default_factory=list)
 
 
 class GoldenFile(_Strict):
@@ -90,8 +109,8 @@ def load_cases(path: Path = CHARTS_D1) -> list[GoldenCase]:
     if not path.exists():
         return []
     data = GoldenFile.model_validate_json(path.read_text(encoding="utf-8"))
-    if data.schema_version != SCHEMA_VERSION:
-        raise ValueError(f"{path}: schema_version {data.schema_version} != {SCHEMA_VERSION}")
+    if data.schema_version not in SUPPORTED_SCHEMA_VERSIONS:
+        raise ValueError(f"{path}: unsupported schema_version {data.schema_version}")
     unknown = {b for c in data.cases for b in c.expected} - set(BODIES)
     if unknown:
         raise ValueError(f"{path}: unknown bodies {sorted(unknown)}")

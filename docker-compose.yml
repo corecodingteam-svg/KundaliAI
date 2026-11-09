@@ -99,6 +99,20 @@ services:
     depends_on:
       redis: { condition: service_healthy }
 
+  # Mock of the full v1 contract for the app team (serves the OpenAPI examples).
+  # English by default; send `Prefer: example=hi` for Hindi.
+  mock:
+    image: stoplight/prism:5.14.1
+    command: ["mock", "-h", "0.0.0.0", "-p", "4010", "/openapi/openapi-v1.yaml"]
+    ports: ["127.0.0.1:${MOCK_PORT:-4010}:4010"]
+    volumes: ["./openapi:/openapi:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4010/v1/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
 volumes:
   pgdata:
   redisdata:

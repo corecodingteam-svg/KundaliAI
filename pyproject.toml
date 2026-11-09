@@ -98,7 +98,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "PLR2004"]
+"tests/**" = ["S101", "PLR2004", "S310"]  # tests call localhost (mock server)
 "scripts/**" = ["S310"] # urllib on fixed https URLs is the point of fetch_data
 
 [tool.ruff.lint.isort]
@@ -131,4 +131,5 @@ addopts = "-ra --strict-markers --benchmark-disable"
 markers = [
     "network: test needs internet access (skipped in CI)",
     "golden: golden-chart reference tests",
+    "mock: needs the Prism mock server (docker compose up -d mock)",
 ]

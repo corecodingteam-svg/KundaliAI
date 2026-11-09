@@ -1,0 +1,98 @@
+"""Response envelopes: ``{"data": <payload>, "meta": Meta}`` for every JSON endpoint."""
+
+from __future__ import annotations
+
+from pydantic import Field
+
+from api.schemas.account import (
+    Consent,
+    DataExport,
+    DeletionScheduled,
+    Device,
+    Feedback,
+    LearningFlag,
+    LearningReport,
+    LifeEvent,
+    LifeEventPage,
+    PendingFeedbackPage,
+    ReviewPage,
+    RulePage,
+    RuleSummary,
+    TemplatePage,
+)
+from api.schemas.common import ApiModel, Envelope
+from api.schemas.insights import (
+    Ashtakavarga,
+    DoshaList,
+    FindingList,
+    Findings,
+    Horoscope,
+    MatchingResult,
+    Panchang,
+    QuestionAnswer,
+    QuestionPage,
+    QuestionPreview,
+    Transits,
+)
+from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
+from engine.models import Chart, PlaceResult, VargaChart
+
+
+class Health(ApiModel):
+    """Liveness."""
+
+    status: str = Field(examples=["ok"])
+
+
+class Versions(ApiModel):
+    """Versions of every component that can change a result."""
+
+    engine_version: str
+    ruleset_version: str
+    template_version: str
+    model_version: str
+
+
+class PlaceList(ApiModel):
+    """Place search results, best first."""
+
+    items: list[PlaceResult]
+
+
+# fmt: off
+class HealthResponse(Envelope): data: Health  # noqa: E701
+class VersionResponse(Envelope): data: Versions  # noqa: E701
+class PlaceListResponse(Envelope): data: PlaceList  # noqa: E701
+class ChartPreviewResponse(Envelope): data: ChartPreview  # noqa: E701
+class ProfileResponse(Envelope): data: Profile  # noqa: E701
+class ProfilePageResponse(Envelope): data: ProfilePage  # noqa: E701
+class ChartResponse(Envelope): data: Chart  # noqa: E701
+class VargaChartResponse(Envelope): data: VargaChart  # noqa: E701
+class DashaTimelineResponse(Envelope): data: DashaTimeline  # noqa: E701
+class CurrentDashaResponse(Envelope): data: CurrentDasha  # noqa: E701
+class FindingsResponse(Envelope): data: Findings  # noqa: E701
+class FindingListResponse(Envelope): data: FindingList  # noqa: E701
+class DoshaListResponse(Envelope): data: DoshaList  # noqa: E701
+class AshtakavargaResponse(Envelope): data: Ashtakavarga  # noqa: E701
+class TransitsResponse(Envelope): data: Transits  # noqa: E701
+class HoroscopeResponse(Envelope): data: Horoscope  # noqa: E701
+class QuestionAnswerResponse(Envelope): data: QuestionAnswer  # noqa: E701
+class QuestionPageResponse(Envelope): data: QuestionPage  # noqa: E701
+class QuestionPreviewResponse(Envelope): data: QuestionPreview  # noqa: E701
+class PanchangResponse(Envelope): data: Panchang  # noqa: E701
+class MatchingResponse(Envelope): data: MatchingResult  # noqa: E701
+class LifeEventResponse(Envelope): data: LifeEvent  # noqa: E701
+class LifeEventPageResponse(Envelope): data: LifeEventPage  # noqa: E701
+class FeedbackResponse(Envelope): data: Feedback  # noqa: E701
+class PendingFeedbackPageResponse(Envelope): data: PendingFeedbackPage  # noqa: E701
+class ConsentResponse(Envelope): data: Consent  # noqa: E701
+class DataExportResponse(Envelope): data: DataExport  # noqa: E701
+class DeletionResponse(Envelope): data: DeletionScheduled  # noqa: E701
+class DeviceResponse(Envelope): data: Device  # noqa: E701
+class RulePageResponse(Envelope): data: RulePage  # noqa: E701
+class RuleResponse(Envelope): data: RuleSummary  # noqa: E701
+class TemplatePageResponse(Envelope): data: TemplatePage  # noqa: E701
+class ReviewPageResponse(Envelope): data: ReviewPage  # noqa: E701
+class LearningFlagResponse(Envelope): data: LearningFlag  # noqa: E701
+class LearningReportResponse(Envelope): data: LearningReport  # noqa: E701
+# fmt: on

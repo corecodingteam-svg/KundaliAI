@@ -1,0 +1,176 @@
+"""Live endpoints: health, version, place search, chart preview; error format."""
+
+from functools import partial
+from pathlib import Path
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api.main import app
+from api.routers import places
+from api.settings import Settings
+from engine import __version__ as engine_version
+from engine.geo import PlaceIndex, search_places
+
+FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "places_sample.jsonl.gz"
+TESTER = {"X-Dev-Role": "tester"}
+META_KEYS = {
+    "engine_version",
+    "ruleset_version",
+    "template_version",
+    "model_version",
+    "language",
+    "generated_at",
+}
+LUCKNOW_BODY: dict[str, Any] = {
+    "birth": {
+        "date": "1990-05-15",
+        "time": "10:30:00",
+        "place": {
+            "name": "Lucknow",
+            "latitude": 26.8467,
+            "longitude": 80.9462,
+            "timezone": "Asia/Kolkata",
+        },
+    },
+    "at": "2026-11-10T06:00:00Z",
+}
+
+client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def fixture_place_index(monkeypatch: pytest.MonkeyPatch) -> None:
+    idx = PlaceIndex(FIXTURE)
+    monkeypatch.setattr(places, "engine_search", partial(search_places, index=idx))
+
+
+def test_health_envelope() -> None:
+    body = client.get("/v1/health").json()
+    assert body["data"] == {"status": "ok"}
+    assert set(body["meta"]) == META_KEYS
+    assert body["meta"]["engine_version"] == engine_version
+
+
+def test_version() -> None:
+    assert client.get("/v1/version").json()["data"]["engine_version"] == engine_version
+
+
+def test_places_search_english_and_hindi() -> None:
+    en = client.get("/v1/places/search", params={"q": "Lucknow"}).json()
+    assert en["data"]["items"][0]["name"] == "Lucknow"
+    assert en["meta"]["language"] == "en"
+    hi = client.get(
+        "/v1/places/search", params={"q": "लखनऊ"}, headers={"Accept-Language": "hi-IN,hi;q=0.9"}
+    ).json()
+    top = hi["data"]["items"][0]
+    assert (top["name"], top["admin1"], top["country"]) == ("लखनऊ", "उत्तर प्रदेश", "भारत")
+    assert hi["meta"]["language"] == "hi"
+    # Explicit ?lang= wins over Accept-Language.
+    r = client.get("/v1/places/search", params={"q": "Mumbai", "lang": "hi"})
+    assert r.json()["data"]["items"][0]["name"] == "मुंबई"
+
+
+def test_places_validation_problem_is_localised() -> None:
+    r = client.get("/v1/places/search", params={"q": ""}, headers={"Accept-Language": "hi"})
+    assert r.status_code == 422
+    assert r.headers["content-type"].startswith("application/problem+json")
+    p = r.json()
+    assert p["code"] == "validation_error" and p["status"] == 422
+    assert p["title"] == "कुछ जानकारी अधूरी या ग़लत है"
+    assert p["errors"][0]["loc"] == "query.q"
+
+
+def test_places_index_missing_is_503(monkeypatch: pytest.MonkeyPatch) -> None:
+    def missing(*_a: Any, **_k: Any) -> Any:
+        raise FileNotFoundError
+
+    monkeypatch.setattr(places, "engine_search", missing)
+    r = client.get("/v1/places/search", params={"q": "x"})
+    assert r.status_code == 503 and r.json()["code"] == "place_index_unavailable"
+
+
+def test_preview_lucknow() -> None:
+    r = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER)
+    assert r.status_code == 200, r.text
+    data = r.json()["data"]
+    assert data["chart"]["lagna"]["sign"] == 4  # Cancer
+    assert data["chart"]["engine_version"] == engine_version
+    assert [v["division"] for v in data["vargas"]] == [
+        1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60,
+    ]  # fmt: skip
+    vim = data["dasha"]["vimshottari_current"]["periods"]
+    assert [p["level"] for p in vim] == [1, 2, 3, 4, 5]
+    assert vim[0]["name"] == "rahu"
+    assert [p["level"] for p in data["dasha"]["yogini_current"]["periods"]] == [1, 2]
+    assert data["dasha"]["vimshottari_mahadashas"][0]["name"] == "sun"
+    assert set(data["vargottama"]) == {"moon", "saturn"}
+
+
+def test_preview_is_deterministic_for_same_input() -> None:
+    a = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER).json()["data"]
+    b = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER).json()["data"]
+    assert a == b
+
+
+def test_preview_unknown_time_uses_noon() -> None:
+    body = {**LUCKNOW_BODY, "birth": {**LUCKNOW_BODY["birth"], "time": None}}
+    data = client.post("/v1/charts/preview", json=body, headers=TESTER).json()["data"]
+    assert data["chart"]["birth"]["local_time"] == "12:00:00"
+    assert data["chart"]["birth"]["accuracy"] == "unknown"
+
+
+def test_preview_requires_tester_role() -> None:
+    assert client.post("/v1/charts/preview", json=LUCKNOW_BODY).status_code == 401
+    r = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers={"X-Dev-Role": "user"})
+    assert r.status_code == 403 and r.json()["code"] == "forbidden"
+    assert (
+        client.post(
+            "/v1/charts/preview", json=LUCKNOW_BODY, headers={"X-Dev-Role": "admin"}
+        ).status_code
+        == 200
+    )
+
+
+def test_preview_closed_outside_dev(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("api.deps.get_settings", lambda: Settings(env="staging"))
+    r = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER)
+    assert r.status_code == 401
+
+
+def test_preview_validation() -> None:
+    bad = {**LUCKNOW_BODY, "birth": {**LUCKNOW_BODY["birth"], "date": "1700-01-01"}}
+    r = client.post("/v1/charts/preview", json=bad, headers=TESTER)
+    assert r.status_code == 422 and r.json()["code"] == "birth_outside_range"
+    bad_tz = {
+        **LUCKNOW_BODY,
+        "birth": {
+            **LUCKNOW_BODY["birth"],
+            "place": {**LUCKNOW_BODY["birth"]["place"], "timezone": "Mars/Base"},
+        },
+    }
+    r = client.post("/v1/charts/preview", json=bad_tz, headers=TESTER)
+    assert r.status_code == 422 and r.json()["errors"][0]["loc"] == "body.birth.place.timezone"
+    r = client.post("/v1/charts/preview", json={**LUCKNOW_BODY, "extra": 1}, headers=TESTER)
+    assert r.status_code == 422
+
+
+def test_preview_manual_offset() -> None:
+    body = {**LUCKNOW_BODY, "birth": {**LUCKNOW_BODY["birth"], "utc_offset": "+04:51"}}
+    data = client.post("/v1/charts/preview", json=body, headers=TESTER).json()["data"]
+    assert data["chart"]["moment"]["manual_offset_used"] is True
+
+
+def test_draft_endpoint_returns_501_problem() -> None:
+    r = client.get(
+        "/v1/profiles/3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01", headers={"Accept-Language": "hi"}
+    )
+    assert r.status_code == 501
+    assert r.json()["code"] == "not_implemented"
+    assert r.json()["title"] == "यह सुविधा अभी उपलब्ध नहीं है"
+
+
+def test_unknown_route_is_problem() -> None:
+    r = client.get("/v1/nope")
+    assert r.status_code == 404 and r.json()["code"] == "not_found"

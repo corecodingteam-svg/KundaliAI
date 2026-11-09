@@ -1,0 +1,4 @@
+chart_id,level,maha,antar,start,start_tz
+#example-chart,maha,Sun,,1988-12-09,local
+#example-chart,maha,Moon,,1994-12-09 22:59,local
+#example-chart,antar,Moon,Mars,1995-10-10 13:59,local

@@ -1,0 +1,52 @@
+# Kundali Engine API v1: guide for the app team
+
+**Contract:** [`openapi/openapi-v1.yaml`](../openapi/openapi-v1.yaml) (OpenAPI 3.1,
+42 operations). It is generated from the server code by
+`scripts/export_openapi.py`, and CI fails if it drifts from the code.
+
+## Mock server (use it now)
+
+```bash
+docker compose up -d mock          # http://127.0.0.1:4010
+curl -H 'Authorization: Bearer test' http://127.0.0.1:4010/v1/profiles
+curl -H 'Authorization: Bearer test' -H 'Prefer: example=hi' \
+     'http://127.0.0.1:4010/v1/horoscope/leo?period=daily'
+```
+
+- Every operation returns its documented example: English by default, Hindi
+  with `Prefer: example=hi`.
+- Any non-empty `Authorization: Bearer …` header is accepted. Without one, you
+  get `401`.
+- The mock validates your requests against the schema (bad input → `422`), so
+  it catches contract mistakes early.
+- To run the mock without this repo:
+  `docker run -p 4010:4010 -v $PWD/openapi:/o stoplight/prism:5.14.1 mock -h 0.0.0.0 /o/openapi-v1.yaml`.
+
+## Conventions
+
+| Topic | Rule |
+| --- | --- |
+| Base path | `/v1` |
+| Success body | `{"data": …, "meta": {engine_version, ruleset_version, template_version, model_version, language, generated_at}}` |
+| Errors | RFC 9457 `application/problem+json`: `{type, title, status, code, detail?, instance?, errors?}`. Branch on `code` (stable), show `title` (localised). |
+| Language | `Accept-Language: hi` or `en`; fallback `en`. `meta.language` says what you got. |
+| Auth | `Authorization: Bearer <Firebase ID token>`; only `/v1/health` and `/v1/version` are public. |
+| Engine keys | Planets (`sun` … `ketu`), signs `1-12` (Aries = 1), nakshatras `1-27` and dasha lords are language-neutral keys. Display names will come from i18n packs (Stage 5). |
+| Dates | ISO 8601. Datetimes are UTC (`Z`) unless the field is local, e.g. panchang times carry their offset. |
+| Durations | `utc_offset` in charts is an ISO 8601 duration (`PT5H30M`); in requests, send `"+05:30"`. |
+| Pagination | `?cursor=&limit=`; the response has `data.next_cursor` (null on the last page). |
+| Status | `x-status: live` operations work on the real server today. `x-status: draft` operations return `501 not_implemented` until their stage lands. |
+
+## Live today (real server, `docker compose up api`)
+
+| Endpoint | Notes |
+| --- | --- |
+| `GET /v1/health`, `GET /v1/version` | public |
+| `GET /v1/places/search?q=&lang=&limit=` | English or Hindi query and display; old names (Bombay) work; `"Lucknow, Uttar"` narrows by state |
+| `POST /v1/charts/preview` | **Internal (tester role)**, not for the app. D1 + 16 vargas + current Vimshottari/Yogini dasha; nothing is stored. In local dev, send `X-Dev-Role: tester`. |
+
+## Questions or changes
+
+Propose contract changes before building against a new shape. Draft
+operations may still change until their stage is done; live ones change only
+with a version bump.

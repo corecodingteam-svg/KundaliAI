@@ -57,6 +57,7 @@ _FLAGS = swe.FLG_SWIEPH | swe.FLG_SPEED | swe.FLG_SIDEREAL
 
 _lock = threading.RLock()
 _ephe_path: Path | None = None
+_thread_state = threading.local()
 
 
 class EphemerisError(RuntimeError):
@@ -73,14 +74,24 @@ def set_ephemeris_path(path: Path = DEFAULT_EPHE_PATH) -> None:
             "Run scripts/fetch_data.py."
         )
     with _lock:
-        swe.set_ephe_path(str(path))
         _ephe_path = path
+        swe.set_ephe_path(str(path))
+        _thread_state.path = path
 
 
 def _ensure_ready(ayanamsa: Ayanamsa) -> None:
-    """Initialise the path on first use and select the sidereal mode (call under lock)."""
+    """Initialise the path for this thread and select the sidereal mode (call under lock).
+
+    Swiss Ephemeris keeps its settings in **thread-local storage** when built
+    with TLS (the Linux build of pyswisseph is), so a path set in one thread is
+    invisible to others and they silently fall back to Moshier. Every thread
+    therefore sets the path on first use.
+    """
     if _ephe_path is None:
         set_ephemeris_path()
+    if getattr(_thread_state, "path", None) != _ephe_path:
+        swe.set_ephe_path(str(_ephe_path))
+        _thread_state.path = _ephe_path
     swe.set_sid_mode(AYANAMSA_MODES[ayanamsa], 0, 0)
 
 

@@ -1,0 +1,165 @@
+"""Birth profiles and chart request/response bodies."""
+
+from __future__ import annotations
+
+import datetime as dt
+from enum import StrEnum
+from uuid import UUID
+
+from pydantic import Field
+
+from api.schemas.common import ApiModel, Page
+from engine.models import (
+    BirthInput,
+    BirthTimeAccuracy,
+    Chart,
+    ChartSettings,
+    DashaPeriod,
+    DashaSettings,
+    DashaSystem,
+    VargaChart,
+    VargaMethods,
+)
+
+OFFSET_PATTERN = r"^[+-](0\d|1[0-4]):[0-5]\d(:[0-5]\d)?$"
+
+
+class Relation(StrEnum):
+    """Who the profile is, relative to the account holder."""
+
+    SELF = "self"
+    SPOUSE = "spouse"
+    CHILD = "child"
+    PARENT = "parent"
+    SIBLING = "sibling"
+    FRIEND = "friend"
+    OTHER = "other"
+
+
+class Gender(StrEnum):
+    """Optional; used only for wording and base-rate baselines."""
+
+    MALE = "male"
+    FEMALE = "female"
+    OTHER = "other"
+    UNDISCLOSED = "undisclosed"
+
+
+class BirthPlace(ApiModel):
+    """Place of birth (from /v1/places/search, or entered manually)."""
+
+    geoname_id: int | None = Field(default=None, description="GeoNames id when picked from search")
+    name: str = Field(min_length=1, max_length=200)
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    timezone: str = Field(description="IANA time zone", examples=["Asia/Kolkata"])
+
+
+class BirthDetails(ApiModel):
+    """Birth date, time and place as the user knows them."""
+
+    date: dt.date
+    time: dt.time | None = Field(
+        default=None, description="Local clock time; null when unknown (12:00 is then used)"
+    )
+    time_accuracy: BirthTimeAccuracy = BirthTimeAccuracy.EXACT
+    place: BirthPlace
+    utc_offset: str | None = Field(
+        default=None,
+        pattern=OFFSET_PATTERN,
+        description="Overrides time-zone rules, e.g. +04:51 for pre-1955 Bombay Time",
+        examples=["+05:30"],
+    )
+
+    def to_engine(self) -> BirthInput:
+        """Convert to the engine's input model."""
+        accuracy = self.time_accuracy if self.time is not None else BirthTimeAccuracy.UNKNOWN
+        return BirthInput(
+            local_date=self.date,
+            local_time=self.time or dt.time(12, 0),
+            tz_name=self.place.timezone,
+            latitude=self.place.latitude,
+            longitude=self.place.longitude,
+            manual_utc_offset=parse_offset(self.utc_offset) if self.utc_offset else None,
+            accuracy=accuracy,
+        )
+
+
+def parse_offset(text: str) -> dt.timedelta:
+    """'+05:30' / '-04:00' / '+05:53:20' -> timedelta."""
+    sign = -1 if text.startswith("-") else 1
+    parts = [int(x) for x in text[1:].split(":")] + [0]
+    return sign * dt.timedelta(hours=parts[0], minutes=parts[1], seconds=parts[2])
+
+
+class ProfileIn(ApiModel):
+    """Create or replace a birth profile (max 20 per user)."""
+
+    name: str = Field(min_length=1, max_length=100)
+    relation: Relation = Relation.SELF
+    gender: Gender = Gender.UNDISCLOSED
+    birth: BirthDetails
+    settings: ChartSettings = Field(default_factory=ChartSettings)
+
+
+class Profile(ProfileIn):
+    """A stored birth profile."""
+
+    id: UUID
+    created_at: dt.datetime
+    updated_at: dt.datetime
+
+
+class ProfilePage(Page):
+    """A page of profiles."""
+
+    items: list[Profile]
+
+
+# ---------------------------------------------------------------- charts & dashas
+
+
+class CurrentDasha(ApiModel):
+    """Active periods at one instant, Maha first."""
+
+    system: DashaSystem
+    at: dt.datetime
+    periods: list[DashaPeriod]
+
+
+class DashaBlock(ApiModel):
+    """Dasha summary in a chart preview."""
+
+    vimshottari_current: CurrentDasha
+    yogini_current: CurrentDasha
+    vimshottari_mahadashas: list[DashaPeriod]
+    balance_at_birth_years: float = Field(description="Years of the first Mahadasha left at birth")
+
+
+class ChartPreviewIn(ApiModel):
+    """Birth details in; nothing is stored."""
+
+    birth: BirthDetails
+    settings: ChartSettings = Field(default_factory=ChartSettings)
+    varga_methods: VargaMethods = Field(default_factory=VargaMethods)
+    dasha_settings: DashaSettings = Field(default_factory=DashaSettings)
+    at: dt.datetime | None = Field(
+        default=None, description="Instant for current dasha (default: now)"
+    )
+
+
+class ChartPreview(ApiModel):
+    """D1 chart, all 16 vargas and current dashas."""
+
+    chart: Chart
+    vargas: list[VargaChart]
+    vargottama: list[str] = Field(description='"lagna" and/or planet keys that are vargottama')
+    dasha: DashaBlock
+
+
+class DashaTimeline(Page):
+    """Dasha periods overlapping a window, depth-first (parents before children)."""
+
+    system: DashaSystem
+    levels: int
+    items: list[DashaPeriod]

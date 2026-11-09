@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
       "id": "self-01-lucknow",
@@ -23,72 +23,435 @@
           "longitude": 102.40038333333334,
           "precision_arcsec": 0.01,
           "nakshatra": 8,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 4,
+            "2": 4,
+            "3": 8,
+            "4": 7,
+            "7": 12,
+            "9": 7,
+            "10": 4,
+            "12": 8,
+            "16": 7,
+            "20": 9,
+            "24": 1,
+            "27": 9,
+            "30": 12,
+            "40": 11,
+            "45": 7,
+            "60": 4
+          }
         },
         "sun": {
           "sign": 2,
           "longitude": 30.38907222222222,
           "precision_arcsec": 0.01,
           "nakshatra": 3,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 2,
+            "2": 4,
+            "3": 2,
+            "4": 2,
+            "7": 8,
+            "9": 10,
+            "10": 10,
+            "12": 2,
+            "16": 5,
+            "20": 9,
+            "24": 4,
+            "27": 4,
+            "30": 2,
+            "40": 7,
+            "45": 5,
+            "60": 2
+          }
         },
         "moon": {
           "sign": 9,
           "longitude": 269.84244722222223,
           "precision_arcsec": 0.01,
           "nakshatra": 21,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 9,
+            "2": 4,
+            "3": 5,
+            "4": 6,
+            "7": 3,
+            "9": 9,
+            "10": 6,
+            "12": 8,
+            "16": 12,
+            "20": 12,
+            "24": 4,
+            "27": 3,
+            "30": 7,
+            "40": 4,
+            "45": 5,
+            "60": 8
+          }
         },
         "mars": {
           "sign": 11,
           "longitude": 324.39141666666666,
           "precision_arcsec": 0.01,
           "nakshatra": 25,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 11,
+            "2": 4,
+            "3": 7,
+            "4": 8,
+            "7": 4,
+            "9": 2,
+            "10": 7,
+            "12": 8,
+            "16": 6,
+            "20": 1,
+            "24": 12,
+            "27": 4,
+            "30": 3,
+            "40": 9,
+            "45": 5,
+            "60": 11
+          }
         },
         "mercury": {
           "sign": 1,
           "longitude": 14.324952777777778,
           "precision_arcsec": 0.01,
           "nakshatra": 2,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 1,
+            "2": 5,
+            "3": 5,
+            "4": 4,
+            "7": 4,
+            "9": 5,
+            "10": 5,
+            "12": 6,
+            "16": 8,
+            "20": 10,
+            "24": 4,
+            "27": 1,
+            "30": 9,
+            "40": 8,
+            "45": 10,
+            "60": 5
+          }
         },
         "jupiter": {
           "sign": 3,
           "longitude": 75.760825,
           "precision_arcsec": 0.01,
           "nakshatra": 6,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 3,
+            "2": 4,
+            "3": 7,
+            "4": 9,
+            "7": 6,
+            "9": 11,
+            "10": 8,
+            "12": 9,
+            "16": 5,
+            "20": 3,
+            "24": 5,
+            "27": 9,
+            "30": 9,
+            "40": 10,
+            "45": 8,
+            "60": 10
+          }
         },
         "venus": {
           "sign": 12,
           "longitude": 348.7599055555556,
           "precision_arcsec": 0.01,
           "nakshatra": 27,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 12,
+            "2": 5,
+            "3": 4,
+            "4": 6,
+            "7": 10,
+            "9": 9,
+            "10": 2,
+            "12": 7,
+            "16": 7,
+            "20": 5,
+            "24": 7,
+            "27": 2,
+            "30": 12,
+            "40": 8,
+            "45": 1,
+            "60": 1
+          }
         },
         "saturn": {
           "sign": 10,
           "longitude": 271.5284805555556,
           "precision_arcsec": 0.01,
           "nakshatra": 21,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 10,
+            "2": 4,
+            "3": 10,
+            "4": 10,
+            "7": 4,
+            "9": 10,
+            "10": 6,
+            "12": 10,
+            "16": 1,
+            "20": 2,
+            "24": 5,
+            "27": 5,
+            "30": 2,
+            "40": 9,
+            "45": 3,
+            "60": 1
+          }
         },
         "rahu": {
           "sign": 10,
           "longitude": 287.62879444444445,
           "precision_arcsec": 0.01,
           "nakshatra": 22,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 10,
+            "2": 5,
+            "3": 2,
+            "4": 4,
+            "7": 8,
+            "9": 3,
+            "10": 11,
+            "12": 5,
+            "16": 10,
+            "20": 12,
+            "24": 6,
+            "27": 7,
+            "30": 12,
+            "40": 6,
+            "45": 3,
+            "60": 9
+          }
         },
         "ketu": {
           "sign": 4,
           "longitude": 107.62879444444445,
           "precision_arcsec": 0.01,
           "nakshatra": 9,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 4,
+            "2": 5,
+            "3": 8,
+            "4": 10,
+            "7": 2,
+            "9": 9,
+            "10": 5,
+            "12": 11,
+            "16": 10,
+            "20": 12,
+            "24": 6,
+            "27": 1,
+            "30": 12,
+            "40": 6,
+            "45": 3,
+            "60": 3
+          }
         }
-      }
+      },
+      "dasha_year_days": 365.25,
+      "dashas": [
+        {
+          "level": "maha",
+          "maha": "sun",
+          "start": "1988-12-09T05:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "sun",
+          "start": "1988-12-09T05:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "moon",
+          "start": "1989-03-28T19:17:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "mars",
+          "start": "1989-09-27T10:17:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "rahu",
+          "start": "1990-02-02T06:23:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "jupiter",
+          "start": "1990-12-27T23:47:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "saturn",
+          "start": "1991-10-16T04:35:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "mercury",
+          "start": "1992-09-27T04:17:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "ketu",
+          "start": "1993-08-03T15:23:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "sun",
+          "antar": "venus",
+          "start": "1993-12-09T11:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "moon",
+          "start": "1994-12-09T17:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "moon",
+          "start": "1994-12-09T17:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "mars",
+          "start": "1995-10-10T02:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "rahu",
+          "start": "1996-05-10T03:59:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "jupiter",
+          "start": "1997-11-09T00:59:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "saturn",
+          "start": "1999-03-11T00:59:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "mercury",
+          "start": "2000-10-09T08:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "ketu",
+          "start": "2002-03-10T18:59:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "venus",
+          "start": "2002-10-09T20:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "sun",
+          "start": "2004-06-09T14:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mars",
+          "start": "2004-12-09T05:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "rahu",
+          "start": "2011-12-09T23:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "jupiter",
+          "start": "2029-12-09T11:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "saturn",
+          "start": "2045-12-09T11:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mercury",
+          "start": "2064-12-09T05:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "ketu",
+          "start": "2081-12-09T11:29:50Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "venus",
+          "start": "2088-12-09T05:29:50Z",
+          "precision_seconds": 1.0
+        }
+      ]
     },
     {
       "id": "self-02-mumbai",
@@ -112,72 +475,435 @@
           "longitude": 100.16735833333334,
           "precision_arcsec": 0.01,
           "nakshatra": 8,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 4,
+            "2": 4,
+            "3": 8,
+            "4": 7,
+            "7": 12,
+            "9": 7,
+            "10": 3,
+            "12": 8,
+            "16": 6,
+            "20": 7,
+            "24": 12,
+            "27": 7,
+            "30": 6,
+            "40": 8,
+            "45": 4,
+            "60": 12
+          }
         },
         "sun": {
           "sign": 7,
           "longitude": 197.20150555555557,
           "precision_arcsec": 0.01,
           "nakshatra": 15,
-          "pada": 4
+          "pada": 4,
+          "vargas": {
+            "1": 7,
+            "2": 4,
+            "3": 11,
+            "4": 1,
+            "7": 11,
+            "9": 12,
+            "10": 12,
+            "12": 1,
+            "16": 10,
+            "20": 12,
+            "24": 6,
+            "27": 10,
+            "30": 9,
+            "40": 11,
+            "45": 2,
+            "60": 5
+          }
         },
         "moon": {
           "sign": 7,
           "longitude": 200.16398333333333,
           "precision_arcsec": 0.01,
           "nakshatra": 16,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 7,
+            "2": 4,
+            "3": 3,
+            "4": 1,
+            "7": 11,
+            "9": 1,
+            "10": 1,
+            "12": 3,
+            "16": 11,
+            "20": 2,
+            "24": 9,
+            "27": 1,
+            "30": 3,
+            "40": 3,
+            "45": 7,
+            "60": 11
+          }
         },
         "mars": {
           "sign": 3,
           "longitude": 69.10945277777778,
           "precision_arcsec": 0.01,
           "nakshatra": 6,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 3,
+            "2": 5,
+            "3": 3,
+            "4": 6,
+            "7": 5,
+            "9": 9,
+            "10": 6,
+            "12": 6,
+            "16": 1,
+            "20": 11,
+            "24": 12,
+            "27": 3,
+            "30": 11,
+            "40": 1,
+            "45": 10,
+            "60": 9
+          }
         },
         "mercury": {
           "sign": 7,
           "longitude": 182.37286111111112,
           "precision_arcsec": 0.01,
           "nakshatra": 14,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 7,
+            "2": 5,
+            "3": 7,
+            "4": 7,
+            "7": 7,
+            "9": 7,
+            "10": 7,
+            "12": 7,
+            "16": 2,
+            "20": 2,
+            "24": 6,
+            "27": 9,
+            "30": 1,
+            "40": 4,
+            "45": 4,
+            "60": 11
+          }
         },
         "jupiter": {
           "sign": 12,
           "longitude": 353.4630305555556,
           "precision_arcsec": 0.01,
           "nakshatra": 27,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 12,
+            "2": 5,
+            "3": 8,
+            "4": 9,
+            "7": 11,
+            "9": 11,
+            "10": 3,
+            "12": 9,
+            "16": 9,
+            "20": 8,
+            "24": 10,
+            "27": 7,
+            "30": 10,
+            "40": 2,
+            "45": 8,
+            "60": 10
+          }
         },
         "venus": {
           "sign": 6,
           "longitude": 150.67898333333332,
           "precision_arcsec": 0.01,
           "nakshatra": 12,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 6,
+            "2": 4,
+            "3": 6,
+            "4": 6,
+            "7": 12,
+            "9": 10,
+            "10": 2,
+            "12": 6,
+            "16": 9,
+            "20": 5,
+            "24": 4,
+            "27": 4,
+            "30": 2,
+            "40": 7,
+            "45": 10,
+            "60": 7
+          }
         },
         "saturn": {
           "sign": 4,
           "longitude": 99.359125,
           "precision_arcsec": 0.01,
           "nakshatra": 8,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 7,
+            "7": 12,
+            "9": 6,
+            "10": 3,
+            "12": 7,
+            "16": 5,
+            "20": 7,
+            "24": 11,
+            "27": 6,
+            "30": 6,
+            "40": 7,
+            "45": 3,
+            "60": 10
+          }
         },
         "rahu": {
           "sign": 7,
           "longitude": 208.25680555555556,
           "precision_arcsec": 0.01,
           "nakshatra": 16,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 7,
+            "2": 4,
+            "3": 3,
+            "4": 4,
+            "7": 1,
+            "9": 3,
+            "10": 4,
+            "12": 6,
+            "16": 4,
+            "20": 7,
+            "24": 3,
+            "27": 8,
+            "30": 7,
+            "40": 2,
+            "45": 7,
+            "60": 3
+          }
         },
         "ketu": {
           "sign": 1,
           "longitude": 28.256805555555555,
           "precision_arcsec": 0.01,
           "nakshatra": 3,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 1,
+            "2": 4,
+            "3": 9,
+            "4": 10,
+            "7": 7,
+            "9": 9,
+            "10": 10,
+            "12": 12,
+            "16": 4,
+            "20": 7,
+            "24": 3,
+            "27": 2,
+            "30": 7,
+            "40": 2,
+            "45": 7,
+            "60": 9
+          }
         }
-      }
+      },
+      "dasha_year_days": 365.25,
+      "dashas": [
+        {
+          "level": "maha",
+          "maha": "jupiter",
+          "start": "1975-08-23T21:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "jupiter",
+          "start": "1975-08-23T21:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "saturn",
+          "start": "1977-10-11T02:05:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "mercury",
+          "start": "1980-04-23T09:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "ketu",
+          "start": "1982-07-30T06:53:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "venus",
+          "start": "1983-07-06T04:29:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "sun",
+          "start": "1986-03-06T04:29:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "moon",
+          "start": "1986-12-23T09:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "mars",
+          "start": "1988-04-23T09:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "jupiter",
+          "antar": "rahu",
+          "start": "1989-03-30T06:53:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "saturn",
+          "start": "1991-08-23T21:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "saturn",
+          "start": "1991-08-23T21:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "mercury",
+          "start": "1994-08-26T16:20:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "ketu",
+          "start": "1997-05-05T19:29:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "venus",
+          "start": "1998-06-14T15:08:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "sun",
+          "start": "2001-08-14T06:08:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "moon",
+          "start": "2002-07-27T05:50:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "mars",
+          "start": "2004-02-25T13:20:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "rahu",
+          "start": "2005-04-05T08:59:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "saturn",
+          "antar": "jupiter",
+          "start": "2008-02-10T08:05:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mercury",
+          "start": "2010-08-23T15:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "ketu",
+          "start": "2027-08-23T21:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "venus",
+          "start": "2034-08-23T15:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "sun",
+          "start": "2054-08-23T15:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "moon",
+          "start": "2060-08-23T03:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mars",
+          "start": "2070-08-23T15:17:22Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "rahu",
+          "start": "2077-08-23T09:17:22Z",
+          "precision_seconds": 1.0
+        }
+      ]
     },
     {
       "id": "self-03-chennai",
@@ -201,72 +927,435 @@
           "longitude": 262.6152,
           "precision_arcsec": 0.01,
           "nakshatra": 20,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 9,
+            "2": 4,
+            "3": 5,
+            "4": 6,
+            "7": 2,
+            "9": 7,
+            "10": 4,
+            "12": 6,
+            "16": 9,
+            "20": 8,
+            "24": 11,
+            "27": 9,
+            "30": 3,
+            "40": 7,
+            "45": 6,
+            "60": 6
+          }
         },
         "sun": {
           "sign": 10,
           "longitude": 283.66173888888886,
           "precision_arcsec": 0.01,
           "nakshatra": 22,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 10,
+            "2": 4,
+            "3": 2,
+            "4": 1,
+            "7": 7,
+            "9": 2,
+            "10": 10,
+            "12": 3,
+            "16": 8,
+            "20": 10,
+            "24": 2,
+            "27": 4,
+            "30": 12,
+            "40": 1,
+            "45": 9,
+            "60": 1
+          }
         },
         "moon": {
           "sign": 10,
           "longitude": 299.2346861111111,
           "precision_arcsec": 0.01,
           "nakshatra": 23,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 10,
+            "2": 5,
+            "3": 6,
+            "4": 7,
+            "7": 10,
+            "9": 6,
+            "10": 3,
+            "12": 9,
+            "16": 4,
+            "20": 8,
+            "24": 3,
+            "27": 6,
+            "30": 8,
+            "40": 9,
+            "45": 8,
+            "60": 8
+          }
         },
         "mars": {
           "sign": 7,
           "longitude": 206.82206666666667,
           "precision_arcsec": 0.01,
           "nakshatra": 16,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 7,
+            "2": 4,
+            "3": 3,
+            "4": 4,
+            "7": 1,
+            "9": 3,
+            "10": 3,
+            "12": 5,
+            "16": 3,
+            "20": 6,
+            "24": 2,
+            "27": 7,
+            "30": 7,
+            "40": 12,
+            "45": 5,
+            "60": 12
+          }
         },
         "mercury": {
           "sign": 11,
           "longitude": 301.7533583333333,
           "precision_arcsec": 0.01,
           "nakshatra": 23,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 11,
+            "2": 5,
+            "3": 11,
+            "4": 11,
+            "7": 11,
+            "9": 7,
+            "10": 11,
+            "12": 11,
+            "16": 5,
+            "20": 10,
+            "24": 6,
+            "27": 8,
+            "30": 1,
+            "40": 3,
+            "45": 7,
+            "60": 2
+          }
         },
         "jupiter": {
           "sign": 2,
           "longitude": 38.766841666666664,
           "precision_arcsec": 0.01,
           "nakshatra": 3,
-          "pada": 4
+          "pada": 4,
+          "vargas": {
+            "1": 2,
+            "2": 4,
+            "3": 2,
+            "4": 5,
+            "7": 10,
+            "9": 12,
+            "10": 12,
+            "12": 5,
+            "16": 9,
+            "20": 2,
+            "24": 11,
+            "27": 11,
+            "30": 6,
+            "40": 6,
+            "45": 6,
+            "60": 7
+          }
         },
         "venus": {
           "sign": 12,
           "longitude": 330.4761472222222,
           "precision_arcsec": 0.01,
           "nakshatra": 25,
-          "pada": 4
+          "pada": 4,
+          "vargas": {
+            "1": 12,
+            "2": 4,
+            "3": 12,
+            "4": 12,
+            "7": 6,
+            "9": 4,
+            "10": 8,
+            "12": 12,
+            "16": 9,
+            "20": 5,
+            "24": 4,
+            "27": 10,
+            "30": 2,
+            "40": 7,
+            "45": 9,
+            "60": 12
+          }
         },
         "saturn": {
           "sign": 2,
           "longitude": 31.638930555555554,
           "precision_arcsec": 0.01,
           "nakshatra": 3,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 2,
+            "2": 4,
+            "3": 2,
+            "4": 2,
+            "7": 8,
+            "9": 10,
+            "10": 10,
+            "12": 2,
+            "16": 5,
+            "20": 10,
+            "24": 5,
+            "27": 5,
+            "30": 2,
+            "40": 9,
+            "45": 7,
+            "60": 5
+          }
         },
         "rahu": {
           "sign": 3,
           "longitude": 81.94089722222222,
           "precision_arcsec": 0.01,
           "nakshatra": 7,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 3,
+            "2": 4,
+            "3": 11,
+            "4": 9,
+            "7": 8,
+            "9": 1,
+            "10": 10,
+            "12": 11,
+            "16": 8,
+            "20": 7,
+            "24": 10,
+            "27": 2,
+            "30": 3,
+            "40": 6,
+            "45": 5,
+            "60": 10
+          }
         },
         "ketu": {
           "sign": 9,
           "longitude": 261.94089722222225,
           "precision_arcsec": 0.01,
           "nakshatra": 20,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 9,
+            "2": 4,
+            "3": 5,
+            "4": 3,
+            "7": 2,
+            "9": 7,
+            "10": 4,
+            "12": 5,
+            "16": 8,
+            "20": 7,
+            "24": 10,
+            "27": 8,
+            "30": 3,
+            "40": 6,
+            "45": 5,
+            "60": 4
+          }
         }
-      }
+      },
+      "dasha_year_days": 365.25,
+      "dashas": [
+        {
+          "level": "maha",
+          "maha": "mars",
+          "start": "1997-12-21T08:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "mars",
+          "start": "1997-12-21T08:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "rahu",
+          "start": "1998-05-19T12:17:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "jupiter",
+          "start": "1999-06-07T00:35:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "saturn",
+          "start": "2000-05-12T22:11:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "mercury",
+          "start": "2001-06-21T17:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "ketu",
+          "start": "2002-06-18T22:47:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "venus",
+          "start": "2002-11-15T02:14:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "sun",
+          "start": "2004-01-15T05:14:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "moon",
+          "start": "2004-05-22T01:20:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "rahu",
+          "start": "2004-12-21T02:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "rahu",
+          "start": "2004-12-21T02:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "jupiter",
+          "start": "2007-09-03T07:02:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "saturn",
+          "start": "2010-01-26T21:26:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "mercury",
+          "start": "2012-12-02T20:32:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "ketu",
+          "start": "2015-06-22T05:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "venus",
+          "start": "2016-07-09T18:08:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "sun",
+          "start": "2019-07-10T12:08:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "moon",
+          "start": "2020-06-03T05:32:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "rahu",
+          "antar": "mars",
+          "start": "2021-12-03T02:32:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "jupiter",
+          "start": "2022-12-21T14:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "saturn",
+          "start": "2038-12-21T14:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mercury",
+          "start": "2057-12-21T08:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "ketu",
+          "start": "2074-12-21T14:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "venus",
+          "start": "2081-12-21T08:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "sun",
+          "start": "2101-12-22T08:50:13Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "moon",
+          "start": "2107-12-22T20:50:13Z",
+          "precision_seconds": 1.0
+        }
+      ]
     },
     {
       "id": "self-04-kolkata-1942",
@@ -290,72 +1379,435 @@
           "longitude": 169.61031944444446,
           "precision_arcsec": 0.01,
           "nakshatra": 13,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 6,
+            "2": 5,
+            "3": 10,
+            "4": 12,
+            "7": 4,
+            "9": 3,
+            "10": 8,
+            "12": 1,
+            "16": 7,
+            "20": 6,
+            "24": 7,
+            "27": 9,
+            "30": 12,
+            "40": 9,
+            "45": 2,
+            "60": 9
+          }
         },
         "sun": {
           "sign": 6,
           "longitude": 177.93028333333334,
           "precision_arcsec": 0.01,
           "nakshatra": 14,
-          "pada": 2
+          "pada": 2,
+          "vargas": {
+            "1": 6,
+            "2": 5,
+            "3": 2,
+            "4": 3,
+            "7": 6,
+            "9": 6,
+            "10": 11,
+            "12": 5,
+            "16": 11,
+            "20": 11,
+            "24": 2,
+            "27": 5,
+            "30": 8,
+            "40": 8,
+            "45": 2,
+            "60": 1
+          }
         },
         "moon": {
           "sign": 9,
           "longitude": 241.73448611111112,
           "precision_arcsec": 0.01,
           "nakshatra": 19,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 9,
+            "2": 5,
+            "3": 9,
+            "4": 9,
+            "7": 9,
+            "9": 1,
+            "10": 9,
+            "12": 9,
+            "16": 9,
+            "20": 6,
+            "24": 6,
+            "27": 2,
+            "30": 1,
+            "40": 3,
+            "45": 11,
+            "60": 12
+          }
         },
         "mars": {
           "sign": 6,
           "longitude": 174.97068611111112,
           "precision_arcsec": 0.01,
           "nakshatra": 14,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 6,
+            "2": 5,
+            "3": 2,
+            "4": 3,
+            "7": 5,
+            "9": 5,
+            "10": 10,
+            "12": 3,
+            "16": 10,
+            "20": 9,
+            "24": 11,
+            "27": 2,
+            "30": 10,
+            "40": 4,
+            "45": 10,
+            "60": 7
+          }
         },
         "mercury": {
           "sign": 6,
           "longitude": 169.84771388888888,
           "precision_arcsec": 0.01,
           "nakshatra": 13,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 6,
+            "2": 5,
+            "3": 10,
+            "4": 12,
+            "7": 4,
+            "9": 3,
+            "10": 8,
+            "12": 1,
+            "16": 7,
+            "20": 6,
+            "24": 7,
+            "27": 9,
+            "30": 12,
+            "40": 9,
+            "45": 2,
+            "60": 9
+          }
         },
         "jupiter": {
           "sign": 4,
           "longitude": 90.87253611111112,
           "precision_arcsec": 0.01,
           "nakshatra": 7,
-          "pada": 4
+          "pada": 4,
+          "vargas": {
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 4,
+            "7": 10,
+            "9": 4,
+            "10": 12,
+            "12": 4,
+            "16": 1,
+            "20": 1,
+            "24": 4,
+            "27": 10,
+            "30": 2,
+            "40": 8,
+            "45": 2,
+            "60": 5
+          }
         },
         "venus": {
           "sign": 6,
           "longitude": 169.6680472222222,
           "precision_arcsec": 0.01,
           "nakshatra": 13,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 6,
+            "2": 5,
+            "3": 10,
+            "4": 12,
+            "7": 4,
+            "9": 3,
+            "10": 8,
+            "12": 1,
+            "16": 7,
+            "20": 6,
+            "24": 7,
+            "27": 9,
+            "30": 12,
+            "40": 9,
+            "45": 2,
+            "60": 9
+          }
         },
         "saturn": {
           "sign": 2,
           "longitude": 49.11577222222222,
           "precision_arcsec": 0.01,
           "nakshatra": 4,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 2,
+            "2": 5,
+            "3": 6,
+            "4": 8,
+            "7": 12,
+            "9": 3,
+            "10": 4,
+            "12": 9,
+            "16": 3,
+            "20": 9,
+            "24": 7,
+            "27": 9,
+            "30": 12,
+            "40": 8,
+            "45": 9,
+            "60": 4
+          }
         },
         "rahu": {
           "sign": 5,
           "longitude": 128.58967777777778,
           "precision_arcsec": 0.01,
           "nakshatra": 10,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 5,
+            "2": 5,
+            "3": 5,
+            "4": 8,
+            "7": 7,
+            "9": 3,
+            "10": 7,
+            "12": 8,
+            "16": 9,
+            "20": 2,
+            "24": 11,
+            "27": 8,
+            "30": 11,
+            "40": 12,
+            "45": 5,
+            "60": 10
+          }
         },
         "ketu": {
           "sign": 11,
           "longitude": 308.58967777777775,
           "precision_arcsec": 0.01,
           "nakshatra": 24,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 11,
+            "2": 5,
+            "3": 11,
+            "4": 2,
+            "7": 1,
+            "9": 9,
+            "10": 1,
+            "12": 2,
+            "16": 9,
+            "20": 2,
+            "24": 11,
+            "27": 2,
+            "30": 11,
+            "40": 12,
+            "45": 5,
+            "60": 4
+          }
         }
-      }
+      },
+      "dasha_year_days": 365.25,
+      "dashas": [
+        {
+          "level": "maha",
+          "maha": "ketu",
+          "start": "1941-11-16T09:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "ketu",
+          "start": "1941-11-16T09:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "venus",
+          "start": "1942-04-14T12:35:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "sun",
+          "start": "1943-06-14T15:35:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "moon",
+          "start": "1943-10-20T11:41:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "mars",
+          "start": "1944-05-20T13:11:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "rahu",
+          "start": "1944-10-16T16:38:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "jupiter",
+          "start": "1945-11-04T04:56:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "saturn",
+          "start": "1946-10-11T02:32:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "ketu",
+          "antar": "mercury",
+          "start": "1947-11-19T22:11:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "venus",
+          "start": "1948-11-16T03:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "venus",
+          "start": "1948-11-16T03:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "sun",
+          "start": "1952-03-17T15:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "moon",
+          "start": "1953-03-17T21:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "mars",
+          "start": "1954-11-16T15:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "rahu",
+          "start": "1956-01-16T18:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "jupiter",
+          "start": "1959-01-16T12:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "saturn",
+          "start": "1961-09-16T12:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "mercury",
+          "start": "1964-11-16T03:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "venus",
+          "antar": "ketu",
+          "start": "1967-09-17T00:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "sun",
+          "start": "1968-11-16T03:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "moon",
+          "start": "1974-11-16T15:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mars",
+          "start": "1984-11-16T03:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "rahu",
+          "start": "1991-11-16T21:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "jupiter",
+          "start": "2009-11-16T09:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "saturn",
+          "start": "2025-11-16T09:08:18Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mercury",
+          "start": "2044-11-16T03:08:18Z",
+          "precision_seconds": 1.0
+        }
+      ]
     },
     {
       "id": "self-05-new-york-dst",
@@ -379,72 +1831,435 @@
           "longitude": 183.09183055555556,
           "precision_arcsec": 0.01,
           "nakshatra": 14,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 7,
+            "2": 5,
+            "3": 7,
+            "4": 7,
+            "7": 7,
+            "9": 7,
+            "10": 8,
+            "12": 8,
+            "16": 2,
+            "20": 3,
+            "24": 7,
+            "27": 9,
+            "30": 1,
+            "40": 5,
+            "45": 5,
+            "60": 1
+          }
         },
         "sun": {
           "sign": 3,
           "longitude": 79.14289166666667,
           "precision_arcsec": 0.01,
           "nakshatra": 6,
-          "pada": 4
+          "pada": 4,
+          "vargas": {
+            "1": 3,
+            "2": 4,
+            "3": 7,
+            "4": 9,
+            "7": 7,
+            "9": 12,
+            "10": 9,
+            "12": 10,
+            "16": 7,
+            "20": 5,
+            "24": 8,
+            "27": 12,
+            "30": 3,
+            "40": 2,
+            "45": 1,
+            "60": 5
+          }
         },
         "moon": {
           "sign": 10,
           "longitude": 288.17699166666665,
           "precision_arcsec": 0.01,
           "nakshatra": 22,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 10,
+            "2": 5,
+            "3": 2,
+            "4": 4,
+            "7": 8,
+            "9": 3,
+            "10": 12,
+            "12": 5,
+            "16": 10,
+            "20": 1,
+            "24": 6,
+            "27": 8,
+            "30": 12,
+            "40": 7,
+            "45": 4,
+            "60": 10
+          }
         },
         "mars": {
           "sign": 3,
           "longitude": 83.17334444444444,
           "precision_arcsec": 0.01,
           "nakshatra": 7,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 3,
+            "2": 4,
+            "3": 11,
+            "4": 12,
+            "7": 8,
+            "9": 1,
+            "10": 10,
+            "12": 12,
+            "16": 9,
+            "20": 8,
+            "24": 11,
+            "27": 3,
+            "30": 3,
+            "40": 7,
+            "45": 7,
+            "60": 1
+          }
         },
         "mercury": {
           "sign": 4,
           "longitude": 103.69541111111111,
           "precision_arcsec": 0.01,
           "nakshatra": 8,
-          "pada": 4
+          "pada": 4,
+          "vargas": {
+            "1": 4,
+            "2": 4,
+            "3": 8,
+            "4": 7,
+            "7": 1,
+            "9": 8,
+            "10": 4,
+            "12": 9,
+            "16": 8,
+            "20": 10,
+            "24": 2,
+            "27": 10,
+            "30": 12,
+            "40": 1,
+            "45": 9,
+            "60": 7
+          }
         },
         "jupiter": {
           "sign": 10,
           "longitude": 292.03310555555555,
           "precision_arcsec": 0.01,
           "nakshatra": 22,
-          "pada": 4
+          "pada": 4,
+          "vargas": {
+            "1": 10,
+            "2": 5,
+            "3": 6,
+            "4": 4,
+            "7": 9,
+            "9": 4,
+            "10": 1,
+            "12": 6,
+            "16": 12,
+            "20": 3,
+            "24": 9,
+            "27": 11,
+            "30": 10,
+            "40": 12,
+            "45": 10,
+            "60": 6
+          }
         },
         "venus": {
           "sign": 2,
           "longitude": 34.76804444444444,
           "precision_arcsec": 0.01,
           "nakshatra": 3,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 2,
+            "2": 4,
+            "3": 2,
+            "4": 2,
+            "7": 9,
+            "9": 11,
+            "10": 11,
+            "12": 3,
+            "16": 7,
+            "20": 12,
+            "24": 7,
+            "27": 8,
+            "30": 2,
+            "40": 1,
+            "45": 12,
+            "60": 11
+          }
         },
         "saturn": {
           "sign": 7,
           "longitude": 208.2671222222222,
           "precision_arcsec": 0.01,
           "nakshatra": 16,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 7,
+            "2": 4,
+            "3": 3,
+            "4": 4,
+            "7": 1,
+            "9": 3,
+            "10": 4,
+            "12": 6,
+            "16": 4,
+            "20": 7,
+            "24": 3,
+            "27": 8,
+            "30": 7,
+            "40": 2,
+            "45": 7,
+            "60": 3
+          }
         },
         "rahu": {
           "sign": 1,
           "longitude": 21.810041666666667,
           "precision_arcsec": 0.01,
           "nakshatra": 2,
-          "pada": 3
+          "pada": 3,
+          "vargas": {
+            "1": 1,
+            "2": 4,
+            "3": 9,
+            "4": 7,
+            "7": 6,
+            "9": 7,
+            "10": 8,
+            "12": 9,
+            "16": 12,
+            "20": 3,
+            "24": 10,
+            "27": 8,
+            "30": 3,
+            "40": 6,
+            "45": 9,
+            "60": 8
+          }
         },
         "ketu": {
           "sign": 7,
           "longitude": 201.81004166666668,
           "precision_arcsec": 0.01,
           "nakshatra": 16,
-          "pada": 1
+          "pada": 1,
+          "vargas": {
+            "1": 7,
+            "2": 4,
+            "3": 3,
+            "4": 1,
+            "7": 12,
+            "9": 1,
+            "10": 2,
+            "12": 3,
+            "16": 12,
+            "20": 3,
+            "24": 10,
+            "27": 2,
+            "30": 3,
+            "40": 6,
+            "45": 9,
+            "60": 2
+          }
         }
-      }
+      },
+      "dasha_year_days": 365.25,
+      "dashas": [
+        {
+          "level": "maha",
+          "maha": "moon",
+          "start": "1979-05-17T18:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "moon",
+          "start": "1979-05-17T18:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "mars",
+          "start": "1980-03-17T03:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "rahu",
+          "start": "1980-10-16T05:12:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "jupiter",
+          "start": "1982-04-17T02:12:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "saturn",
+          "start": "1983-08-17T02:12:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "mercury",
+          "start": "1985-03-17T09:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "ketu",
+          "start": "1986-08-16T20:12:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "venus",
+          "start": "1987-03-17T21:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "moon",
+          "antar": "sun",
+          "start": "1988-11-15T15:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mars",
+          "start": "1989-05-17T06:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "mars",
+          "start": "1989-05-17T06:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "rahu",
+          "start": "1989-10-13T10:09:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "jupiter",
+          "start": "1990-10-31T22:27:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "saturn",
+          "start": "1991-10-07T20:03:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "mercury",
+          "start": "1992-11-15T15:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "ketu",
+          "start": "1993-11-12T20:39:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "venus",
+          "start": "1994-04-11T00:06:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "sun",
+          "start": "1995-06-11T03:06:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "antar",
+          "maha": "mars",
+          "antar": "moon",
+          "start": "1995-10-16T23:12:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "rahu",
+          "start": "1996-05-17T00:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "jupiter",
+          "start": "2014-05-17T12:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "saturn",
+          "start": "2030-05-17T12:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "mercury",
+          "start": "2049-05-17T06:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "ketu",
+          "start": "2066-05-17T12:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "venus",
+          "start": "2073-05-17T06:42:14Z",
+          "precision_seconds": 1.0
+        },
+        {
+          "level": "maha",
+          "maha": "sun",
+          "start": "2093-05-17T06:42:14Z",
+          "precision_seconds": 1.0
+        }
+      ]
     }
   ]
 }

@@ -259,3 +259,94 @@ class Chart(_Frozen):
             if pp.planet == p:
                 return pp
         raise KeyError(p)
+
+
+# ---------------------------------------------------------------- divisional charts
+
+
+class VargaMethods(_Frozen):
+    """Calculation method for vargas where traditions differ (see ADR 0003)."""
+
+    d2: Literal["parashari", "parivritti"] = "parashari"
+    d3: Literal["parashari", "parivritti"] = "parashari"
+    d30: Literal["parashari", "parivritti"] = "parashari"
+
+
+class VargaPlacement(_Frozen):
+    """Sign and whole-sign house (from the varga Lagna) of a body in a varga."""
+
+    sign: int = Field(ge=1, le=12)
+    house: int = Field(ge=1, le=12)
+    sign_lord: Planet
+
+
+class VargaPlanet(VargaPlacement):
+    """A planet in a varga."""
+
+    planet: Planet
+    vargottama: bool | None = Field(
+        default=None, description="Same sign in D1 and D9 (set on the D9 chart only)"
+    )
+
+
+class VargaChart(_Frozen):
+    """A divisional chart (D1-D60)."""
+
+    division: int
+    method: str = Field(description="Calculation method used, e.g. parashari")
+    lagna: VargaPlacement
+    lagna_vargottama: bool | None = None
+    planets: tuple[VargaPlanet, ...]
+
+    def planet(self, p: Planet) -> VargaPlanet:
+        """Look up one planet's varga placement."""
+        for vp in self.planets:
+            if vp.planet == p:
+                return vp
+        raise KeyError(p)
+
+
+# ---------------------------------------------------------------- dashas
+
+
+class DashaSystem(StrEnum):
+    """Supported dasha systems."""
+
+    VIMSHOTTARI = "vimshottari"
+    YOGINI = "yogini"
+    CHARA = "chara"
+
+
+class DashaSettings(_Frozen):
+    """Dasha options."""
+
+    year_days: float = Field(
+        default=365.25, gt=300, lt=400, description="Days per dasha year (365.25 default)"
+    )
+
+
+class DashaPeriod(_Frozen):
+    """One dasha period at any level (1 = Maha, 2 = Antar, ... 5 = Prana)."""
+
+    system: DashaSystem
+    level: int = Field(ge=1, le=5)
+    lord: Planet = Field(description="Ruling planet (for Yogini: the yogini's planet)")
+    name: str = Field(description="Planet key, or yogini key for Yogini dasha")
+    path: tuple[str, ...] = Field(description="Names from Maha down to this period")
+    start: datetime = Field(description="UTC, inclusive")
+    end: datetime = Field(description="UTC, exclusive")
+
+
+class Dasha(_Frozen):
+    """Mahadasha sequence from birth, with the birth balance."""
+
+    system: DashaSystem
+    settings: DashaSettings
+    birth_utc: datetime
+    moon_longitude: float
+    birth_nakshatra: int = Field(ge=1, le=27)
+    elapsed_fraction: float = Field(
+        ge=0, lt=1, description="Fraction of first period elapsed at birth"
+    )
+    balance_years: float = Field(description="Years of the first Mahadasha remaining at birth")
+    periods: tuple[DashaPeriod, ...] = Field(description="Level-1 periods covering birth onwards")

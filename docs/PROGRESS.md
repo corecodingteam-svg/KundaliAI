@@ -6,8 +6,8 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | --- | --- | --- | --- |
 | 0 | 0: software setup, project scaffold | ✅ Done | 2026-11-10 |
 | 1 | 1–2: place, time, D1 chart | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
-| 2 | 3–4: vargas, dashas, draft API spec + mock | ⏳ Next | |
-| 3 | 5–7: panchang, transits, Ashtakavarga, matching | Not started | |
+| 2 | 3–4: vargas, dashas, draft API spec + mock | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
+| 3 | 5–7: panchang, transits, Ashtakavarga, matching | ⏳ Next | |
 | 3A | Console part 1 | Not started | |
 | 4 | 8 + database: rule engine, launch rules | Not started | |
 | 5 | 9: content, en + hi, i18n framework | Not started | |
@@ -16,6 +16,120 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 7A | 13A + console part 2: questions, backtest | Not started | |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 2: Divisional charts, dashas, draft API contract (2026-11-10)
+
+### Done
+
+- **`engine/vargas.py`**: D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27,
+  D30, D40, D45, D60 using BPHS Parashari rules. `varga_chart()` gives each
+  planet's and the Lagna's sign, whole-sign house from the varga Lagna, and sign
+  lord. Vargottama detection on D9 plus `vargottama_bodies()`. `VargaMethods`
+  makes D2, D3 and D30 configurable (`parashari` default, `parivritti`
+  alternative). Vimshopaka bala is an interface only, with the BPHS weight
+  tables included (post-launch).
+- **`engine/dasha/`**:
+  - `vimshottari.py`: balance from the Moon's nakshatra, 120-year cycle, 365.25-day
+    year (configurable), 5 levels; `current_periods()`, `sub_periods()`, and
+    `dasha_timeline()` (depth-first, for pagination).
+  - `yogini.py`: 8 yoginis, 36-year cycle, 2 levels.
+  - `chara.py`: interface only (post-launch).
+  - All boundaries use integer microseconds, so sub-periods tile their parent
+    exactly.
+- **Engine version 0.2.0.** ADR 0003 records every method choice and its source.
+- **Draft API contract** `openapi/openapi-v1.yaml` (OpenAPI 3.1):
+  - Covers **42 operations**: every endpoint in Step 14, plus 7 admin operations.
+  - Generated from the FastAPI routes and Pydantic models
+    (`scripts/export_openapi.py`); a test fails if the file drifts from the code.
+  - Includes the meta envelope, RFC 9457 problem responses with localised
+    titles, Firebase bearer security, the `Accept-Language` header, and
+    `x-status: live|draft` / `x-internal` markers.
+  - English and Hindi examples for every operation. Chart, varga, dasha,
+    transit and place examples are computed by the engine; the rest are
+    hand-written.
+  - Redocly lint: valid, 0 warnings.
+- **Mock server:** docker compose service `mock` (Prism 5.14.1) at
+  **http://127.0.0.1:4010**. Hindi via `Prefer: example=hi`. Guide for the app team:
+  `docs/API.md`.
+- **Live endpoints:**
+  - `GET /v1/places/search` (en/hi, `lang=` or Accept-Language).
+  - `POST /v1/charts/preview`: D1, 16 vargas, vargottama, current Vimshottari
+    (5 levels) and Yogini (2 levels), and the Mahadasha list. Nothing is stored.
+    **Tester role only**: until Firebase lands in Stage 8, roles are accepted
+    only in `KUNDALI_ENV=dev` via the `X-Dev-Role` header; every other
+    environment returns 401.
+  - The other 38 operations return `501 not_implemented` problems.
+- **Error handling:** problem+json for validation, 404/405, API errors and
+  unhandled errors (the latter never echo internals). Titles come from
+  `content/i18n/{en,hi}.yaml` with English fallback (minimal loader; Stage 5
+  replaces it).
+- **Golden data:**
+  - The chart CSV gains `*_d9_sign`, `*_d10_sign` and `dasha_year_days` columns.
+  - A new `tests/golden/dasha_reference_template.csv` takes Maha/Antar start dates.
+  - The importer supports `--dashas` and Sanskrit planet names; schema v2 (v1
+    files still load).
+  - The 5 **self-generated** cases now also carry all 16 varga signs and
+    27 dasha dates each. The generator uses separately written formulas, but
+    ⚠️ these cases are still **not independent verification**.
+- **Place search fix:** Hindi display overrides for Bengaluru (बेंगलुरु),
+  Varanasi (वाराणसी) and Rajkot (राजकोट), found while testing the real index.
+- **CI:** new `openapi` job (Redocly lint). The `docker` job now also runs the mock
+  contract test against the running mock.
+
+### Test results
+
+- **macOS, mock running:** `uv run pytest` → **391 passed**.
+- **Linux container (as CI):** 306 passed; the 85 mock tests are skipped
+  because no mock runs there.
+- ruff, black, `mypy --strict engine` and `mypy .` (74 files) are clean.
+- Redocly lint: valid, 0 warnings.
+
+**Bug found by the Linux run and fixed:** pyswisseph on Linux keeps Swiss
+Ephemeris settings **per thread** (thread-local storage). The API's worker
+threads after the first had no ephemeris path, so every preview after the
+first request returned 503 (internally, the Moshier-fallback guard fired).
+Each thread now sets the path on first use, and a multi-threaded regression
+test covers it. The real container now serves repeated previews (6/6 → 200).
+
+**Cross-platform note:** macOS and Linux Swiss Ephemeris builds differ in the
+last bits of some floats (planet speeds ~1e-10 °/day). Results stay
+byte-identical on one platform; **Linux (Docker) is the reference platform**.
+The OpenAPI drift check compares with a 1e-9 float tolerance.
+
+| Requirement | Result |
+| --- | --- |
+| Hand-checked textbook positions for every varga formula | ✅ 55 cases (D2–D60, including all 10 D30 segments and vargottama navamsas) + parivritti variants + boundaries |
+| Golden: every varga, Maha/Antar dates within 1 minute | ✅ on 5 **self-generated** cases (16 vargas × 10 bodies; 27 dasha dates each). **0 independent references.** |
+| Property: Vimshottari Mahas sum to 120 years | ✅ exact to the microsecond |
+| Property: sub-periods tile their parent exactly | ✅ random paths down to Prana (Vimshottari), all Yogini antars |
+| Property: Yogini cycle = 36 years | ✅ |
+| OpenAPI validates | ✅ Redocly 1.34.3 + committed file == generated |
+| Mock returns the example for every endpoint | ✅ 42 operations × en/hi = 84 checks, plus a 401-without-auth check |
+| `/v1/charts/preview` valid for a Lucknow birth | ✅ in-process tests + real Docker container (`docker compose up`) |
+| Every example matches its Pydantic schema | ✅ (requests and responses) |
+
+### Open issues / owner actions
+
+1. **Independent golden references (blocking Steps 2–4 acceptance):** fill
+   the extended `reference_template.csv` (D1 + D9/D10) and
+   `dasha_reference_template.csv`. See `docs/GOLDEN_CHARTS.md`.
+2. **Astrology choices to confirm** (ADR 0003 [CONFIRM], plus ADR 0002's list):
+   D2/D3/D30 Parashari defaults; D60 counted from the sign; dasha year
+   365.25 days; Yogini antar order.
+3. **Hindi place names:** GeoNames sometimes has no Hindi name or an outdated
+   one. I fixed 3 of the top 40 cities. A content review of the top ~500
+   Indian places belongs in Stage 5.
+4. **Auth:** places search does not verify tokens yet (Stage 8). Internal
+   endpoints are closed outside `dev`.
+5. The spec is 429 KB, because chart-preview examples include all 16 vargas
+   in two languages. That's fine for Prism and code generators.
+
+### Next stage
+
+**Stage 3 (Steps 5–7):** panchang, transits (Sade Sati, ingresses),
+Ashtakavarga, Ashtakoota matching.
 
 ---
 

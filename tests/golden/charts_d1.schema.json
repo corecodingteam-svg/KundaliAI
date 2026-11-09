@@ -50,6 +50,14 @@
           ],
           "default": null,
           "title": "Pada"
+        },
+        "vargas": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Division (e.g. 9, 10) -> varga sign 1-12",
+          "title": "Vargas",
+          "type": "object"
         }
       },
       "required": [
@@ -58,6 +66,58 @@
         "precision_arcsec"
       ],
       "title": "ExpectedBody",
+      "type": "object"
+    },
+    "ExpectedDasha": {
+      "additionalProperties": false,
+      "description": "A Vimshottari Maha or Antar start date from the reference.",
+      "properties": {
+        "level": {
+          "enum": [
+            "maha",
+            "antar"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "maha": {
+          "description": "Mahadasha lord key, e.g. jupiter",
+          "title": "Maha",
+          "type": "string"
+        },
+        "antar": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Antardasha lord key (antar rows only)",
+          "title": "Antar"
+        },
+        "start": {
+          "description": "Start instant, timezone-aware (stored as UTC)",
+          "format": "date-time",
+          "title": "Start",
+          "type": "string"
+        },
+        "precision_seconds": {
+          "description": "Resolution of the reference (60 = minutes, 86400 = date only)",
+          "exclusiveMinimum": 0,
+          "title": "Precision Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "level",
+        "maha",
+        "start",
+        "precision_seconds"
+      ],
+      "title": "ExpectedDasha",
       "type": "object"
     },
     "GoldenCase": {
@@ -102,6 +162,19 @@
           },
           "title": "Expected",
           "type": "object"
+        },
+        "dasha_year_days": {
+          "default": 365.25,
+          "description": "Year length the reference used",
+          "title": "Dasha Year Days",
+          "type": "number"
+        },
+        "dashas": {
+          "items": {
+            "$ref": "#/$defs/ExpectedDasha"
+          },
+          "title": "Dashas",
+          "type": "array"
         }
       },
       "required": [
@@ -196,7 +269,7 @@
   "description": "Top-level file.",
   "properties": {
     "schema_version": {
-      "default": 1,
+      "default": 2,
       "title": "Schema Version",
       "type": "integer"
     },

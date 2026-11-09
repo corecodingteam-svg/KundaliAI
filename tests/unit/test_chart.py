@@ -276,3 +276,17 @@ def test_date_outside_ephemeris_range_raises() -> None:
     old = LUCKNOW.model_copy(update={"local_date": date(1700, 1, 1)})
     with pytest.raises(EphemerisError, match="not used"):
         build_chart(old)
+
+
+def test_thread_safety_each_thread_gets_ephemeris() -> None:
+    """Regression: Linux pyswisseph keeps settings per thread (TLS). Charts built
+    on fresh worker threads must still use the .se1 files and agree exactly."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    expected = build_chart(LUCKNOW).model_dump_json()
+    settings_list = [ChartSettings(ayanamsa=a) for a in Ayanamsa] * 3
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda s: build_chart(LUCKNOW, s), settings_list))
+    assert results[0].model_dump_json() == expected
+    by_ayanamsa = {r.settings.ayanamsa: r.model_dump_json() for r in results[:4]}
+    assert all(r.model_dump_json() == by_ayanamsa[r.settings.ayanamsa] for r in results)

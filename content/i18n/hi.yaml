@@ -1,0 +1,19 @@
+# Hindi UI strings. Missing keys fall back to English (never an error).
+errors:
+  validation_error: कुछ जानकारी अधूरी या ग़लत है
+  bad_request: अनुरोध समझा नहीं जा सका
+  unauthorized: कृपया आगे बढ़ने के लिए साइन इन करें
+  forbidden: आपको इसकी अनुमति नहीं है
+  not_found: यह नहीं मिला
+  method_not_allowed: यह कार्य यहाँ उपलब्ध नहीं है
+  conflict: यह मौजूदा जानकारी से टकराता है
+  payload_too_large: अनुरोध बहुत बड़ा है
+  rate_limited: बहुत अधिक अनुरोध, कृपया थोड़ी देर बाद प्रयास करें
+  not_implemented: यह सुविधा अभी उपलब्ध नहीं है
+  place_index_unavailable: स्थान खोज अभी उपलब्ध नहीं है
+  ephemeris_unavailable: कुंडली गणना अभी उपलब्ध नहीं है
+  birth_outside_range: जन्म तिथि 1800 और 2399 के बीच होनी चाहिए
+  internal_error: हमारी ओर से कुछ गड़बड़ हो गई
+disclaimer:
+  guidance: >-
+    केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं है।

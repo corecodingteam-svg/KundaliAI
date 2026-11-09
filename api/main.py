@@ -4,52 +4,40 @@ Run locally:  ``uvicorn api.main:app --reload``
 """
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi.routing import APIRoute
 
-from api.settings import get_settings
-from engine import __version__ as engine_version
-
-
-class HealthResponse(BaseModel):
-    """Liveness probe response."""
-
-    status: str
+from api.openapi import API_VERSION, install_openapi
+from api.problems import install_handlers
+from api.routers import account, charts, meta, places, profiles, public
 
 
-class VersionResponse(BaseModel):
-    """Versions of every component that can change a result."""
-
-    engine_version: str
-    ruleset_version: str
-    template_version: str
-    model_version: str
+def _operation_id(route: APIRoute) -> str:
+    return route.name
 
 
 def create_app() -> FastAPI:
     """Build the FastAPI application."""
     app = FastAPI(
         title="Kundali Engine API",
-        version="1",
+        version=API_VERSION,
         docs_url="/v1/docs",
+        redoc_url=None,
         openapi_url="/v1/openapi.json",
+        generate_unique_id_function=_operation_id,
+        separate_input_output_schemas=False,
     )
-
-    @app.get("/v1/health", tags=["meta"])
-    def health() -> HealthResponse:
-        """Liveness: the process is up and serving requests."""
-        return HealthResponse(status="ok")
-
-    @app.get("/v1/version", tags=["meta"])
-    def version() -> VersionResponse:
-        """Engine, ruleset, template and model versions."""
-        s = get_settings()
-        return VersionResponse(
-            engine_version=engine_version,
-            ruleset_version=s.ruleset_version,
-            template_version=s.template_version,
-            model_version=s.model_version,
-        )
-
+    install_handlers(app)
+    for router in (
+        meta.router,
+        places.router,
+        charts.router,
+        profiles.router,
+        public.router,
+        account.router,
+        account.admin,
+    ):
+        app.include_router(router)
+    install_openapi(app)
     return app
 
 

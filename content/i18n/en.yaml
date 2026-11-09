@@ -1,0 +1,19 @@
+# English UI strings (source language). Stage 5 adds sign/planet/nakshatra names.
+errors:
+  validation_error: Some details are missing or invalid
+  bad_request: The request could not be understood
+  unauthorized: Please sign in to continue
+  forbidden: You do not have access to this
+  not_found: We could not find that
+  method_not_allowed: This action is not supported here
+  conflict: This conflicts with existing data
+  payload_too_large: The request is too large
+  rate_limited: Too many requests, please try again shortly
+  not_implemented: This feature is not available yet
+  place_index_unavailable: Place search is temporarily unavailable
+  ephemeris_unavailable: Chart calculation is temporarily unavailable
+  birth_outside_range: Birth date must be between 1800 and 2399
+  internal_error: Something went wrong on our side
+disclaimer:
+  guidance: >-
+    Astrological guidance only. This is not medical, legal or financial advice.

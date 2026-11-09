@@ -1,4 +1,4 @@
-# Golden D1 reference charts: how to add them
+# Golden reference charts (D1, D9/D10, dashas): how to add them
 
 The golden set checks the engine against **independent** software: Jagannatha
 Hora (JHora), Drik Panchang or AstroSage. Acceptance for Steps 2–3 is 50
@@ -47,13 +47,38 @@ for that value automatically.
        or `15 23 45`. A trailing `R` is ignored.
      - `*_nakshatra`: name (common spellings accepted) or number 1–27.
      - `*_pada`: 1–4.
-   - Leave all four cells of a body blank to skip it.
+     - `*_d9_sign`, `*_d10_sign` (optional): the body's sign in the
+       Navamsa (D9) and Dasamsa (D10) charts, as a name or number. Use the
+       reference's default Parashari method.
+   - `dasha_year_days` (optional): the year length the software used for
+     dashas (default `365.25`; JHora lets you choose).
+   - Leave all cells of a body blank to skip it.
+
+## 2b. Dasha start dates (second CSV)
+
+1. Copy `tests/golden/dasha_reference_template.csv` to e.g.
+   `tests/golden/reference_dashas.csv`. One row per period:
+
+   | column | example | notes |
+   | --- | --- | --- |
+   | `chart_id` | `jh-001` | the `id` from the chart CSV |
+   | `level` | `maha` / `antar` | |
+   | `maha` | `Jupiter`, `Guru`, `Ju` | Mahadasha lord |
+   | `antar` | `Saturn` | only for antar rows |
+   | `start` | `2029-12-09 23:29` | `YYYY-MM-DD`, `YYYY-MM-DD HH:MM` or `…:SS` |
+   | `start_tz` | `local` (default) / `utc` | local = the chart's time zone or `utc_offset` |
+
+2. Copy at least the 9 Maha start dates, plus the Antar start dates of one
+   or two Mahas. A date without a time is checked to ±1 day; with a time, to
+   ±1 minute (the acceptance tolerance).
 
 ## 3. Import and test
 
 ```bash
-uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv --dry-run
-uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv
+uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv \
+    --dashas tests/golden/reference_dashas.csv --dry-run
+uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv \
+    --dashas tests/golden/reference_dashas.csv
 uv run pytest tests/golden -v
 ```
 
@@ -69,3 +94,6 @@ cases with the same `id`, so you can fix and re-run freely.
 | Moon off by a lot, others slightly, Lagna by degrees | Wrong time zone, offset or birth time (check `utc_offset`) |
 | Lagna off by minutes, planets fine | Coordinates differ from the ones the software used |
 | Sign/nakshatra mismatch with a tiny longitude difference | Value sits on a boundary; check the source's rounding |
+| D9/D10 sign differs while D1 matches | Reference uses a non-Parashari method, or the planet sits on a part boundary |
+| All dasha dates shifted by the same days per year | Different `dasha_year_days` |
+| Dasha dates shifted by a constant few days | Different Moon longitude (ayanamsa or node settings) or birth time |
