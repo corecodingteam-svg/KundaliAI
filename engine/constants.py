@@ -251,3 +251,107 @@ COMBUSTION_ORBS: Final[dict[Planet, tuple[float, float]]] = {
 # Planets that can enter graha yuddha (the five tara grahas, Mars to Saturn).
 WAR_PLANETS: Final = (Planet.MARS, Planet.MERCURY, Planet.JUPITER, Planet.VENUS, Planet.SATURN)
 WAR_ORB: Final = 1.0
+
+# ---------------------------------------------------------------- panchang names (i18n keys)
+
+_TITHI_BASE: Final = (
+    "pratipada",
+    "dwitiya",
+    "tritiya",
+    "chaturthi",
+    "panchami",
+    "shashthi",
+    "saptami",
+    "ashtami",
+    "navami",
+    "dashami",
+    "ekadashi",
+    "dwadashi",
+    "trayodashi",
+    "chaturdashi",
+)
+# Tithi n (1-30) -> key. 1-14 Shukla, 15 Purnima, 16-29 Krishna, 30 Amavasya.
+TITHI_KEYS: Final = (
+    *(f"shukla_{n}" for n in _TITHI_BASE),
+    "purnima",
+    *(f"krishna_{n}" for n in _TITHI_BASE),
+    "amavasya",
+)
+
+YOGA_KEYS: Final = (
+    "vishkambha",
+    "priti",
+    "ayushman",
+    "saubhagya",
+    "shobhana",
+    "atiganda",
+    "sukarma",
+    "dhriti",
+    "shula",
+    "ganda",
+    "vriddhi",
+    "dhruva",
+    "vyaghata",
+    "harshana",
+    "vajra",
+    "siddhi",
+    "vyatipata",
+    "variyana",
+    "parigha",
+    "shiva",
+    "siddha",
+    "sadhya",
+    "shubha",
+    "shukla",
+    "brahma",
+    "indra",
+    "vaidhriti",
+)
+
+MOVABLE_KARANAS: Final = ("bava", "balava", "kaulava", "taitila", "garaja", "vanija", "vishti")
+
+
+def karana_key(number: int) -> str:
+    """Karana (1-60, half-tithis from Shukla Pratipada) -> key.
+
+    1 = Kimstughna (fixed); 2-57 cycle through the 7 movable karanas;
+    58 Shakuni, 59 Chatushpada, 60 Naga (fixed).
+    """
+    if number == 1:
+        return "kimstughna"
+    if number <= 57:
+        return MOVABLE_KARANAS[(number - 2) % 7]
+    return ("shakuni", "chatushpada", "naga")[number - 58]
+
+
+# Lunar months, 1 = Chaitra. Amanta month number = (Sun's sidereal sign at the
+# new moon that starts the month) % 12 + 1, i.e. Sun in Pisces -> Chaitra.
+MASA_KEYS: Final = (
+    "chaitra",
+    "vaishakha",
+    "jyeshtha",
+    "ashadha",
+    "shravana",
+    "bhadrapada",
+    "ashwin",
+    "kartika",
+    "margashirsha",
+    "pausha",
+    "magha",
+    "phalguna",
+)
+
+# Vara 1 = Sunday ... 7 = Saturday.
+VARA_LORDS: Final = (
+    Planet.SUN,
+    Planet.MOON,
+    Planet.MARS,
+    Planet.MERCURY,
+    Planet.JUPITER,
+    Planet.VENUS,
+    Planet.SATURN,
+)
+# Day divided into 8 parts from sunrise; part number (1-8) per vara.
+RAHU_KAAL_PART: Final = {1: 8, 2: 2, 3: 7, 4: 5, 5: 6, 6: 4, 7: 3}
+YAMAGANDA_PART: Final = {1: 5, 2: 4, 3: 3, 4: 2, 5: 1, 6: 7, 7: 6}
+GULIKA_PART: Final = {1: 7, 2: 6, 3: 5, 4: 4, 5: 3, 6: 2, 7: 1}

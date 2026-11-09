@@ -7,8 +7,8 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 0 | 0: software setup, project scaffold | ✅ Done | 2026-11-10 |
 | 1 | 1–2: place, time, D1 chart | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
 | 2 | 3–4: vargas, dashas, draft API spec + mock | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
-| 3 | 5–7: panchang, transits, Ashtakavarga, matching | ⏳ Next | |
-| 3A | Console part 1 | Not started | |
+| 3 | 5–7: panchang, transits, Ashtakavarga, matching | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
+| 3A | Console part 1 | ⏳ Next | |
 | 4 | 8 + database: rule engine, launch rules | Not started | |
 | 5 | 9: content, en + hi, i18n framework | Not started | |
 | 6 | 10–11: horoscopes, chart images | Not started | |
@@ -16,6 +16,108 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 7A | 13A + console part 2: questions, backtest | Not started | |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 3: Panchang, transits, Ashtakavarga, matching (2026-11-10)
+
+### Done
+
+- **`engine/panchang.py`**:
+  - `panchang(date, lat, lng, tz, settings)` covers the Hindu day (sunrise to
+    sunrise). It returns every tithi, nakshatra, yoga and karana span with start
+    and end times (first = prevailing at sunrise; kshaya/vriddhi handled), plus
+    paksha and vara.
+  - Lunar month: amanta or purnimanta, with **adhika** detection.
+  - Sunrise, sunset, moonrise and moonset; Rahu Kaal, Yamaganda, Gulika;
+    Abhijit and Brahma muhurat.
+  - Sunrise definition is configurable (`upper_limb` default, `disc_center`, `hindu`).
+  - **0.4 ms per panchang** (budget 50 ms).
+- **`engine/transits.py`**:
+  - `transit_positions()`; `transits_on_natal()` gives houses from the Lagna and
+    Moon, plus Sade Sati (phases 1/2/3) and Dhaiya (Kantaka/Ashtama) with
+    start/end dates and the next period if none is active.
+  - `ingress_dates()` (including retrograde re-entries), `stations()`, `eclipses()`.
+  - `daily_positions()`: **one year in ~6 ms** (budget 1 s).
+- **`engine/strength/ashtakavarga.py`**: BAV for 7 planets (BPHS tables),
+  SAV, `transit_bindus()`. Shadbala and Bhava Bala are interface only
+  (`engine/strength/shadbala.py`).
+- **`engine/matching.py`**:
+  - Ashtakoota (8 kootas, 36 points), each with an i18n `explanation_key` and
+    key-only `params`.
+  - Configurable Nadi and Bhakoot dosha cancellations, with an option to
+    restore points.
+  - Manglik from Lagna, Moon and Venus with a configurable house set and
+    cancellations, plus both-Manglik cancellation; verdict bands.
+- **Engine 0.3.0.** All Swiss Ephemeris access goes through
+  `ephemeris.session()` (lock plus per-thread init), and all new modules have
+  threaded tests. **ADR 0004** records every method choice.
+- **API:**
+  - `POST /v1/charts/preview` now also returns `panchang_at_birth`,
+    `transits` (at `at`, which the server fills in when omitted) and
+    `ashtakavarga`.
+  - New internal `POST /v1/matching/preview` (tester role).
+  - The draft panchang, transits, Ashtakavarga and matching endpoints now use
+    the real engine models. Their examples are computed by the engine, and the
+    matching example carries a disclaimer.
+  - Spec: **43 operations**, Redocly valid with 0 warnings.
+  - ⚠️ **Contract changes for the app team** (draft endpoints only):
+    - `POST /v1/matching` body is now `{bride_profile_id, groom_profile_id}`.
+    - Panchang responses use `tithis`/`nakshatras`/`yogas`/`karanas` span lists
+      with i18n keys.
+    - Transits responses use the engine `TransitReport` shape.
+- **Golden data:**
+  - New templates: `panchang_reference_template.csv` and
+    `matching_reference_template.csv`.
+  - The chart template gains `sav` and `bav_*` columns.
+  - The importer supports `--panchang` and `--matching`, parses
+    tithi/yoga/karana names and "+1" next-day times, and handles
+    yes/no Manglik values.
+  - **6 self-generated panchang cases** (an independent scan-and-bisect
+    implementation): ⚠️ **not independent verification**.
+  - Matching and BAV have **no** self-generated cases, since they would only
+    repeat the same tables. They rely on hand-checked textbook tests until you
+    add references.
+
+### Test results
+
+- **macOS, mock running:** **466 passed**, 2 skipped (matching and BAV golden
+  sets are empty).
+- **Linux container (as CI):** 379 passed, 89 skipped (85 mock + 4 data-dependent).
+- ruff, black, `mypy --strict engine` (18 files) and `mypy .` (86 files) are clean.
+- Redocly: valid. The real Docker API serves repeated chart and matching
+  previews (10/10 → 200, about 0.1 s each).
+
+| Requirement | Result |
+| --- | --- |
+| Panchang times within 2 min; names exact | ✅ on 6 **self-generated** cases. **0 independent.** Also checked against known calendar facts: Kartika Shukla Pratipada after Diwali 2026; Chaitra 2026 kshaya Pratipada; Holi Purnima 2026; Adhika Shravana 2023; Adhika Jyeshtha 2026. |
+| Sade Sati dates for test charts | ✅ Sagittarius Moon 2014-11-02 → 2023-01-17 (phases 2017-01-26, 2020-01-24); Capricorn Moon 2017-01-26 → 2025-03-29; Dhaiya (Sagittarius) from 2025-03-29. These match published dates. |
+| Ingress / station / eclipse dates | ✅ Saturn → Pisces 2025-03-29; Jupiter 2025 (Gemini, Cancer, back to Gemini); Sankrantis 2026; Saturn stations 2025-07-13 / 11-28; 2024-04-08 total solar eclipse (±2 min); all four 2026 eclipses. |
+| SAV = 337 for every chart (property) | ✅ 60 random charts 1800–2399, plus fixed BAV row totals |
+| BAV matches reference | ⏳ no reference yet; hand-checked bindu counts and rotation invariance pass |
+| Matching per-koota textbook examples | ✅ all 8 kootas, both cancellation types, restore option, Manglik rules, verdict bands. Yoni matrix symmetric, with exactly the 7 classical sworn-enemy pairs. |
+| Matching matches reference | ⏳ no reference yet |
+| Benchmarks | ✅ panchang p95 < 50 ms (actual ~0.4 ms); one year of daily positions < 1 s (actual ~6 ms) |
+| Mac + Linux container | ✅ both green |
+
+### Open issues / owner actions
+
+1. **Independent references:** panchang (Drik), matching (AstroSage/Drik)
+   and BAV/SAV (JHora), in addition to the D1/varga/dasha references.
+   See `docs/GOLDEN_CHARTS.md`.
+2. **Astrology choices to confirm** (ADR 0004 [CONFIRM]): sunrise definition;
+   default month system; Abhijit and Brahma muhurat rules; Sade Sati merge
+   rule; Ashtakavarga tables; Vashya, Yoni and Gana tables; points on dosha
+   cancellation; Manglik cancellation list; verdict bands.
+3. **GitHub push still blocked:** no remote, no `gh` login, no SSH key on this
+   Mac (unchanged since Stage 2). Commits and tags are local only.
+4. Matching i18n texts (`matching.*`, `manglik.cancel.*`, `masa.*`,
+   `tithi.*` …) are keys only; texts arrive in Stage 5.
+
+### Next stage
+
+**Stage 3A:** Test & Validation Console part 1 (Streamlit): birth details →
+full Kundali, with accuracy-check tools.
 
 ---
 
@@ -117,9 +219,9 @@ Each thread now sets the path on first use, and a multi-threaded regression
 test covers it. The real container now serves repeated previews (6/6 → 200).
 
 **Cross-platform note:** macOS and Linux Swiss Ephemeris builds differ in the
-last bits of some floats (planet speeds ~1e-10 °/day). Results stay
+last digits of some floats (mostly speeds, up to ~1e-8 relative). Results stay
 byte-identical on one platform; **Linux (Docker) is the reference platform**.
-The OpenAPI drift check compares with a 1e-9 float tolerance.
+The OpenAPI drift check compares with a 1e-6 float tolerance (raised from 1e-9 in Stage 3).
 
 | Requirement | Result |
 | --- | --- |

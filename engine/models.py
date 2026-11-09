@@ -350,3 +350,244 @@ class Dasha(_Frozen):
     )
     balance_years: float = Field(description="Years of the first Mahadasha remaining at birth")
     periods: tuple[DashaPeriod, ...] = Field(description="Level-1 periods covering birth onwards")
+
+
+# ---------------------------------------------------------------- panchang
+
+
+class PanchangSettings(_Frozen):
+    """Panchang options (ADR 0004)."""
+
+    ayanamsa: Ayanamsa = Ayanamsa.LAHIRI
+    sunrise: Literal["upper_limb", "disc_center", "hindu"] = Field(
+        default="upper_limb",
+        description="upper_limb: upper edge + refraction (almanac); disc_center: centre + "
+        "refraction; hindu: centre, no refraction",
+    )
+    month_system: Literal["amanta", "purnimanta"] = "amanta"
+
+
+class PanchangSpan(_Frozen):
+    """One tithi / nakshatra / yoga / karana and when it runs (local time)."""
+
+    number: int = Field(description="Tithi 1-30, nakshatra 1-27, yoga 1-27, karana 1-60")
+    key: str = Field(description="i18n key, e.g. tithi.shukla_panchami, karana.vishti")
+    start: datetime
+    end: datetime
+
+
+class TimeWindow(_Frozen):
+    """A local time interval."""
+
+    start: datetime
+    end: datetime
+
+
+class LunarMonth(_Frozen):
+    """Hindu lunar month (masa)."""
+
+    system: Literal["amanta", "purnimanta"]
+    number: int = Field(ge=1, le=12, description="1 = Chaitra ... 12 = Phalguna")
+    key: str = Field(description="i18n key, e.g. masa.kartika")
+    adhika: bool = Field(description="Intercalary (leap) month")
+
+
+class Panchang(_Frozen):
+    """Panchang for one civil date at one place (Hindu day = sunrise to sunrise).
+
+    Element tuples cover sunrise to next sunrise; the first entry is the one
+    prevailing at sunrise.
+    """
+
+    date: date
+    latitude: float
+    longitude: float
+    tz_name: str
+    settings: PanchangSettings
+    sunrise: datetime
+    sunset: datetime
+    next_sunrise: datetime
+    moonrise: datetime | None
+    moonset: datetime | None
+    vara: int = Field(ge=1, le=7, description="1 = Sunday (Ravivara)")
+    vara_lord: Planet
+    paksha: Literal["shukla", "krishna"] = Field(description="At sunrise")
+    tithis: tuple[PanchangSpan, ...]
+    nakshatras: tuple[PanchangSpan, ...]
+    yogas: tuple[PanchangSpan, ...]
+    karanas: tuple[PanchangSpan, ...]
+    month: LunarMonth
+    month_amanta: LunarMonth
+    rahu_kaal: TimeWindow
+    yamaganda: TimeWindow
+    gulika_kaal: TimeWindow
+    abhijit_muhurat: TimeWindow
+    brahma_muhurat: TimeWindow
+
+
+# ---------------------------------------------------------------- transits
+
+
+class TransitPosition(_Frozen):
+    """A planet's sidereal transit position."""
+
+    planet: Planet
+    longitude: float
+    sign: int = Field(ge=1, le=12)
+    degree_in_sign: float
+    nakshatra: int = Field(ge=1, le=27)
+    pada: int = Field(ge=1, le=4)
+    speed: float
+    retrograde: bool
+
+
+class NatalTransit(TransitPosition):
+    """Transit position relative to the natal chart (whole-sign houses)."""
+
+    house_from_lagna: int = Field(ge=1, le=12)
+    house_from_moon: int = Field(ge=1, le=12)
+
+
+class SaturnPhase(_Frozen):
+    """A continuous Saturn transit period relative to the natal Moon."""
+
+    kind: Literal["sade_sati", "kantaka", "ashtama"]
+    phase: int | None = Field(
+        default=None, description="Sade Sati phase 1 (12th), 2 (1st), 3 (2nd)"
+    )
+    start: datetime
+    end: datetime
+
+
+class SaturnStatus(_Frozen):
+    """Sade Sati and Dhaiya at an instant."""
+
+    at: datetime
+    moon_sign: int
+    sade_sati_active: bool
+    sade_sati_phase: int | None
+    sade_sati: SaturnPhase | None = Field(description="Current period, else the next one")
+    sade_sati_phase_period: SaturnPhase | None = Field(description="Current phase span, if active")
+    dhaiya_active: bool
+    dhaiya: SaturnPhase | None = Field(description="Current Kantaka/Ashtama period, else the next")
+
+
+class TransitReport(_Frozen):
+    """Gochar against a natal chart."""
+
+    at: datetime
+    settings: ChartSettings
+    positions: tuple[NatalTransit, ...]
+    saturn: SaturnStatus
+
+
+class Ingress(_Frozen):
+    """A planet entering a sidereal sign."""
+
+    planet: Planet
+    sign: int = Field(ge=1, le=12)
+    at: datetime
+    retrograde: bool
+
+
+class Station(_Frozen):
+    """A planet turning retrograde or direct."""
+
+    planet: Planet
+    kind: Literal["retrograde", "direct"]
+    at: datetime
+    longitude: float
+
+
+class Eclipse(_Frozen):
+    """A solar or lunar eclipse (global maximum)."""
+
+    kind: Literal["solar", "lunar"]
+    type: Literal["total", "annular", "hybrid", "partial", "penumbral"]
+    maximum: datetime
+    sun_longitude: float
+    moon_longitude: float
+    nakshatra: int = Field(description="Moon's nakshatra at maximum")
+
+
+# ---------------------------------------------------------------- ashtakavarga
+
+
+class Ashtakavarga(_Frozen):
+    """Bindus per sign (index 0 = Aries ... 11 = Pisces)."""
+
+    bhinnashtakavarga: dict[Planet, tuple[int, ...]]
+    sarvashtakavarga: tuple[int, ...]
+    total: int = Field(description="Always 337")
+
+
+# ---------------------------------------------------------------- matching
+
+
+class MatchingSettings(_Frozen):
+    """Guna Milan options (ADR 0004)."""
+
+    nadi_cancellations: tuple[str, ...] = Field(
+        default=(
+            "same_nakshatra_different_sign",
+            "same_sign_different_nakshatra",
+            "different_pada",
+        ),
+        description="Enabled Nadi dosha cancellation rules",
+    )
+    bhakoot_cancellations: tuple[str, ...] = Field(
+        default=("same_sign_lord", "friendly_sign_lords"),
+        description="Enabled Bhakoot dosha cancellation rules",
+    )
+    restore_points_on_cancellation: bool = Field(
+        default=False, description="If true, a cancelled Nadi/Bhakoot dosha scores full points"
+    )
+    manglik_houses: tuple[int, ...] = (1, 2, 4, 7, 8, 12)
+    manglik_references: tuple[Literal["lagna", "moon", "venus"], ...] = ("lagna", "moon", "venus")
+    manglik_cancellations: tuple[str, ...] = Field(
+        default=(
+            "own_or_exalted_sign",
+            "leo_or_aquarius",
+            "house_specific_sign",
+            "jupiter_conjunct_or_aspect",
+        ),
+        description="Enabled per-chart Manglik cancellation rules",
+    )
+    cancel_manglik_if_both: bool = True
+
+
+class KootaResult(_Frozen):
+    """Score for one koota, with an i18n explanation key and parameters."""
+
+    koota: Literal["varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", "nadi"]
+    points: float
+    max_points: float
+    explanation_key: str = Field(description="i18n key, e.g. matching.nadi.same")
+    params: dict[str, str] = Field(description="Values for the i18n message (keys, not text)")
+    dosha: bool = False
+    cancelled: bool = False
+    cancellation_keys: tuple[str, ...] = ()
+
+
+class ManglikResult(_Frozen):
+    """Manglik (Kuja) dosha for one chart."""
+
+    manglik: bool = Field(description="Present and not cancelled")
+    present: bool = Field(description="Mars in a Manglik house from at least one reference")
+    from_references: tuple[str, ...]
+    mars_houses: dict[str, int] = Field(description="Mars's house from each reference")
+    cancelled: bool
+    cancellation_keys: tuple[str, ...]
+
+
+class MatchingResult(_Frozen):
+    """Ashtakoota Guna Milan (36 points) and Manglik check."""
+
+    settings: MatchingSettings
+    total: float
+    max_total: float = 36.0
+    kootas: tuple[KootaResult, ...]
+    bride_manglik: ManglikResult
+    groom_manglik: ManglikResult
+    manglik_cancelled_by_both: bool
+    verdict_key: str = Field(description="i18n key, e.g. matching.verdict.good")

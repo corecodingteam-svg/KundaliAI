@@ -132,8 +132,9 @@ sign variant when it is implemented.
   `test_thread_safety_each_thread_gets_ephemeris`.
 - **Determinism across platforms.** Output is byte-identical for the same
   input and versions **on the same platform build**. macOS and Linux builds of
-  Swiss Ephemeris differ by ~1e-10 in some floats (speeds, latitudes), which
-  is far below any astrological significance. The reference platform is the
+  Swiss Ephemeris differ by up to ~1e-8 (relative) in some floats (mostly
+  speeds, which are differentiated numerically), far below any astrological
+  significance. The reference platform is the
   Linux Docker image used in production. Stored predictions record versions,
   not platform; we will add an `engine_platform` field only if a mismatch ever
   matters.

@@ -22,20 +22,17 @@ from api.schemas.account import (
 )
 from api.schemas.common import ApiModel, Envelope
 from api.schemas.insights import (
-    Ashtakavarga,
     DoshaList,
     FindingList,
     Findings,
     Horoscope,
-    MatchingResult,
-    Panchang,
+    MatchingOut,
     QuestionAnswer,
     QuestionPage,
     QuestionPreview,
-    Transits,
 )
 from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
-from engine.models import Chart, PlaceResult, VargaChart
+from engine.models import Ashtakavarga, Chart, Panchang, PlaceResult, TransitReport, VargaChart
 
 
 class Health(ApiModel):
@@ -74,13 +71,13 @@ class FindingsResponse(Envelope): data: Findings  # noqa: E701
 class FindingListResponse(Envelope): data: FindingList  # noqa: E701
 class DoshaListResponse(Envelope): data: DoshaList  # noqa: E701
 class AshtakavargaResponse(Envelope): data: Ashtakavarga  # noqa: E701
-class TransitsResponse(Envelope): data: Transits  # noqa: E701
+class TransitsResponse(Envelope): data: TransitReport  # noqa: E701
 class HoroscopeResponse(Envelope): data: Horoscope  # noqa: E701
 class QuestionAnswerResponse(Envelope): data: QuestionAnswer  # noqa: E701
 class QuestionPageResponse(Envelope): data: QuestionPage  # noqa: E701
 class QuestionPreviewResponse(Envelope): data: QuestionPreview  # noqa: E701
 class PanchangResponse(Envelope): data: Panchang  # noqa: E701
-class MatchingResponse(Envelope): data: MatchingResult  # noqa: E701
+class MatchingResponse(Envelope): data: MatchingOut  # noqa: E701
 class LifeEventResponse(Envelope): data: LifeEvent  # noqa: E701
 class LifeEventPageResponse(Envelope): data: LifeEventPage  # noqa: E701
 class FeedbackResponse(Envelope): data: Feedback  # noqa: E701

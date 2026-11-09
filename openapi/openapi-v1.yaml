@@ -51,7 +51,7 @@ paths:
                     data:
                       status: ok
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -63,7 +63,7 @@ paths:
                     data:
                       status: ok
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -96,12 +96,12 @@ paths:
                   summary: English
                   value:
                     data:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -111,12 +111,12 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -216,7 +216,7 @@ paths:
                         timezone: Asia/Kolkata
                         population: 195373
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -258,7 +258,7 @@ paths:
                         timezone: Asia/Kolkata
                         population: 195373
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -283,8 +283,9 @@ paths:
       - internal
       summary: Preview Chart
       description: |-
-        Birth details in → D1 chart, all 16 vargas and current Vimshottari/Yogini
-        dashas out. **Nothing is stored.** Tester/admin role only.
+        Birth details in → D1 chart, all 16 vargas, current Vimshottari/Yogini
+        dashas, panchang at birth, transits (Sade Sati/Dhaiya) at ``at`` and
+        Ashtakavarga out. **Nothing is stored.** Tester/admin role only.
       operationId: preview_chart
       requestBody:
         content:
@@ -322,6 +323,10 @@ paths:
                     d30: parashari
                   dasha_settings:
                     year_days: 365.25
+                  panchang_settings:
+                    ayanamsa: lahiri
+                    sunrise: upper_limb
+                    month_system: amanta
                   at: '2026-11-10T06:00:00Z'
               hi:
                 summary: Hindi (हिन्दी)
@@ -353,6 +358,10 @@ paths:
                     d30: parashari
                   dasha_settings:
                     year_days: 365.25
+                  panchang_settings:
+                    ayanamsa: lahiri
+                    sunrise: upper_limb
+                    month_system: amanta
                   at: '2026-11-10T06:00:00Z'
         required: true
       responses:
@@ -368,7 +377,7 @@ paths:
                   value:
                     data:
                       chart:
-                        engine_version: 0.2.0
+                        engine_version: 0.3.0
                         settings:
                           ayanamsa: lahiri
                           house_system: whole_sign
@@ -1902,8 +1911,313 @@ paths:
                           start: '2108-12-10T05:29:50.063838Z'
                           end: '2114-12-10T17:29:50.063838Z'
                         balance_at_birth_years: 4.570898612817139
+                      panchang_at_birth:
+                        date: '1990-05-15'
+                        latitude: 26.8467
+                        longitude: 80.9462
+                        tz_name: Asia/Kolkata
+                        settings:
+                          ayanamsa: lahiri
+                          sunrise: upper_limb
+                          month_system: amanta
+                        sunrise: '1990-05-15T05:18:58.480112+05:30'
+                        sunset: '1990-05-15T18:46:20.879398+05:30'
+                        next_sunrise: '1990-05-16T05:18:26.106962+05:30'
+                        moonrise: '1990-05-15T23:29:15.287911+05:30'
+                        moonset: '1990-05-15T09:26:09.116789+05:30'
+                        vara: 3
+                        vara_lord: mars
+                        paksha: krishna
+                        tithis:
+                        - number: 20
+                          key: tithi.krishna_panchami
+                          start: '1990-05-14T10:01:14.523957+05:30'
+                          end: '1990-05-15T11:39:28.201907+05:30'
+                        - number: 21
+                          key: tithi.krishna_shashthi
+                          start: '1990-05-15T11:39:28.201907+05:30'
+                          end: '1990-05-16T12:47:11.272365+05:30'
+                        nakshatras:
+                        - number: 21
+                          key: nakshatra.uttara_ashadha
+                          start: '1990-05-15T04:17:05.104478+05:30'
+                          end: '1990-05-16T06:11:05.915975+05:30'
+                        yogas:
+                        - number: 23
+                          key: yoga.shubha
+                          start: '1990-05-14T21:57:35.155765+05:30'
+                          end: '1990-05-15T22:06:20.210692+05:30'
+                        - number: 24
+                          key: yoga.shukla
+                          start: '1990-05-15T22:06:20.210692+05:30'
+                          end: '1990-05-16T21:48:54.748891+05:30'
+                        karanas:
+                        - number: 40
+                          key: karana.taitila
+                          start: '1990-05-14T22:53:38.346816+05:30'
+                          end: '1990-05-15T11:39:28.201907+05:30'
+                        - number: 41
+                          key: karana.garaja
+                          start: '1990-05-15T11:39:28.201907+05:30'
+                          end: '1990-05-16T00:17:39.802473+05:30'
+                        - number: 42
+                          key: karana.vanija
+                          start: '1990-05-16T00:17:39.802473+05:30'
+                          end: '1990-05-16T12:47:11.272365+05:30'
+                        month:
+                          system: amanta
+                          number: 2
+                          key: masa.vaishakha
+                          adhika: false
+                        month_amanta:
+                          system: amanta
+                          number: 2
+                          key: masa.vaishakha
+                          adhika: false
+                        rahu_kaal:
+                          start: '1990-05-15T15:24:30.279586+05:30'
+                          end: '1990-05-15T17:05:25.579512+05:30'
+                        yamaganda:
+                          start: '1990-05-15T08:40:49.079923+05:30'
+                          end: '1990-05-15T10:21:44.379849+05:30'
+                        gulika_kaal:
+                          start: '1990-05-15T12:02:39.679775+05:30'
+                          end: '1990-05-15T13:43:34.979661+05:30'
+                        abhijit_muhurat:
+                          start: '1990-05-15T11:35:44.933112+05:30'
+                          end: '1990-05-15T12:29:34.426398+05:30'
+                        brahma_muhurat:
+                          start: '1990-05-15T03:54:32.996423+05:30'
+                          end: '1990-05-15T04:36:45.738308+05:30'
+                      transits:
+                        at: '2026-11-10T06:00:00Z'
+                        settings:
+                          ayanamsa: lahiri
+                          house_system: whole_sign
+                          node_type: mean
+                          include_outer_planets: false
+                          node_aspects:
+                          - 5
+                          - 7
+                          - 9
+                          node_exaltation: taurus
+                        positions:
+                        - planet: sun
+                          longitude: 203.61684101346444
+                          sign: 7
+                          degree_in_sign: 23.616841013464438
+                          nakshatra: 16
+                          pada: 2
+                          speed: 1.0050490794337867
+                          retrograde: false
+                          house_from_lagna: 4
+                          house_from_moon: 11
+                        - planet: moon
+                          longitude: 214.44302326605836
+                          sign: 8
+                          degree_in_sign: 4.443023266058361
+                          nakshatra: 17
+                          pada: 1
+                          speed: 12.236084709671706
+                          retrograde: false
+                          house_from_lagna: 5
+                          house_from_moon: 12
+                        - planet: mars
+                          longitude: 118.89754412388028
+                          sign: 4
+                          degree_in_sign: 28.89754412388028
+                          nakshatra: 9
+                          pada: 4
+                          speed: 0.4704638455100742
+                          retrograde: false
+                          house_from_lagna: 1
+                          house_from_moon: 8
+                        - planet: mercury
+                          longitude: 191.918617268817
+                          sign: 7
+                          degree_in_sign: 11.918617268817002
+                          nakshatra: 15
+                          pada: 2
+                          speed: -0.6572215412256384
+                          retrograde: true
+                          house_from_lagna: 4
+                          house_from_moon: 11
+                        - planet: jupiter
+                          longitude: 121.10929712388099
+                          sign: 5
+                          degree_in_sign: 1.1092971238809923
+                          nakshatra: 10
+                          pada: 1
+                          speed: 0.0986328190262023
+                          retrograde: false
+                          house_from_lagna: 2
+                          house_from_moon: 9
+                        - planet: venus
+                          longitude: 178.91816629694577
+                          sign: 6
+                          degree_in_sign: 28.91816629694577
+                          nakshatra: 14
+                          pada: 2
+                          speed: -0.15398314089011111
+                          retrograde: true
+                          house_from_lagna: 3
+                          house_from_moon: 10
+                        - planet: saturn
+                          longitude: 344.5207547398044
+                          sign: 12
+                          degree_in_sign: 14.520754739804374
+                          nakshatra: 26
+                          pada: 4
+                          speed: -0.051448635560935
+                          retrograde: true
+                          house_from_lagna: 9
+                          house_from_moon: 4
+                        - planet: rahu
+                          longitude: 301.3491672080887
+                          sign: 11
+                          degree_in_sign: 1.3491672080887156
+                          nakshatra: 23
+                          pada: 3
+                          speed: -0.05299197857042106
+                          retrograde: true
+                          house_from_lagna: 8
+                          house_from_moon: 3
+                        - planet: ketu
+                          longitude: 121.34916720808872
+                          sign: 5
+                          degree_in_sign: 1.3491672080887156
+                          nakshatra: 10
+                          pada: 1
+                          speed: -0.05299197857042106
+                          retrograde: true
+                          house_from_lagna: 2
+                          house_from_moon: 9
+                        saturn:
+                          at: '2026-11-10T06:00:00Z'
+                          moon_sign: 9
+                          sade_sati_active: false
+                          sade_sati_phase: null
+                          sade_sati:
+                            kind: sade_sati
+                            phase: null
+                            start: '2043-12-11T17:54:10.899862Z'
+                            end: '2052-02-24T22:32:51.569417Z'
+                          sade_sati_phase_period: null
+                          dhaiya_active: true
+                          dhaiya:
+                            kind: kantaka
+                            phase: null
+                            start: '2025-03-29T16:15:09.011431Z'
+                            end: '2028-02-23T13:53:56.103415Z'
+                      ashtakavarga:
+                        bhinnashtakavarga:
+                          sun:
+                          - 3
+                          - 4
+                          - 3
+                          - 1
+                          - 5
+                          - 6
+                          - 5
+                          - 4
+                          - 4
+                          - 3
+                          - 7
+                          - 3
+                          moon:
+                          - 4
+                          - 5
+                          - 6
+                          - 4
+                          - 1
+                          - 4
+                          - 4
+                          - 5
+                          - 6
+                          - 3
+                          - 3
+                          - 4
+                          mars:
+                          - 3
+                          - 4
+                          - 1
+                          - 3
+                          - 4
+                          - 5
+                          - 4
+                          - 3
+                          - 2
+                          - 2
+                          - 5
+                          - 3
+                          mercury:
+                          - 6
+                          - 5
+                          - 2
+                          - 4
+                          - 4
+                          - 5
+                          - 6
+                          - 4
+                          - 3
+                          - 6
+                          - 4
+                          - 5
+                          jupiter:
+                          - 5
+                          - 5
+                          - 4
+                          - 5
+                          - 7
+                          - 3
+                          - 2
+                          - 4
+                          - 7
+                          - 6
+                          - 3
+                          - 5
+                          venus:
+                          - 6
+                          - 3
+                          - 3
+                          - 4
+                          - 4
+                          - 3
+                          - 6
+                          - 4
+                          - 5
+                          - 4
+                          - 4
+                          - 6
+                          saturn:
+                          - 3
+                          - 5
+                          - 3
+                          - 2
+                          - 2
+                          - 2
+                          - 3
+                          - 5
+                          - 4
+                          - 3
+                          - 4
+                          - 3
+                        sarvashtakavarga:
+                        - 30
+                        - 31
+                        - 22
+                        - 23
+                        - 27
+                        - 28
+                        - 30
+                        - 29
+                        - 31
+                        - 27
+                        - 30
+                        - 29
+                        total: 337
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -1914,7 +2228,7 @@ paths:
                   value:
                     data:
                       chart:
-                        engine_version: 0.2.0
+                        engine_version: 0.3.0
                         settings:
                           ayanamsa: lahiri
                           house_system: whole_sign
@@ -3448,8 +3762,773 @@ paths:
                           start: '2108-12-10T05:29:50.063838Z'
                           end: '2114-12-10T17:29:50.063838Z'
                         balance_at_birth_years: 4.570898612817139
+                      panchang_at_birth:
+                        date: '1990-05-15'
+                        latitude: 26.8467
+                        longitude: 80.9462
+                        tz_name: Asia/Kolkata
+                        settings:
+                          ayanamsa: lahiri
+                          sunrise: upper_limb
+                          month_system: amanta
+                        sunrise: '1990-05-15T05:18:58.480112+05:30'
+                        sunset: '1990-05-15T18:46:20.879398+05:30'
+                        next_sunrise: '1990-05-16T05:18:26.106962+05:30'
+                        moonrise: '1990-05-15T23:29:15.287911+05:30'
+                        moonset: '1990-05-15T09:26:09.116789+05:30'
+                        vara: 3
+                        vara_lord: mars
+                        paksha: krishna
+                        tithis:
+                        - number: 20
+                          key: tithi.krishna_panchami
+                          start: '1990-05-14T10:01:14.523957+05:30'
+                          end: '1990-05-15T11:39:28.201907+05:30'
+                        - number: 21
+                          key: tithi.krishna_shashthi
+                          start: '1990-05-15T11:39:28.201907+05:30'
+                          end: '1990-05-16T12:47:11.272365+05:30'
+                        nakshatras:
+                        - number: 21
+                          key: nakshatra.uttara_ashadha
+                          start: '1990-05-15T04:17:05.104478+05:30'
+                          end: '1990-05-16T06:11:05.915975+05:30'
+                        yogas:
+                        - number: 23
+                          key: yoga.shubha
+                          start: '1990-05-14T21:57:35.155765+05:30'
+                          end: '1990-05-15T22:06:20.210692+05:30'
+                        - number: 24
+                          key: yoga.shukla
+                          start: '1990-05-15T22:06:20.210692+05:30'
+                          end: '1990-05-16T21:48:54.748891+05:30'
+                        karanas:
+                        - number: 40
+                          key: karana.taitila
+                          start: '1990-05-14T22:53:38.346816+05:30'
+                          end: '1990-05-15T11:39:28.201907+05:30'
+                        - number: 41
+                          key: karana.garaja
+                          start: '1990-05-15T11:39:28.201907+05:30'
+                          end: '1990-05-16T00:17:39.802473+05:30'
+                        - number: 42
+                          key: karana.vanija
+                          start: '1990-05-16T00:17:39.802473+05:30'
+                          end: '1990-05-16T12:47:11.272365+05:30'
+                        month:
+                          system: amanta
+                          number: 2
+                          key: masa.vaishakha
+                          adhika: false
+                        month_amanta:
+                          system: amanta
+                          number: 2
+                          key: masa.vaishakha
+                          adhika: false
+                        rahu_kaal:
+                          start: '1990-05-15T15:24:30.279586+05:30'
+                          end: '1990-05-15T17:05:25.579512+05:30'
+                        yamaganda:
+                          start: '1990-05-15T08:40:49.079923+05:30'
+                          end: '1990-05-15T10:21:44.379849+05:30'
+                        gulika_kaal:
+                          start: '1990-05-15T12:02:39.679775+05:30'
+                          end: '1990-05-15T13:43:34.979661+05:30'
+                        abhijit_muhurat:
+                          start: '1990-05-15T11:35:44.933112+05:30'
+                          end: '1990-05-15T12:29:34.426398+05:30'
+                        brahma_muhurat:
+                          start: '1990-05-15T03:54:32.996423+05:30'
+                          end: '1990-05-15T04:36:45.738308+05:30'
+                      transits:
+                        at: '2026-11-10T06:00:00Z'
+                        settings:
+                          ayanamsa: lahiri
+                          house_system: whole_sign
+                          node_type: mean
+                          include_outer_planets: false
+                          node_aspects:
+                          - 5
+                          - 7
+                          - 9
+                          node_exaltation: taurus
+                        positions:
+                        - planet: sun
+                          longitude: 203.61684101346444
+                          sign: 7
+                          degree_in_sign: 23.616841013464438
+                          nakshatra: 16
+                          pada: 2
+                          speed: 1.0050490794337867
+                          retrograde: false
+                          house_from_lagna: 4
+                          house_from_moon: 11
+                        - planet: moon
+                          longitude: 214.44302326605836
+                          sign: 8
+                          degree_in_sign: 4.443023266058361
+                          nakshatra: 17
+                          pada: 1
+                          speed: 12.236084709671706
+                          retrograde: false
+                          house_from_lagna: 5
+                          house_from_moon: 12
+                        - planet: mars
+                          longitude: 118.89754412388028
+                          sign: 4
+                          degree_in_sign: 28.89754412388028
+                          nakshatra: 9
+                          pada: 4
+                          speed: 0.4704638455100742
+                          retrograde: false
+                          house_from_lagna: 1
+                          house_from_moon: 8
+                        - planet: mercury
+                          longitude: 191.918617268817
+                          sign: 7
+                          degree_in_sign: 11.918617268817002
+                          nakshatra: 15
+                          pada: 2
+                          speed: -0.6572215412256384
+                          retrograde: true
+                          house_from_lagna: 4
+                          house_from_moon: 11
+                        - planet: jupiter
+                          longitude: 121.10929712388099
+                          sign: 5
+                          degree_in_sign: 1.1092971238809923
+                          nakshatra: 10
+                          pada: 1
+                          speed: 0.0986328190262023
+                          retrograde: false
+                          house_from_lagna: 2
+                          house_from_moon: 9
+                        - planet: venus
+                          longitude: 178.91816629694577
+                          sign: 6
+                          degree_in_sign: 28.91816629694577
+                          nakshatra: 14
+                          pada: 2
+                          speed: -0.15398314089011111
+                          retrograde: true
+                          house_from_lagna: 3
+                          house_from_moon: 10
+                        - planet: saturn
+                          longitude: 344.5207547398044
+                          sign: 12
+                          degree_in_sign: 14.520754739804374
+                          nakshatra: 26
+                          pada: 4
+                          speed: -0.051448635560935
+                          retrograde: true
+                          house_from_lagna: 9
+                          house_from_moon: 4
+                        - planet: rahu
+                          longitude: 301.3491672080887
+                          sign: 11
+                          degree_in_sign: 1.3491672080887156
+                          nakshatra: 23
+                          pada: 3
+                          speed: -0.05299197857042106
+                          retrograde: true
+                          house_from_lagna: 8
+                          house_from_moon: 3
+                        - planet: ketu
+                          longitude: 121.34916720808872
+                          sign: 5
+                          degree_in_sign: 1.3491672080887156
+                          nakshatra: 10
+                          pada: 1
+                          speed: -0.05299197857042106
+                          retrograde: true
+                          house_from_lagna: 2
+                          house_from_moon: 9
+                        saturn:
+                          at: '2026-11-10T06:00:00Z'
+                          moon_sign: 9
+                          sade_sati_active: false
+                          sade_sati_phase: null
+                          sade_sati:
+                            kind: sade_sati
+                            phase: null
+                            start: '2043-12-11T17:54:10.899862Z'
+                            end: '2052-02-24T22:32:51.569417Z'
+                          sade_sati_phase_period: null
+                          dhaiya_active: true
+                          dhaiya:
+                            kind: kantaka
+                            phase: null
+                            start: '2025-03-29T16:15:09.011431Z'
+                            end: '2028-02-23T13:53:56.103415Z'
+                      ashtakavarga:
+                        bhinnashtakavarga:
+                          sun:
+                          - 3
+                          - 4
+                          - 3
+                          - 1
+                          - 5
+                          - 6
+                          - 5
+                          - 4
+                          - 4
+                          - 3
+                          - 7
+                          - 3
+                          moon:
+                          - 4
+                          - 5
+                          - 6
+                          - 4
+                          - 1
+                          - 4
+                          - 4
+                          - 5
+                          - 6
+                          - 3
+                          - 3
+                          - 4
+                          mars:
+                          - 3
+                          - 4
+                          - 1
+                          - 3
+                          - 4
+                          - 5
+                          - 4
+                          - 3
+                          - 2
+                          - 2
+                          - 5
+                          - 3
+                          mercury:
+                          - 6
+                          - 5
+                          - 2
+                          - 4
+                          - 4
+                          - 5
+                          - 6
+                          - 4
+                          - 3
+                          - 6
+                          - 4
+                          - 5
+                          jupiter:
+                          - 5
+                          - 5
+                          - 4
+                          - 5
+                          - 7
+                          - 3
+                          - 2
+                          - 4
+                          - 7
+                          - 6
+                          - 3
+                          - 5
+                          venus:
+                          - 6
+                          - 3
+                          - 3
+                          - 4
+                          - 4
+                          - 3
+                          - 6
+                          - 4
+                          - 5
+                          - 4
+                          - 4
+                          - 6
+                          saturn:
+                          - 3
+                          - 5
+                          - 3
+                          - 2
+                          - 2
+                          - 2
+                          - 3
+                          - 5
+                          - 4
+                          - 3
+                          - 4
+                          - 3
+                        sarvashtakavarga:
+                        - 30
+                        - 31
+                        - 22
+                        - 23
+                        - 27
+                        - 28
+                        - 30
+                        - 29
+                        - 31
+                        - 27
+                        - 30
+                        - 29
+                        total: 337
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
+                      ruleset_version: 0.0.0
+                      template_version: 0.0.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/matching/preview:
+    post:
+      tags:
+      - internal
+      summary: Preview Matching
+      description: |-
+        Ashtakoota Guna Milan (36 points) and Manglik check for two unsaved
+        births. **Nothing is stored.** Tester/admin role only.
+      operationId: preview_matching
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchingPreviewIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  bride:
+                    date: '1992-08-21'
+                    time: 07:15:00
+                    time_accuracy: exact
+                    place:
+                      geoname_id: 1275339
+                      name: Mumbai, Maharashtra, India
+                      latitude: 19.0728
+                      longitude: 72.8826
+                      timezone: Asia/Kolkata
+                    utc_offset: null
+                  groom:
+                    date: '1990-05-15'
+                    time: '10:30:00'
+                    time_accuracy: exact
+                    place:
+                      geoname_id: 1264733
+                      name: Lucknow, Uttar Pradesh, India
+                      latitude: 26.8467
+                      longitude: 80.9462
+                      timezone: Asia/Kolkata
+                    utc_offset: null
+                  settings:
+                    ayanamsa: lahiri
+                    house_system: whole_sign
+                    node_type: mean
+                    include_outer_planets: false
+                    node_aspects:
+                    - 5
+                    - 7
+                    - 9
+                    node_exaltation: taurus
+                  matching:
+                    nadi_cancellations:
+                    - same_nakshatra_different_sign
+                    - same_sign_different_nakshatra
+                    - different_pada
+                    bhakoot_cancellations:
+                    - same_sign_lord
+                    - friendly_sign_lords
+                    restore_points_on_cancellation: false
+                    manglik_houses:
+                    - 1
+                    - 2
+                    - 4
+                    - 7
+                    - 8
+                    - 12
+                    manglik_references:
+                    - lagna
+                    - moon
+                    - venus
+                    manglik_cancellations:
+                    - own_or_exalted_sign
+                    - leo_or_aquarius
+                    - house_specific_sign
+                    - jupiter_conjunct_or_aspect
+                    cancel_manglik_if_both: true
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  bride:
+                    date: '1992-08-21'
+                    time: 07:15:00
+                    time_accuracy: exact
+                    place:
+                      geoname_id: 1275339
+                      name: मुंबई, महाराष्ट्र, भारत
+                      latitude: 19.0728
+                      longitude: 72.8826
+                      timezone: Asia/Kolkata
+                    utc_offset: null
+                  groom:
+                    date: '1990-05-15'
+                    time: '10:30:00'
+                    time_accuracy: exact
+                    place:
+                      geoname_id: 1264733
+                      name: लखनऊ, उत्तर प्रदेश, भारत
+                      latitude: 26.8467
+                      longitude: 80.9462
+                      timezone: Asia/Kolkata
+                    utc_offset: null
+                  settings:
+                    ayanamsa: lahiri
+                    house_system: whole_sign
+                    node_type: mean
+                    include_outer_planets: false
+                    node_aspects:
+                    - 5
+                    - 7
+                    - 9
+                    node_exaltation: taurus
+                  matching:
+                    nadi_cancellations:
+                    - same_nakshatra_different_sign
+                    - same_sign_different_nakshatra
+                    - different_pada
+                    bhakoot_cancellations:
+                    - same_sign_lord
+                    - friendly_sign_lords
+                    restore_points_on_cancellation: false
+                    manglik_houses:
+                    - 1
+                    - 2
+                    - 4
+                    - 7
+                    - 8
+                    - 12
+                    manglik_references:
+                    - lagna
+                    - moon
+                    - venus
+                    manglik_cancellations:
+                    - own_or_exalted_sign
+                    - leo_or_aquarius
+                    - house_specific_sign
+                    - jupiter_conjunct_or_aspect
+                    cancel_manglik_if_both: true
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchingResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      settings:
+                        nadi_cancellations:
+                        - same_nakshatra_different_sign
+                        - same_sign_different_nakshatra
+                        - different_pada
+                        bhakoot_cancellations:
+                        - same_sign_lord
+                        - friendly_sign_lords
+                        restore_points_on_cancellation: false
+                        manglik_houses:
+                        - 1
+                        - 2
+                        - 4
+                        - 7
+                        - 8
+                        - 12
+                        manglik_references:
+                        - lagna
+                        - moon
+                        - venus
+                        manglik_cancellations:
+                        - own_or_exalted_sign
+                        - leo_or_aquarius
+                        - house_specific_sign
+                        - jupiter_conjunct_or_aspect
+                        cancel_manglik_if_both: true
+                      total: 9.5
+                      max_total: 36.0
+                      kootas:
+                      - koota: varna
+                        points: 1.0
+                        max_points: 1.0
+                        explanation_key: matching.varna.compatible
+                        params:
+                          bride: vaishya
+                          groom: kshatriya
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: vashya
+                        points: 2.0
+                        max_points: 2.0
+                        explanation_key: matching.vashya.same
+                        params:
+                          bride: chatushpada
+                          groom: chatushpada
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: tara
+                        points: 3.0
+                        max_points: 3.0
+                        explanation_key: matching.tara.both_auspicious
+                        params:
+                          bride_to_groom: '1'
+                          groom_to_bride: '1'
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: yoni
+                        points: 3.0
+                        max_points: 4.0
+                        explanation_key: matching.yoni.friendly
+                        params:
+                          bride: sheep
+                          groom: mongoose
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: graha_maitri
+                        points: 0.5
+                        max_points: 5.0
+                        explanation_key: matching.graha_maitri.neutral_enemy
+                        params:
+                          bride: venus
+                          groom: jupiter
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: gana
+                        points: 0.0
+                        max_points: 6.0
+                        explanation_key: matching.gana.incompatible
+                        params:
+                          bride: rakshasa
+                          groom: manushya
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: bhakoot
+                        points: 0.0
+                        max_points: 7.0
+                        explanation_key: matching.bhakoot.dosha
+                        params:
+                          distance: '6_8'
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: nadi
+                        points: 0.0
+                        max_points: 8.0
+                        explanation_key: matching.nadi.dosha
+                        params:
+                          bride: antya
+                          groom: antya
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      bride_manglik:
+                        manglik: true
+                        present: true
+                        from_references:
+                        - moon
+                        mars_houses:
+                          lagna: 10
+                          moon: 1
+                          venus: 10
+                        cancelled: false
+                        cancellation_keys: []
+                      groom_manglik:
+                        manglik: false
+                        present: true
+                        from_references:
+                        - lagna
+                        - venus
+                        mars_houses:
+                          lagna: 8
+                          moon: 3
+                          venus: 12
+                        cancelled: true
+                        cancellation_keys:
+                        - manglik.cancel.leo_or_aquarius
+                        - manglik.cancel.jupiter_conjunct_or_aspect
+                      manglik_cancelled_by_both: false
+                      verdict_key: matching.verdict.not_recommended
+                      disclaimer: Astrological guidance only. This is not medical, legal or financial
+                        advice.
+                    meta:
+                      engine_version: 0.3.0
+                      ruleset_version: 0.0.0
+                      template_version: 0.0.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      settings:
+                        nadi_cancellations:
+                        - same_nakshatra_different_sign
+                        - same_sign_different_nakshatra
+                        - different_pada
+                        bhakoot_cancellations:
+                        - same_sign_lord
+                        - friendly_sign_lords
+                        restore_points_on_cancellation: false
+                        manglik_houses:
+                        - 1
+                        - 2
+                        - 4
+                        - 7
+                        - 8
+                        - 12
+                        manglik_references:
+                        - lagna
+                        - moon
+                        - venus
+                        manglik_cancellations:
+                        - own_or_exalted_sign
+                        - leo_or_aquarius
+                        - house_specific_sign
+                        - jupiter_conjunct_or_aspect
+                        cancel_manglik_if_both: true
+                      total: 9.5
+                      max_total: 36.0
+                      kootas:
+                      - koota: varna
+                        points: 1.0
+                        max_points: 1.0
+                        explanation_key: matching.varna.compatible
+                        params:
+                          bride: vaishya
+                          groom: kshatriya
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: vashya
+                        points: 2.0
+                        max_points: 2.0
+                        explanation_key: matching.vashya.same
+                        params:
+                          bride: chatushpada
+                          groom: chatushpada
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: tara
+                        points: 3.0
+                        max_points: 3.0
+                        explanation_key: matching.tara.both_auspicious
+                        params:
+                          bride_to_groom: '1'
+                          groom_to_bride: '1'
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: yoni
+                        points: 3.0
+                        max_points: 4.0
+                        explanation_key: matching.yoni.friendly
+                        params:
+                          bride: sheep
+                          groom: mongoose
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: graha_maitri
+                        points: 0.5
+                        max_points: 5.0
+                        explanation_key: matching.graha_maitri.neutral_enemy
+                        params:
+                          bride: venus
+                          groom: jupiter
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: gana
+                        points: 0.0
+                        max_points: 6.0
+                        explanation_key: matching.gana.incompatible
+                        params:
+                          bride: rakshasa
+                          groom: manushya
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: bhakoot
+                        points: 0.0
+                        max_points: 7.0
+                        explanation_key: matching.bhakoot.dosha
+                        params:
+                          distance: '6_8'
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: nadi
+                        points: 0.0
+                        max_points: 8.0
+                        explanation_key: matching.nadi.dosha
+                        params:
+                          bride: antya
+                          groom: antya
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      bride_manglik:
+                        manglik: true
+                        present: true
+                        from_references:
+                        - moon
+                        mars_houses:
+                          lagna: 10
+                          moon: 1
+                          venus: 10
+                        cancelled: false
+                        cancellation_keys: []
+                      groom_manglik:
+                        manglik: false
+                        present: true
+                        from_references:
+                        - lagna
+                        - venus
+                        mars_houses:
+                          lagna: 8
+                          moon: 3
+                          venus: 12
+                        cancelled: true
+                        cancellation_keys:
+                        - manglik.cancel.leo_or_aquarius
+                        - manglik.cancel.jupiter_conjunct_or_aspect
+                      manglik_cancelled_by_both: false
+                      verdict_key: matching.verdict.not_recommended
+                      disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
+                        है।
+                    meta:
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -3572,7 +4651,7 @@ paths:
                         roles:
                         - aspects 7th house
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -3617,7 +4696,7 @@ paths:
                         roles:
                         - सप्तम भाव पर दृष्टि
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -3749,7 +4828,7 @@ paths:
                       created_at: '2026-11-01T09:15:00Z'
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -3787,7 +4866,7 @@ paths:
                       created_at: '2026-11-01T09:15:00Z'
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -3877,7 +4956,7 @@ paths:
                         updated_at: '2026-11-01T09:15:00Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -3917,7 +4996,7 @@ paths:
                         updated_at: '2026-11-01T09:15:00Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -3995,7 +5074,7 @@ paths:
                       created_at: '2026-11-01T09:15:00Z'
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -4033,7 +5112,7 @@ paths:
                       created_at: '2026-11-01T09:15:00Z'
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -4173,7 +5252,7 @@ paths:
                       created_at: '2026-11-01T09:15:00Z'
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -4211,7 +5290,7 @@ paths:
                       created_at: '2026-11-01T09:15:00Z'
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -4319,7 +5398,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -4844,7 +5923,7 @@ paths:
                         temporal: friend
                         compound: great_friend
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -4854,7 +5933,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -5379,7 +6458,7 @@ paths:
                         temporal: friend
                         compound: great_friend
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -5495,7 +6574,7 @@ paths:
                         planet: ketu
                         vargottama: false
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -5559,7 +6638,7 @@ paths:
                         planet: ketu
                         vargottama: false
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -5807,7 +6886,7 @@ paths:
                         end: '2028-11-20T23:11:50.063838Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -5857,7 +6936,7 @@ paths:
                         end: '2028-11-20T23:11:50.063838Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -5989,7 +7068,7 @@ paths:
                         start: '2026-11-09T05:32:10.463838Z'
                         end: '2026-11-10T10:45:22.463838Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6053,7 +7132,7 @@ paths:
                         start: '2026-11-09T05:32:10.463838Z'
                         end: '2026-11-10T10:45:22.463838Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6147,7 +7226,7 @@ paths:
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6199,7 +7278,7 @@ paths:
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6274,7 +7353,7 @@ paths:
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6307,7 +7386,7 @@ paths:
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6372,7 +7451,7 @@ paths:
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6395,7 +7474,7 @@ paths:
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6449,112 +7528,112 @@ paths:
                     data:
                       bhinnashtakavarga:
                         sun:
+                        - 3
+                        - 4
+                        - 3
+                        - 1
+                        - 5
+                        - 6
+                        - 5
                         - 4
                         - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
+                        - 3
+                        - 7
+                        - 3
                         moon:
                         - 4
+                        - 5
+                        - 6
                         - 4
-                        - 4
-                        - 4
-                        - 4
+                        - 1
                         - 4
                         - 4
                         - 5
-                        - 4
-                        - 4
-                        - 4
+                        - 6
+                        - 3
+                        - 3
                         - 4
                         mars:
-                        - 4
                         - 3
                         - 4
-                        - 3
-                        - 3
-                        - 3
+                        - 1
                         - 3
                         - 4
+                        - 5
+                        - 4
                         - 3
-                        - 3
-                        - 3
+                        - 2
+                        - 2
+                        - 5
                         - 3
                         mercury:
+                        - 6
                         - 5
+                        - 2
+                        - 4
                         - 4
                         - 5
+                        - 6
                         - 4
+                        - 3
+                        - 6
                         - 4
                         - 5
-                        - 4
-                        - 5
-                        - 4
-                        - 5
-                        - 5
-                        - 4
                         jupiter:
                         - 5
-                        - 4
-                        - 5
-                        - 5
-                        - 5
                         - 5
                         - 4
                         - 5
+                        - 7
+                        - 3
+                        - 2
                         - 4
+                        - 7
+                        - 6
+                        - 3
                         - 5
-                        - 5
-                        - 4
                         venus:
+                        - 6
+                        - 3
+                        - 3
                         - 4
                         - 4
-                        - 5
-                        - 4
-                        - 5
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 5
+                        - 3
+                        - 6
                         - 4
                         - 5
+                        - 4
+                        - 4
+                        - 6
                         saturn:
                         - 3
+                        - 5
                         - 3
+                        - 2
+                        - 2
+                        - 2
                         - 3
-                        - 3
+                        - 5
                         - 4
                         - 3
                         - 4
                         - 3
-                        - 3
-                        - 3
-                        - 3
-                        - 4
                       sarvashtakavarga:
-                      - 29
-                      - 26
                       - 30
+                      - 31
+                      - 22
+                      - 23
                       - 27
-                      - 29
                       - 28
+                      - 30
+                      - 29
+                      - 31
                       - 27
                       - 30
-                      - 26
                       - 29
-                      - 28
-                      - 28
                       total: 337
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6566,112 +7645,112 @@ paths:
                     data:
                       bhinnashtakavarga:
                         sun:
+                        - 3
+                        - 4
+                        - 3
+                        - 1
+                        - 5
+                        - 6
+                        - 5
                         - 4
                         - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 4
+                        - 3
+                        - 7
+                        - 3
                         moon:
                         - 4
+                        - 5
+                        - 6
                         - 4
-                        - 4
-                        - 4
-                        - 4
+                        - 1
                         - 4
                         - 4
                         - 5
-                        - 4
-                        - 4
-                        - 4
+                        - 6
+                        - 3
+                        - 3
                         - 4
                         mars:
-                        - 4
                         - 3
                         - 4
-                        - 3
-                        - 3
-                        - 3
+                        - 1
                         - 3
                         - 4
+                        - 5
+                        - 4
                         - 3
-                        - 3
-                        - 3
+                        - 2
+                        - 2
+                        - 5
                         - 3
                         mercury:
+                        - 6
                         - 5
+                        - 2
+                        - 4
                         - 4
                         - 5
+                        - 6
                         - 4
+                        - 3
+                        - 6
                         - 4
                         - 5
-                        - 4
-                        - 5
-                        - 4
-                        - 5
-                        - 5
-                        - 4
                         jupiter:
                         - 5
-                        - 4
-                        - 5
-                        - 5
-                        - 5
                         - 5
                         - 4
                         - 5
+                        - 7
+                        - 3
+                        - 2
                         - 4
+                        - 7
+                        - 6
+                        - 3
                         - 5
-                        - 5
-                        - 4
                         venus:
+                        - 6
+                        - 3
+                        - 3
                         - 4
                         - 4
-                        - 5
-                        - 4
-                        - 5
-                        - 4
-                        - 4
-                        - 4
-                        - 4
-                        - 5
+                        - 3
+                        - 6
                         - 4
                         - 5
+                        - 4
+                        - 4
+                        - 6
                         saturn:
                         - 3
+                        - 5
                         - 3
+                        - 2
+                        - 2
+                        - 2
                         - 3
-                        - 3
+                        - 5
                         - 4
                         - 3
                         - 4
                         - 3
-                        - 3
-                        - 3
-                        - 3
-                        - 4
                       sarvashtakavarga:
-                      - 29
-                      - 26
                       - 30
+                      - 31
+                      - 22
+                      - 23
                       - 27
-                      - 29
                       - 28
+                      - 30
+                      - 29
+                      - 31
                       - 27
                       - 30
-                      - 26
                       - 29
-                      - 28
-                      - 28
                       total: 337
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6735,12 +7814,24 @@ paths:
                   value:
                     data:
                       at: '2026-11-10T06:00:00Z'
+                      settings:
+                        ayanamsa: lahiri
+                        house_system: whole_sign
+                        node_type: mean
+                        include_outer_planets: false
+                        node_aspects:
+                        - 5
+                        - 7
+                        - 9
+                        node_exaltation: taurus
                       positions:
                       - planet: sun
                         longitude: 203.61684101346444
                         sign: 7
                         degree_in_sign: 23.616841013464438
                         nakshatra: 16
+                        pada: 2
+                        speed: 1.0050490794337867
                         retrograde: false
                         house_from_lagna: 4
                         house_from_moon: 11
@@ -6749,6 +7840,8 @@ paths:
                         sign: 8
                         degree_in_sign: 4.443023266058361
                         nakshatra: 17
+                        pada: 1
+                        speed: 12.236084709671706
                         retrograde: false
                         house_from_lagna: 5
                         house_from_moon: 12
@@ -6757,6 +7850,8 @@ paths:
                         sign: 4
                         degree_in_sign: 28.89754412388028
                         nakshatra: 9
+                        pada: 4
+                        speed: 0.4704638455100742
                         retrograde: false
                         house_from_lagna: 1
                         house_from_moon: 8
@@ -6765,6 +7860,8 @@ paths:
                         sign: 7
                         degree_in_sign: 11.918617268817002
                         nakshatra: 15
+                        pada: 2
+                        speed: -0.6572215412256384
                         retrograde: true
                         house_from_lagna: 4
                         house_from_moon: 11
@@ -6773,6 +7870,8 @@ paths:
                         sign: 5
                         degree_in_sign: 1.1092971238809923
                         nakshatra: 10
+                        pada: 1
+                        speed: 0.0986328190262023
                         retrograde: false
                         house_from_lagna: 2
                         house_from_moon: 9
@@ -6781,6 +7880,8 @@ paths:
                         sign: 6
                         degree_in_sign: 28.91816629694577
                         nakshatra: 14
+                        pada: 2
+                        speed: -0.15398314089011111
                         retrograde: true
                         house_from_lagna: 3
                         house_from_moon: 10
@@ -6789,6 +7890,8 @@ paths:
                         sign: 12
                         degree_in_sign: 14.520754739804374
                         nakshatra: 26
+                        pada: 4
+                        speed: -0.051448635560935
                         retrograde: true
                         house_from_lagna: 9
                         house_from_moon: 4
@@ -6797,6 +7900,8 @@ paths:
                         sign: 11
                         degree_in_sign: 1.3491672080887156
                         nakshatra: 23
+                        pada: 3
+                        speed: -0.05299197857042106
                         retrograde: true
                         house_from_lagna: 8
                         house_from_moon: 3
@@ -6805,25 +7910,30 @@ paths:
                         sign: 5
                         degree_in_sign: 1.3491672080887156
                         nakshatra: 10
+                        pada: 1
+                        speed: -0.05299197857042106
                         retrograde: true
                         house_from_lagna: 2
                         house_from_moon: 9
-                      sade_sati:
-                        active: false
-                        phase: null
-                        start: null
-                        end: null
-                      dhaiya:
-                        active: true
-                        kind: kantaka
-                        start: '2025-03-29'
-                        end: '2027-06-03'
-                      upcoming_ingresses:
-                      - planet: jupiter
-                        sign: 4
-                        at: '2026-06-02T04:10:00Z'
+                      saturn:
+                        at: '2026-11-10T06:00:00Z'
+                        moon_sign: 9
+                        sade_sati_active: false
+                        sade_sati_phase: null
+                        sade_sati:
+                          kind: sade_sati
+                          phase: null
+                          start: '2043-12-11T17:54:10.899862Z'
+                          end: '2052-02-24T22:32:51.569417Z'
+                        sade_sati_phase_period: null
+                        dhaiya_active: true
+                        dhaiya:
+                          kind: kantaka
+                          phase: null
+                          start: '2025-03-29T16:15:09.011431Z'
+                          end: '2028-02-23T13:53:56.103415Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -6834,12 +7944,24 @@ paths:
                   value:
                     data:
                       at: '2026-11-10T06:00:00Z'
+                      settings:
+                        ayanamsa: lahiri
+                        house_system: whole_sign
+                        node_type: mean
+                        include_outer_planets: false
+                        node_aspects:
+                        - 5
+                        - 7
+                        - 9
+                        node_exaltation: taurus
                       positions:
                       - planet: sun
                         longitude: 203.61684101346444
                         sign: 7
                         degree_in_sign: 23.616841013464438
                         nakshatra: 16
+                        pada: 2
+                        speed: 1.0050490794337867
                         retrograde: false
                         house_from_lagna: 4
                         house_from_moon: 11
@@ -6848,6 +7970,8 @@ paths:
                         sign: 8
                         degree_in_sign: 4.443023266058361
                         nakshatra: 17
+                        pada: 1
+                        speed: 12.236084709671706
                         retrograde: false
                         house_from_lagna: 5
                         house_from_moon: 12
@@ -6856,6 +7980,8 @@ paths:
                         sign: 4
                         degree_in_sign: 28.89754412388028
                         nakshatra: 9
+                        pada: 4
+                        speed: 0.4704638455100742
                         retrograde: false
                         house_from_lagna: 1
                         house_from_moon: 8
@@ -6864,6 +7990,8 @@ paths:
                         sign: 7
                         degree_in_sign: 11.918617268817002
                         nakshatra: 15
+                        pada: 2
+                        speed: -0.6572215412256384
                         retrograde: true
                         house_from_lagna: 4
                         house_from_moon: 11
@@ -6872,6 +8000,8 @@ paths:
                         sign: 5
                         degree_in_sign: 1.1092971238809923
                         nakshatra: 10
+                        pada: 1
+                        speed: 0.0986328190262023
                         retrograde: false
                         house_from_lagna: 2
                         house_from_moon: 9
@@ -6880,6 +8010,8 @@ paths:
                         sign: 6
                         degree_in_sign: 28.91816629694577
                         nakshatra: 14
+                        pada: 2
+                        speed: -0.15398314089011111
                         retrograde: true
                         house_from_lagna: 3
                         house_from_moon: 10
@@ -6888,6 +8020,8 @@ paths:
                         sign: 12
                         degree_in_sign: 14.520754739804374
                         nakshatra: 26
+                        pada: 4
+                        speed: -0.051448635560935
                         retrograde: true
                         house_from_lagna: 9
                         house_from_moon: 4
@@ -6896,6 +8030,8 @@ paths:
                         sign: 11
                         degree_in_sign: 1.3491672080887156
                         nakshatra: 23
+                        pada: 3
+                        speed: -0.05299197857042106
                         retrograde: true
                         house_from_lagna: 8
                         house_from_moon: 3
@@ -6904,25 +8040,30 @@ paths:
                         sign: 5
                         degree_in_sign: 1.3491672080887156
                         nakshatra: 10
+                        pada: 1
+                        speed: -0.05299197857042106
                         retrograde: true
                         house_from_lagna: 2
                         house_from_moon: 9
-                      sade_sati:
-                        active: false
-                        phase: null
-                        start: null
-                        end: null
-                      dhaiya:
-                        active: true
-                        kind: kantaka
-                        start: '2025-03-29'
-                        end: '2027-06-03'
-                      upcoming_ingresses:
-                      - planet: jupiter
-                        sign: 4
-                        at: '2026-06-02T04:10:00Z'
+                      saturn:
+                        at: '2026-11-10T06:00:00Z'
+                        moon_sign: 9
+                        sade_sati_active: false
+                        sade_sati_phase: null
+                        sade_sati:
+                          kind: sade_sati
+                          phase: null
+                          start: '2043-12-11T17:54:10.899862Z'
+                          end: '2052-02-24T22:32:51.569417Z'
+                        sade_sati_phase_period: null
+                        dhaiya_active: true
+                        dhaiya:
+                          kind: kantaka
+                          phase: null
+                          start: '2025-03-29T16:15:09.011431Z'
+                          end: '2028-02-23T13:53:56.103415Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7026,7 +8167,7 @@ paths:
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7071,7 +8212,7 @@ paths:
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7169,7 +8310,7 @@ paths:
                         advice.
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7206,7 +8347,7 @@ paths:
                         है।
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7305,7 +8446,7 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7344,7 +8485,7 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7426,7 +8567,7 @@ paths:
                       verified: false
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7445,7 +8586,7 @@ paths:
                       verified: false
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7526,7 +8667,7 @@ paths:
                         created_at: '2026-11-01T09:20:00Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7547,7 +8688,7 @@ paths:
                         created_at: '2026-11-01T09:20:00Z'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7696,7 +8837,7 @@ paths:
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7741,7 +8882,7 @@ paths:
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7827,44 +8968,86 @@ paths:
                       date: '2026-11-10'
                       latitude: 26.8467
                       longitude: 80.9462
-                      timezone: Asia/Kolkata
-                      sunrise: '2026-11-10T06:21:00+05:30'
-                      sunset: '2026-11-10T17:13:00+05:30'
-                      moonrise: '2026-11-10T03:02:00+05:30'
-                      moonset: '2026-11-10T15:41:00+05:30'
-                      vara:
-                        number: 3
-                        name: Tuesday
-                      tithi:
-                        number: 20
-                        name: Krishna Panchami
-                        ends_at: '2026-11-10T21:04:00+05:30'
-                      nakshatra:
-                        number: 10
-                        name: Magha
-                        ends_at: '2026-11-11T04:17:00+05:30'
-                      yoga:
-                        number: 4
-                        name: Saubhagya
-                        ends_at: '2026-11-10T13:40:00+05:30'
-                      karana:
-                        number: 7
-                        name: Taitila
-                        ends_at: '2026-11-10T09:31:00+05:30'
+                      tz_name: Asia/Kolkata
+                      settings:
+                        ayanamsa: lahiri
+                        sunrise: upper_limb
+                        month_system: amanta
+                      sunrise: '2026-11-10T06:21:58.283911+05:30'
+                      sunset: '2026-11-10T17:17:56.637398+05:30'
+                      next_sunrise: '2026-11-11T06:22:41.586674+05:30'
+                      moonrise: '2026-11-10T07:14:06.194163+05:30'
+                      moonset: '2026-11-10T17:46:02.241170+05:30'
+                      vara: 3
+                      vara_lord: mars
+                      paksha: shukla
+                      tithis:
+                      - number: 1
+                        key: tithi.shukla_pratipada
+                        start: '2026-11-09T12:32:06.914969+05:30'
+                        end: '2026-11-10T14:00:37.290832+05:30'
+                      - number: 2
+                        key: tithi.shukla_dwitiya
+                        start: '2026-11-10T14:00:37.290832+05:30'
+                        end: '2026-11-11T15:53:54.159538+05:30'
+                      nakshatras:
+                      - number: 16
+                        key: nakshatra.vishakha
+                        start: '2026-11-09T07:24:17.736772+05:30'
+                        end: '2026-11-10T09:19:29.364904+05:30'
+                      - number: 17
+                        key: nakshatra.anuradha
+                        start: '2026-11-10T09:19:29.364904+05:30'
+                        end: '2026-11-11T11:38:23.519176+05:30'
+                      yogas:
+                      - number: 5
+                        key: yoga.shobhana
+                        start: '2026-11-10T02:57:09.758812+05:30'
+                        end: '2026-11-11T03:09:52.533512+05:30'
+                      - number: 6
+                        key: yoga.atiganda
+                        start: '2026-11-11T03:09:52.533512+05:30'
+                        end: '2026-11-12T03:40:31.375681+05:30'
+                      karanas:
+                      - number: 2
+                        key: karana.bava
+                        start: '2026-11-10T01:13:14.107260+05:30'
+                        end: '2026-11-10T14:00:37.290832+05:30'
+                      - number: 3
+                        key: karana.balava
+                        start: '2026-11-10T14:00:37.290832+05:30'
+                        end: '2026-11-11T02:54:14.118405+05:30'
+                      - number: 4
+                        key: karana.kaulava
+                        start: '2026-11-11T02:54:14.118405+05:30'
+                        end: '2026-11-11T15:53:54.159538+05:30'
+                      month:
+                        system: amanta
+                        number: 8
+                        key: masa.kartika
+                        adhika: false
+                      month_amanta:
+                        system: amanta
+                        number: 8
+                        key: masa.kartika
+                        adhika: false
                       rahu_kaal:
-                        start: '2026-11-10T14:30:00+05:30'
-                        end: '2026-11-10T15:52:00+05:30'
+                        start: '2026-11-10T14:33:57.049006+05:30'
+                        end: '2026-11-10T15:55:56.843202+05:30'
                       yamaganda:
-                        start: '2026-11-10T09:05:00+05:30'
-                        end: '2026-11-10T10:26:00+05:30'
-                      gulika:
-                        start: '2026-11-10T11:47:00+05:30'
-                        end: '2026-11-10T13:08:00+05:30'
-                      abhijit:
-                        start: '2026-11-10T11:25:00+05:30'
-                        end: '2026-11-10T12:09:00+05:30'
+                        start: '2026-11-10T09:05:57.872303+05:30'
+                        end: '2026-11-10T10:27:57.666458+05:30'
+                      gulika_kaal:
+                        start: '2026-11-10T11:49:57.460654+05:30'
+                        end: '2026-11-10T13:11:57.254850+05:30'
+                      abhijit_muhurat:
+                        start: '2026-11-10T11:28:05.515527+05:30'
+                        end: '2026-11-10T12:11:49.405781+05:30'
+                      brahma_muhurat:
+                        start: '2026-11-10T04:37:30.310466+05:30'
+                        end: '2026-11-10T05:29:44.297168+05:30'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7877,44 +9060,86 @@ paths:
                       date: '2026-11-10'
                       latitude: 26.8467
                       longitude: 80.9462
-                      timezone: Asia/Kolkata
-                      sunrise: '2026-11-10T06:21:00+05:30'
-                      sunset: '2026-11-10T17:13:00+05:30'
-                      moonrise: '2026-11-10T03:02:00+05:30'
-                      moonset: '2026-11-10T15:41:00+05:30'
-                      vara:
-                        number: 3
-                        name: मंगलवार
-                      tithi:
-                        number: 20
-                        name: कृष्ण पंचमी
-                        ends_at: '2026-11-10T21:04:00+05:30'
-                      nakshatra:
-                        number: 10
-                        name: मघा
-                        ends_at: '2026-11-11T04:17:00+05:30'
-                      yoga:
-                        number: 4
-                        name: सौभाग्य
-                        ends_at: '2026-11-10T13:40:00+05:30'
-                      karana:
-                        number: 7
-                        name: तैतिल
-                        ends_at: '2026-11-10T09:31:00+05:30'
+                      tz_name: Asia/Kolkata
+                      settings:
+                        ayanamsa: lahiri
+                        sunrise: upper_limb
+                        month_system: amanta
+                      sunrise: '2026-11-10T06:21:58.283911+05:30'
+                      sunset: '2026-11-10T17:17:56.637398+05:30'
+                      next_sunrise: '2026-11-11T06:22:41.586674+05:30'
+                      moonrise: '2026-11-10T07:14:06.194163+05:30'
+                      moonset: '2026-11-10T17:46:02.241170+05:30'
+                      vara: 3
+                      vara_lord: mars
+                      paksha: shukla
+                      tithis:
+                      - number: 1
+                        key: tithi.shukla_pratipada
+                        start: '2026-11-09T12:32:06.914969+05:30'
+                        end: '2026-11-10T14:00:37.290832+05:30'
+                      - number: 2
+                        key: tithi.shukla_dwitiya
+                        start: '2026-11-10T14:00:37.290832+05:30'
+                        end: '2026-11-11T15:53:54.159538+05:30'
+                      nakshatras:
+                      - number: 16
+                        key: nakshatra.vishakha
+                        start: '2026-11-09T07:24:17.736772+05:30'
+                        end: '2026-11-10T09:19:29.364904+05:30'
+                      - number: 17
+                        key: nakshatra.anuradha
+                        start: '2026-11-10T09:19:29.364904+05:30'
+                        end: '2026-11-11T11:38:23.519176+05:30'
+                      yogas:
+                      - number: 5
+                        key: yoga.shobhana
+                        start: '2026-11-10T02:57:09.758812+05:30'
+                        end: '2026-11-11T03:09:52.533512+05:30'
+                      - number: 6
+                        key: yoga.atiganda
+                        start: '2026-11-11T03:09:52.533512+05:30'
+                        end: '2026-11-12T03:40:31.375681+05:30'
+                      karanas:
+                      - number: 2
+                        key: karana.bava
+                        start: '2026-11-10T01:13:14.107260+05:30'
+                        end: '2026-11-10T14:00:37.290832+05:30'
+                      - number: 3
+                        key: karana.balava
+                        start: '2026-11-10T14:00:37.290832+05:30'
+                        end: '2026-11-11T02:54:14.118405+05:30'
+                      - number: 4
+                        key: karana.kaulava
+                        start: '2026-11-11T02:54:14.118405+05:30'
+                        end: '2026-11-11T15:53:54.159538+05:30'
+                      month:
+                        system: amanta
+                        number: 8
+                        key: masa.kartika
+                        adhika: false
+                      month_amanta:
+                        system: amanta
+                        number: 8
+                        key: masa.kartika
+                        adhika: false
                       rahu_kaal:
-                        start: '2026-11-10T14:30:00+05:30'
-                        end: '2026-11-10T15:52:00+05:30'
+                        start: '2026-11-10T14:33:57.049006+05:30'
+                        end: '2026-11-10T15:55:56.843202+05:30'
                       yamaganda:
-                        start: '2026-11-10T09:05:00+05:30'
-                        end: '2026-11-10T10:26:00+05:30'
-                      gulika:
-                        start: '2026-11-10T11:47:00+05:30'
-                        end: '2026-11-10T13:08:00+05:30'
-                      abhijit:
-                        start: '2026-11-10T11:25:00+05:30'
-                        end: '2026-11-10T12:09:00+05:30'
+                        start: '2026-11-10T09:05:57.872303+05:30'
+                        end: '2026-11-10T10:27:57.666458+05:30'
+                      gulika_kaal:
+                        start: '2026-11-10T11:49:57.460654+05:30'
+                        end: '2026-11-10T13:11:57.254850+05:30'
+                      abhijit_muhurat:
+                        start: '2026-11-10T11:28:05.515527+05:30'
+                        end: '2026-11-10T12:11:49.405781+05:30'
+                      brahma_muhurat:
+                        start: '2026-11-10T04:37:30.310466+05:30'
+                        end: '2026-11-10T05:29:44.297168+05:30'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -7949,13 +9174,13 @@ paths:
               en:
                 summary: English
                 value:
-                  profile_a_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
-                  profile_b_id: 7a2b3c4d-5e6f-4a1b-8c2d-9e0f1a2b3c4d
+                  bride_profile_id: 7a2b3c4d-5e6f-4a1b-8c2d-9e0f1a2b3c4d
+                  groom_profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
               hi:
                 summary: Hindi (हिन्दी)
                 value:
-                  profile_a_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
-                  profile_b_id: 7a2b3c4d-5e6f-4a1b-8c2d-9e0f1a2b3c4d
+                  bride_profile_id: 7a2b3c4d-5e6f-4a1b-8c2d-9e0f1a2b3c4d
+                  groom_profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
         required: true
       responses:
         '200':
@@ -7969,64 +9194,145 @@ paths:
                   summary: English
                   value:
                     data:
-                      total: 26.5
-                      max_total: 36
+                      settings:
+                        nadi_cancellations:
+                        - same_nakshatra_different_sign
+                        - same_sign_different_nakshatra
+                        - different_pada
+                        bhakoot_cancellations:
+                        - same_sign_lord
+                        - friendly_sign_lords
+                        restore_points_on_cancellation: false
+                        manglik_houses:
+                        - 1
+                        - 2
+                        - 4
+                        - 7
+                        - 8
+                        - 12
+                        manglik_references:
+                        - lagna
+                        - moon
+                        - venus
+                        manglik_cancellations:
+                        - own_or_exalted_sign
+                        - leo_or_aquarius
+                        - house_specific_sign
+                        - jupiter_conjunct_or_aspect
+                        cancel_manglik_if_both: true
+                      total: 9.5
+                      max_total: 36.0
                       kootas:
                       - koota: varna
-                        name: Varna
-                        points: 1
-                        max_points: 1
-                        note: null
-                      - koota: vashya
-                        name: Vashya
-                        points: 2
-                        max_points: 2
-                        note: null
-                      - koota: tara
-                        name: Tara
-                        points: 1.5
-                        max_points: 3
-                        note: null
-                      - koota: yoni
-                        name: Yoni
-                        points: 3
-                        max_points: 4
-                        note: null
-                      - koota: graha_maitri
-                        name: Graha Maitri
-                        points: 5
-                        max_points: 5
-                        note: null
-                      - koota: gana
-                        name: Gana
-                        points: 6
-                        max_points: 6
-                        note: null
-                      - koota: bhakoot
-                        name: Bhakoot
-                        points: 0
-                        max_points: 7
-                        note: null
-                      - koota: nadi
-                        name: Nadi
-                        points: 8
-                        max_points: 8
-                        note: null
-                      manglik:
-                      - profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
-                        manglik: false
-                        from_reference: []
+                        points: 1.0
+                        max_points: 1.0
+                        explanation_key: matching.varna.compatible
+                        params:
+                          bride: vaishya
+                          groom: kshatriya
+                        dosha: false
                         cancelled: false
-                      - profile_id: 7a2b3c4d-5e6f-4a1b-8c2d-9e0f1a2b3c4d
+                        cancellation_keys: []
+                      - koota: vashya
+                        points: 2.0
+                        max_points: 2.0
+                        explanation_key: matching.vashya.same
+                        params:
+                          bride: chatushpada
+                          groom: chatushpada
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: tara
+                        points: 3.0
+                        max_points: 3.0
+                        explanation_key: matching.tara.both_auspicious
+                        params:
+                          bride_to_groom: '1'
+                          groom_to_bride: '1'
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: yoni
+                        points: 3.0
+                        max_points: 4.0
+                        explanation_key: matching.yoni.friendly
+                        params:
+                          bride: sheep
+                          groom: mongoose
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: graha_maitri
+                        points: 0.5
+                        max_points: 5.0
+                        explanation_key: matching.graha_maitri.neutral_enemy
+                        params:
+                          bride: venus
+                          groom: jupiter
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: gana
+                        points: 0.0
+                        max_points: 6.0
+                        explanation_key: matching.gana.incompatible
+                        params:
+                          bride: rakshasa
+                          groom: manushya
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: bhakoot
+                        points: 0.0
+                        max_points: 7.0
+                        explanation_key: matching.bhakoot.dosha
+                        params:
+                          distance: '6_8'
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: nadi
+                        points: 0.0
+                        max_points: 8.0
+                        explanation_key: matching.nadi.dosha
+                        params:
+                          bride: antya
+                          groom: antya
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      bride_manglik:
                         manglik: true
-                        from_reference:
+                        present: true
+                        from_references:
                         - moon
+                        mars_houses:
+                          lagna: 10
+                          moon: 1
+                          venus: 10
+                        cancelled: false
+                        cancellation_keys: []
+                      groom_manglik:
+                        manglik: false
+                        present: true
+                        from_references:
+                        - lagna
+                        - venus
+                        mars_houses:
+                          lagna: 8
+                          moon: 3
+                          venus: 12
                         cancelled: true
-                      summary: '26.5 of 36 gunas: a good match; Bhakoot dosha present.'
+                        cancellation_keys:
+                        - manglik.cancel.leo_or_aquarius
+                        - manglik.cancel.jupiter_conjunct_or_aspect
+                      manglik_cancelled_by_both: false
+                      verdict_key: matching.verdict.not_recommended
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8036,64 +9342,145 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      total: 26.5
-                      max_total: 36
+                      settings:
+                        nadi_cancellations:
+                        - same_nakshatra_different_sign
+                        - same_sign_different_nakshatra
+                        - different_pada
+                        bhakoot_cancellations:
+                        - same_sign_lord
+                        - friendly_sign_lords
+                        restore_points_on_cancellation: false
+                        manglik_houses:
+                        - 1
+                        - 2
+                        - 4
+                        - 7
+                        - 8
+                        - 12
+                        manglik_references:
+                        - lagna
+                        - moon
+                        - venus
+                        manglik_cancellations:
+                        - own_or_exalted_sign
+                        - leo_or_aquarius
+                        - house_specific_sign
+                        - jupiter_conjunct_or_aspect
+                        cancel_manglik_if_both: true
+                      total: 9.5
+                      max_total: 36.0
                       kootas:
                       - koota: varna
-                        name: वर्ण
-                        points: 1
-                        max_points: 1
-                        note: null
-                      - koota: vashya
-                        name: वश्य
-                        points: 2
-                        max_points: 2
-                        note: null
-                      - koota: tara
-                        name: तारा
-                        points: 1.5
-                        max_points: 3
-                        note: null
-                      - koota: yoni
-                        name: योनि
-                        points: 3
-                        max_points: 4
-                        note: null
-                      - koota: graha_maitri
-                        name: ग्रह मैत्री
-                        points: 5
-                        max_points: 5
-                        note: null
-                      - koota: gana
-                        name: गण
-                        points: 6
-                        max_points: 6
-                        note: null
-                      - koota: bhakoot
-                        name: भकूट
-                        points: 0
-                        max_points: 7
-                        note: null
-                      - koota: nadi
-                        name: नाड़ी
-                        points: 8
-                        max_points: 8
-                        note: null
-                      manglik:
-                      - profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
-                        manglik: false
-                        from_reference: []
+                        points: 1.0
+                        max_points: 1.0
+                        explanation_key: matching.varna.compatible
+                        params:
+                          bride: vaishya
+                          groom: kshatriya
+                        dosha: false
                         cancelled: false
-                      - profile_id: 7a2b3c4d-5e6f-4a1b-8c2d-9e0f1a2b3c4d
+                        cancellation_keys: []
+                      - koota: vashya
+                        points: 2.0
+                        max_points: 2.0
+                        explanation_key: matching.vashya.same
+                        params:
+                          bride: chatushpada
+                          groom: chatushpada
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: tara
+                        points: 3.0
+                        max_points: 3.0
+                        explanation_key: matching.tara.both_auspicious
+                        params:
+                          bride_to_groom: '1'
+                          groom_to_bride: '1'
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: yoni
+                        points: 3.0
+                        max_points: 4.0
+                        explanation_key: matching.yoni.friendly
+                        params:
+                          bride: sheep
+                          groom: mongoose
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: graha_maitri
+                        points: 0.5
+                        max_points: 5.0
+                        explanation_key: matching.graha_maitri.neutral_enemy
+                        params:
+                          bride: venus
+                          groom: jupiter
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: gana
+                        points: 0.0
+                        max_points: 6.0
+                        explanation_key: matching.gana.incompatible
+                        params:
+                          bride: rakshasa
+                          groom: manushya
+                        dosha: false
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: bhakoot
+                        points: 0.0
+                        max_points: 7.0
+                        explanation_key: matching.bhakoot.dosha
+                        params:
+                          distance: '6_8'
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      - koota: nadi
+                        points: 0.0
+                        max_points: 8.0
+                        explanation_key: matching.nadi.dosha
+                        params:
+                          bride: antya
+                          groom: antya
+                        dosha: true
+                        cancelled: false
+                        cancellation_keys: []
+                      bride_manglik:
                         manglik: true
-                        from_reference:
+                        present: true
+                        from_references:
                         - moon
+                        mars_houses:
+                          lagna: 10
+                          moon: 1
+                          venus: 10
+                        cancelled: false
+                        cancellation_keys: []
+                      groom_manglik:
+                        manglik: false
+                        present: true
+                        from_references:
+                        - lagna
+                        - venus
+                        mars_houses:
+                          lagna: 8
+                          moon: 3
+                          venus: 12
                         cancelled: true
-                      summary: '36 में से 26.5 गुण: अच्छा मिलान; भकूट दोष उपस्थित।'
+                        cancellation_keys:
+                        - manglik.cancel.leo_or_aquarius
+                        - manglik.cancel.jupiter_conjunct_or_aspect
+                      manglik_cancelled_by_both: false
+                      verdict_key: matching.verdict.not_recommended
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8167,7 +9554,7 @@ paths:
                       comment: Got praise in the team meeting
                       recorded_at: '2026-11-17T08:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8182,7 +9569,7 @@ paths:
                       comment: टीम मीटिंग में सराहना मिली
                       recorded_at: '2026-11-17T08:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8251,7 +9638,7 @@ paths:
                         window_end: '2026-11-16'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8269,7 +9656,7 @@ paths:
                         window_end: '2026-11-16'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8328,7 +9715,7 @@ paths:
                       consent_text_version: 2026-11-v1
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8342,7 +9729,7 @@ paths:
                       consent_text_version: 2026-11-v1
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8453,7 +9840,7 @@ paths:
                         consent_text_version: 2026-11-v1
                         updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8534,7 +9921,7 @@ paths:
                         consent_text_version: 2026-11-v1
                         updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8574,7 +9961,7 @@ paths:
                     data:
                       scheduled_for: '2026-12-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8586,7 +9973,7 @@ paths:
                     data:
                       scheduled_for: '2026-12-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8651,7 +10038,7 @@ paths:
                       daily_horoscope: true
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8667,7 +10054,7 @@ paths:
                       daily_horoscope: true
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8747,7 +10134,7 @@ paths:
                       ruleset_version: 0.0.0
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8768,7 +10155,7 @@ paths:
                       ruleset_version: 0.0.0
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8842,7 +10229,7 @@ paths:
                       weight: 0.55
                       version: '2'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8860,7 +10247,7 @@ paths:
                       weight: 0.55
                       version: '2'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8941,7 +10328,7 @@ paths:
                         version: '1'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -8959,7 +10346,7 @@ paths:
                         version: '1'
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9030,7 +10417,7 @@ paths:
                           language: hi
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9049,7 +10436,7 @@ paths:
                           language: hi
                       next_cursor: null
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9094,7 +10481,7 @@ paths:
                       model_version: none
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9108,7 +10495,7 @@ paths:
                       model_version: none
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9167,7 +10554,7 @@ paths:
                       model_version: none
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9181,7 +10568,7 @@ paths:
                       model_version: none
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9237,7 +10624,7 @@ paths:
                         base_rate_auc: 0.0
                       recommendation: Not enough data yet; keep shadow mode.
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9260,7 +10647,7 @@ paths:
                         base_rate_auc: 0.0
                       recommendation: अभी पर्याप्त डेटा नहीं है; शैडो मोड जारी रखें।
                     meta:
-                      engine_version: 0.2.0
+                      engine_version: 0.3.0
                       ruleset_version: 0.0.0
                       template_version: 0.0.0
                       model_version: none
@@ -9339,13 +10726,10 @@ components:
             $ref: '#/components/schemas/Planet'
           type: object
           title: Bhinnashtakavarga
-          description: 12 bindus per planet
         sarvashtakavarga:
           items:
             type: integer
           type: array
-          maxItems: 12
-          minItems: 12
           title: Sarvashtakavarga
         total:
           type: integer
@@ -9358,7 +10742,7 @@ components:
       - sarvashtakavarga
       - total
       title: Ashtakavarga
-      description: Bhinnashtakavarga per planet and Sarvashtakavarga (Aries..Pisces).
+      description: Bindus per sign (index 0 = Aries ... 11 = Pisces).
     AshtakavargaResponse:
       properties:
         meta:
@@ -9644,6 +11028,16 @@ components:
           description: '"lagna" and/or planet keys that are vargottama'
         dasha:
           $ref: '#/components/schemas/DashaBlock'
+        panchang_at_birth:
+          anyOf:
+          - $ref: '#/components/schemas/Panchang'
+          - type: 'null'
+          description: Hindu day (sunrise to sunrise) containing the birth; null without a sunrise
+        transits:
+          $ref: '#/components/schemas/TransitReport'
+          description: Gochar at `at`, incl. Sade Sati / Dhaiya
+        ashtakavarga:
+          $ref: '#/components/schemas/Ashtakavarga'
       additionalProperties: false
       type: object
       required:
@@ -9651,6 +11045,9 @@ components:
       - vargas
       - vargottama
       - dasha
+      - panchang_at_birth
+      - transits
+      - ashtakavarga
       title: ChartPreview
       description: D1 chart, all 16 vargas and current dashas.
     ChartPreviewIn:
@@ -9663,13 +11060,16 @@ components:
           $ref: '#/components/schemas/VargaMethods'
         dasha_settings:
           $ref: '#/components/schemas/DashaSettings'
+        panchang_settings:
+          $ref: '#/components/schemas/PanchangSettings'
+          description: Sunrise definition and month system (ayanamsa follows `settings`)
         at:
           anyOf:
           - type: string
             format: date-time
           - type: 'null'
           title: At
-          description: 'Instant for current dasha (default: now)'
+          description: 'Instant for current dasha and transits (default: now, set by the server)'
       additionalProperties: false
       type: object
       required:
@@ -10145,40 +11545,6 @@ components:
       - meta
       - data
       title: DeviceResponse
-    Dhaiya:
-      properties:
-        active:
-          type: boolean
-          title: Active
-        kind:
-          anyOf:
-          - type: string
-            enum:
-            - kantaka
-            - ashtama
-          - type: 'null'
-          title: Kind
-        start:
-          anyOf:
-          - type: string
-            format: date
-          - type: 'null'
-          title: Start
-        end:
-          anyOf:
-          - type: string
-            format: date
-          - type: 'null'
-          title: End
-      additionalProperties: false
-      type: object
-      required:
-      - active
-      - kind
-      - start
-      - end
-      title: Dhaiya
-      description: Saturn in the 4th or 8th from the natal Moon.
     Dignity:
       type: string
       enum:
@@ -10695,25 +12061,6 @@ components:
       - sripati
       title: HouseSystem
       description: Supported house systems.
-    Ingress:
-      properties:
-        planet:
-          $ref: '#/components/schemas/Planet'
-        sign:
-          type: integer
-          title: Sign
-        at:
-          type: string
-          format: date-time
-          title: At
-      additionalProperties: false
-      type: object
-      required:
-      - planet
-      - sign
-      - at
-      title: Ingress
-      description: A planet entering a sign.
     KeyDate:
       properties:
         date:
@@ -10730,7 +12077,7 @@ components:
       - note
       title: KeyDate
       description: A notable date in the period.
-    KootaScore:
+    KootaResult:
       properties:
         koota:
           type: string
@@ -10744,30 +12091,46 @@ components:
           - bhakoot
           - nadi
           title: Koota
-        name:
-          type: string
-          title: Name
         points:
           type: number
           title: Points
         max_points:
           type: number
           title: Max Points
-        note:
-          anyOf:
-          - type: string
-          - type: 'null'
-          title: Note
+        explanation_key:
+          type: string
+          title: Explanation Key
+          description: i18n key, e.g. matching.nadi.same
+        params:
+          additionalProperties:
+            type: string
+          type: object
+          title: Params
+          description: Values for the i18n message (keys, not text)
+        dosha:
+          type: boolean
+          title: Dosha
+          default: false
+        cancelled:
+          type: boolean
+          title: Cancelled
+          default: false
+        cancellation_keys:
+          items:
+            type: string
+          type: array
+          title: Cancellation Keys
+          default: []
       additionalProperties: false
       type: object
       required:
       - koota
-      - name
       - points
       - max_points
-      - note
-      title: KootaScore
-      description: One of the eight kootas.
+      - explanation_key
+      - params
+      title: KootaResult
+      description: Score for one koota, with an i18n explanation key and parameters.
     LearningFlag:
       properties:
         live:
@@ -11006,7 +12369,7 @@ components:
           type: integer
           title: Number
         time_window:
-          $ref: '#/components/schemas/TimeWindow'
+          $ref: '#/components/schemas/api__schemas__insights__TimeWindow'
       additionalProperties: false
       type: object
       required:
@@ -11015,87 +12378,121 @@ components:
       - time_window
       title: Lucky
       description: Rule-based lucky colour, number and time window.
-    ManglikStatus:
+    LunarMonth:
       properties:
-        profile_id:
+        system:
           type: string
-          format: uuid
-          title: Profile Id
+          enum:
+          - amanta
+          - purnimanta
+          title: System
+        number:
+          type: integer
+          maximum: 12.0
+          minimum: 1.0
+          title: Number
+          description: 1 = Chaitra ... 12 = Phalguna
+        key:
+          type: string
+          title: Key
+          description: i18n key, e.g. masa.kartika
+        adhika:
+          type: boolean
+          title: Adhika
+          description: Intercalary (leap) month
+      additionalProperties: false
+      type: object
+      required:
+      - system
+      - number
+      - key
+      - adhika
+      title: LunarMonth
+      description: Hindu lunar month (masa).
+    ManglikResult:
+      properties:
         manglik:
           type: boolean
           title: Manglik
-        from_reference:
+          description: Present and not cancelled
+        present:
+          type: boolean
+          title: Present
+          description: Mars in a Manglik house from at least one reference
+        from_references:
           items:
             type: string
-            enum:
-            - lagna
-            - moon
-            - venus
           type: array
-          title: From Reference
+          title: From References
+        mars_houses:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Mars Houses
+          description: Mars's house from each reference
         cancelled:
           type: boolean
           title: Cancelled
+        cancellation_keys:
+          items:
+            type: string
+          type: array
+          title: Cancellation Keys
       additionalProperties: false
       type: object
       required:
-      - profile_id
       - manglik
-      - from_reference
+      - present
+      - from_references
+      - mars_houses
       - cancelled
-      title: ManglikStatus
-      description: Manglik check for one profile.
+      - cancellation_keys
+      title: ManglikResult
+      description: Manglik (Kuja) dosha for one chart.
     MatchingIn:
       properties:
-        profile_a_id:
+        bride_profile_id:
           type: string
           format: uuid
-          title: Profile A Id
-        profile_b_id:
+          title: Bride Profile Id
+        groom_profile_id:
           type: string
           format: uuid
-          title: Profile B Id
+          title: Groom Profile Id
       additionalProperties: false
       type: object
       required:
-      - profile_a_id
-      - profile_b_id
+      - bride_profile_id
+      - groom_profile_id
       title: MatchingIn
-      description: Two profiles of the same user.
-    MatchingResponse:
+      description: 'Two profiles of the same user (traditional roles: bride and groom).'
+    MatchingOut:
       properties:
-        meta:
-          $ref: '#/components/schemas/Meta'
-        data:
-          $ref: '#/components/schemas/MatchingResult'
-      additionalProperties: false
-      type: object
-      required:
-      - meta
-      - data
-      title: MatchingResponse
-    MatchingResult:
-      properties:
+        settings:
+          $ref: '#/components/schemas/MatchingSettings'
         total:
           type: number
           title: Total
         max_total:
           type: number
           title: Max Total
-          default: 36
+          default: 36.0
         kootas:
           items:
-            $ref: '#/components/schemas/KootaScore'
+            $ref: '#/components/schemas/KootaResult'
           type: array
           title: Kootas
-        manglik:
-          items:
-            $ref: '#/components/schemas/ManglikStatus'
-          type: array
-          title: Manglik
-        summary:
+        bride_manglik:
+          $ref: '#/components/schemas/ManglikResult'
+        groom_manglik:
+          $ref: '#/components/schemas/ManglikResult'
+        manglik_cancelled_by_both:
+          type: boolean
+          title: Manglik Cancelled By Both
+        verdict_key:
           type: string
-          title: Summary
+          title: Verdict Key
+          description: i18n key, e.g. matching.verdict.good
         disclaimer:
           type: string
           title: Disclaimer
@@ -11103,13 +12500,115 @@ components:
       additionalProperties: false
       type: object
       required:
+      - settings
       - total
       - kootas
-      - manglik
-      - summary
+      - bride_manglik
+      - groom_manglik
+      - manglik_cancelled_by_both
+      - verdict_key
       - disclaimer
-      title: MatchingResult
-      description: Ashtakoota Guna Milan.
+      title: MatchingOut
+      description: Engine result plus the guidance disclaimer.
+    MatchingPreviewIn:
+      properties:
+        bride:
+          $ref: '#/components/schemas/BirthDetails'
+        groom:
+          $ref: '#/components/schemas/BirthDetails'
+        settings:
+          $ref: '#/components/schemas/ChartSettings'
+        matching:
+          $ref: '#/components/schemas/MatchingSettings'
+      additionalProperties: false
+      type: object
+      required:
+      - bride
+      - groom
+      title: MatchingPreviewIn
+      description: 'Tester endpoint: Guna Milan for two unsaved births.'
+    MatchingResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/MatchingOut'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: MatchingResponse
+    MatchingSettings:
+      properties:
+        nadi_cancellations:
+          items:
+            type: string
+          type: array
+          title: Nadi Cancellations
+          description: Enabled Nadi dosha cancellation rules
+          default:
+          - same_nakshatra_different_sign
+          - same_sign_different_nakshatra
+          - different_pada
+        bhakoot_cancellations:
+          items:
+            type: string
+          type: array
+          title: Bhakoot Cancellations
+          description: Enabled Bhakoot dosha cancellation rules
+          default:
+          - same_sign_lord
+          - friendly_sign_lords
+        restore_points_on_cancellation:
+          type: boolean
+          title: Restore Points On Cancellation
+          description: If true, a cancelled Nadi/Bhakoot dosha scores full points
+          default: false
+        manglik_houses:
+          items:
+            type: integer
+          type: array
+          title: Manglik Houses
+          default:
+          - 1
+          - 2
+          - 4
+          - 7
+          - 8
+          - 12
+        manglik_references:
+          items:
+            type: string
+            enum:
+            - lagna
+            - moon
+            - venus
+          type: array
+          title: Manglik References
+          default:
+          - lagna
+          - moon
+          - venus
+        manglik_cancellations:
+          items:
+            type: string
+          type: array
+          title: Manglik Cancellations
+          description: Enabled per-chart Manglik cancellation rules
+          default:
+          - own_or_exalted_sign
+          - leo_or_aquarius
+          - house_specific_sign
+          - jupiter_conjunct_or_aspect
+        cancel_manglik_if_both:
+          type: boolean
+          title: Cancel Manglik If Both
+          default: true
+      additionalProperties: false
+      type: object
+      title: MatchingSettings
+      description: Guna Milan options (ADR 0004).
     Meta:
       properties:
         engine_version:
@@ -11172,6 +12671,62 @@ components:
       - score
       title: MonthlyScore
       description: Score for one month.
+    NatalTransit:
+      properties:
+        planet:
+          $ref: '#/components/schemas/Planet'
+        longitude:
+          type: number
+          title: Longitude
+        sign:
+          type: integer
+          maximum: 12.0
+          minimum: 1.0
+          title: Sign
+        degree_in_sign:
+          type: number
+          title: Degree In Sign
+        nakshatra:
+          type: integer
+          maximum: 27.0
+          minimum: 1.0
+          title: Nakshatra
+        pada:
+          type: integer
+          maximum: 4.0
+          minimum: 1.0
+          title: Pada
+        speed:
+          type: number
+          title: Speed
+        retrograde:
+          type: boolean
+          title: Retrograde
+        house_from_lagna:
+          type: integer
+          maximum: 12.0
+          minimum: 1.0
+          title: House From Lagna
+        house_from_moon:
+          type: integer
+          maximum: 12.0
+          minimum: 1.0
+          title: House From Moon
+      additionalProperties: false
+      type: object
+      required:
+      - planet
+      - longitude
+      - sign
+      - degree_in_sign
+      - nakshatra
+      - pada
+      - speed
+      - retrograde
+      - house_from_lagna
+      - house_from_moon
+      title: NatalTransit
+      description: Transit position relative to the natal chart (whole-sign houses).
     NodeType:
       type: string
       enum:
@@ -11191,9 +12746,11 @@ components:
         longitude:
           type: number
           title: Longitude
-        timezone:
+        tz_name:
           type: string
-          title: Timezone
+          title: Tz Name
+        settings:
+          $ref: '#/components/schemas/PanchangSettings'
         sunrise:
           type: string
           format: date-time
@@ -11202,6 +12759,10 @@ components:
           type: string
           format: date-time
           title: Sunset
+        next_sunrise:
+          type: string
+          format: date-time
+          title: Next Sunrise
         moonrise:
           anyOf:
           - type: string
@@ -11215,67 +12776,87 @@ components:
           - type: 'null'
           title: Moonset
         vara:
-          $ref: '#/components/schemas/Vara'
-        tithi:
-          $ref: '#/components/schemas/PanchangElement'
-        nakshatra:
-          $ref: '#/components/schemas/PanchangElement'
-        yoga:
-          $ref: '#/components/schemas/PanchangElement'
-        karana:
-          $ref: '#/components/schemas/PanchangElement'
+          type: integer
+          maximum: 7.0
+          minimum: 1.0
+          title: Vara
+          description: 1 = Sunday (Ravivara)
+        vara_lord:
+          $ref: '#/components/schemas/Planet'
+        paksha:
+          type: string
+          enum:
+          - shukla
+          - krishna
+          title: Paksha
+          description: At sunrise
+        tithis:
+          items:
+            $ref: '#/components/schemas/PanchangSpan'
+          type: array
+          title: Tithis
+        nakshatras:
+          items:
+            $ref: '#/components/schemas/PanchangSpan'
+          type: array
+          title: Nakshatras
+        yogas:
+          items:
+            $ref: '#/components/schemas/PanchangSpan'
+          type: array
+          title: Yogas
+        karanas:
+          items:
+            $ref: '#/components/schemas/PanchangSpan'
+          type: array
+          title: Karanas
+        month:
+          $ref: '#/components/schemas/LunarMonth'
+        month_amanta:
+          $ref: '#/components/schemas/LunarMonth'
         rahu_kaal:
-          $ref: '#/components/schemas/TimeSpan'
+          $ref: '#/components/schemas/engine__models__TimeWindow'
         yamaganda:
-          $ref: '#/components/schemas/TimeSpan'
-        gulika:
-          $ref: '#/components/schemas/TimeSpan'
-        abhijit:
-          anyOf:
-          - $ref: '#/components/schemas/TimeSpan'
-          - type: 'null'
+          $ref: '#/components/schemas/engine__models__TimeWindow'
+        gulika_kaal:
+          $ref: '#/components/schemas/engine__models__TimeWindow'
+        abhijit_muhurat:
+          $ref: '#/components/schemas/engine__models__TimeWindow'
+        brahma_muhurat:
+          $ref: '#/components/schemas/engine__models__TimeWindow'
       additionalProperties: false
       type: object
       required:
       - date
       - latitude
       - longitude
-      - timezone
+      - tz_name
+      - settings
       - sunrise
       - sunset
+      - next_sunrise
       - moonrise
       - moonset
       - vara
-      - tithi
-      - nakshatra
-      - yoga
-      - karana
+      - vara_lord
+      - paksha
+      - tithis
+      - nakshatras
+      - yogas
+      - karanas
+      - month
+      - month_amanta
       - rahu_kaal
       - yamaganda
-      - gulika
-      - abhijit
+      - gulika_kaal
+      - abhijit_muhurat
+      - brahma_muhurat
       title: Panchang
-      description: Daily panchang for a place.
-    PanchangElement:
-      properties:
-        number:
-          type: integer
-          title: Number
-        name:
-          type: string
-          title: Name
-        ends_at:
-          type: string
-          format: date-time
-          title: Ends At
-      additionalProperties: false
-      type: object
-      required:
-      - number
-      - name
-      - ends_at
-      title: PanchangElement
-      description: Tithi, nakshatra, yoga or karana with its end time.
+      description: |-
+        Panchang for one civil date at one place (Hindu day = sunrise to sunrise).
+
+        Element tuples cover sunrise to next sunrise; the first entry is the one
+        prevailing at sunrise.
     PanchangResponse:
       properties:
         meta:
@@ -11288,6 +12869,59 @@ components:
       - meta
       - data
       title: PanchangResponse
+    PanchangSettings:
+      properties:
+        ayanamsa:
+          $ref: '#/components/schemas/Ayanamsa'
+          default: lahiri
+        sunrise:
+          type: string
+          enum:
+          - upper_limb
+          - disc_center
+          - hindu
+          title: Sunrise
+          description: 'upper_limb: upper edge + refraction (almanac); disc_center: centre + refraction;
+            hindu: centre, no refraction'
+          default: upper_limb
+        month_system:
+          type: string
+          enum:
+          - amanta
+          - purnimanta
+          title: Month System
+          default: amanta
+      additionalProperties: false
+      type: object
+      title: PanchangSettings
+      description: Panchang options (ADR 0004).
+    PanchangSpan:
+      properties:
+        number:
+          type: integer
+          title: Number
+          description: Tithi 1-30, nakshatra 1-27, yoga 1-27, karana 1-60
+        key:
+          type: string
+          title: Key
+          description: i18n key, e.g. tithi.shukla_panchami, karana.vishti
+        start:
+          type: string
+          format: date-time
+          title: Start
+        end:
+          type: string
+          format: date-time
+          title: End
+      additionalProperties: false
+      type: object
+      required:
+      - number
+      - key
+      - start
+      - end
+      title: PanchangSpan
+      description: One tithi / nakshatra / yoga / karana and when it runs (local time).
     PendingFeedback:
       properties:
         prediction_id:
@@ -12144,41 +13778,85 @@ components:
       - version
       title: RuleSummary
       description: A rule in the rule library.
-    SadeSati:
+    SaturnPhase:
       properties:
-        active:
-          type: boolean
-          title: Active
+        kind:
+          type: string
+          enum:
+          - sade_sati
+          - kantaka
+          - ashtama
+          title: Kind
         phase:
           anyOf:
-          - type: string
-            enum:
-            - rising
-            - peak
-            - setting
+          - type: integer
           - type: 'null'
           title: Phase
+          description: Sade Sati phase 1 (12th), 2 (1st), 3 (2nd)
         start:
-          anyOf:
-          - type: string
-            format: date
-          - type: 'null'
+          type: string
+          format: date-time
           title: Start
         end:
-          anyOf:
-          - type: string
-            format: date
-          - type: 'null'
+          type: string
+          format: date-time
           title: End
       additionalProperties: false
       type: object
       required:
-      - active
-      - phase
+      - kind
       - start
       - end
-      title: SadeSati
-      description: Saturn's 7.5-year transit around the natal Moon.
+      title: SaturnPhase
+      description: A continuous Saturn transit period relative to the natal Moon.
+    SaturnStatus:
+      properties:
+        at:
+          type: string
+          format: date-time
+          title: At
+        moon_sign:
+          type: integer
+          title: Moon Sign
+        sade_sati_active:
+          type: boolean
+          title: Sade Sati Active
+        sade_sati_phase:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Sade Sati Phase
+        sade_sati:
+          anyOf:
+          - $ref: '#/components/schemas/SaturnPhase'
+          - type: 'null'
+          description: Current period, else the next one
+        sade_sati_phase_period:
+          anyOf:
+          - $ref: '#/components/schemas/SaturnPhase'
+          - type: 'null'
+          description: Current phase span, if active
+        dhaiya_active:
+          type: boolean
+          title: Dhaiya Active
+        dhaiya:
+          anyOf:
+          - $ref: '#/components/schemas/SaturnPhase'
+          - type: 'null'
+          description: Current Kantaka/Ashtama period, else the next
+      additionalProperties: false
+      type: object
+      required:
+      - at
+      - moon_sign
+      - sade_sati_active
+      - sade_sati_phase
+      - sade_sati
+      - sade_sati_phase_period
+      - dhaiya_active
+      - dhaiya
+      title: SaturnStatus
+      description: Sade Sati and Dhaiya at an instant.
     SignKey:
       type: string
       enum:
@@ -12274,40 +13952,6 @@ components:
       - version
       title: TemplateSummary
       description: An interpretation template.
-    TimeSpan:
-      properties:
-        start:
-          type: string
-          format: date-time
-          title: Start
-        end:
-          type: string
-          format: date-time
-          title: End
-      additionalProperties: false
-      type: object
-      required:
-      - start
-      - end
-      title: TimeSpan
-      description: A time interval.
-    TimeWindow:
-      properties:
-        start:
-          type: string
-          format: time
-          title: Start
-        end:
-          type: string
-          format: time
-          title: End
-      additionalProperties: false
-      type: object
-      required:
-      - start
-      - end
-      title: TimeWindow
-      description: Local time window.
     TimingWindow:
       properties:
         start:
@@ -12345,104 +13989,42 @@ components:
       - reasons
       title: TimingWindow
       description: A favourable window; never a certainty.
-    TransitPosition:
-      properties:
-        planet:
-          $ref: '#/components/schemas/Planet'
-        longitude:
-          type: number
-          title: Longitude
-        sign:
-          type: integer
-          title: Sign
-        degree_in_sign:
-          type: number
-          title: Degree In Sign
-        nakshatra:
-          type: integer
-          title: Nakshatra
-        retrograde:
-          type: boolean
-          title: Retrograde
-        house_from_lagna:
-          type: integer
-          title: House From Lagna
-        house_from_moon:
-          type: integer
-          title: House From Moon
-      additionalProperties: false
-      type: object
-      required:
-      - planet
-      - longitude
-      - sign
-      - degree_in_sign
-      - nakshatra
-      - retrograde
-      - house_from_lagna
-      - house_from_moon
-      title: TransitPosition
-      description: A planet's transit position relative to the natal chart.
-    Transits:
+    TransitReport:
       properties:
         at:
           type: string
           format: date-time
           title: At
+        settings:
+          $ref: '#/components/schemas/ChartSettings'
         positions:
           items:
-            $ref: '#/components/schemas/TransitPosition'
+            $ref: '#/components/schemas/NatalTransit'
           type: array
           title: Positions
-        sade_sati:
-          $ref: '#/components/schemas/SadeSati'
-        dhaiya:
-          $ref: '#/components/schemas/Dhaiya'
-        upcoming_ingresses:
-          items:
-            $ref: '#/components/schemas/Ingress'
-          type: array
-          title: Upcoming Ingresses
+        saturn:
+          $ref: '#/components/schemas/SaturnStatus'
       additionalProperties: false
       type: object
       required:
       - at
+      - settings
       - positions
-      - sade_sati
-      - dhaiya
-      - upcoming_ingresses
-      title: Transits
-      description: Gochar for one date.
+      - saturn
+      title: TransitReport
+      description: Gochar against a natal chart.
     TransitsResponse:
       properties:
         meta:
           $ref: '#/components/schemas/Meta'
         data:
-          $ref: '#/components/schemas/Transits'
+          $ref: '#/components/schemas/TransitReport'
       additionalProperties: false
       type: object
       required:
       - meta
       - data
       title: TransitsResponse
-    Vara:
-      properties:
-        number:
-          type: integer
-          maximum: 7.0
-          minimum: 1.0
-          title: Number
-          description: 1 = Sunday
-        name:
-          type: string
-          title: Name
-      additionalProperties: false
-      type: object
-      required:
-      - number
-      - name
-      title: Vara
-      description: Weekday.
     VargaChart:
       properties:
         division:
@@ -12600,6 +14182,40 @@ components:
       - model_version
       title: Versions
       description: Versions of every component that can change a result.
+    api__schemas__insights__TimeWindow:
+      properties:
+        start:
+          type: string
+          format: time
+          title: Start
+        end:
+          type: string
+          format: time
+          title: End
+      additionalProperties: false
+      type: object
+      required:
+      - start
+      - end
+      title: TimeWindow
+      description: Local time window.
+    engine__models__TimeWindow:
+      properties:
+        start:
+          type: string
+          format: date-time
+          title: Start
+        end:
+          type: string
+          format: date-time
+          title: End
+      additionalProperties: false
+      type: object
+      required:
+      - start
+      - end
+      title: TimeWindow
+      description: A local time interval.
     FieldError:
       additionalProperties: false
       description: One invalid input field.

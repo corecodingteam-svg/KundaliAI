@@ -1,0 +1,2 @@
+id,date,city,lat,lng,tz,ayanamsa,sunrise_definition,source,notes,sunrise,sunset,tithi,tithi_end,nakshatra,nakshatra_end,yoga,yoga_end,karana,karana_end,rahu_kaal_start,rahu_kaal_end
+#example (rows starting with # are ignored),2026-11-10,Lucknow,26.8467,80.9462,Asia/Kolkata,lahiri,upper_limb,Drik Panchang web (Lahiri),Copy the times Drik shows for this city,06:22,17:18,Shukla Pratipada,14:01,Vishakha,09:19,Shobhana,03:10 +1,Bava,14:01,14:34,15:56

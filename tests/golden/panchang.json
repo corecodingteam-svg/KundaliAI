@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "self-p01-lucknow",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "",
+      "input": {
+        "date": "2026-11-10",
+        "city": "Lucknow",
+        "lat": 26.8467,
+        "lng": 80.9462,
+        "tz": "Asia/Kolkata",
+        "ayanamsa": "lahiri",
+        "sunrise_definition": "upper_limb"
+      },
+      "expected": {
+        "sunrise": "2026-11-10T06:21:58+05:30",
+        "sunset": "2026-11-10T17:17:56+05:30",
+        "tithi": {
+          "number": 1,
+          "end": "2026-11-10T14:00:37+05:30"
+        },
+        "nakshatra": {
+          "number": 16,
+          "end": "2026-11-10T09:19:29+05:30"
+        },
+        "yoga": {
+          "number": 5,
+          "end": "2026-11-11T03:09:52+05:30"
+        },
+        "karana": {
+          "key": "bava",
+          "end": "2026-11-10T14:00:37+05:30"
+        },
+        "rahu_kaal_start": "2026-11-10T14:33:57+05:30",
+        "rahu_kaal_end": "2026-11-10T15:55:56+05:30",
+        "precision_seconds": 1.0
+      }
+    },
+    {
+      "id": "self-p02-mumbai",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "",
+      "input": {
+        "date": "2026-03-19",
+        "city": "Mumbai",
+        "lat": 19.0728,
+        "lng": 72.8826,
+        "tz": "Asia/Kolkata",
+        "ayanamsa": "lahiri",
+        "sunrise_definition": "upper_limb"
+      },
+      "expected": {
+        "sunrise": "2026-03-19T06:43:41+05:30",
+        "sunset": "2026-03-19T18:49:05+05:30",
+        "tithi": {
+          "number": 30,
+          "end": "2026-03-19T06:53:28+05:30"
+        },
+        "nakshatra": {
+          "number": 26,
+          "end": "2026-03-20T04:05:03+05:30"
+        },
+        "yoga": {
+          "number": 24,
+          "end": "2026-03-20T01:17:03+05:30"
+        },
+        "karana": {
+          "key": "naga",
+          "end": "2026-03-19T06:53:28+05:30"
+        },
+        "rahu_kaal_start": "2026-03-19T14:17:03+05:30",
+        "rahu_kaal_end": "2026-03-19T15:47:44+05:30",
+        "precision_seconds": 1.0
+      }
+    },
+    {
+      "id": "self-p03-chennai",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "",
+      "input": {
+        "date": "2025-01-14",
+        "city": "Chennai",
+        "lat": 13.0878,
+        "lng": 80.2785,
+        "tz": "Asia/Kolkata",
+        "ayanamsa": "lahiri",
+        "sunrise_definition": "upper_limb"
+      },
+      "expected": {
+        "sunrise": "2025-01-14T06:34:58+05:30",
+        "sunset": "2025-01-14T18:00:59+05:30",
+        "tithi": {
+          "number": 16,
+          "end": "2025-01-15T03:21:41+05:30"
+        },
+        "nakshatra": {
+          "number": 7,
+          "end": "2025-01-14T10:17:00+05:30"
+        },
+        "yoga": {
+          "number": 1,
+          "end": "2025-01-15T02:58:16+05:30"
+        },
+        "karana": {
+          "key": "balava",
+          "end": "2025-01-14T15:34:58+05:30"
+        },
+        "rahu_kaal_start": "2025-01-14T15:09:28+05:30",
+        "rahu_kaal_end": "2025-01-14T16:35:14+05:30",
+        "precision_seconds": 1.0
+      }
+    },
+    {
+      "id": "self-p04-kolkata-1942",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "",
+      "input": {
+        "date": "1942-10-15",
+        "city": "Kolkata",
+        "lat": 22.5626,
+        "lng": 88.363,
+        "tz": "Asia/Kolkata",
+        "ayanamsa": "lahiri",
+        "sunrise_definition": "upper_limb"
+      },
+      "expected": {
+        "sunrise": "1942-10-15T06:32:43+06:30",
+        "sunset": "1942-10-15T18:12:04+06:30",
+        "tithi": {
+          "number": 6,
+          "end": "1942-10-15T20:45:15+06:30"
+        },
+        "nakshatra": {
+          "number": 19,
+          "end": "1942-10-16T01:27:01+06:30"
+        },
+        "yoga": {
+          "number": 5,
+          "end": "1942-10-15T16:58:00+06:30"
+        },
+        "karana": {
+          "key": "kaulava",
+          "end": "1942-10-15T09:56:45+06:30"
+        },
+        "rahu_kaal_start": "1942-10-15T13:49:48+06:30",
+        "rahu_kaal_end": "1942-10-15T15:17:14+06:30",
+        "precision_seconds": 1.0
+      }
+    },
+    {
+      "id": "self-p05-delhi",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "",
+      "input": {
+        "date": "2000-01-01",
+        "city": "New Delhi",
+        "lat": 28.6139,
+        "lng": 77.209,
+        "tz": "Asia/Kolkata",
+        "ayanamsa": "lahiri",
+        "sunrise_definition": "upper_limb"
+      },
+      "expected": {
+        "sunrise": "2000-01-01T07:13:45+05:30",
+        "sunset": "2000-01-01T17:35:00+05:30",
+        "tithi": {
+          "number": 25,
+          "end": "2000-01-01T11:03:58+05:30"
+        },
+        "nakshatra": {
+          "number": 15,
+          "end": "2000-01-01T18:33:26+05:30"
+        },
+        "yoga": {
+          "number": 7,
+          "end": "2000-01-01T12:37:23+05:30"
+        },
+        "karana": {
+          "key": "vishti",
+          "end": "2000-01-01T11:03:58+05:30"
+        },
+        "rahu_kaal_start": "2000-01-01T09:49:04+05:30",
+        "rahu_kaal_end": "2000-01-01T11:06:43+05:30",
+        "precision_seconds": 1.0
+      }
+    },
+    {
+      "id": "self-p06-new-york",
+      "source": "SELF-GENERATED: raw pyswisseph 2.10.03 (not independent verification)",
+      "self_generated": true,
+      "notes": "",
+      "input": {
+        "date": "2026-07-04",
+        "city": "New York",
+        "lat": 40.7143,
+        "lng": -74.006,
+        "tz": "America/New_York",
+        "ayanamsa": "lahiri",
+        "sunrise_definition": "upper_limb"
+      },
+      "expected": {
+        "sunrise": "2026-07-04T05:30:18-04:00",
+        "sunset": "2026-07-04T20:30:26-04:00",
+        "tithi": {
+          "number": 20,
+          "end": "2026-07-05T04:01:17-04:00"
+        },
+        "nakshatra": {
+          "number": 24,
+          "end": "2026-07-05T05:42:56-04:00"
+        },
+        "yoga": {
+          "number": 2,
+          "end": "2026-07-04T07:31:45-04:00"
+        },
+        "karana": {
+          "key": "kaulava",
+          "end": "2026-07-04T15:39:51-04:00"
+        },
+        "rahu_kaal_start": "2026-07-04T09:15:20-04:00",
+        "rahu_kaal_end": "2026-07-04T11:07:51-04:00",
+        "precision_seconds": 1.0
+      }
+    }
+  ]
+}

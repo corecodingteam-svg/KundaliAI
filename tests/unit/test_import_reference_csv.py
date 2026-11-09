@@ -150,3 +150,92 @@ def test_dasha_year_days_imported_and_used(tmp_path: Path) -> None:
     birth = datetime(1990, 1, 1, tzinfo=UTC)
     d = vimshottari_from_moon(0.0, birth, DashaSettings(year_days=case.dasha_year_days))
     assert (d.periods[0].end - d.periods[0].start).days == 7 * 360
+
+
+# ---------------------------------------------------------------- Stage 3 parsers
+
+
+def test_parse_tithi_variants() -> None:
+    from scripts.import_reference_csv import parse_tithi
+
+    assert parse_tithi("Shukla Pratipada") == parse_tithi("sukla padyami") == 1
+    assert parse_tithi("Krishna Panchami") == parse_tithi("Krishna 5") == 20
+    assert parse_tithi("Purnima") == parse_tithi("Poornima") == 15
+    assert parse_tithi("Amavasya") == parse_tithi("30") == 30
+    with pytest.raises(RowError, match="paksha"):
+        parse_tithi("Panchami")
+
+
+def test_parse_yoga_and_karana() -> None:
+    from scripts.import_reference_csv import parse_karana, parse_yoga
+
+    assert parse_yoga("Vishkambha") == parse_yoga("Vishkumbha") == 1
+    assert parse_yoga("Vaidhriti") == parse_yoga("27") == 27
+    assert parse_karana("Vishti") == "vishti" and parse_karana("Kinstughna") == "kimstughna"
+    with pytest.raises(RowError):
+        parse_karana("Bhadra")
+
+
+def test_parse_local_time_next_day_and_precision() -> None:
+    from scripts.import_reference_csv import parse_local_time
+
+    t, prec = parse_local_time("03:10 +1", "2026-11-10", "Asia/Kolkata")
+    assert (t.day, t.hour, t.minute, prec) == (11, 3, 10, 60.0)
+    t, prec = parse_local_time("2026-11-11 03:10:05", "2026-11-10", "Asia/Kolkata")
+    assert (t.day, t.second, prec) == (11, 5, 1.0)
+    assert t.utcoffset() is not None
+
+
+def test_bindus_column() -> None:
+    from scripts.import_reference_csv import parse_bindus
+
+    assert parse_bindus("1,2,3,4,5,6,7,8,1,2,3,4") == [1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4]
+    with pytest.raises(RowError, match="12"):
+        parse_bindus("1 2 3")
+
+
+def test_panchang_and_matching_csv_roundtrip(tmp_path: Path) -> None:
+    from scripts.import_reference_csv import (
+        MATCHING_COLUMNS,
+        PANCHANG_COLUMNS,
+        read_matching_csv,
+        read_panchang_csv,
+    )
+
+    prow = {c: "" for c in PANCHANG_COLUMNS}
+    prow.update(
+        id="p1", date="2026-11-10", lat="26.8467", lng="80.9462", tz="Asia/Kolkata",
+        tithi="Shukla Pratipada", tithi_end="14:01", karana="Bava", sunrise="06:22",
+    )  # fmt: skip
+    pp = tmp_path / "p.csv"
+    with pp.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=PANCHANG_COLUMNS)
+        w.writeheader()
+        w.writerow(prow)
+    (pc,) = read_panchang_csv(pp)
+    assert pc.expected.tithi and pc.expected.tithi.number == 1
+    assert pc.expected.karana and pc.expected.karana.key == "bava"
+    assert pc.expected.precision_seconds == 60.0
+
+    mrow = {c: "" for c in MATCHING_COLUMNS}
+    mrow.update(
+        id="m1", bride_date="1992-08-21", bride_time="07:15", bride_lat="19.07", bride_lng="72.88",
+        bride_tz="Asia/Kolkata", groom_date="1990-05-15", groom_time="10:30", groom_lat="26.85",
+        groom_lng="80.95", groom_tz="Asia/Kolkata", total="9.5", nadi="0", bride_manglik="yes",
+    )  # fmt: skip
+    mp = tmp_path / "m.csv"
+    with mp.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=MATCHING_COLUMNS)
+        w.writeheader()
+        w.writerow(mrow)
+    (mc,) = read_matching_csv(mp)
+    assert mc.expected.total == 9.5 and mc.expected.kootas == {"nadi": 0.0}
+    assert mc.expected.bride_manglik is True and mc.expected.groom_manglik is None
+
+
+def test_stage3_templates_have_only_example_rows() -> None:
+    from scripts.import_reference_csv import read_matching_csv, read_panchang_csv
+
+    golden = ROOT / "tests" / "golden"
+    assert read_panchang_csv(golden / "panchang_reference_template.csv") == []
+    assert read_matching_csv(golden / "matching_reference_template.csv") == []

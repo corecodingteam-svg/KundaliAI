@@ -70,6 +70,14 @@ def julian_day_ut(utc: datetime) -> float:
     return float(jd_ut)
 
 
+def datetime_from_jd(jd_ut: float) -> datetime:
+    """Aware UTC datetime for a Julian Day (UT1), via ``swe.jdut1_to_utc``
+    (inverse of :func:`julian_day_ut`), to the microsecond."""
+    y, mo, d, h, mi, s = swe.jdut1_to_utc(jd_ut, swe.GREG_CAL)
+    base = datetime(int(y), int(mo), int(d), int(h), int(mi), tzinfo=UTC)
+    return base + timedelta(microseconds=round(float(s) * 1_000_000))
+
+
 def resolve_birth_moment(
     local_date: date,
     local_time: time,

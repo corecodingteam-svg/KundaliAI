@@ -13,6 +13,8 @@ returned flags and raise instead (accuracy guarantee for golden tests).
 from __future__ import annotations
 
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -206,3 +208,92 @@ def houses(
             for i in range(12)
         )
     return HouseFrame(ascendant=asc, starts=starts, madhyas=madhyas)
+
+
+# ---------------------------------------------------------------- raw session access
+
+# Standard atmosphere for refraction (fixed so results are deterministic).
+_PRESSURE_HPA = 1013.25
+_TEMPERATURE_C = 15.0
+
+RISE_FLAGS: dict[str, int] = {
+    # Upper limb touching the horizon, with refraction (civil/almanac sunrise).
+    "upper_limb": 0,
+    # Disc centre on the horizon, with refraction.
+    "disc_center": swe.BIT_DISC_CENTER,
+    # Traditional Hindu rising: disc centre, no refraction, ecliptic latitude ignored.
+    "hindu": swe.BIT_HINDU_RISING,
+}
+
+
+class Session:
+    """Raw Swiss Ephemeris access while holding the ephemeris lock.
+
+    Obtain only via :func:`session`, which sets this thread's ephemeris path
+    (TLS-safe) and the sidereal mode first. Use it for tight loops (panchang
+    root finding, transit scans) to avoid re-locking per call.
+    """
+
+    def __init__(self, ayanamsa: Ayanamsa) -> None:
+        self.ayanamsa = ayanamsa
+
+    def sidereal(
+        self, jd_ut: float, planet: Planet, node_type: NodeType = NodeType.MEAN
+    ) -> BodyPosition:
+        """Sidereal position of one body (Ketu derived from Rahu)."""
+        if planet in (Planet.RAHU, Planet.KETU):
+            node_id = swe.MEAN_NODE if node_type is NodeType.MEAN else swe.TRUE_NODE
+            rahu = _calc(jd_ut, Planet.RAHU, node_id, require_file=False)
+            if planet is Planet.RAHU:
+                return rahu
+            return BodyPosition(
+                planet=Planet.KETU,
+                longitude=norm360(rahu.longitude + 180.0),
+                latitude=-rahu.latitude,
+                speed=rahu.speed,
+                retrograde=rahu.retrograde,
+            )
+        return _calc(jd_ut, planet, _BODY_IDS[planet], require_file=True)
+
+    def rise_set(
+        self,
+        jd_start: float,
+        planet: Planet,
+        event: str,
+        latitude: float,
+        longitude: float,
+        definition: str = "upper_limb",
+    ) -> float | None:
+        """JD (UT) of the next rise or set of the Sun/Moon after ``jd_start``;
+        None if the body does not rise/set (polar day/night)."""
+        rsmi = (swe.CALC_RISE if event == "rise" else swe.CALC_SET) | RISE_FLAGS[definition]
+        try:
+            res, tret = swe.rise_trans(
+                jd_start,
+                _BODY_IDS[planet],
+                rsmi,
+                (longitude, latitude, 0.0),
+                _PRESSURE_HPA,
+                _TEMPERATURE_C,
+            )
+        except swe.Error as exc:
+            raise EphemerisError(f"rise_trans: {exc}") from exc
+        return None if res != 0 else float(tret[0])
+
+    def next_solar_eclipse(self, jd_start: float) -> tuple[int, float]:
+        """(type flags, JD of global maximum) of the next solar eclipse."""
+        res, tret = swe.sol_eclipse_when_glob(jd_start, swe.FLG_SWIEPH, 0, False)
+        return int(res), float(tret[0])
+
+    def next_lunar_eclipse(self, jd_start: float) -> tuple[int, float]:
+        """(type flags, JD of maximum) of the next lunar eclipse."""
+        res, tret = swe.lun_eclipse_when(jd_start, swe.FLG_SWIEPH, 0, False)
+        return int(res), float(tret[0])
+
+
+@contextmanager
+def session(ayanamsa: Ayanamsa = Ayanamsa.LAHIRI) -> Iterator[Session]:
+    """Hold the ephemeris lock for a batch of raw calls (thread-safe)."""
+    with _lock:
+        _ensure_ready(ayanamsa)
+        yield Session(ayanamsa)

@@ -451,7 +451,8 @@
           "start": "2088-12-09T05:29:50Z",
           "precision_seconds": 1.0
         }
-      ]
+      ],
+      "ashtakavarga": {}
     },
     {
       "id": "self-02-mumbai",
@@ -903,7 +904,8 @@
           "start": "2077-08-23T09:17:22Z",
           "precision_seconds": 1.0
         }
-      ]
+      ],
+      "ashtakavarga": {}
     },
     {
       "id": "self-03-chennai",
@@ -1355,7 +1357,8 @@
           "start": "2107-12-22T20:50:13Z",
           "precision_seconds": 1.0
         }
-      ]
+      ],
+      "ashtakavarga": {}
     },
     {
       "id": "self-04-kolkata-1942",
@@ -1807,7 +1810,8 @@
           "start": "2044-11-16T03:08:18Z",
           "precision_seconds": 1.0
         }
-      ]
+      ],
+      "ashtakavarga": {}
     },
     {
       "id": "self-05-new-york-dst",
@@ -2259,7 +2263,8 @@
           "start": "2093-05-17T06:42:14Z",
           "precision_seconds": 1.0
         }
-      ]
+      ],
+      "ashtakavarga": {}
     }
   ]
 }

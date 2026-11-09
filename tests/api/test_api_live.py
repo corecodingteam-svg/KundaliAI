@@ -174,3 +174,64 @@ def test_draft_endpoint_returns_501_problem() -> None:
 def test_unknown_route_is_problem() -> None:
     r = client.get("/v1/nope")
     assert r.status_code == 404 and r.json()["code"] == "not_found"
+
+
+# ---------------------------------------------------------------- Stage 3 additions
+
+
+def test_preview_includes_panchang_transits_ashtakavarga() -> None:
+    data = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER).json()["data"]
+    p = data["panchang_at_birth"]
+    assert p["date"] == "1990-05-15" and p["tithis"][0]["key"].startswith("tithi.")
+    tr = data["transits"]
+    assert tr["at"].startswith("2026-11-10T06:00")
+    assert tr["saturn"]["moon_sign"] == 9 and tr["saturn"]["dhaiya_active"] is True
+    assert data["ashtakavarga"]["total"] == 337
+
+
+def test_preview_before_sunrise_uses_previous_hindu_day() -> None:
+    body = {**LUCKNOW_BODY, "birth": {**LUCKNOW_BODY["birth"], "time": "04:00:00"}}
+    data = client.post("/v1/charts/preview", json=body, headers=TESTER).json()["data"]
+    assert data["panchang_at_birth"]["date"] == "1990-05-14"
+
+
+MATCH_BODY: dict[str, Any] = {
+    "bride": {
+        "date": "1992-08-21",
+        "time": "07:15:00",
+        "place": {
+            "name": "Mumbai",
+            "latitude": 19.0728,
+            "longitude": 72.8826,
+            "timezone": "Asia/Kolkata",
+        },
+    },
+    "groom": LUCKNOW_BODY["birth"],
+}
+
+
+def test_matching_preview() -> None:
+    r = client.post("/v1/matching/preview", json=MATCH_BODY, headers=TESTER)
+    assert r.status_code == 200, r.text
+    data = r.json()["data"]
+    assert [k["koota"] for k in data["kootas"]] == [
+        "varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", "nadi",
+    ]  # fmt: skip
+    assert data["total"] == sum(k["points"] for k in data["kootas"]) == 9.5
+    assert data["max_total"] == 36
+    assert all(k["explanation_key"].startswith("matching.") for k in data["kootas"])
+    assert data["disclaimer"]
+
+
+def test_matching_preview_hindi_disclaimer_and_role() -> None:
+    r = client.post(
+        "/v1/matching/preview", json=MATCH_BODY, headers={**TESTER, "Accept-Language": "hi"}
+    )
+    assert "ज्योतिषीय" in r.json()["data"]["disclaimer"]
+    assert client.post("/v1/matching/preview", json=MATCH_BODY).status_code == 401
+
+
+def test_matching_preview_validation_points_at_person() -> None:
+    bad = {**MATCH_BODY, "groom": {**MATCH_BODY["groom"], "date": "1700-01-01"}}
+    r = client.post("/v1/matching/preview", json=bad, headers=TESTER)
+    assert r.status_code == 422 and r.json()["errors"][0]["loc"] == "body.groom.date"

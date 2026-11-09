@@ -95,6 +95,10 @@ class GoldenCase(_Strict):
     expected: dict[str, ExpectedBody]
     dasha_year_days: float = Field(default=365.25, description="Year length the reference used")
     dashas: list[ExpectedDasha] = Field(default_factory=list)
+    ashtakavarga: dict[str, list[int]] = Field(
+        default_factory=dict,
+        description="BAV per planet (sun..saturn) and 'sav': 12 bindus each, Aries first",
+    )
 
 
 class GoldenFile(_Strict):
@@ -126,3 +130,115 @@ def save_cases(cases: list[GoldenCase], path: Path = CHARTS_D1) -> None:
 def write_json_schema(path: Path = GOLDEN_DIR / "charts_d1.schema.json") -> None:
     """Export the JSON Schema for editors / external validation."""
     path.write_text(json.dumps(GoldenFile.model_json_schema(), indent=2) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------- Stage 3: panchang & matching
+
+PANCHANG_JSON = GOLDEN_DIR / "panchang.json"
+MATCHING_JSON = GOLDEN_DIR / "matching.json"
+
+
+class ExpectedElement(_Strict):
+    """A panchang element prevailing at sunrise and when it ends."""
+
+    number: int | None = Field(default=None, description="Tithi/nakshatra/yoga number")
+    key: str | None = Field(default=None, description="Karana key (karanas repeat by name)")
+    end: datetime | None = None
+
+
+class ExpectedPanchang(_Strict):
+    """Reference panchang values; times are timezone-aware."""
+
+    sunrise: datetime | None = None
+    sunset: datetime | None = None
+    tithi: ExpectedElement | None = None
+    nakshatra: ExpectedElement | None = None
+    yoga: ExpectedElement | None = None
+    karana: ExpectedElement | None = None
+    rahu_kaal_start: datetime | None = None
+    rahu_kaal_end: datetime | None = None
+    precision_seconds: float = Field(default=60.0, description="Resolution of the reference times")
+
+
+class PanchangInput(_Strict):
+    """Date and place as entered in the reference."""
+
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    city: str = ""
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
+    tz: str
+    ayanamsa: Literal["lahiri", "raman", "kp", "true_chitra"] = "lahiri"
+    sunrise_definition: Literal["upper_limb", "disc_center", "hindu"] = "upper_limb"
+
+
+class PanchangCase(_Strict):
+    """One reference panchang."""
+
+    id: str
+    source: str
+    self_generated: bool = False
+    notes: str = ""
+    input: PanchangInput
+    expected: ExpectedPanchang
+
+
+class ExpectedMatching(_Strict):
+    """Reference Guna Milan scores."""
+
+    total: float | None = None
+    kootas: dict[str, float] = Field(default_factory=dict)
+    bride_manglik: bool | None = None
+    groom_manglik: bool | None = None
+
+
+class MatchingCase(_Strict):
+    """One reference match (bride and groom births)."""
+
+    id: str
+    source: str
+    self_generated: bool = False
+    notes: str = ""
+    bride: GoldenInput
+    groom: GoldenInput
+    expected: ExpectedMatching
+
+
+class PanchangFile(_Strict):
+    """tests/golden/panchang.json."""
+
+    schema_version: int = 1
+    cases: list[PanchangCase]
+
+
+class MatchingFile(_Strict):
+    """tests/golden/matching.json."""
+
+    schema_version: int = 1
+    cases: list[MatchingCase]
+
+
+def load_panchang_cases(path: Path = PANCHANG_JSON) -> list[PanchangCase]:
+    """Golden panchang cases (empty if the file does not exist)."""
+    if not path.exists():
+        return []
+    return PanchangFile.model_validate_json(path.read_text(encoding="utf-8")).cases
+
+
+def save_panchang_cases(cases: list[PanchangCase], path: Path = PANCHANG_JSON) -> None:
+    """Write panchang cases sorted by id."""
+    data = PanchangFile(cases=sorted(cases, key=lambda c: c.id))
+    path.write_text(data.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8")
+
+
+def load_matching_cases(path: Path = MATCHING_JSON) -> list[MatchingCase]:
+    """Golden matching cases (empty if the file does not exist)."""
+    if not path.exists():
+        return []
+    return MatchingFile.model_validate_json(path.read_text(encoding="utf-8")).cases
+
+
+def save_matching_cases(cases: list[MatchingCase], path: Path = MATCHING_JSON) -> None:
+    """Write matching cases sorted by id."""
+    data = MatchingFile(cases=sorted(cases, key=lambda c: c.id))
+    path.write_text(data.model_dump_json(indent=2, exclude_none=True) + "\n", encoding="utf-8")

@@ -62,6 +62,7 @@ REQUIRED = {
     ("post", "/v1/devices"),
     ("post", "/v1/charts/preview"),
     ("post", "/v1/questions/preview"),
+    ("post", "/v1/matching/preview"),
 }
 
 

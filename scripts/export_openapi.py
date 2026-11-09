@@ -7,10 +7,11 @@
 tests/api/test_openapi.py runs the --check comparison, so CI fails when routes,
 schemas or examples change without re-exporting.
 
-The comparison is structural with a float tolerance of 1e-9: Swiss Ephemeris
-builds for macOS and Linux differ in the last bits of some floats (planet
-speeds ~1e-10 deg/day), and the check must not depend on whose machine
-generated the file.
+The comparison is structural with a float tolerance of 1e-6: Swiss Ephemeris
+builds for macOS and Linux differ in the last digits of some floats (speeds,
+which Swiss Ephemeris differentiates numerically, by up to ~1e-8 relative),
+and the check must not depend on whose machine generated the file. 1e-6 deg
+is 0.0036 arc-seconds.
 """
 
 from __future__ import annotations
@@ -55,7 +56,7 @@ def render() -> str:
     )
 
 
-def equivalent(a: Any, b: Any, tol: float = 1e-9) -> bool:
+def equivalent(a: Any, b: Any, tol: float = 1e-6) -> bool:
     """Deep equality, with floats compared to ``tol`` (relative and absolute)."""
     if isinstance(a, float) or isinstance(b, float):
         return (
@@ -71,7 +72,7 @@ def equivalent(a: Any, b: Any, tol: float = 1e-9) -> bool:
 
 
 def is_current() -> bool:
-    """True if the committed file matches the code (float tolerance 1e-9)."""
+    """True if the committed file matches the code (float tolerance 1e-6)."""
     if not OUT.exists():
         return False
     committed = yaml.safe_load(OUT.read_text(encoding="utf-8"))

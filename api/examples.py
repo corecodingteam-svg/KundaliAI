@@ -19,13 +19,14 @@ from pathlib import Path
 from typing import Any
 
 from api.i18n import t
+from api.schemas.insights import MatchingPreviewIn
 from api.schemas.profiles import BirthDetails, BirthPlace, ChartPreviewIn
-from engine.chart import build_chart
-from engine.dasha import vimshottari, yogini
-from engine.ephemeris import planet_positions
-from engine.geo import PlaceIndex, resolve_birth_moment
-from engine.models import ChartSettings, Planet
-from engine.vargas import all_vargas, varga_chart, vargottama_bodies
+from api.services import chart_preview, matching_preview
+from engine.dasha import vimshottari
+from engine.geo import PlaceIndex
+from engine.models import ChartSettings
+from engine.panchang import panchang
+from engine.vargas import varga_chart
 
 FIXTURE_INDEX = (
     Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "places_sample.jsonl.gz"
@@ -61,6 +62,20 @@ SAMPLE_BIRTH = BirthDetails(
         longitude=80.9462,
         timezone="Asia/Kolkata",
     ),
+)
+BRIDE_BIRTH = BirthDetails(
+    date=date(1992, 8, 21),
+    time=time(7, 15),
+    place=BirthPlace(
+        geoname_id=1275339,
+        name="Mumbai, Maharashtra, India",
+        latitude=19.0728,
+        longitude=72.8826,
+        timezone="Asia/Kolkata",
+    ),
+)
+BRIDE_BIRTH_HI = BRIDE_BIRTH.model_copy(
+    update={"place": BRIDE_BIRTH.place.model_copy(update={"name": "मुंबई, महाराष्ट्र, भारत"})}
 )
 SAMPLE_BIRTH_HI = SAMPLE_BIRTH.model_copy(
     update={"place": SAMPLE_BIRTH.place.model_copy(update={"name": "लखनऊ, उत्तर प्रदेश, भारत"})}
@@ -108,62 +123,28 @@ def _profile_in(lang: str) -> dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _computed() -> dict[str, Any]:
-    chart = build_chart(SAMPLE_BIRTH.to_engine())
-    vim = vimshottari.vimshottari(chart)
-    yog = yogini.yogini(chart)
-    vim_now = vimshottari.current_periods(vim, AT)
-    yog_now = yogini.current_periods(yog, AT)
-
-    preview = {
-        "chart": _json(chart),
-        "vargas": [_json(v) for v in all_vargas(chart)],
-        "vargottama": list(vargottama_bodies(chart)),
-        "dasha": {
-            "vimshottari_current": {
-                "system": "vimshottari",
-                "at": GENERATED_AT,
-                "periods": [_json(p) for p in vim_now],
-            },
-            "yogini_current": {
-                "system": "yogini",
-                "at": GENERATED_AT,
-                "periods": [_json(p) for p in yog_now],
-            },
-            "vimshottari_mahadashas": [_json(p) for p in vim.periods],
-            "balance_at_birth_years": vim.balance_years,
-        },
-    }
+    preview = chart_preview(ChartPreviewIn(birth=SAMPLE_BIRTH, at=AT), AT)
+    chart = preview.chart
     timeline = vimshottari.dasha_timeline(
         chart, 2, datetime(2026, 1, 1, tzinfo=UTC), datetime(2028, 1, 1, tzinfo=UTC)
     )
-
-    # Transits on 2026-11-10 against the natal chart.
-    moment = resolve_birth_moment(date(2026, 11, 10), time(11, 30), "Asia/Kolkata")
-    now = planet_positions(moment.jd_ut)
-    moon_sign = chart.planet(Planet.MOON).sign
-    frame_lagna = chart.lagna.sign
-    positions = []
-    for p, b in now.items():
-        sign = int(b.longitude // 30) + 1
-        positions.append(
-            {
-                "planet": p.value,
-                "longitude": b.longitude,
-                "sign": sign,
-                "degree_in_sign": b.longitude - (sign - 1) * 30,
-                "nakshatra": int(b.longitude * 27 // 360) + 1,
-                "retrograde": b.retrograde,
-                "house_from_lagna": (sign - frame_lagna) % 12 + 1,
-                "house_from_moon": (sign - moon_sign) % 12 + 1,
-            }
+    today = panchang(date(2026, 11, 10), 26.8467, 80.9462, "Asia/Kolkata")
+    match = {
+        lang: _json(
+            matching_preview(MatchingPreviewIn(bride=BRIDE_BIRTH, groom=SAMPLE_BIRTH), lang)
         )
+        for lang in ("en", "hi")
+    }
     return {
         "chart": _json(chart),
         "d9": _json(varga_chart(chart, 9)),
-        "preview": preview,
+        "preview": _json(preview),
         "timeline": [_json(p) for p in timeline],
-        "current": [_json(p) for p in vim_now],
-        "positions": positions,
+        "current": [_json(p) for p in preview.dasha.vimshottari_current.periods],
+        "transits": _json(preview.transits),
+        "ashtakavarga": _json(preview.ashtakavarga),
+        "panchang": _json(today),
+        "matching": match,
     }
 
 
@@ -176,24 +157,6 @@ def _places() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- hand-written examples
-
-
-def _ashtakavarga() -> dict[str, Any]:
-    totals = {
-        "sun": 48,
-        "moon": 49,
-        "mars": 39,
-        "mercury": 54,
-        "jupiter": 56,
-        "venus": 52,
-        "saturn": 39,
-    }
-    bav: dict[str, list[int]] = {}
-    for k, (planet, total) in enumerate(totals.items()):
-        base, extra = divmod(total, 12)
-        bav[planet] = [base + (1 if (i * 5 + k) % 12 < extra else 0) for i in range(12)]
-    sav = [sum(row[i] for row in bav.values()) for i in range(12)]
-    return {"bhinnashtakavarga": bav, "sarvashtakavarga": sav, "total": sum(sav)}
 
 
 FINDING = {
@@ -334,89 +297,6 @@ def _answer(lang: str) -> dict[str, Any]:
     }
 
 
-def _panchang(lang: str) -> dict[str, Any]:
-    en = lang == "en"
-    return {
-        "date": "2026-11-10",
-        "latitude": 26.8467,
-        "longitude": 80.9462,
-        "timezone": "Asia/Kolkata",
-        "sunrise": "2026-11-10T06:21:00+05:30",
-        "sunset": "2026-11-10T17:13:00+05:30",
-        "moonrise": "2026-11-10T03:02:00+05:30",
-        "moonset": "2026-11-10T15:41:00+05:30",
-        "vara": {"number": 3, "name": "Tuesday" if en else "मंगलवार"},
-        "tithi": {
-            "number": 20,
-            "name": "Krishna Panchami" if en else "कृष्ण पंचमी",
-            "ends_at": "2026-11-10T21:04:00+05:30",
-        },
-        "nakshatra": {
-            "number": 10,
-            "name": "Magha" if en else "मघा",
-            "ends_at": "2026-11-11T04:17:00+05:30",
-        },
-        "yoga": {
-            "number": 4,
-            "name": "Saubhagya" if en else "सौभाग्य",
-            "ends_at": "2026-11-10T13:40:00+05:30",
-        },
-        "karana": {
-            "number": 7,
-            "name": "Taitila" if en else "तैतिल",
-            "ends_at": "2026-11-10T09:31:00+05:30",
-        },
-        "rahu_kaal": {"start": "2026-11-10T14:30:00+05:30", "end": "2026-11-10T15:52:00+05:30"},
-        "yamaganda": {"start": "2026-11-10T09:05:00+05:30", "end": "2026-11-10T10:26:00+05:30"},
-        "gulika": {"start": "2026-11-10T11:47:00+05:30", "end": "2026-11-10T13:08:00+05:30"},
-        "abhijit": {"start": "2026-11-10T11:25:00+05:30", "end": "2026-11-10T12:09:00+05:30"},
-    }
-
-
-def _matching(lang: str) -> dict[str, Any]:
-    en = lang == "en"
-    names = {
-        "varna": ("Varna", "वर्ण", 1, 1),
-        "vashya": ("Vashya", "वश्य", 2, 2),
-        "tara": ("Tara", "तारा", 1.5, 3),
-        "yoni": ("Yoni", "योनि", 3, 4),
-        "graha_maitri": ("Graha Maitri", "ग्रह मैत्री", 5, 5),
-        "gana": ("Gana", "गण", 6, 6),
-        "bhakoot": ("Bhakoot", "भकूट", 0, 7),
-        "nadi": ("Nadi", "नाड़ी", 8, 8),
-    }
-    kootas = [
-        {
-            "koota": k,
-            "name": en_name if en else hi_name,
-            "points": pts,
-            "max_points": mx,
-            "note": None,
-        }
-        for k, (en_name, hi_name, pts, mx) in names.items()
-    ]
-    return {
-        "total": float(sum(v[2] for v in names.values())),
-        "max_total": 36,
-        "kootas": kootas,
-        "manglik": [
-            {"profile_id": PROFILE_ID, "manglik": False, "from_reference": [], "cancelled": False},
-            {
-                "profile_id": PROFILE_B_ID,
-                "manglik": True,
-                "from_reference": ["moon"],
-                "cancelled": True,
-            },
-        ],
-        "summary": (
-            "26.5 of 36 gunas: a good match; Bhakoot dosha present."
-            if en
-            else "36 में से 26.5 गुण: अच्छा मिलान; भकूट दोष उपस्थित।"
-        ),
-        "disclaimer": t("disclaimer.guidance", lang),
-    }
-
-
 def _event(lang: str) -> dict[str, Any]:
     return {
         "id": EVENT_ID,
@@ -458,6 +338,10 @@ def operation_examples() -> dict[str, OpExamples]:
     vis = {"en": t("disclaimer.guidance", "en"), "hi": t("disclaimer.guidance", "hi")}
     preview_req = ChartPreviewIn(birth=SAMPLE_BIRTH, at=AT)
     preview_req_hi = preview_req.model_copy(update={"birth": SAMPLE_BIRTH_HI})
+    match_req = {
+        "en": _json(MatchingPreviewIn(bride=BRIDE_BIRTH, groom=SAMPLE_BIRTH)),
+        "hi": _json(MatchingPreviewIn(bride=BRIDE_BIRTH_HI, groom=SAMPLE_BIRTH_HI)),
+    }
 
     ex: dict[str, OpExamples] = {
         "health": OpExamples(200, _same({"status": "ok"})),
@@ -555,26 +439,8 @@ def operation_examples() -> dict[str, OpExamples]:
         "get_doshas": OpExamples(
             200, {lang: {"items": [DOSHA[lang]], "disclaimer": vis[lang]} for lang in ("en", "hi")}
         ),
-        "get_ashtakavarga": OpExamples(200, _same(_ashtakavarga())),
-        "get_transits": OpExamples(
-            200,
-            _same(
-                {
-                    "at": "2026-11-10T06:00:00Z",
-                    "positions": c["positions"],
-                    "sade_sati": {"active": False, "phase": None, "start": None, "end": None},
-                    "dhaiya": {
-                        "active": True,
-                        "kind": "kantaka",
-                        "start": "2025-03-29",
-                        "end": "2027-06-03",
-                    },
-                    "upcoming_ingresses": [
-                        {"planet": "jupiter", "sign": 4, "at": "2026-06-02T04:10:00Z"},
-                    ],
-                }
-            ),
-        ),
+        "get_ashtakavarga": OpExamples(200, _same(c["ashtakavarga"])),
+        "get_transits": OpExamples(200, _same(c["transits"])),
         "get_personal_horoscope": OpExamples(
             200, {lang: _horoscope(lang, None) for lang in ("en", "hi")}
         ),
@@ -601,12 +467,13 @@ def operation_examples() -> dict[str, OpExamples]:
             200, {lang: {"items": [_event(lang)], **page} for lang in ("en", "hi")}
         ),
         "delete_life_event": OpExamples(204, None),
-        "get_panchang": OpExamples(200, {lang: _panchang(lang) for lang in ("en", "hi")}),
+        "get_panchang": OpExamples(200, _same(c["panchang"])),
         "match_profiles": OpExamples(
             200,
-            {lang: _matching(lang) for lang in ("en", "hi")},
-            request=_same({"profile_a_id": PROFILE_ID, "profile_b_id": PROFILE_B_ID}),
+            c["matching"],
+            request=_same({"bride_profile_id": PROFILE_B_ID, "groom_profile_id": PROFILE_ID}),
         ),
+        "preview_matching": OpExamples(200, c["matching"], request=match_req),
         "submit_prediction_feedback": OpExamples(
             201,
             {

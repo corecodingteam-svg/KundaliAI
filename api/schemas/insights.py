@@ -12,7 +12,7 @@ from pydantic import Field
 
 from api.schemas.common import DISCLAIMER_DESCRIPTION, ApiModel, Page
 from api.schemas.profiles import BirthDetails
-from engine.models import ChartSettings, Planet
+from engine.models import ChartSettings, MatchingResult, MatchingSettings, Planet
 
 
 class LifeArea(StrEnum):
@@ -104,66 +104,6 @@ class DoshaList(ApiModel):
 
     items: list[Dosha]
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
-
-
-class Ashtakavarga(ApiModel):
-    """Bhinnashtakavarga per planet and Sarvashtakavarga (Aries..Pisces)."""
-
-    bhinnashtakavarga: dict[Planet, list[int]] = Field(description="12 bindus per planet")
-    sarvashtakavarga: list[int] = Field(min_length=12, max_length=12)
-    total: int = Field(description="Always 337")
-
-
-# ---------------------------------------------------------------- transits (Stage 3)
-
-
-class TransitPosition(ApiModel):
-    """A planet's transit position relative to the natal chart."""
-
-    planet: Planet
-    longitude: float
-    sign: int
-    degree_in_sign: float
-    nakshatra: int
-    retrograde: bool
-    house_from_lagna: int
-    house_from_moon: int
-
-
-class SadeSati(ApiModel):
-    """Saturn's 7.5-year transit around the natal Moon."""
-
-    active: bool
-    phase: Literal["rising", "peak", "setting"] | None
-    start: dt.date | None
-    end: dt.date | None
-
-
-class Dhaiya(ApiModel):
-    """Saturn in the 4th or 8th from the natal Moon."""
-
-    active: bool
-    kind: Literal["kantaka", "ashtama"] | None
-    start: dt.date | None
-    end: dt.date | None
-
-
-class Ingress(ApiModel):
-    """A planet entering a sign."""
-
-    planet: Planet
-    sign: int
-    at: dt.datetime
-
-
-class Transits(ApiModel):
-    """Gochar for one date."""
-
-    at: dt.datetime
-    positions: list[TransitPosition]
-    sade_sati: SadeSati
-    dhaiya: Dhaiya
-    upcoming_ingresses: list[Ingress]
 
 
 # ---------------------------------------------------------------- horoscopes (Stage 6)
@@ -311,88 +251,28 @@ class QuestionPreview(QuestionAnswer):
     significators: list[Significator]
 
 
-# ---------------------------------------------------------------- panchang (Stage 3)
-
-
-class PanchangElement(ApiModel):
-    """Tithi, nakshatra, yoga or karana with its end time."""
-
-    number: int
-    name: str
-    ends_at: dt.datetime
-
-
-class Vara(ApiModel):
-    """Weekday."""
-
-    number: int = Field(ge=1, le=7, description="1 = Sunday")
-    name: str
-
-
-class TimeSpan(ApiModel):
-    """A time interval."""
-
-    start: dt.datetime
-    end: dt.datetime
-
-
-class Panchang(ApiModel):
-    """Daily panchang for a place."""
-
-    date: dt.date
-    latitude: float
-    longitude: float
-    timezone: str
-    sunrise: dt.datetime
-    sunset: dt.datetime
-    moonrise: dt.datetime | None
-    moonset: dt.datetime | None
-    vara: Vara
-    tithi: PanchangElement
-    nakshatra: PanchangElement
-    yoga: PanchangElement
-    karana: PanchangElement
-    rahu_kaal: TimeSpan
-    yamaganda: TimeSpan
-    gulika: TimeSpan
-    abhijit: TimeSpan | None
-
-
 # ---------------------------------------------------------------- matching (Stage 3)
+# Panchang, transits and Ashtakavarga responses use the engine models directly
+# (engine.models.Panchang, TransitReport, Ashtakavarga).
 
 
 class MatchingIn(ApiModel):
-    """Two profiles of the same user."""
+    """Two profiles of the same user (traditional roles: bride and groom)."""
 
-    profile_a_id: UUID
-    profile_b_id: UUID
-
-
-class KootaScore(ApiModel):
-    """One of the eight kootas."""
-
-    koota: Literal["varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", "nadi"]
-    name: str
-    points: float
-    max_points: float
-    note: str | None
+    bride_profile_id: UUID
+    groom_profile_id: UUID
 
 
-class ManglikStatus(ApiModel):
-    """Manglik check for one profile."""
+class MatchingPreviewIn(ApiModel):
+    """Tester endpoint: Guna Milan for two unsaved births."""
 
-    profile_id: UUID
-    manglik: bool
-    from_reference: list[Literal["lagna", "moon", "venus"]]
-    cancelled: bool
+    bride: BirthDetails
+    groom: BirthDetails
+    settings: ChartSettings = Field(default_factory=ChartSettings)
+    matching: MatchingSettings = Field(default_factory=MatchingSettings)
 
 
-class MatchingResult(ApiModel):
-    """Ashtakoota Guna Milan."""
+class MatchingOut(MatchingResult):
+    """Engine result plus the guidance disclaimer."""
 
-    total: float
-    max_total: float = 36
-    kootas: list[KootaScore]
-    manglik: list[ManglikStatus]
-    summary: str
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)

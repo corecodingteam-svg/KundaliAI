@@ -10,6 +10,7 @@ from pydantic import Field
 
 from api.schemas.common import ApiModel, Page
 from engine.models import (
+    Ashtakavarga,
     BirthInput,
     BirthTimeAccuracy,
     Chart,
@@ -17,6 +18,9 @@ from engine.models import (
     DashaPeriod,
     DashaSettings,
     DashaSystem,
+    Panchang,
+    PanchangSettings,
+    TransitReport,
     VargaChart,
     VargaMethods,
 )
@@ -143,8 +147,13 @@ class ChartPreviewIn(ApiModel):
     settings: ChartSettings = Field(default_factory=ChartSettings)
     varga_methods: VargaMethods = Field(default_factory=VargaMethods)
     dasha_settings: DashaSettings = Field(default_factory=DashaSettings)
+    panchang_settings: PanchangSettings = Field(
+        default_factory=PanchangSettings,
+        description="Sunrise definition and month system (ayanamsa follows `settings`)",
+    )
     at: dt.datetime | None = Field(
-        default=None, description="Instant for current dasha (default: now)"
+        default=None,
+        description="Instant for current dasha and transits (default: now, set by the server)",
     )
 
 
@@ -155,6 +164,11 @@ class ChartPreview(ApiModel):
     vargas: list[VargaChart]
     vargottama: list[str] = Field(description='"lagna" and/or planet keys that are vargottama')
     dasha: DashaBlock
+    panchang_at_birth: Panchang | None = Field(
+        description="Hindu day (sunrise to sunrise) containing the birth; null without a sunrise"
+    )
+    transits: TransitReport = Field(description="Gochar at `at`, incl. Sade Sati / Dhaiya")
+    ashtakavarga: Ashtakavarga
 
 
 class DashaTimeline(Page):

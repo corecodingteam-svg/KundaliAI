@@ -1,7 +1,7 @@
 # Kundali Engine API v1: guide for the app team
 
 **Contract:** [`openapi/openapi-v1.yaml`](../openapi/openapi-v1.yaml) (OpenAPI 3.1,
-42 operations). It is generated from the server code by
+43 operations). It is generated from the server code by
 `scripts/export_openapi.py`, and CI fails if it drifts from the code.
 
 ## Mock server (use it now)
@@ -43,7 +43,8 @@ curl -H 'Authorization: Bearer test' -H 'Prefer: example=hi' \
 | --- | --- |
 | `GET /v1/health`, `GET /v1/version` | public |
 | `GET /v1/places/search?q=&lang=&limit=` | English or Hindi query and display; old names (Bombay) work; `"Lucknow, Uttar"` narrows by state |
-| `POST /v1/charts/preview` | **Internal (tester role)**, not for the app. D1 + 16 vargas + current Vimshottari/Yogini dasha; nothing is stored. In local dev, send `X-Dev-Role: tester`. |
+| `POST /v1/charts/preview` | **Internal (tester role)**, not for the app. D1 + 16 vargas + current Vimshottari/Yogini dasha + panchang at birth + transits (Sade Sati/Dhaiya) at `at` + Ashtakavarga; nothing is stored. In local dev, send `X-Dev-Role: tester`. |
+| `POST /v1/matching/preview` | **Internal (tester role).** Guna Milan (8 kootas, explanation keys) + Manglik for two births; nothing is stored. |
 
 ## Questions or changes
 

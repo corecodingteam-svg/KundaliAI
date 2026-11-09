@@ -4,6 +4,8 @@
     uv run python scripts/import_reference_csv.py my_charts.csv
     uv run python scripts/import_reference_csv.py my_charts.csv --dry-run
     uv run python scripts/import_reference_csv.py my_charts.csv --dashas my_dashas.csv
+    uv run python scripts/import_reference_csv.py --panchang my_panchang.csv
+    uv run python scripts/import_reference_csv.py --matching my_matching.csv
 
 Start from tests/golden/reference_template.csv. One row per chart. Rows whose
 ``id`` starts with ``#`` are ignored (the template's example row). Cases are
@@ -22,6 +24,8 @@ Accepted formats
   *_pada      1-4
   *_d9_sign, *_d10_sign   optional Navamsa / Dasamsa sign (same formats as *_sign)
   dasha_year_days         optional, days per dasha year the software used (default 365.25)
+  sav, bav_sun ... bav_saturn   optional Ashtakavarga: 12 bindus Aries..Pisces, e.g.
+                          "28 30 25 31 27 29 26 32 24 30 28 27"
 Leave all cells of a body blank to skip it (Ketu is optional).
 
 Dasha CSV (tests/golden/dasha_reference_template.csv), one row per period:
@@ -32,6 +36,17 @@ Dasha CSV (tests/golden/dasha_reference_template.csv), one row per period:
   start       YYYY-MM-DD | YYYY-MM-DD HH:MM | YYYY-MM-DD HH:MM:SS
   start_tz    local (default: the chart's time zone / utc_offset) | utc
 All dasha rows for a chart replace that chart's previous dasha rows.
+
+Panchang CSV (tests/golden/panchang_reference_template.csv), one row per date/place:
+  times       HH:MM[:SS] on the row's date, "HH:MM +1" for the next day, or
+              "YYYY-MM-DD HH:MM" (all local to tz)
+  tithi       "Shukla Panchami", "Krishna 5", "Purnima", "Amavasya" or 1-30
+  nakshatra / yoga / karana   names (common spellings) or numbers (karana: name only)
+  each *_end  when the element prevailing at sunrise ends
+
+Matching CSV (tests/golden/matching_reference_template.csv): bride_* and
+groom_* birth details, total, the eight koota scores and bride/groom_manglik
+(yes/no/blank).
 """
 
 from __future__ import annotations
@@ -40,23 +55,39 @@ import argparse
 import csv
 import re
 import sys
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
+from datetime import time as dtime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from engine.constants import NAKSHATRA_KEYS, SIGN_KEYS  # noqa: E402
+from engine.constants import (  # noqa: E402
+    MOVABLE_KARANAS,
+    NAKSHATRA_KEYS,
+    SIGN_KEYS,
+    YOGA_KEYS,
+)
 from tests.golden.schema import (  # noqa: E402
     BODIES,
     CHARTS_D1,
     ExpectedBody,
     ExpectedDasha,
+    ExpectedElement,
+    ExpectedMatching,
+    ExpectedPanchang,
     GoldenCase,
     GoldenInput,
+    MatchingCase,
+    PanchangCase,
+    PanchangInput,
     load_cases,
+    load_matching_cases,
+    load_panchang_cases,
     save_cases,
+    save_matching_cases,
+    save_panchang_cases,
 )
 
 BASE_COLUMNS = (
@@ -83,7 +114,22 @@ COLUMNS = (
     + tuple(f"{b}_{f}" for b in BODIES for f in BODY_FIELDS)
     + tuple(f"{b}_d{n}_sign" for b in BODIES for n in VARGA_DIVISIONS)
 )
+BAV_PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn")
+AV_COLUMNS = ("sav", *(f"bav_{p}" for p in BAV_PLANETS))
+COLUMNS = COLUMNS + AV_COLUMNS
 DASHA_COLUMNS = ("chart_id", "level", "maha", "antar", "start", "start_tz")
+PANCHANG_COLUMNS = (
+    "id", "date", "city", "lat", "lng", "tz", "ayanamsa", "sunrise_definition", "source", "notes",
+    "sunrise", "sunset", "tithi", "tithi_end", "nakshatra", "nakshatra_end", "yoga", "yoga_end",
+    "karana", "karana_end", "rahu_kaal_start", "rahu_kaal_end",
+)  # fmt: skip
+KOOTAS = ("varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", "nadi")
+_BIRTH_FIELDS = ("date", "time", "lat", "lng", "tz", "utc_offset")
+MATCHING_COLUMNS = (
+    "id", "source", "notes", "ayanamsa",
+    *(f"bride_{f}" for f in _BIRTH_FIELDS), *(f"groom_{f}" for f in _BIRTH_FIELDS),
+    "total", *KOOTAS, "bride_manglik", "groom_manglik",
+)  # fmt: skip
 
 PLANET_ALIASES: dict[str, str] = {}
 for key, names in {
@@ -277,7 +323,18 @@ def parse_row(row: dict[str, str]) -> GoldenCase:
         ),
         expected=expected,
         dasha_year_days=float(g.get("dasha_year_days") or 365.25),
+        ashtakavarga={
+            col.removeprefix("bav_"): parse_bindus(g[col]) for col in AV_COLUMNS if g.get(col)
+        },
     )
+
+
+def parse_bindus(text: str) -> list[int]:
+    """12 bindu counts, Aries first, separated by spaces/commas."""
+    nums = [int(x) for x in re.findall(r"\d+", text)]
+    if len(nums) != 12:
+        raise RowError(f"expected 12 bindu values, got {len(nums)} in {text!r}")
+    return nums
 
 
 def parse_planet(text: str) -> str:
@@ -363,6 +420,238 @@ def read_dasha_csv(path: Path, cases: dict[str, GoldenCase]) -> dict[str, list[E
     return out
 
 
+_TITHI_ALIASES = {
+    1: "pratipada pratipat padyami prathama padva",
+    2: "dwitiya dvitiya dwiteeya vidiya",
+    3: "tritiya trutiya tadiya teej",
+    4: "chaturthi chauth chavithi",
+    5: "panchami",
+    6: "shashthi shashti sashti chhath",
+    7: "saptami",
+    8: "ashtami",
+    9: "navami",
+    10: "dashami dasami",
+    11: "ekadashi ekadasi",
+    12: "dwadashi dvadashi dwadasi",
+    13: "trayodashi thrayodashi triodashi",
+    14: "chaturdashi chaturdasi",
+}
+TITHI_BASE = {_canon(n): i for i, names in _TITHI_ALIASES.items() for n in names.split()}
+YOGA_ALIASES = {_canon(k): i for i, k in enumerate(YOGA_KEYS, 1)} | {
+    _canon(n): i
+    for i, names in {
+        1: "vishkumbha viskambha", 3: "ayushmaan", 6: "atigand", 7: "sukarman", 8: "dhruti",
+        9: "shool", 13: "vyaghat", 14: "harshan", 17: "vyatipat", 18: "variyan", 19: "parigh",
+        23: "shubh", 24: "shukl", 25: "brahm", 26: "aindra", 27: "vaidhrti",
+    }.items()
+    for n in names.split()
+}  # fmt: skip
+KARANA_ALIASES = {
+    _canon(k): k for k in (*MOVABLE_KARANAS, "kimstughna", "shakuni", "chatushpada", "naga")
+} | {_canon("kinstughna"): "kimstughna", _canon("vanij"): "vanija", _canon("nagava"): "naga"}
+
+
+def parse_tithi(text: str) -> int:
+    """Tithi number 1-30 from "Shukla Panchami", "Krishna 5", "Purnima", "Amavasya" or 1-30."""
+    t = text.strip().lower()
+    if t.isdigit() and 1 <= int(t) <= 30:
+        return int(t)
+    c = _canon(t)
+    if c.startswith(("purnim", "purnam", "pournam")):
+        return 15
+    if c.startswith("amavas"):
+        return 30
+    words = re.findall(r"[a-z]+|\d+", t)
+    paksha = next(
+        (
+            w
+            for w in words
+            if _canon(w) in ("sukla", "suddha", "sudi", "krisna", "krsna", "vadi", "bahula")
+        ),
+        None,
+    )
+    if paksha is None:
+        raise RowError(f"tithi {text!r} needs a paksha (Shukla/Krishna) or a number 1-30")
+    offset = 0 if _canon(paksha) in ("sukla", "suddha", "sudi") else 15
+    rest = [w for w in words if w != paksha]
+    for w in rest:
+        if w.isdigit() and 1 <= int(w) <= 14:
+            return offset + int(w)
+        if (n := TITHI_BASE.get(_canon(w))) is not None:
+            return offset + n
+    raise RowError(f"unknown tithi {text!r}")
+
+
+def parse_yoga(text: str) -> int:
+    """Yoga number 1-27 from a name or number."""
+    t = text.strip()
+    if t.isdigit() and 1 <= int(t) <= 27:
+        return int(t)
+    if (n := YOGA_ALIASES.get(_canon(t))) is not None:
+        return n
+    raise RowError(f"unknown yoga {text!r}")
+
+
+def parse_karana(text: str) -> str:
+    """Karana key from a name."""
+    if (k := KARANA_ALIASES.get(_canon(text))) is not None:
+        return k
+    raise RowError(f"unknown karana {text!r}")
+
+
+def parse_local_time(text: str, day: str, tz: str) -> tuple[datetime, float]:
+    """Aware local datetime and precision (s) from "HH:MM[:SS] [+1]" or "YYYY-MM-DD HH:MM[:SS]"."""
+    t = text.strip()
+    plus = 0
+    if m := re.search(r"\+\s*(\d)\s*$", t):
+        plus, t = int(m.group(1)), t[: m.start()].strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}", t):
+        day, t = t[:10], t[10:].strip(" T")
+    parts = t.split(":")
+    if not 2 <= len(parts) <= 3 or not all(x.isdigit() for x in parts):
+        raise RowError(f"cannot read time {text!r}")
+    h, mi = int(parts[0]), int(parts[1])
+    sec = int(parts[2]) if len(parts) == 3 else 0
+    local = datetime.combine(
+        date.fromisoformat(day) + timedelta(days=plus), dtime(h, mi, sec), tzinfo=ZoneInfo(tz)
+    )
+    return local, 1.0 if len(parts) == 3 else 60.0
+
+
+def _rows(path: Path, required: tuple[str, ...]) -> list[tuple[int, dict[str, str]]]:
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in required if c not in (reader.fieldnames or [])]
+        if missing:
+            raise SystemExit(f"{path}: missing columns {missing}")
+        return [
+            (n, {k: (v or "").strip() for k, v in row.items() if k})
+            for n, row in enumerate(reader, start=2)
+            if (row.get("id") or "").strip() and not (row.get("id") or "").strip().startswith("#")
+        ]
+
+
+class _PanchangRow:
+    """Parses one panchang CSV row, tracking the coarsest time precision."""
+
+    def __init__(self, g: dict[str, str]) -> None:
+        self.g, self.day, self.tz = g, g["date"], g["tz"]
+        self.precisions: list[float] = []
+
+    def time(self, col: str) -> datetime | None:
+        if not self.g.get(col):
+            return None
+        value, prec = parse_local_time(self.g[col], self.day, self.tz)
+        self.precisions.append(prec)
+        return value
+
+    def element(self, name: str) -> ExpectedElement | None:
+        text = self.g.get(name)
+        if not text:
+            return None
+        end = self.time(f"{name}_end")
+        if name == "karana":
+            return ExpectedElement(key=parse_karana(text), end=end)
+        parse = {"tithi": parse_tithi, "nakshatra": parse_nakshatra, "yoga": parse_yoga}[name]
+        return ExpectedElement(number=parse(text), end=end)
+
+    def case(self, self_generated: bool) -> PanchangCase:
+        g = self.g
+        expected = ExpectedPanchang(
+            sunrise=self.time("sunrise"),
+            sunset=self.time("sunset"),
+            tithi=self.element("tithi"),
+            nakshatra=self.element("nakshatra"),
+            yoga=self.element("yoga"),
+            karana=self.element("karana"),
+            rahu_kaal_start=self.time("rahu_kaal_start"),
+            rahu_kaal_end=self.time("rahu_kaal_end"),
+        )
+        return PanchangCase(
+            id=g["id"],
+            source=g.get("source") or "unspecified",
+            self_generated=self_generated,
+            notes=g.get("notes", ""),
+            input=PanchangInput(
+                date=self.day,
+                city=g.get("city", ""),
+                lat=parse_coord(g["lat"], "N", "S"),
+                lng=parse_coord(g["lng"], "E", "W"),
+                tz=self.tz,
+                ayanamsa=(g.get("ayanamsa") or "lahiri").lower(),
+                sunrise_definition=(g.get("sunrise_definition") or "upper_limb").lower(),
+            ),
+            expected=expected.model_copy(
+                update={"precision_seconds": max(self.precisions or [60.0])}
+            ),
+        )
+
+
+def read_panchang_csv(path: Path, *, self_generated: bool = False) -> list[PanchangCase]:
+    """Parse panchang reference rows."""
+    out: list[PanchangCase] = []
+    errors: list[str] = []
+    for line, g in _rows(path, PANCHANG_COLUMNS[:6]):
+        try:
+            out.append(_PanchangRow(g).case(self_generated))
+        except (RowError, ValueError, KeyError) as exc:
+            errors.append(f"line {line} (id={g.get('id')}): {exc}")
+    if errors:
+        raise SystemExit("panchang CSV errors:\n  " + "\n  ".join(errors))
+    return out
+
+
+def _yes_no(text: str) -> bool | None:
+    t = text.strip().lower()
+    if not t:
+        return None
+    if t in ("yes", "y", "true", "1", "manglik", "haan"):
+        return True
+    if t in ("no", "n", "false", "0", "non-manglik", "nahi"):
+        return False
+    raise RowError(f"expected yes/no, got {text!r}")
+
+
+def read_matching_csv(path: Path) -> list[MatchingCase]:
+    """Parse matching reference rows."""
+    out: list[MatchingCase] = []
+    errors: list[str] = []
+    for line, g in _rows(path, ("id", "bride_date", "bride_time", "groom_date", "groom_time")):
+        try:
+
+            def person(prefix: str, g: dict[str, str] = g) -> GoldenInput:
+                return GoldenInput(
+                    date=g[f"{prefix}_date"],
+                    time=g[f"{prefix}_time"],
+                    tz=g[f"{prefix}_tz"],
+                    lat=parse_coord(g[f"{prefix}_lat"], "N", "S"),
+                    lng=parse_coord(g[f"{prefix}_lng"], "E", "W"),
+                    utc_offset=g.get(f"{prefix}_utc_offset") or None,
+                    ayanamsa=(g.get("ayanamsa") or "lahiri").lower(),
+                )
+
+            out.append(
+                MatchingCase(
+                    id=g["id"],
+                    source=g.get("source") or "unspecified",
+                    notes=g.get("notes", ""),
+                    bride=person("bride"),
+                    groom=person("groom"),
+                    expected=ExpectedMatching(
+                        total=float(g["total"]) if g.get("total") else None,
+                        kootas={k: float(g[k]) for k in KOOTAS if g.get(k)},
+                        bride_manglik=_yes_no(g.get("bride_manglik", "")),
+                        groom_manglik=_yes_no(g.get("groom_manglik", "")),
+                    ),
+                )
+            )
+        except (RowError, ValueError, KeyError) as exc:
+            errors.append(f"line {line} (id={g.get('id')}): {exc}")
+    if errors:
+        raise SystemExit("matching CSV errors:\n  " + "\n  ".join(errors))
+    return out
+
+
 def read_csv(path: Path, *, self_generated: bool = False) -> list[GoldenCase]:
     """Parse every data row; raises SystemExit with all row errors listed."""
     cases: list[GoldenCase] = []
@@ -392,17 +681,46 @@ def read_csv(path: Path, *, self_generated: bool = False) -> list[GoldenCase]:
     return cases
 
 
+def _merge_panchang(path: Path, self_generated: bool, dry_run: bool) -> None:
+    new = read_panchang_csv(path, self_generated=self_generated)
+    cases = {c.id: c for c in load_panchang_cases()} | {c.id: c for c in new}
+    print(f"{len(new)} panchang case(s) read from {path}")
+    if not dry_run:
+        save_panchang_cases(list(cases.values()))
+        print(f"wrote {len(cases)} panchang case(s)")
+
+
+def _merge_matching(path: Path, dry_run: bool) -> None:
+    new = read_matching_csv(path)
+    cases = {c.id: c for c in load_matching_cases()} | {c.id: c for c in new}
+    print(f"{len(new)} matching case(s) read from {path}")
+    if not dry_run:
+        save_matching_cases(list(cases.values()))
+        print(f"wrote {len(cases)} matching case(s)")
+
+
 def main(argv: list[str] | None = None) -> int:
     """Entry point."""
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    p.add_argument("csv", type=Path)
+    p.add_argument("csv", type=Path, nargs="?", help="chart reference CSV")
     p.add_argument("--dashas", type=Path, help="dasha reference CSV (long format)")
+    p.add_argument("--panchang", type=Path, help="panchang reference CSV")
+    p.add_argument("--matching", type=Path, help="matching reference CSV")
     p.add_argument("--out", type=Path, default=CHARTS_D1)
     p.add_argument("--self-generated", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--dry-run", action="store_true", help="validate only, do not write")
     args = p.parse_args(argv)
+
+    if not (args.csv or args.panchang or args.matching):
+        p.error("give a chart CSV and/or --panchang / --matching")
+    if args.panchang:
+        _merge_panchang(args.panchang, args.self_generated, args.dry_run)
+    if args.matching:
+        _merge_matching(args.matching, args.dry_run)
+    if not args.csv:
+        return 0
 
     new = read_csv(args.csv, self_generated=args.self_generated)
     existing = {c.id: c for c in load_cases(args.out)}

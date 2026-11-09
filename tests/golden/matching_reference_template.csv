@@ -1,0 +1,2 @@
+id,source,notes,ayanamsa,bride_date,bride_time,bride_lat,bride_lng,bride_tz,bride_utc_offset,groom_date,groom_time,groom_lat,groom_lng,groom_tz,groom_utc_offset,total,varna,vashya,tara,yoni,graha_maitri,gana,bhakoot,nadi,bride_manglik,groom_manglik
+#example (rows starting with # are ignored),AstroSage Kundli Milan (Lahiri),Public figures or made-up births only,lahiri,1992-08-21,07:15,19.0728,72.8826,Asia/Kolkata,,1990-05-15,10:30,26.8467,80.9462,Asia/Kolkata,,9.5,1,2,3,3,0.5,0,0,0,yes,no

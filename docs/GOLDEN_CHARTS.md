@@ -1,4 +1,4 @@
-# Golden reference charts (D1, D9/D10, dashas): how to add them
+# Golden reference data (charts, dashas, panchang, matching): how to add it
 
 The golden set checks the engine against **independent** software: Jagannatha
 Hora (JHora), Drik Panchang or AstroSage. Acceptance for Steps 2–3 is 50
@@ -72,6 +72,43 @@ for that value automatically.
    or two Mahas. A date without a time is checked to ±1 day; with a time, to
    ±1 minute (the acceptance tolerance).
 
+## 2c. Ashtakavarga (optional columns in the chart CSV)
+
+`sav` and `bav_sun` … `bav_saturn`: 12 bindu counts each, **Aries first**,
+separated by spaces, e.g. `28 30 25 31 27 29 26 32 24 30 28 27`. JHora and
+AstroSage both show these tables. Copy the values **before** any reductions
+(shodhana).
+
+## 2d. Panchang (third CSV)
+
+Copy `tests/golden/panchang_reference_template.csv`. One row per date and
+city; Drik Panchang is the easiest source.
+
+- `date`, `city`, `lat`, `lng`, `tz`: use the coordinates the site uses for
+  that city (Drik shows them on its city page).
+- `sunrise_definition`: `upper_limb` for Drik/AstroSage (the default).
+- Times are local: `06:22`, `06:22:15`, `03:10 +1` (next day), or
+  `2026-11-11 03:10`.
+- `tithi`: `Shukla Pratipada`, `Krishna Panchami`, `Krishna 5`, `Purnima`,
+  `Amavasya` or 1–30. `nakshatra`, `yoga` and `karana`: names as shown.
+- Each `*_end` is when the element **prevailing at sunrise** ends (Drik's
+  "upto" time).
+- Times are checked to ±2 minutes; names must match exactly.
+
+## 2e. Kundali matching (fourth CSV)
+
+Copy `tests/golden/matching_reference_template.csv`. One row per pair, from
+AstroSage or Drik Kundli Milan, with the **same roles** (bride/groom) the
+site used:
+
+- `bride_*` and `groom_*` birth details (as in the chart CSV).
+- `total` and the eight koota scores (`varna` … `nadi`).
+- `bride_manglik` / `groom_manglik`: `yes`, `no` or blank.
+
+Totals differ between sites when a Nadi or Bhakoot dosha is cancelled: some
+award full points, we report the cancellation and keep 0 by default
+(ADR 0004). Put such pairs in `notes`.
+
 ## 3. Import and test
 
 ```bash
@@ -79,6 +116,8 @@ uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv 
     --dashas tests/golden/reference_dashas.csv --dry-run
 uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv \
     --dashas tests/golden/reference_dashas.csv
+uv run python scripts/import_reference_csv.py --panchang tests/golden/reference_panchang.csv \
+    --matching tests/golden/reference_matching.csv
 uv run pytest tests/golden -v
 ```
 
@@ -97,3 +136,7 @@ cases with the same `id`, so you can fix and re-run freely.
 | D9/D10 sign differs while D1 matches | Reference uses a non-Parashari method, or the planet sits on a part boundary |
 | All dasha dates shifted by the same days per year | Different `dasha_year_days` |
 | Dasha dates shifted by a constant few days | Different Moon longitude (ayanamsa or node settings) or birth time |
+| Panchang sunrise off by ~1.3 or ~4 minutes | The reference uses disc-centre or Hindu rising; set `sunrise_definition` |
+| Tithi/nakshatra end off by minutes everywhere | Different coordinates or ayanamsa |
+| Matching total differs by 7 or 8 points | The reference restores points for a cancelled Bhakoot/Nadi dosha |
+| Vashya, Yoni or Gana differ | Table variants between sources (ADR 0004 [CONFIRM]) |

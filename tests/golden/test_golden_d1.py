@@ -12,8 +12,9 @@ import pytest
 from engine.chart import angular_distance, build_chart
 from engine.dasha.vimshottari import sub_periods, vimshottari
 from engine.models import Ayanamsa, BirthInput, Chart, ChartSettings, DashaSettings, NodeType
+from engine.strength.ashtakavarga import ashtakavarga
 from engine.vargas import varga_sign
-from tests.golden.schema import GoldenCase, load_cases
+from tests.golden.schema import GoldenCase, GoldenInput, load_cases
 
 PLANET_TOL_ARCSEC = 1.0
 LAGNA_TOL_ARCSEC = 60.0
@@ -34,7 +35,11 @@ def _offset(text: str | None) -> timedelta | None:
 
 
 def chart_for(case: GoldenCase) -> Chart:
-    i = case.input
+    return chart_for_input(case.input)
+
+
+def chart_for_input(i: GoldenInput) -> Chart:
+    """D1 chart for a golden birth input."""
     birth = BirthInput(
         local_date=date.fromisoformat(i.date),
         local_time=time.fromisoformat(i.time),
@@ -119,4 +124,20 @@ def test_golden_vimshottari(case: GoldenCase) -> None:
         tol = max(DASHA_TOL_SECONDS, exp.precision_seconds)
         if diff > tol:
             failures.append(f"{exp.level} {label}: start off by {diff:.0f}s (tolerance {tol:g}s)")
+    assert not failures, f"{case.id} ({case.source}):\n  " + "\n  ".join(failures)
+
+
+AV_CASES = [c for c in CASES if c.ashtakavarga]
+
+
+@pytest.mark.golden
+@pytest.mark.parametrize("case", AV_CASES, ids=[_case_id(c) for c in AV_CASES])
+def test_golden_ashtakavarga(case: GoldenCase) -> None:
+    av = ashtakavarga(chart_for(case))
+    got = {p.value: list(v) for p, v in av.bhinnashtakavarga.items()} | {
+        "sav": list(av.sarvashtakavarga)
+    }
+    failures = [
+        f"{k}: {got[k]} vs reference {v}" for k, v in case.ashtakavarga.items() if got[k] != v
+    ]
     assert not failures, f"{case.id} ({case.source}):\n  " + "\n  ".join(failures)

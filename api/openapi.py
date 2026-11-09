@@ -23,9 +23,11 @@ from api.settings import get_settings
 from engine import __version__ as engine_version
 
 API_VERSION = "1.0.0-draft.1"
-LIVE_OPERATIONS = frozenset({"health", "version", "search_places", "preview_chart"})
+LIVE_OPERATIONS = frozenset(
+    {"health", "version", "search_places", "preview_chart", "preview_matching"}
+)
 PUBLIC_OPERATIONS = frozenset({"health", "version"})
-INTERNAL_OPERATIONS = frozenset({"preview_chart", "preview_question"})
+INTERNAL_OPERATIONS = frozenset({"preview_chart", "preview_matching", "preview_question"})
 
 DESCRIPTION = """\
 Private REST API for the Astro app (Android, iOS, web).
@@ -182,7 +184,7 @@ def _error_codes(path: str, op: dict[str, Any], *, has_inputs: bool) -> list[int
         codes.add(422)
     if op["x-status"] == "draft":
         codes.add(501)
-    if oid in ("search_places", "preview_chart"):
+    if oid in ("search_places", "preview_chart", "preview_matching"):
         codes.add(503)
     return sorted(codes)
 
