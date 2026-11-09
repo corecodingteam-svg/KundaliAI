@@ -140,8 +140,9 @@ def test_bhakoot_and_cancellation() -> None:
     r = next(k for k in match(moon_at(1, 5), moon_at(8, 5)).kootas if k.koota == "bhakoot")
     assert r.dosha and r.cancelled and r.points == 0
     assert r.cancellation_keys == ("matching.cancel.same_sign_lord",)
-    restore = MatchingSettings(restore_points_on_cancellation=True)
-    assert koota(moon_at(1, 5), moon_at(8, 5), "bhakoot", restore) == 7
+    assert (r.raw_score, r.score_after_cancellation) == (0, 7)
+    after = MatchingSettings(display_score="after_cancellation")
+    assert koota(moon_at(1, 5), moon_at(8, 5), "bhakoot", after) == 7
     off = MatchingSettings(bhakoot_cancellations=())
     r = next(k for k in match(moon_at(1, 5), moon_at(8, 5), off).kootas if k.koota == "bhakoot")
     assert not r.cancelled
@@ -220,3 +221,67 @@ def test_inputs_are_not_mutated(planet: Planet) -> None:
     before = BASE.model_dump_json()
     match(BASE, BASE)
     assert BASE.model_dump_json() == before
+
+
+# ---------------------------------------------------------------- owner decisions (Stage 3)
+
+
+def test_scores_raw_and_after_cancellation_and_totals() -> None:
+    # Aries & Scorpio: Bhakoot dosha cancelled (same lord Mars).
+    r = match(moon_at(1, 5), moon_at(8, 5))
+    bh = next(k for k in r.kootas if k.koota == "bhakoot")
+    assert bh.points == bh.raw_score == 0 and bh.score_after_cancellation == 7
+    assert r.total == r.total_raw
+    assert r.total_after_cancellation == r.total_raw + 7
+    r2 = match(moon_at(1, 5), moon_at(8, 5), MatchingSettings(display_score="after_cancellation"))
+    assert r2.total == r.total_after_cancellation
+    for k in r.kootas:
+        if not k.dosha:
+            assert k.points == k.raw_score == k.score_after_cancellation
+
+
+def test_uncancelled_dosha_is_always_flagged() -> None:
+    # Ashwini & Ardra: Nadi dosha (both Adi), not cancelled -> flagged.
+    r = match(moon_nak(1), moon_nak(6))
+    assert "matching.flag.nadi_dosha" in r.flags
+    # Gemini & Capricorn: Bhakoot 6/8, not cancelled -> flagged.
+    assert "matching.flag.bhakoot_dosha" in match(moon_at(3, 5), moon_at(10, 5)).flags
+    # Cancelled Bhakoot (Aries/Scorpio) -> no flag.
+    assert "matching.flag.bhakoot_dosha" not in match(moon_at(1, 5), moon_at(8, 5)).flags
+    # The flag does not depend on the total being low.
+    assert all(f.startswith("matching.flag.") for f in r.flags)
+
+
+def test_manglik_severity_and_calm_status() -> None:
+    strong = manglik(chart_with(lagna=5.0, mars=190.0, moon=5.0, venus=10.0, jupiter=95.0))
+    assert strong.severity == "strong" and strong.status_key == "manglik.status.strong"
+    # Lagna & Venus in Taurus (Mars 6th), Moon in Aries (Mars 7th): Moon only.
+    mild = manglik(chart_with(lagna=35.0, mars=190.0, moon=5.0, venus=40.0, jupiter=95.0))
+    assert mild.from_references == ("moon",)
+    assert mild.severity == "mild" and mild.status_key == "manglik.status.mild"
+    none = manglik(chart_with(lagna=5.0, mars=65.0, moon=5.0, venus=5.0, jupiter=95.0))  # Mars 3rd
+    assert none.severity == "none" and none.status_key == "manglik.status.not_present"
+    balanced = manglik(chart_with(lagna=5.0, mars=15.0, moon=100.0, venus=100.0, jupiter=95.0))
+    assert balanced.severity == "mild" and balanced.cancelled
+    assert balanced.status_key == "manglik.status.balanced"
+    assert balanced.cancellation_keys
+
+
+def test_calm_wording_keys_have_texts() -> None:
+    from api.i18n import t
+
+    for key in (
+        "manglik.status.not_present", "manglik.status.mild", "manglik.status.strong",
+        "manglik.status.balanced", "matching.flag.nadi_dosha", "matching.flag.bhakoot_dosha",
+    ):  # fmt: skip
+        for lang in ("en", "hi"):
+            text = t(key, lang)
+            assert text != key and "dosha" not in text.lower()
+
+
+def test_tables_come_from_versioned_data_file() -> None:
+    from engine.matching import TABLES_FILE, TABLES_VERSION
+
+    assert TABLES_FILE.name == "matching_v1.yaml" and TABLES_VERSION == "matching-tables-1"
+    assert match(BASE, BASE).tables_version == TABLES_VERSION
+    assert len(NAKSHATRA_YONI) == len(NAKSHATRA_GANA) == 27

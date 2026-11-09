@@ -33,6 +33,7 @@ curl -H 'Authorization: Bearer test' -H 'Prefer: example=hi' \
 | Auth | `Authorization: Bearer <Firebase ID token>`; only `/v1/health` and `/v1/version` are public. |
 | Engine keys | Planets (`sun` … `ketu`), signs `1-12` (Aries = 1), nakshatras `1-27` and dasha lords are language-neutral keys. Display names will come from i18n packs (Stage 5). |
 | Dates | ISO 8601. Datetimes are UTC (`Z`) unless the field is local, e.g. panchang times carry their offset. |
+| Regions | `PlaceResult.region` (e.g. `IN.36`) from place search should be sent back as `birth.place.region`; it selects the Purnimanta/Amanta month. Both month names are always returned. |
 | Durations | `utc_offset` in charts is an ISO 8601 duration (`PT5H30M`); in requests, send `"+05:30"`. |
 | Pagination | `?cursor=&limit=`; the response has `data.next_cursor` (null on the last page). |
 | Status | `x-status: live` operations work on the real server today. `x-status: draft` operations return `501 not_implemented` until their stage lands. |

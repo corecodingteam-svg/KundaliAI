@@ -75,6 +75,9 @@ def test_equivalent_tolerates_only_tiny_float_noise() -> None:
     assert not equivalent({"a": 1.0}, {"a": 1.001})
     assert not equivalent({"a": "x"}, {"a": "y"})
     assert not equivalent({"a": 1}, {"b": 1})
+    assert equivalent("2049-05-06T08:22:44.09Z", "2049-05-06T08:22:43.59Z")
+    assert not equivalent("2049-05-06T08:22:44Z", "2049-05-06T08:23:44Z")
+    assert not equivalent("2049-05-06T08:22:44Z", "not a date")
 
 
 def test_committed_yaml_parses_as_openapi_31() -> None:

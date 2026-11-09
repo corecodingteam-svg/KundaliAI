@@ -6,6 +6,7 @@
     uv run python scripts/import_reference_csv.py my_charts.csv --dashas my_dashas.csv
     uv run python scripts/import_reference_csv.py --panchang my_panchang.csv
     uv run python scripts/import_reference_csv.py --matching my_matching.csv
+    uv run python scripts/import_reference_csv.py --ashtakavarga my_av.csv
 
 Start from tests/golden/reference_template.csv. One row per chart. Rows whose
 ``id`` starts with ``#`` are ignored (the template's example row). Cases are
@@ -122,6 +123,10 @@ PANCHANG_COLUMNS = (
     "id", "date", "city", "lat", "lng", "tz", "ayanamsa", "sunrise_definition", "source", "notes",
     "sunrise", "sunset", "tithi", "tithi_end", "nakshatra", "nakshatra_end", "yoga", "yoga_end",
     "karana", "karana_end", "rahu_kaal_start", "rahu_kaal_end",
+)  # fmt: skip
+AV_FILE_COLUMNS = (
+    "id", "name", "date", "time", "place", "lat", "lng", "tz", "utc_offset", "ayanamsa",
+    "node_type", "source", "notes", *AV_COLUMNS,
 )  # fmt: skip
 KOOTAS = ("varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", "nadi")
 _BIRTH_FIELDS = ("date", "time", "lat", "lng", "tz", "utc_offset")
@@ -601,6 +606,47 @@ def read_panchang_csv(path: Path, *, self_generated: bool = False) -> list[Panch
     return out
 
 
+def read_ashtakavarga_csv(path: Path, existing: dict[str, GoldenCase]) -> list[GoldenCase]:
+    """Charts with BAV/SAV only (e.g. from Jagannatha Hora). An existing case
+    with the same id keeps its D1/dasha data and gets the Ashtakavarga added."""
+    out: list[GoldenCase] = []
+    errors: list[str] = []
+    for line, g in _rows(path, ("id", "date", "time", "lat", "lng", "tz", "sav")):
+        try:
+            av = {
+                col.removeprefix("bav_"): parse_bindus(g[col]) for col in AV_COLUMNS if g.get(col)
+            }
+            if g["id"] in existing:
+                out.append(existing[g["id"]].model_copy(update={"ashtakavarga": av}))
+                continue
+            out.append(
+                GoldenCase(
+                    id=g["id"],
+                    name=g.get("name", ""),
+                    place=g.get("place", ""),
+                    source=g.get("source") or "unspecified",
+                    notes=g.get("notes", ""),
+                    input=GoldenInput(
+                        date=g["date"],
+                        time=g["time"],
+                        tz=g["tz"],
+                        lat=parse_coord(g["lat"], "N", "S"),
+                        lng=parse_coord(g["lng"], "E", "W"),
+                        utc_offset=g.get("utc_offset") or None,
+                        ayanamsa=(g.get("ayanamsa") or "lahiri").lower(),
+                        node_type=(g.get("node_type") or "mean").lower(),
+                    ),
+                    expected={},
+                    ashtakavarga=av,
+                )
+            )
+        except (RowError, ValueError, KeyError) as exc:
+            errors.append(f"line {line} (id={g.get('id')}): {exc}")
+    if errors:
+        raise SystemExit("Ashtakavarga CSV errors:\n  " + "\n  ".join(errors))
+    return out
+
+
 def _yes_no(text: str) -> bool | None:
     t = text.strip().lower()
     if not t:
@@ -708,17 +754,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dashas", type=Path, help="dasha reference CSV (long format)")
     p.add_argument("--panchang", type=Path, help="panchang reference CSV")
     p.add_argument("--matching", type=Path, help="matching reference CSV")
+    p.add_argument("--ashtakavarga", type=Path, help="Ashtakavarga (BAV/SAV) reference CSV")
     p.add_argument("--out", type=Path, default=CHARTS_D1)
     p.add_argument("--self-generated", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--dry-run", action="store_true", help="validate only, do not write")
     args = p.parse_args(argv)
 
-    if not (args.csv or args.panchang or args.matching):
-        p.error("give a chart CSV and/or --panchang / --matching")
+    if not (args.csv or args.panchang or args.matching or args.ashtakavarga):
+        p.error("give a chart CSV and/or --panchang / --matching / --ashtakavarga")
     if args.panchang:
         _merge_panchang(args.panchang, args.self_generated, args.dry_run)
     if args.matching:
         _merge_matching(args.matching, args.dry_run)
+    if args.ashtakavarga:
+        cases = {c.id: c for c in load_cases(args.out)}
+        new_av = read_ashtakavarga_csv(args.ashtakavarga, cases)
+        cases.update({c.id: c for c in new_av})
+        print(f"{len(new_av)} Ashtakavarga case(s) read from {args.ashtakavarga}")
+        if not args.dry_run:
+            save_cases(list(cases.values()), args.out)
     if not args.csv:
         return 0
 

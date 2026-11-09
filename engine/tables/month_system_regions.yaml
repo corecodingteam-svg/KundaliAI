@@ -1,0 +1,18 @@
+# Lunar month system by region (GeoNames "<country>.<admin1>" codes).
+# Owner decision 2026-11-10 (ADR 0004): Purnimanta for the North Indian states
+# below, Amanta everywhere else. A user preference always overrides this.
+# Not listed (so Amanta) pending owner confirmation: IN.05 Chandigarh, IN.41 Ladakh.
+version: month-regions-1
+purnimanta:
+  IN.36: Uttar Pradesh
+  IN.34: Bihar
+  IN.35: Madhya Pradesh
+  IN.24: Rajasthan
+  IN.07: Delhi
+  IN.23: Punjab
+  IN.10: Haryana
+  IN.39: Uttarakhand
+  IN.11: Himachal Pradesh
+  IN.12: Jammu and Kashmir
+  IN.38: Jharkhand
+  IN.37: Chhattisgarh

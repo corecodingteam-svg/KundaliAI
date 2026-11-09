@@ -142,3 +142,50 @@ def test_panchang_under_50ms() -> None:
         timings.append(clock.perf_counter() - t0)
     p95 = statistics.quantiles(timings, n=20)[-1]
     assert p95 < 0.050, f"p95 {p95 * 1000:.1f} ms"
+
+
+# ---------------------------------------------------------------- owner decisions (Stage 3)
+
+
+@pytest.mark.parametrize(
+    ("region", "month", "reason"),
+    [
+        ("IN.36", "masa.chaitra", "region"),  # Uttar Pradesh: Purnimanta
+        ("IN.07", "masa.chaitra", "region"),  # Delhi: Purnimanta
+        ("IN.16", "masa.phalguna", "region"),  # Maharashtra: Amanta
+        ("IN.25", "masa.phalguna", "region"),  # Tamil Nadu: Amanta
+        ("US.NY", "masa.phalguna", "region"),  # outside India: Amanta
+        (None, "masa.phalguna", "default"),
+    ],
+)
+def test_month_system_by_region(region: str | None, month: str, reason: str) -> None:
+    p = panchang(date(2026, 3, 5), *LUCKNOW, region=region)  # Krishna paksha
+    assert (p.month.key, p.month_system_reason, p.region) == (month, reason, region)
+    assert p.month_amanta.key == "masa.phalguna" and p.month_purnimanta.key == "masa.chaitra"
+
+
+def test_user_month_preference_overrides_region() -> None:
+    p = panchang(
+        date(2026, 3, 5), *LUCKNOW, PanchangSettings(month_system="amanta"), region="IN.36"
+    )
+    assert p.month.key == "masa.phalguna" and p.month_system_reason == "user"
+
+
+def test_all_twelve_purnimanta_states() -> None:
+    from engine.panchang import purnimanta_regions
+
+    assert purnimanta_regions() == {
+        "IN.36", "IN.34", "IN.35", "IN.24", "IN.07", "IN.23",
+        "IN.10", "IN.39", "IN.11", "IN.12", "IN.38", "IN.37",
+    }  # fmt: skip
+
+
+def test_abhijit_wednesday_exception() -> None:
+    wed = lko(date(2026, 11, 11))
+    assert wed.vara == 4 and not wed.abhijit_auspicious
+    assert lko(date(2026, 11, 10)).abhijit_auspicious  # Tuesday
+    off = panchang(
+        date(2026, 11, 11), *LUCKNOW, PanchangSettings(abhijit_wednesday_exception=False)
+    )
+    assert off.abhijit_auspicious
+    assert wed.abhijit_muhurat == off.abhijit_muhurat  # the window itself is unchanged

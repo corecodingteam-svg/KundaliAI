@@ -1,0 +1,113 @@
+# Guna Milan tables that vary between published sources (ADR 0004).
+# Versioned data, not code: to align with AstroSage, copy this file to
+# matching_v2.yaml, edit, and point engine/matching.py TABLES_FILE at it.
+# Every MatchingResult reports tables_version.
+version: matching-tables-1
+
+vashya:
+  source: >-
+    Commonly reproduced Guna Milan table (symmetric points, Sagittarius and
+    Capricorn split at 15 degrees). Not yet verified against AstroSage.
+  # Moon sign (1-12) -> group; split signs give [group below 15 deg, group from 15 deg].
+  groups:
+    1: chatushpada
+    2: chatushpada
+    3: manava
+    4: jalachara
+    5: vanachara
+    6: manava
+    7: manava
+    8: keeta
+    9: [manava, chatushpada]
+    10: [chatushpada, jalachara]
+    11: manava
+    12: jalachara
+  # Symmetric points for each unordered pair of groups (same group = 2).
+  points:
+    chatushpada-chatushpada: 2
+    manava-manava: 2
+    jalachara-jalachara: 2
+    vanachara-vanachara: 2
+    keeta-keeta: 2
+    chatushpada-manava: 1
+    chatushpada-jalachara: 1
+    chatushpada-vanachara: 0.5
+    chatushpada-keeta: 1
+    manava-jalachara: 0.5
+    manava-vanachara: 0
+    manava-keeta: 1
+    jalachara-vanachara: 1
+    jalachara-keeta: 1
+    vanachara-keeta: 0
+
+yoni:
+  source: >-
+    Standard 14-animal table widely reproduced in Guna Milan literature
+    (symmetric; sworn-enemy pairs horse-buffalo, elephant-lion, sheep-monkey,
+    serpent-mongoose, dog-deer, cat-rat, cow-tiger). Not yet verified against AstroSage.
+  animals: [horse, elephant, sheep, serpent, dog, cat, rat, cow, buffalo, tiger, deer, monkey, mongoose, lion]
+  # Nakshatra 1-27 -> [animal, gender].
+  nakshatras:
+    - [horse, male]
+    - [elephant, male]
+    - [sheep, female]
+    - [serpent, male]
+    - [serpent, female]
+    - [dog, female]
+    - [cat, female]
+    - [sheep, male]
+    - [cat, male]
+    - [rat, male]
+    - [rat, female]
+    - [cow, male]
+    - [buffalo, female]
+    - [tiger, female]
+    - [buffalo, male]
+    - [tiger, male]
+    - [deer, female]
+    - [deer, male]
+    - [dog, male]
+    - [monkey, male]
+    - [mongoose, male]
+    - [monkey, female]
+    - [lion, female]
+    - [horse, female]
+    - [lion, male]
+    - [cow, female]
+    - [elephant, female]
+  # Rows/columns in `animals` order: 4 same, 3 friend, 2 neutral, 1 enemy, 0 sworn enemy.
+  matrix:
+    - [4, 2, 2, 3, 2, 2, 2, 1, 0, 1, 3, 3, 2, 1]
+    - [2, 4, 3, 3, 2, 2, 2, 2, 3, 1, 2, 3, 2, 0]
+    - [2, 3, 4, 2, 1, 2, 1, 3, 3, 1, 2, 0, 3, 1]
+    - [3, 3, 2, 4, 2, 1, 1, 1, 1, 2, 2, 2, 0, 2]
+    - [2, 2, 1, 2, 4, 2, 1, 2, 2, 1, 0, 2, 1, 1]
+    - [2, 2, 2, 1, 2, 4, 0, 2, 2, 1, 3, 3, 2, 1]
+    - [2, 2, 1, 1, 1, 0, 4, 2, 2, 2, 2, 2, 1, 2]
+    - [1, 2, 3, 1, 2, 2, 2, 4, 3, 0, 3, 2, 2, 1]
+    - [0, 3, 3, 1, 2, 2, 2, 3, 4, 1, 2, 2, 2, 1]
+    - [1, 1, 1, 2, 1, 1, 2, 0, 1, 4, 1, 1, 2, 1]
+    - [3, 2, 2, 2, 0, 3, 2, 3, 2, 1, 4, 2, 2, 1]
+    - [3, 3, 0, 2, 2, 3, 2, 2, 2, 1, 2, 4, 3, 2]
+    - [2, 2, 3, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2]
+    - [1, 0, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 2, 4]
+
+gana:
+  source: >-
+    Standard Deva/Manushya/Rakshasa nakshatra classification; bride-groom
+    points table as commonly published. Not yet verified against AstroSage.
+  # Nakshatra 1-27 -> gana.
+  nakshatras: [deva, manushya, rakshasa, manushya, deva, manushya, deva, deva, rakshasa,
+               rakshasa, manushya, manushya, deva, rakshasa, deva, rakshasa, deva, rakshasa,
+               rakshasa, manushya, manushya, deva, rakshasa, rakshasa, manushya, manushya, deva]
+  # "bride-groom" -> points.
+  points:
+    deva-deva: 6
+    deva-manushya: 5
+    deva-rakshasa: 1
+    manushya-deva: 6
+    manushya-manushya: 6
+    manushya-rakshasa: 0
+    rakshasa-deva: 0
+    rakshasa-manushya: 0
+    rakshasa-rakshasa: 6

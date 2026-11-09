@@ -12,7 +12,12 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
 from zoneinfo import ZoneInfo
+
+import yaml
 
 from engine.constants import (
     GULIKA_PART,
@@ -38,6 +43,7 @@ from engine.models import (
 
 _Angle = Callable[[float], tuple[float, float]]  # jd -> (angle in [0,360), deg/day)
 _TOL_DAYS = 1e-9
+REGIONS_FILE = Path(__file__).resolve().parent / "tables" / "month_system_regions.yaml"
 
 
 class PanchangError(ValueError):
@@ -96,12 +102,12 @@ def _local_midnight_jd(day: date, tz: ZoneInfo) -> float:
     return julian_day_ut(datetime.combine(day, time(0), tzinfo=tz))
 
 
-def _month(
-    s: Session, elong: _Angle, sunrise: float, paksha: str, system: str
+def _months(
+    s: Session, elong: _Angle, sunrise: float, paksha: str
 ) -> tuple[LunarMonth, LunarMonth]:
-    """Amanta month from the Sun's sign at the bounding new moons; adhika
-    (leap) when no sankranti falls between them. Purnimanta = next month
-    during Krishna paksha."""
+    """(amanta, purnimanta). Amanta month from the Sun's sign at the bounding
+    new moons; adhika (leap) when no sankranti falls between them. Purnimanta
+    is the next month during Krishna paksha."""
     prev_nm = _crossing(elong, 0.0, sunrise, -1)
     next_nm = _crossing(elong, 0.0, sunrise, +1)
     s1 = int(s.sidereal(prev_nm, Planet.SUN).longitude // 30.0) + 1
@@ -111,13 +117,32 @@ def _month(
     amanta = LunarMonth(
         system="amanta", number=number, key=f"masa.{MASA_KEYS[number - 1]}", adhika=adhika
     )
-    if system == "amanta":
-        return amanta, amanta
     p_number = number % 12 + 1 if paksha == "krishna" else number
     purnimanta = LunarMonth(
         system="purnimanta", number=p_number, key=f"masa.{MASA_KEYS[p_number - 1]}", adhika=adhika
     )
-    return purnimanta, amanta
+    return amanta, purnimanta
+
+
+@lru_cache(maxsize=1)
+def purnimanta_regions() -> frozenset[str]:
+    """GeoNames region codes that use Purnimanta (engine/tables/month_system_regions.yaml)."""
+    data = yaml.safe_load(REGIONS_FILE.read_text(encoding="utf-8"))
+    return frozenset(data["purnimanta"])
+
+
+def month_system_for(
+    setting: str, region: str | None
+) -> tuple[Literal["amanta", "purnimanta"], Literal["user", "region", "default"]]:
+    """The month system to show and why: a user preference wins; otherwise the
+    region decides; with no region, Amanta."""
+    if setting == "amanta":
+        return "amanta", "user"
+    if setting == "purnimanta":
+        return "purnimanta", "user"
+    if region is None:
+        return "amanta", "default"
+    return ("purnimanta" if region in purnimanta_regions() else "amanta"), "region"
 
 
 def panchang(
@@ -126,8 +151,14 @@ def panchang(
     longitude: float,
     tz_name: str,
     settings: PanchangSettings | None = None,
+    region: str | None = None,
 ) -> Panchang:
-    """Panchang for a civil date at a place."""
+    """Panchang for a civil date at a place.
+
+    ``region`` is the GeoNames "<country>.<admin1>" code of the place (e.g.
+    "IN.36" for Uttar Pradesh); with ``month_system="auto"`` it selects
+    Purnimanta or Amanta. Both month names are always returned.
+    """
     settings = settings or PanchangSettings()
     tz = ZoneInfo(tz_name)
     jd0 = _local_midnight_jd(day, tz)
@@ -170,9 +201,10 @@ def panchang(
         yogas = _spans(yoga, 27, lambda n: f"yoga.{YOGA_KEYS[n - 1]}", sr, nsr, tz)
         karanas = _spans(elong, 60, lambda n: f"karana.{karana_key(n)}", sr, nsr, tz)
         paksha = "shukla" if tithis[0].number <= 15 else "krishna"
-        month, month_amanta = _month(s, elong, sr, paksha, settings.month_system)
+        month_amanta, month_purnimanta = _months(s, elong, sr, paksha)
 
     vara = (day.weekday() + 1) % 7 + 1
+    system, reason = month_system_for(settings.month_system, region)
     day_len, night_len = ss - sr, sr - pss
 
     def eighth(part: int) -> TimeWindow:
@@ -196,11 +228,15 @@ def panchang(
         nakshatras=nakshatras,
         yogas=yogas,
         karanas=karanas,
-        month=month,
+        region=region,
+        month=month_amanta if system == "amanta" else month_purnimanta,
         month_amanta=month_amanta,
+        month_purnimanta=month_purnimanta,
+        month_system_reason=reason,
         rahu_kaal=eighth(RAHU_KAAL_PART[vara]),
         yamaganda=eighth(YAMAGANDA_PART[vara]),
         gulika_kaal=eighth(GULIKA_PART[vara]),
         abhijit_muhurat=_window(sr + 7 * day_len / 15, sr + 8 * day_len / 15, tz),
+        abhijit_auspicious=not (settings.abhijit_wednesday_exception and vara == 4),
         brahma_muhurat=_window(sr - 2 * night_len / 15, sr - night_len / 15, tz),
     )

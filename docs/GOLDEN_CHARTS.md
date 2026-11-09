@@ -79,6 +79,15 @@ separated by spaces, e.g. `28 30 25 31 27 29 26 32 24 30 28 27`. JHora and
 AstroSage both show these tables. Copy the values **before** any reductions
 (shodhana).
 
+### Ashtakavarga-only charts (5 from Jagannatha Hora)
+
+To check the BPHS tables against JHora without filling a whole chart row,
+use `tests/golden/ashtakavarga_reference_template.csv`: birth details plus
+`sav` and `bav_sun` … `bav_saturn`. In JHora, open the Ashtakavarga tables
+(BAV before reduction) and copy each planet's 12 values, Aries first. Import
+with `--ashtakavarga`. A row whose `id` matches an existing chart only adds
+the Ashtakavarga to it.
+
 ## 2d. Panchang (third CSV)
 
 Copy `tests/golden/panchang_reference_template.csv`. One row per date and
@@ -106,8 +115,9 @@ site used:
 - `bride_manglik` / `groom_manglik`: `yes`, `no` or blank.
 
 Totals differ between sites when a Nadi or Bhakoot dosha is cancelled: some
-award full points, we report the cancellation and keep 0 by default
-(ADR 0004). Put such pairs in `notes`.
+award full points. We return both `raw_score` and `score_after_cancellation`
+and display the raw score by default (ADR 0004). Put such pairs in `notes`;
+they decide which score to display.
 
 ## 3. Import and test
 
@@ -117,7 +127,8 @@ uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv 
 uv run python scripts/import_reference_csv.py tests/golden/reference_charts.csv \
     --dashas tests/golden/reference_dashas.csv
 uv run python scripts/import_reference_csv.py --panchang tests/golden/reference_panchang.csv \
-    --matching tests/golden/reference_matching.csv
+    --matching tests/golden/reference_matching.csv \
+    --ashtakavarga tests/golden/reference_ashtakavarga.csv
 uv run pytest tests/golden -v
 ```
 
@@ -139,4 +150,4 @@ cases with the same `id`, so you can fix and re-run freely.
 | Panchang sunrise off by ~1.3 or ~4 minutes | The reference uses disc-centre or Hindu rising; set `sunrise_definition` |
 | Tithi/nakshatra end off by minutes everywhere | Different coordinates or ayanamsa |
 | Matching total differs by 7 or 8 points | The reference restores points for a cancelled Bhakoot/Nadi dosha |
-| Vashya, Yoni or Gana differ | Table variants between sources (ADR 0004 [CONFIRM]) |
+| Vashya, Yoni or Gana differ | Table variant: align `engine/tables/matching_v1.yaml` with AstroSage (new version file) |

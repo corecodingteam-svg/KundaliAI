@@ -57,6 +57,12 @@ class BirthPlace(ApiModel):
     latitude: float = Field(ge=-90, le=90)
     longitude: float = Field(ge=-180, le=180)
     timezone: str = Field(description="IANA time zone", examples=["Asia/Kolkata"])
+    region: str | None = Field(
+        default=None,
+        pattern=r"^[A-Z]{2}\.[0-9A-Z]{1,3}$",
+        description='GeoNames region from place search (e.g. "IN.36"); selects the lunar month '
+        "system. If omitted, the nearest indexed place decides.",
+    )
 
 
 class BirthDetails(ApiModel):

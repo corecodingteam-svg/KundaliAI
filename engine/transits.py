@@ -26,8 +26,10 @@ from engine.models import (
     NodeType,
     Planet,
     SaturnPhase,
+    SaturnSegment,
     SaturnStatus,
     Station,
+    TimeWindow,
     TransitPosition,
     TransitReport,
 )
@@ -228,30 +230,64 @@ def eclipses(
 # ---------------------------------------------------------------- Saturn periods
 
 
-def _runs(
+@dataclass(frozen=True, slots=True)
+class _Seg:
+    sign: int
+    start: datetime
+    end: datetime
+    entered_retrograde: bool
+
+
+def _segments(
     ingresses: tuple[Ingress, ...],
     start_sign: int,
+    start_retro: bool,
     start: datetime,
     end: datetime,
-    member: Callable[[int], bool],
-) -> list[tuple[datetime, datetime, list[tuple[int, datetime, datetime]]]]:
-    """Maximal intervals where ``member(sign)`` holds, with per-sign sub-spans."""
-    segments: list[tuple[int, datetime, datetime]] = []
-    cur_sign, cur_start = start_sign, start
+) -> list[_Seg]:
+    """Saturn's consecutive sign stays over [start, end)."""
+    segs: list[_Seg] = []
+    cur_sign, cur_start, cur_retro = start_sign, start, start_retro
     for ing in ingresses:
-        segments.append((cur_sign, cur_start, ing.at))
-        cur_sign, cur_start = ing.sign, ing.at
-    segments.append((cur_sign, cur_start, end))
+        segs.append(_Seg(cur_sign, cur_start, ing.at, cur_retro))
+        cur_sign, cur_start, cur_retro = ing.sign, ing.at, ing.retrograde
+    segs.append(_Seg(cur_sign, cur_start, end, cur_retro))
+    return segs
 
-    runs: list[tuple[datetime, datetime, list[tuple[int, datetime, datetime]]]] = []
-    for seg in segments:
-        if not member(seg[0]):
+
+def _runs(segs: list[_Seg], member: Callable[[int], bool]) -> list[tuple[int, int]]:
+    """Index ranges [i, j] of ``segs`` forming merged periods: member segments
+    joined across non-member gaps shorter than _MERGE_GAP."""
+    runs: list[tuple[int, int]] = []
+    for i, seg in enumerate(segs):
+        if not member(seg.sign):
             continue
-        if runs and seg[1] - runs[-1][1] < _MERGE_GAP:
-            runs[-1] = (runs[-1][0], seg[2], [*runs[-1][2], seg])
+        if runs and seg.start - segs[runs[-1][1]].end < _MERGE_GAP:
+            runs[-1] = (runs[-1][0], i)
         else:
-            runs.append((seg[1], seg[2], [seg]))
+            runs.append((i, i))
     return runs
+
+
+def _retrograde_windows(
+    st: tuple[Station, ...], start: datetime, end: datetime
+) -> list[TimeWindow]:
+    """Retrograde spans (retrograde station -> direct station) clipped to [start, end)."""
+    windows: list[TimeWindow] = []
+    retro_from: datetime | None = None
+    for station in st:
+        if station.kind == "retrograde":
+            retro_from = station.at
+        elif retro_from is not None:
+            windows.append(TimeWindow(start=retro_from, end=station.at))
+            retro_from = None
+    if retro_from is not None:
+        windows.append(TimeWindow(start=retro_from, end=end))
+    return [
+        TimeWindow(start=max(w.start, start), end=min(w.end, end))
+        for w in windows
+        if w.end > start and w.start < end
+    ]
 
 
 def saturn_periods(
@@ -264,31 +300,64 @@ def saturn_periods(
     (Kantaka / Ashtama) periods in [start, end).
 
     A period runs from Saturn's first entry into the sign(s) until its final
-    exit, so retrograde back-and-forth (even briefly leaving and re-entering)
-    stays within one period. Each phase spans Saturn's first entry into that
-    phase's sign until its last exit, so phases can overlap around stations. Periods
-    already running at ``start`` (or still running at ``end``) are clipped.
+    exit; retrograde exits shorter than 3 years stay within one period. Each
+    whole period lists its ``segments`` (sign-by-sign stays, flagging gaps
+    outside the period's signs and retrograde entries) and Saturn's
+    ``retrograde_periods``. Each phase spans Saturn's first entry into that
+    phase's sign until its last exit, so phases can overlap around stations.
+    Periods already running at ``start`` (or still running at ``end``) are clipped.
     """
     ingresses = ingress_dates(Planet.SATURN, start, end, ayanamsa)
-    first_sign = transit_sign(Planet.SATURN, start, ayanamsa)
+    with session(ayanamsa) as s:
+        b0 = s.sidereal(julian_day_ut(start), Planet.SATURN)
+    segs = _segments(ingresses, sign_of(b0.longitude), b0.retrograde, start, end)
+    pad = timedelta(days=200)  # catch a retrograde station just before `start`
+    retro = stations(Planet.SATURN, start - pad, end, ayanamsa)
 
     def rel(sign: int) -> int:
         return sign_distance(moon_sign, sign)
 
+    def whole(kind: str, i: int, j: int, member: Callable[[int], bool]) -> SaturnPhase:
+        a, b = segs[i].start, segs[j].end
+        return SaturnPhase(
+            kind=kind,
+            start=a,
+            end=b,
+            segments=tuple(
+                SaturnSegment(
+                    sign=g.sign,
+                    house_from_moon=rel(g.sign),
+                    inside=member(g.sign),
+                    entered_retrograde=g.entered_retrograde,
+                    start=g.start,
+                    end=g.end,
+                )
+                for g in segs[i : j + 1]
+            ),
+            retrograde_periods=tuple(_retrograde_windows(retro, a, b)),
+        )
+
+    def in_sade(sign: int) -> bool:
+        return rel(sign) in SADE_SATI_PHASES
+
     out: list[SaturnPhase] = []
-    for a, b, segs in _runs(
-        ingresses, first_sign, start, end, lambda s: rel(s) in SADE_SATI_PHASES
-    ):
-        out.append(SaturnPhase(kind="sade_sati", phase=None, start=a, end=b))
+    for i, j in _runs(segs, in_sade):
+        out.append(whole("sade_sati", i, j, in_sade))
         for phase in (1, 2, 3):
-            spans = [(x, y) for sign, x, y in segs if SADE_SATI_PHASES[rel(sign)] == phase]
+            spans = [g for g in segs[i : j + 1] if SADE_SATI_PHASES.get(rel(g.sign)) == phase]
             if spans:
                 out.append(
-                    SaturnPhase(kind="sade_sati", phase=phase, start=spans[0][0], end=spans[-1][1])
+                    SaturnPhase(
+                        kind="sade_sati", phase=phase, start=spans[0].start, end=spans[-1].end
+                    )
                 )
     for house, kind in DHAIYA.items():
-        for a, b, _segs in _runs(ingresses, first_sign, start, end, lambda s, h=house: rel(s) == h):  # type: ignore[misc]
-            out.append(SaturnPhase(kind=kind, start=a, end=b))
+
+        def in_house(sign: int, h: int = house) -> bool:
+            return rel(sign) == h
+
+        for i, j in _runs(segs, in_house):
+            out.append(whole(kind, i, j, in_house))
     return tuple(sorted(out, key=lambda p: (p.start, p.phase or 0)))
 
 

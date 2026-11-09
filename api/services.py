@@ -14,6 +14,7 @@ from api.schemas.common import FieldError
 from api.schemas.insights import MatchingOut, MatchingPreviewIn
 from api.schemas.profiles import (
     BirthDetails,
+    BirthPlace,
     ChartPreview,
     ChartPreviewIn,
     CurrentDasha,
@@ -22,6 +23,7 @@ from api.schemas.profiles import (
 from engine.chart import build_chart
 from engine.dasha import vimshottari, yogini
 from engine.ephemeris import EphemerisError
+from engine.geo import load_place_index
 from engine.matching import match
 from engine.models import Chart, ChartSettings, DashaPeriod, DashaSystem, Panchang, PanchangSettings
 from engine.panchang import PanchangError, panchang
@@ -50,15 +52,33 @@ def chart_or_error(birth: BirthDetails, settings: ChartSettings, loc: str) -> Ch
         raise ApiError(503, "ephemeris_unavailable") from exc
 
 
-def panchang_at_birth(chart: Chart, settings: PanchangSettings) -> Panchang | None:
+def region_for(place: BirthPlace) -> str | None:
+    """Region code for the month system: as sent by the app (from place
+    search), else the nearest indexed place, else None (Amanta)."""
+    if place.region:
+        return place.region
+    try:
+        return load_place_index().nearest_region(place.latitude, place.longitude)
+    except FileNotFoundError:
+        return None
+
+
+def panchang_at_birth(
+    chart: Chart, settings: PanchangSettings, region: str | None = None
+) -> Panchang | None:
     """Panchang of the Hindu day (sunrise to sunrise) containing the birth;
     None at latitudes without a sunrise that day."""
     b = chart.birth
     try:
-        p = panchang(b.local_date, b.latitude, b.longitude, b.tz_name, settings)
+        p = panchang(b.local_date, b.latitude, b.longitude, b.tz_name, settings, region)
         if chart.moment.utc_datetime < p.sunrise:
             p = panchang(
-                b.local_date - timedelta(days=1), b.latitude, b.longitude, b.tz_name, settings
+                b.local_date - timedelta(days=1),
+                b.latitude,
+                b.longitude,
+                b.tz_name,
+                settings,
+                region,
             )
     except PanchangError:
         return None
@@ -90,7 +110,9 @@ def chart_preview(body: ChartPreviewIn, at: datetime) -> ChartPreview:
             balance_at_birth_years=vim.balance_years,
         ),
         panchang_at_birth=panchang_at_birth(
-            chart, body.panchang_settings.model_copy(update={"ayanamsa": body.settings.ayanamsa})
+            chart,
+            body.panchang_settings.model_copy(update={"ayanamsa": body.settings.ayanamsa}),
+            region_for(body.birth.place),
         ),
         transits=transits_on_natal(chart, at),
         ashtakavarga=ashtakavarga(chart),

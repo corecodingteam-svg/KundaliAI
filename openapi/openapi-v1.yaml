@@ -191,6 +191,7 @@ paths:
                         admin1: Maharashtra
                         country_code: IN
                         country: India
+                        region: IN.16
                         latitude: 19.07283
                         longitude: 72.88261
                         timezone: Asia/Kolkata
@@ -201,6 +202,7 @@ paths:
                         admin1: Maharashtra
                         country_code: IN
                         country: India
+                        region: IN.16
                         latitude: 19.03681
                         longitude: 73.01582
                         timezone: Asia/Kolkata
@@ -211,6 +213,7 @@ paths:
                         admin1: Maharashtra
                         country_code: IN
                         country: India
+                        region: IN.16
                         latitude: 18.98878
                         longitude: 73.11013
                         timezone: Asia/Kolkata
@@ -233,6 +236,7 @@ paths:
                         admin1: महाराष्ट्र
                         country_code: IN
                         country: भारत
+                        region: IN.16
                         latitude: 19.07283
                         longitude: 72.88261
                         timezone: Asia/Kolkata
@@ -243,6 +247,7 @@ paths:
                         admin1: महाराष्ट्र
                         country_code: IN
                         country: भारत
+                        region: IN.16
                         latitude: 19.03681
                         longitude: 73.01582
                         timezone: Asia/Kolkata
@@ -253,6 +258,7 @@ paths:
                         admin1: महाराष्ट्र
                         country_code: IN
                         country: भारत
+                        region: IN.16
                         latitude: 18.98878
                         longitude: 73.11013
                         timezone: Asia/Kolkata
@@ -306,6 +312,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -326,7 +333,8 @@ paths:
                   panchang_settings:
                     ayanamsa: lahiri
                     sunrise: upper_limb
-                    month_system: amanta
+                    month_system: auto
+                    abhijit_wednesday_exception: true
                   at: '2026-11-10T06:00:00Z'
               hi:
                 summary: Hindi (हिन्दी)
@@ -341,6 +349,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -361,7 +370,8 @@ paths:
                   panchang_settings:
                     ayanamsa: lahiri
                     sunrise: upper_limb
-                    month_system: amanta
+                    month_system: auto
+                    abhijit_wednesday_exception: true
                   at: '2026-11-10T06:00:00Z'
         required: true
       responses:
@@ -1919,7 +1929,8 @@ paths:
                         settings:
                           ayanamsa: lahiri
                           sunrise: upper_limb
-                          month_system: amanta
+                          month_system: auto
+                          abhijit_wednesday_exception: true
                         sunrise: '1990-05-15T05:18:58.480112+05:30'
                         sunset: '1990-05-15T18:46:20.879398+05:30'
                         next_sunrise: '1990-05-16T05:18:26.106962+05:30'
@@ -1964,16 +1975,23 @@ paths:
                           key: karana.vanija
                           start: '1990-05-16T00:17:39.802473+05:30'
                           end: '1990-05-16T12:47:11.272365+05:30'
+                        region: IN.36
                         month:
-                          system: amanta
-                          number: 2
-                          key: masa.vaishakha
+                          system: purnimanta
+                          number: 3
+                          key: masa.jyeshtha
                           adhika: false
                         month_amanta:
                           system: amanta
                           number: 2
                           key: masa.vaishakha
                           adhika: false
+                        month_purnimanta:
+                          system: purnimanta
+                          number: 3
+                          key: masa.jyeshtha
+                          adhika: false
+                        month_system_reason: region
                         rahu_kaal:
                           start: '1990-05-15T15:24:30.279586+05:30'
                           end: '1990-05-15T17:05:25.579512+05:30'
@@ -1986,6 +2004,7 @@ paths:
                         abhijit_muhurat:
                           start: '1990-05-15T11:35:44.933112+05:30'
                           end: '1990-05-15T12:29:34.426398+05:30'
+                        abhijit_auspicious: true
                         brahma_muhurat:
                           start: '1990-05-15T03:54:32.996423+05:30'
                           end: '1990-05-15T04:36:45.738308+05:30'
@@ -2102,6 +2121,66 @@ paths:
                             phase: null
                             start: '2043-12-11T17:54:10.899862Z'
                             end: '2052-02-24T22:32:51.569417Z'
+                            segments:
+                            - sign: 8
+                              house_from_moon: 12
+                              inside: true
+                              entered_retrograde: false
+                              start: '2043-12-11T17:54:10.899862Z'
+                              end: '2044-06-23T02:14:17.088827Z'
+                            - sign: 7
+                              house_from_moon: 11
+                              inside: false
+                              entered_retrograde: true
+                              start: '2044-06-23T02:14:17.088827Z'
+                              end: '2044-08-30T01:28:49.238485Z'
+                            - sign: 8
+                              house_from_moon: 12
+                              inside: true
+                              entered_retrograde: false
+                              start: '2044-08-30T01:28:49.238485Z'
+                              end: '2046-12-07T18:44:32.991537Z'
+                            - sign: 9
+                              house_from_moon: 1
+                              inside: true
+                              entered_retrograde: false
+                              start: '2046-12-07T18:44:32.991537Z'
+                              end: '2049-03-06T11:05:04.366659Z'
+                            - sign: 10
+                              house_from_moon: 2
+                              inside: true
+                              entered_retrograde: false
+                              start: '2049-03-06T11:05:04.366659Z'
+                              end: '2049-07-09T19:53:04.789632Z'
+                            - sign: 9
+                              house_from_moon: 1
+                              inside: true
+                              entered_retrograde: true
+                              start: '2049-07-09T19:53:04.789632Z'
+                              end: '2049-12-04T02:18:01.869100Z'
+                            - sign: 10
+                              house_from_moon: 2
+                              inside: true
+                              entered_retrograde: false
+                              start: '2049-12-04T02:18:01.869100Z'
+                              end: '2052-02-24T22:32:51.569417Z'
+                            retrograde_periods:
+                            - start: '2044-03-08T21:28:57.959030Z'
+                              end: '2044-07-27T07:44:47.864426Z'
+                            - start: '2045-03-20T18:05:16.108444Z'
+                              end: '2045-08-08T16:11:49.171799Z'
+                            - start: '2046-04-01T14:30:10.441330Z'
+                              end: '2046-08-20T19:18:48.739670Z'
+                            - start: '2047-04-13T10:49:53.723801Z'
+                              end: '2047-09-01T18:58:28.515671Z'
+                            - start: '2048-04-24T07:46:31.685227Z'
+                              end: '2048-09-12T17:27:56.710251Z'
+                            - start: '2049-05-06T08:22:44.094284Z'
+                              end: '2049-09-24T15:36:41.527146Z'
+                            - start: '2050-05-18T14:01:15.974777Z'
+                              end: '2050-10-06T13:24:41.483200Z'
+                            - start: '2051-05-31T00:39:39.093674Z'
+                              end: '2051-10-18T11:53:18.508957Z'
                           sade_sati_phase_period: null
                           dhaiya_active: true
                           dhaiya:
@@ -2109,6 +2188,32 @@ paths:
                             phase: null
                             start: '2025-03-29T16:15:09.011431Z'
                             end: '2028-02-23T13:53:56.103415Z'
+                            segments:
+                            - sign: 12
+                              house_from_moon: 4
+                              inside: true
+                              entered_retrograde: false
+                              start: '2025-03-29T16:15:09.011431Z'
+                              end: '2027-06-02T23:58:13.753141Z'
+                            - sign: 1
+                              house_from_moon: 5
+                              inside: false
+                              entered_retrograde: false
+                              start: '2027-06-02T23:58:13.753141Z'
+                              end: '2027-10-20T01:42:08.109831Z'
+                            - sign: 12
+                              house_from_moon: 4
+                              inside: true
+                              entered_retrograde: true
+                              start: '2027-10-20T01:42:08.109831Z'
+                              end: '2028-02-23T13:53:56.103415Z'
+                            retrograde_periods:
+                            - start: '2025-07-13T03:27:36.643800Z'
+                              end: '2025-11-28T04:15:32.688712Z'
+                            - start: '2026-07-26T18:57:33.949803Z'
+                              end: '2026-12-11T00:30:03.743908Z'
+                            - start: '2027-08-09T17:24:24.235161Z'
+                              end: '2027-12-24T03:34:23.786553Z'
                       ashtakavarga:
                         bhinnashtakavarga:
                           sun:
@@ -3770,7 +3875,8 @@ paths:
                         settings:
                           ayanamsa: lahiri
                           sunrise: upper_limb
-                          month_system: amanta
+                          month_system: auto
+                          abhijit_wednesday_exception: true
                         sunrise: '1990-05-15T05:18:58.480112+05:30'
                         sunset: '1990-05-15T18:46:20.879398+05:30'
                         next_sunrise: '1990-05-16T05:18:26.106962+05:30'
@@ -3815,16 +3921,23 @@ paths:
                           key: karana.vanija
                           start: '1990-05-16T00:17:39.802473+05:30'
                           end: '1990-05-16T12:47:11.272365+05:30'
+                        region: IN.36
                         month:
-                          system: amanta
-                          number: 2
-                          key: masa.vaishakha
+                          system: purnimanta
+                          number: 3
+                          key: masa.jyeshtha
                           adhika: false
                         month_amanta:
                           system: amanta
                           number: 2
                           key: masa.vaishakha
                           adhika: false
+                        month_purnimanta:
+                          system: purnimanta
+                          number: 3
+                          key: masa.jyeshtha
+                          adhika: false
+                        month_system_reason: region
                         rahu_kaal:
                           start: '1990-05-15T15:24:30.279586+05:30'
                           end: '1990-05-15T17:05:25.579512+05:30'
@@ -3837,6 +3950,7 @@ paths:
                         abhijit_muhurat:
                           start: '1990-05-15T11:35:44.933112+05:30'
                           end: '1990-05-15T12:29:34.426398+05:30'
+                        abhijit_auspicious: true
                         brahma_muhurat:
                           start: '1990-05-15T03:54:32.996423+05:30'
                           end: '1990-05-15T04:36:45.738308+05:30'
@@ -3953,6 +4067,66 @@ paths:
                             phase: null
                             start: '2043-12-11T17:54:10.899862Z'
                             end: '2052-02-24T22:32:51.569417Z'
+                            segments:
+                            - sign: 8
+                              house_from_moon: 12
+                              inside: true
+                              entered_retrograde: false
+                              start: '2043-12-11T17:54:10.899862Z'
+                              end: '2044-06-23T02:14:17.088827Z'
+                            - sign: 7
+                              house_from_moon: 11
+                              inside: false
+                              entered_retrograde: true
+                              start: '2044-06-23T02:14:17.088827Z'
+                              end: '2044-08-30T01:28:49.238485Z'
+                            - sign: 8
+                              house_from_moon: 12
+                              inside: true
+                              entered_retrograde: false
+                              start: '2044-08-30T01:28:49.238485Z'
+                              end: '2046-12-07T18:44:32.991537Z'
+                            - sign: 9
+                              house_from_moon: 1
+                              inside: true
+                              entered_retrograde: false
+                              start: '2046-12-07T18:44:32.991537Z'
+                              end: '2049-03-06T11:05:04.366659Z'
+                            - sign: 10
+                              house_from_moon: 2
+                              inside: true
+                              entered_retrograde: false
+                              start: '2049-03-06T11:05:04.366659Z'
+                              end: '2049-07-09T19:53:04.789632Z'
+                            - sign: 9
+                              house_from_moon: 1
+                              inside: true
+                              entered_retrograde: true
+                              start: '2049-07-09T19:53:04.789632Z'
+                              end: '2049-12-04T02:18:01.869100Z'
+                            - sign: 10
+                              house_from_moon: 2
+                              inside: true
+                              entered_retrograde: false
+                              start: '2049-12-04T02:18:01.869100Z'
+                              end: '2052-02-24T22:32:51.569417Z'
+                            retrograde_periods:
+                            - start: '2044-03-08T21:28:57.959030Z'
+                              end: '2044-07-27T07:44:47.864426Z'
+                            - start: '2045-03-20T18:05:16.108444Z'
+                              end: '2045-08-08T16:11:49.171799Z'
+                            - start: '2046-04-01T14:30:10.441330Z'
+                              end: '2046-08-20T19:18:48.739670Z'
+                            - start: '2047-04-13T10:49:53.723801Z'
+                              end: '2047-09-01T18:58:28.515671Z'
+                            - start: '2048-04-24T07:46:31.685227Z'
+                              end: '2048-09-12T17:27:56.710251Z'
+                            - start: '2049-05-06T08:22:44.094284Z'
+                              end: '2049-09-24T15:36:41.527146Z'
+                            - start: '2050-05-18T14:01:15.974777Z'
+                              end: '2050-10-06T13:24:41.483200Z'
+                            - start: '2051-05-31T00:39:39.093674Z'
+                              end: '2051-10-18T11:53:18.508957Z'
                           sade_sati_phase_period: null
                           dhaiya_active: true
                           dhaiya:
@@ -3960,6 +4134,32 @@ paths:
                             phase: null
                             start: '2025-03-29T16:15:09.011431Z'
                             end: '2028-02-23T13:53:56.103415Z'
+                            segments:
+                            - sign: 12
+                              house_from_moon: 4
+                              inside: true
+                              entered_retrograde: false
+                              start: '2025-03-29T16:15:09.011431Z'
+                              end: '2027-06-02T23:58:13.753141Z'
+                            - sign: 1
+                              house_from_moon: 5
+                              inside: false
+                              entered_retrograde: false
+                              start: '2027-06-02T23:58:13.753141Z'
+                              end: '2027-10-20T01:42:08.109831Z'
+                            - sign: 12
+                              house_from_moon: 4
+                              inside: true
+                              entered_retrograde: true
+                              start: '2027-10-20T01:42:08.109831Z'
+                              end: '2028-02-23T13:53:56.103415Z'
+                            retrograde_periods:
+                            - start: '2025-07-13T03:27:36.643800Z'
+                              end: '2025-11-28T04:15:32.688712Z'
+                            - start: '2026-07-26T18:57:33.949803Z'
+                              end: '2026-12-11T00:30:03.743908Z'
+                            - start: '2027-08-09T17:24:24.235161Z'
+                              end: '2027-12-24T03:34:23.786553Z'
                       ashtakavarga:
                         bhinnashtakavarga:
                           sun:
@@ -4120,6 +4320,7 @@ paths:
                       latitude: 19.0728
                       longitude: 72.8826
                       timezone: Asia/Kolkata
+                      region: IN.16
                     utc_offset: null
                   groom:
                     date: '1990-05-15'
@@ -4131,6 +4332,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -4150,7 +4352,7 @@ paths:
                     bhakoot_cancellations:
                     - same_sign_lord
                     - friendly_sign_lords
-                    restore_points_on_cancellation: false
+                    display_score: raw
                     manglik_houses:
                     - 1
                     - 2
@@ -4181,6 +4383,7 @@ paths:
                       latitude: 19.0728
                       longitude: 72.8826
                       timezone: Asia/Kolkata
+                      region: IN.16
                     utc_offset: null
                   groom:
                     date: '1990-05-15'
@@ -4192,6 +4395,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -4211,7 +4415,7 @@ paths:
                     bhakoot_cancellations:
                     - same_sign_lord
                     - friendly_sign_lords
-                    restore_points_on_cancellation: false
+                    display_score: raw
                     manglik_houses:
                     - 1
                     - 2
@@ -4250,7 +4454,7 @@ paths:
                         bhakoot_cancellations:
                         - same_sign_lord
                         - friendly_sign_lords
-                        restore_points_on_cancellation: false
+                        display_score: raw
                         manglik_houses:
                         - 1
                         - 2
@@ -4268,11 +4472,16 @@ paths:
                         - house_specific_sign
                         - jupiter_conjunct_or_aspect
                         cancel_manglik_if_both: true
+                      tables_version: matching-tables-1
                       total: 9.5
+                      total_raw: 9.5
+                      total_after_cancellation: 9.5
                       max_total: 36.0
                       kootas:
                       - koota: varna
                         points: 1.0
+                        raw_score: 1.0
+                        score_after_cancellation: 1.0
                         max_points: 1.0
                         explanation_key: matching.varna.compatible
                         params:
@@ -4283,6 +4492,8 @@ paths:
                         cancellation_keys: []
                       - koota: vashya
                         points: 2.0
+                        raw_score: 2.0
+                        score_after_cancellation: 2.0
                         max_points: 2.0
                         explanation_key: matching.vashya.same
                         params:
@@ -4293,6 +4504,8 @@ paths:
                         cancellation_keys: []
                       - koota: tara
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 3.0
                         explanation_key: matching.tara.both_auspicious
                         params:
@@ -4303,6 +4516,8 @@ paths:
                         cancellation_keys: []
                       - koota: yoni
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 4.0
                         explanation_key: matching.yoni.friendly
                         params:
@@ -4313,6 +4528,8 @@ paths:
                         cancellation_keys: []
                       - koota: graha_maitri
                         points: 0.5
+                        raw_score: 0.5
+                        score_after_cancellation: 0.5
                         max_points: 5.0
                         explanation_key: matching.graha_maitri.neutral_enemy
                         params:
@@ -4323,6 +4540,8 @@ paths:
                         cancellation_keys: []
                       - koota: gana
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 6.0
                         explanation_key: matching.gana.incompatible
                         params:
@@ -4333,6 +4552,8 @@ paths:
                         cancellation_keys: []
                       - koota: bhakoot
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 7.0
                         explanation_key: matching.bhakoot.dosha
                         params:
@@ -4342,6 +4563,8 @@ paths:
                         cancellation_keys: []
                       - koota: nadi
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 8.0
                         explanation_key: matching.nadi.dosha
                         params:
@@ -4353,6 +4576,8 @@ paths:
                       bride_manglik:
                         manglik: true
                         present: true
+                        severity: mild
+                        status_key: manglik.status.mild
                         from_references:
                         - moon
                         mars_houses:
@@ -4364,6 +4589,8 @@ paths:
                       groom_manglik:
                         manglik: false
                         present: true
+                        severity: strong
+                        status_key: manglik.status.balanced
                         from_references:
                         - lagna
                         - venus
@@ -4377,6 +4604,9 @@ paths:
                         - manglik.cancel.jupiter_conjunct_or_aspect
                       manglik_cancelled_by_both: false
                       verdict_key: matching.verdict.not_recommended
+                      flags:
+                      - matching.flag.bhakoot_dosha
+                      - matching.flag.nadi_dosha
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
@@ -4398,7 +4628,7 @@ paths:
                         bhakoot_cancellations:
                         - same_sign_lord
                         - friendly_sign_lords
-                        restore_points_on_cancellation: false
+                        display_score: raw
                         manglik_houses:
                         - 1
                         - 2
@@ -4416,11 +4646,16 @@ paths:
                         - house_specific_sign
                         - jupiter_conjunct_or_aspect
                         cancel_manglik_if_both: true
+                      tables_version: matching-tables-1
                       total: 9.5
+                      total_raw: 9.5
+                      total_after_cancellation: 9.5
                       max_total: 36.0
                       kootas:
                       - koota: varna
                         points: 1.0
+                        raw_score: 1.0
+                        score_after_cancellation: 1.0
                         max_points: 1.0
                         explanation_key: matching.varna.compatible
                         params:
@@ -4431,6 +4666,8 @@ paths:
                         cancellation_keys: []
                       - koota: vashya
                         points: 2.0
+                        raw_score: 2.0
+                        score_after_cancellation: 2.0
                         max_points: 2.0
                         explanation_key: matching.vashya.same
                         params:
@@ -4441,6 +4678,8 @@ paths:
                         cancellation_keys: []
                       - koota: tara
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 3.0
                         explanation_key: matching.tara.both_auspicious
                         params:
@@ -4451,6 +4690,8 @@ paths:
                         cancellation_keys: []
                       - koota: yoni
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 4.0
                         explanation_key: matching.yoni.friendly
                         params:
@@ -4461,6 +4702,8 @@ paths:
                         cancellation_keys: []
                       - koota: graha_maitri
                         points: 0.5
+                        raw_score: 0.5
+                        score_after_cancellation: 0.5
                         max_points: 5.0
                         explanation_key: matching.graha_maitri.neutral_enemy
                         params:
@@ -4471,6 +4714,8 @@ paths:
                         cancellation_keys: []
                       - koota: gana
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 6.0
                         explanation_key: matching.gana.incompatible
                         params:
@@ -4481,6 +4726,8 @@ paths:
                         cancellation_keys: []
                       - koota: bhakoot
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 7.0
                         explanation_key: matching.bhakoot.dosha
                         params:
@@ -4490,6 +4737,8 @@ paths:
                         cancellation_keys: []
                       - koota: nadi
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 8.0
                         explanation_key: matching.nadi.dosha
                         params:
@@ -4501,6 +4750,8 @@ paths:
                       bride_manglik:
                         manglik: true
                         present: true
+                        severity: mild
+                        status_key: manglik.status.mild
                         from_references:
                         - moon
                         mars_houses:
@@ -4512,6 +4763,8 @@ paths:
                       groom_manglik:
                         manglik: false
                         present: true
+                        severity: strong
+                        status_key: manglik.status.balanced
                         from_references:
                         - lagna
                         - venus
@@ -4525,6 +4778,9 @@ paths:
                         - manglik.cancel.jupiter_conjunct_or_aspect
                       manglik_cancelled_by_both: false
                       verdict_key: matching.verdict.not_recommended
+                      flags:
+                      - matching.flag.bhakoot_dosha
+                      - matching.flag.nadi_dosha
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
@@ -4580,6 +4836,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   question:
                     text: When will I get married?
@@ -4598,6 +4855,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   question:
                     text: मेरी शादी कब होगी?
@@ -4750,6 +5008,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -4777,6 +5036,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -4814,6 +5074,7 @@ paths:
                           latitude: 26.8467
                           longitude: 80.9462
                           timezone: Asia/Kolkata
+                          region: IN.36
                         utc_offset: null
                       settings:
                         ayanamsa: lahiri
@@ -4852,6 +5113,7 @@ paths:
                           latitude: 26.8467
                           longitude: 80.9462
                           timezone: Asia/Kolkata
+                          region: IN.36
                         utc_offset: null
                       settings:
                         ayanamsa: lahiri
@@ -4941,6 +5203,7 @@ paths:
                             latitude: 26.8467
                             longitude: 80.9462
                             timezone: Asia/Kolkata
+                            region: IN.36
                           utc_offset: null
                         settings:
                           ayanamsa: lahiri
@@ -4981,6 +5244,7 @@ paths:
                             latitude: 26.8467
                             longitude: 80.9462
                             timezone: Asia/Kolkata
+                            region: IN.36
                           utc_offset: null
                         settings:
                           ayanamsa: lahiri
@@ -5060,6 +5324,7 @@ paths:
                           latitude: 26.8467
                           longitude: 80.9462
                           timezone: Asia/Kolkata
+                          region: IN.36
                         utc_offset: null
                       settings:
                         ayanamsa: lahiri
@@ -5098,6 +5363,7 @@ paths:
                           latitude: 26.8467
                           longitude: 80.9462
                           timezone: Asia/Kolkata
+                          region: IN.36
                         utc_offset: null
                       settings:
                         ayanamsa: lahiri
@@ -5174,6 +5440,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -5201,6 +5468,7 @@ paths:
                       latitude: 26.8467
                       longitude: 80.9462
                       timezone: Asia/Kolkata
+                      region: IN.36
                     utc_offset: null
                   settings:
                     ayanamsa: lahiri
@@ -5238,6 +5506,7 @@ paths:
                           latitude: 26.8467
                           longitude: 80.9462
                           timezone: Asia/Kolkata
+                          region: IN.36
                         utc_offset: null
                       settings:
                         ayanamsa: lahiri
@@ -5276,6 +5545,7 @@ paths:
                           latitude: 26.8467
                           longitude: 80.9462
                           timezone: Asia/Kolkata
+                          region: IN.36
                         utc_offset: null
                       settings:
                         ayanamsa: lahiri
@@ -7925,6 +8195,66 @@ paths:
                           phase: null
                           start: '2043-12-11T17:54:10.899862Z'
                           end: '2052-02-24T22:32:51.569417Z'
+                          segments:
+                          - sign: 8
+                            house_from_moon: 12
+                            inside: true
+                            entered_retrograde: false
+                            start: '2043-12-11T17:54:10.899862Z'
+                            end: '2044-06-23T02:14:17.088827Z'
+                          - sign: 7
+                            house_from_moon: 11
+                            inside: false
+                            entered_retrograde: true
+                            start: '2044-06-23T02:14:17.088827Z'
+                            end: '2044-08-30T01:28:49.238485Z'
+                          - sign: 8
+                            house_from_moon: 12
+                            inside: true
+                            entered_retrograde: false
+                            start: '2044-08-30T01:28:49.238485Z'
+                            end: '2046-12-07T18:44:32.991537Z'
+                          - sign: 9
+                            house_from_moon: 1
+                            inside: true
+                            entered_retrograde: false
+                            start: '2046-12-07T18:44:32.991537Z'
+                            end: '2049-03-06T11:05:04.366659Z'
+                          - sign: 10
+                            house_from_moon: 2
+                            inside: true
+                            entered_retrograde: false
+                            start: '2049-03-06T11:05:04.366659Z'
+                            end: '2049-07-09T19:53:04.789632Z'
+                          - sign: 9
+                            house_from_moon: 1
+                            inside: true
+                            entered_retrograde: true
+                            start: '2049-07-09T19:53:04.789632Z'
+                            end: '2049-12-04T02:18:01.869100Z'
+                          - sign: 10
+                            house_from_moon: 2
+                            inside: true
+                            entered_retrograde: false
+                            start: '2049-12-04T02:18:01.869100Z'
+                            end: '2052-02-24T22:32:51.569417Z'
+                          retrograde_periods:
+                          - start: '2044-03-08T21:28:57.959030Z'
+                            end: '2044-07-27T07:44:47.864426Z'
+                          - start: '2045-03-20T18:05:16.108444Z'
+                            end: '2045-08-08T16:11:49.171799Z'
+                          - start: '2046-04-01T14:30:10.441330Z'
+                            end: '2046-08-20T19:18:48.739670Z'
+                          - start: '2047-04-13T10:49:53.723801Z'
+                            end: '2047-09-01T18:58:28.515671Z'
+                          - start: '2048-04-24T07:46:31.685227Z'
+                            end: '2048-09-12T17:27:56.710251Z'
+                          - start: '2049-05-06T08:22:44.094284Z'
+                            end: '2049-09-24T15:36:41.527146Z'
+                          - start: '2050-05-18T14:01:15.974777Z'
+                            end: '2050-10-06T13:24:41.483200Z'
+                          - start: '2051-05-31T00:39:39.093674Z'
+                            end: '2051-10-18T11:53:18.508957Z'
                         sade_sati_phase_period: null
                         dhaiya_active: true
                         dhaiya:
@@ -7932,6 +8262,32 @@ paths:
                           phase: null
                           start: '2025-03-29T16:15:09.011431Z'
                           end: '2028-02-23T13:53:56.103415Z'
+                          segments:
+                          - sign: 12
+                            house_from_moon: 4
+                            inside: true
+                            entered_retrograde: false
+                            start: '2025-03-29T16:15:09.011431Z'
+                            end: '2027-06-02T23:58:13.753141Z'
+                          - sign: 1
+                            house_from_moon: 5
+                            inside: false
+                            entered_retrograde: false
+                            start: '2027-06-02T23:58:13.753141Z'
+                            end: '2027-10-20T01:42:08.109831Z'
+                          - sign: 12
+                            house_from_moon: 4
+                            inside: true
+                            entered_retrograde: true
+                            start: '2027-10-20T01:42:08.109831Z'
+                            end: '2028-02-23T13:53:56.103415Z'
+                          retrograde_periods:
+                          - start: '2025-07-13T03:27:36.643800Z'
+                            end: '2025-11-28T04:15:32.688712Z'
+                          - start: '2026-07-26T18:57:33.949803Z'
+                            end: '2026-12-11T00:30:03.743908Z'
+                          - start: '2027-08-09T17:24:24.235161Z'
+                            end: '2027-12-24T03:34:23.786553Z'
                     meta:
                       engine_version: 0.3.0
                       ruleset_version: 0.0.0
@@ -8055,6 +8411,66 @@ paths:
                           phase: null
                           start: '2043-12-11T17:54:10.899862Z'
                           end: '2052-02-24T22:32:51.569417Z'
+                          segments:
+                          - sign: 8
+                            house_from_moon: 12
+                            inside: true
+                            entered_retrograde: false
+                            start: '2043-12-11T17:54:10.899862Z'
+                            end: '2044-06-23T02:14:17.088827Z'
+                          - sign: 7
+                            house_from_moon: 11
+                            inside: false
+                            entered_retrograde: true
+                            start: '2044-06-23T02:14:17.088827Z'
+                            end: '2044-08-30T01:28:49.238485Z'
+                          - sign: 8
+                            house_from_moon: 12
+                            inside: true
+                            entered_retrograde: false
+                            start: '2044-08-30T01:28:49.238485Z'
+                            end: '2046-12-07T18:44:32.991537Z'
+                          - sign: 9
+                            house_from_moon: 1
+                            inside: true
+                            entered_retrograde: false
+                            start: '2046-12-07T18:44:32.991537Z'
+                            end: '2049-03-06T11:05:04.366659Z'
+                          - sign: 10
+                            house_from_moon: 2
+                            inside: true
+                            entered_retrograde: false
+                            start: '2049-03-06T11:05:04.366659Z'
+                            end: '2049-07-09T19:53:04.789632Z'
+                          - sign: 9
+                            house_from_moon: 1
+                            inside: true
+                            entered_retrograde: true
+                            start: '2049-07-09T19:53:04.789632Z'
+                            end: '2049-12-04T02:18:01.869100Z'
+                          - sign: 10
+                            house_from_moon: 2
+                            inside: true
+                            entered_retrograde: false
+                            start: '2049-12-04T02:18:01.869100Z'
+                            end: '2052-02-24T22:32:51.569417Z'
+                          retrograde_periods:
+                          - start: '2044-03-08T21:28:57.959030Z'
+                            end: '2044-07-27T07:44:47.864426Z'
+                          - start: '2045-03-20T18:05:16.108444Z'
+                            end: '2045-08-08T16:11:49.171799Z'
+                          - start: '2046-04-01T14:30:10.441330Z'
+                            end: '2046-08-20T19:18:48.739670Z'
+                          - start: '2047-04-13T10:49:53.723801Z'
+                            end: '2047-09-01T18:58:28.515671Z'
+                          - start: '2048-04-24T07:46:31.685227Z'
+                            end: '2048-09-12T17:27:56.710251Z'
+                          - start: '2049-05-06T08:22:44.094284Z'
+                            end: '2049-09-24T15:36:41.527146Z'
+                          - start: '2050-05-18T14:01:15.974777Z'
+                            end: '2050-10-06T13:24:41.483200Z'
+                          - start: '2051-05-31T00:39:39.093674Z'
+                            end: '2051-10-18T11:53:18.508957Z'
                         sade_sati_phase_period: null
                         dhaiya_active: true
                         dhaiya:
@@ -8062,6 +8478,32 @@ paths:
                           phase: null
                           start: '2025-03-29T16:15:09.011431Z'
                           end: '2028-02-23T13:53:56.103415Z'
+                          segments:
+                          - sign: 12
+                            house_from_moon: 4
+                            inside: true
+                            entered_retrograde: false
+                            start: '2025-03-29T16:15:09.011431Z'
+                            end: '2027-06-02T23:58:13.753141Z'
+                          - sign: 1
+                            house_from_moon: 5
+                            inside: false
+                            entered_retrograde: false
+                            start: '2027-06-02T23:58:13.753141Z'
+                            end: '2027-10-20T01:42:08.109831Z'
+                          - sign: 12
+                            house_from_moon: 4
+                            inside: true
+                            entered_retrograde: true
+                            start: '2027-10-20T01:42:08.109831Z'
+                            end: '2028-02-23T13:53:56.103415Z'
+                          retrograde_periods:
+                          - start: '2025-07-13T03:27:36.643800Z'
+                            end: '2025-11-28T04:15:32.688712Z'
+                          - start: '2026-07-26T18:57:33.949803Z'
+                            end: '2026-12-11T00:30:03.743908Z'
+                          - start: '2027-08-09T17:24:24.235161Z'
+                            end: '2027-12-24T03:34:23.786553Z'
                     meta:
                       engine_version: 0.3.0
                       ruleset_version: 0.0.0
@@ -8972,7 +9414,8 @@ paths:
                       settings:
                         ayanamsa: lahiri
                         sunrise: upper_limb
-                        month_system: amanta
+                        month_system: auto
+                        abhijit_wednesday_exception: true
                       sunrise: '2026-11-10T06:21:58.283911+05:30'
                       sunset: '2026-11-10T17:17:56.637398+05:30'
                       next_sunrise: '2026-11-11T06:22:41.586674+05:30'
@@ -9021,8 +9464,9 @@ paths:
                         key: karana.kaulava
                         start: '2026-11-11T02:54:14.118405+05:30'
                         end: '2026-11-11T15:53:54.159538+05:30'
+                      region: IN.36
                       month:
-                        system: amanta
+                        system: purnimanta
                         number: 8
                         key: masa.kartika
                         adhika: false
@@ -9031,6 +9475,12 @@ paths:
                         number: 8
                         key: masa.kartika
                         adhika: false
+                      month_purnimanta:
+                        system: purnimanta
+                        number: 8
+                        key: masa.kartika
+                        adhika: false
+                      month_system_reason: region
                       rahu_kaal:
                         start: '2026-11-10T14:33:57.049006+05:30'
                         end: '2026-11-10T15:55:56.843202+05:30'
@@ -9043,6 +9493,7 @@ paths:
                       abhijit_muhurat:
                         start: '2026-11-10T11:28:05.515527+05:30'
                         end: '2026-11-10T12:11:49.405781+05:30'
+                      abhijit_auspicious: true
                       brahma_muhurat:
                         start: '2026-11-10T04:37:30.310466+05:30'
                         end: '2026-11-10T05:29:44.297168+05:30'
@@ -9064,7 +9515,8 @@ paths:
                       settings:
                         ayanamsa: lahiri
                         sunrise: upper_limb
-                        month_system: amanta
+                        month_system: auto
+                        abhijit_wednesday_exception: true
                       sunrise: '2026-11-10T06:21:58.283911+05:30'
                       sunset: '2026-11-10T17:17:56.637398+05:30'
                       next_sunrise: '2026-11-11T06:22:41.586674+05:30'
@@ -9113,8 +9565,9 @@ paths:
                         key: karana.kaulava
                         start: '2026-11-11T02:54:14.118405+05:30'
                         end: '2026-11-11T15:53:54.159538+05:30'
+                      region: IN.36
                       month:
-                        system: amanta
+                        system: purnimanta
                         number: 8
                         key: masa.kartika
                         adhika: false
@@ -9123,6 +9576,12 @@ paths:
                         number: 8
                         key: masa.kartika
                         adhika: false
+                      month_purnimanta:
+                        system: purnimanta
+                        number: 8
+                        key: masa.kartika
+                        adhika: false
+                      month_system_reason: region
                       rahu_kaal:
                         start: '2026-11-10T14:33:57.049006+05:30'
                         end: '2026-11-10T15:55:56.843202+05:30'
@@ -9135,6 +9594,7 @@ paths:
                       abhijit_muhurat:
                         start: '2026-11-10T11:28:05.515527+05:30'
                         end: '2026-11-10T12:11:49.405781+05:30'
+                      abhijit_auspicious: true
                       brahma_muhurat:
                         start: '2026-11-10T04:37:30.310466+05:30'
                         end: '2026-11-10T05:29:44.297168+05:30'
@@ -9202,7 +9662,7 @@ paths:
                         bhakoot_cancellations:
                         - same_sign_lord
                         - friendly_sign_lords
-                        restore_points_on_cancellation: false
+                        display_score: raw
                         manglik_houses:
                         - 1
                         - 2
@@ -9220,11 +9680,16 @@ paths:
                         - house_specific_sign
                         - jupiter_conjunct_or_aspect
                         cancel_manglik_if_both: true
+                      tables_version: matching-tables-1
                       total: 9.5
+                      total_raw: 9.5
+                      total_after_cancellation: 9.5
                       max_total: 36.0
                       kootas:
                       - koota: varna
                         points: 1.0
+                        raw_score: 1.0
+                        score_after_cancellation: 1.0
                         max_points: 1.0
                         explanation_key: matching.varna.compatible
                         params:
@@ -9235,6 +9700,8 @@ paths:
                         cancellation_keys: []
                       - koota: vashya
                         points: 2.0
+                        raw_score: 2.0
+                        score_after_cancellation: 2.0
                         max_points: 2.0
                         explanation_key: matching.vashya.same
                         params:
@@ -9245,6 +9712,8 @@ paths:
                         cancellation_keys: []
                       - koota: tara
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 3.0
                         explanation_key: matching.tara.both_auspicious
                         params:
@@ -9255,6 +9724,8 @@ paths:
                         cancellation_keys: []
                       - koota: yoni
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 4.0
                         explanation_key: matching.yoni.friendly
                         params:
@@ -9265,6 +9736,8 @@ paths:
                         cancellation_keys: []
                       - koota: graha_maitri
                         points: 0.5
+                        raw_score: 0.5
+                        score_after_cancellation: 0.5
                         max_points: 5.0
                         explanation_key: matching.graha_maitri.neutral_enemy
                         params:
@@ -9275,6 +9748,8 @@ paths:
                         cancellation_keys: []
                       - koota: gana
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 6.0
                         explanation_key: matching.gana.incompatible
                         params:
@@ -9285,6 +9760,8 @@ paths:
                         cancellation_keys: []
                       - koota: bhakoot
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 7.0
                         explanation_key: matching.bhakoot.dosha
                         params:
@@ -9294,6 +9771,8 @@ paths:
                         cancellation_keys: []
                       - koota: nadi
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 8.0
                         explanation_key: matching.nadi.dosha
                         params:
@@ -9305,6 +9784,8 @@ paths:
                       bride_manglik:
                         manglik: true
                         present: true
+                        severity: mild
+                        status_key: manglik.status.mild
                         from_references:
                         - moon
                         mars_houses:
@@ -9316,6 +9797,8 @@ paths:
                       groom_manglik:
                         manglik: false
                         present: true
+                        severity: strong
+                        status_key: manglik.status.balanced
                         from_references:
                         - lagna
                         - venus
@@ -9329,6 +9812,9 @@ paths:
                         - manglik.cancel.jupiter_conjunct_or_aspect
                       manglik_cancelled_by_both: false
                       verdict_key: matching.verdict.not_recommended
+                      flags:
+                      - matching.flag.bhakoot_dosha
+                      - matching.flag.nadi_dosha
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
@@ -9350,7 +9836,7 @@ paths:
                         bhakoot_cancellations:
                         - same_sign_lord
                         - friendly_sign_lords
-                        restore_points_on_cancellation: false
+                        display_score: raw
                         manglik_houses:
                         - 1
                         - 2
@@ -9368,11 +9854,16 @@ paths:
                         - house_specific_sign
                         - jupiter_conjunct_or_aspect
                         cancel_manglik_if_both: true
+                      tables_version: matching-tables-1
                       total: 9.5
+                      total_raw: 9.5
+                      total_after_cancellation: 9.5
                       max_total: 36.0
                       kootas:
                       - koota: varna
                         points: 1.0
+                        raw_score: 1.0
+                        score_after_cancellation: 1.0
                         max_points: 1.0
                         explanation_key: matching.varna.compatible
                         params:
@@ -9383,6 +9874,8 @@ paths:
                         cancellation_keys: []
                       - koota: vashya
                         points: 2.0
+                        raw_score: 2.0
+                        score_after_cancellation: 2.0
                         max_points: 2.0
                         explanation_key: matching.vashya.same
                         params:
@@ -9393,6 +9886,8 @@ paths:
                         cancellation_keys: []
                       - koota: tara
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 3.0
                         explanation_key: matching.tara.both_auspicious
                         params:
@@ -9403,6 +9898,8 @@ paths:
                         cancellation_keys: []
                       - koota: yoni
                         points: 3.0
+                        raw_score: 3.0
+                        score_after_cancellation: 3.0
                         max_points: 4.0
                         explanation_key: matching.yoni.friendly
                         params:
@@ -9413,6 +9910,8 @@ paths:
                         cancellation_keys: []
                       - koota: graha_maitri
                         points: 0.5
+                        raw_score: 0.5
+                        score_after_cancellation: 0.5
                         max_points: 5.0
                         explanation_key: matching.graha_maitri.neutral_enemy
                         params:
@@ -9423,6 +9922,8 @@ paths:
                         cancellation_keys: []
                       - koota: gana
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 6.0
                         explanation_key: matching.gana.incompatible
                         params:
@@ -9433,6 +9934,8 @@ paths:
                         cancellation_keys: []
                       - koota: bhakoot
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 7.0
                         explanation_key: matching.bhakoot.dosha
                         params:
@@ -9442,6 +9945,8 @@ paths:
                         cancellation_keys: []
                       - koota: nadi
                         points: 0.0
+                        raw_score: 0.0
+                        score_after_cancellation: 0.0
                         max_points: 8.0
                         explanation_key: matching.nadi.dosha
                         params:
@@ -9453,6 +9958,8 @@ paths:
                       bride_manglik:
                         manglik: true
                         present: true
+                        severity: mild
+                        status_key: manglik.status.mild
                         from_references:
                         - moon
                         mars_houses:
@@ -9464,6 +9971,8 @@ paths:
                       groom_manglik:
                         manglik: false
                         present: true
+                        severity: strong
+                        status_key: manglik.status.balanced
                         from_references:
                         - lagna
                         - venus
@@ -9477,6 +9986,9 @@ paths:
                         - manglik.cancel.jupiter_conjunct_or_aspect
                       manglik_cancelled_by_both: false
                       verdict_key: matching.verdict.not_recommended
+                      flags:
+                      - matching.flag.bhakoot_dosha
+                      - matching.flag.nadi_dosha
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
@@ -9785,6 +10297,7 @@ paths:
                             latitude: 26.8467
                             longitude: 80.9462
                             timezone: Asia/Kolkata
+                            region: IN.36
                           utc_offset: null
                         settings:
                           ayanamsa: lahiri
@@ -9866,6 +10379,7 @@ paths:
                             latitude: 26.8467
                             longitude: 80.9462
                             timezone: Asia/Kolkata
+                            region: IN.36
                           utc_offset: null
                         settings:
                           ayanamsa: lahiri
@@ -10936,6 +11450,14 @@ components:
           description: IANA time zone
           examples:
           - Asia/Kolkata
+        region:
+          anyOf:
+          - type: string
+            pattern: ^[A-Z]{2}\.[0-9A-Z]{1,3}$
+          - type: 'null'
+          title: Region
+          description: GeoNames region from place search (e.g. "IN.36"); selects the lunar month system.
+            If omitted, the nearest indexed place decides.
       additionalProperties: false
       type: object
       required:
@@ -12094,6 +12616,15 @@ components:
         points:
           type: number
           title: Points
+          description: Displayed score (raw or after cancellation, per settings)
+        raw_score:
+          type: number
+          title: Raw Score
+          description: Score before any dosha cancellation
+        score_after_cancellation:
+          type: number
+          title: Score After Cancellation
+          description: Full points if the dosha is cancelled
         max_points:
           type: number
           title: Max Points
@@ -12126,6 +12657,8 @@ components:
       required:
       - koota
       - points
+      - raw_score
+      - score_after_cancellation
       - max_points
       - explanation_key
       - params
@@ -12419,6 +12952,19 @@ components:
           type: boolean
           title: Present
           description: Mars in a Manglik house from at least one reference
+        severity:
+          type: string
+          enum:
+          - none
+          - mild
+          - strong
+          title: Severity
+          description: 'none: not present; mild: from one reference; strong: from two or three (before
+            cancellations)'
+        status_key:
+          type: string
+          title: Status Key
+          description: Calm i18n wording key, e.g. manglik.status.mild
         from_references:
           items:
             type: string
@@ -12443,6 +12989,8 @@ components:
       required:
       - manglik
       - present
+      - severity
+      - status_key
       - from_references
       - mars_houses
       - cancelled
@@ -12470,9 +13018,20 @@ components:
       properties:
         settings:
           $ref: '#/components/schemas/MatchingSettings'
+        tables_version:
+          type: string
+          title: Tables Version
+          description: Version of the Vashya/Yoni/Gana data tables
         total:
           type: number
           title: Total
+          description: Displayed total (per settings.display_score)
+        total_raw:
+          type: number
+          title: Total Raw
+        total_after_cancellation:
+          type: number
+          title: Total After Cancellation
         max_total:
           type: number
           title: Max Total
@@ -12493,6 +13052,12 @@ components:
           type: string
           title: Verdict Key
           description: i18n key, e.g. matching.verdict.good
+        flags:
+          items:
+            type: string
+          type: array
+          title: Flags
+          description: Always present for an uncancelled Nadi or Bhakoot dosha, whatever the total
         disclaimer:
           type: string
           title: Disclaimer
@@ -12501,12 +13066,16 @@ components:
       type: object
       required:
       - settings
+      - tables_version
       - total
+      - total_raw
+      - total_after_cancellation
       - kootas
       - bride_manglik
       - groom_manglik
       - manglik_cancelled_by_both
       - verdict_key
+      - flags
       - disclaimer
       title: MatchingOut
       description: Engine result plus the guidance disclaimer.
@@ -12560,11 +13129,14 @@ components:
           default:
           - same_sign_lord
           - friendly_sign_lords
-        restore_points_on_cancellation:
-          type: boolean
-          title: Restore Points On Cancellation
-          description: If true, a cancelled Nadi/Bhakoot dosha scores full points
-          default: false
+        display_score:
+          type: string
+          enum:
+          - raw
+          - after_cancellation
+          title: Display Score
+          description: Which score `points`/`total` show for a cancelled Nadi/Bhakoot dosha
+          default: raw
         manglik_houses:
           items:
             type: integer
@@ -12810,10 +13382,27 @@ components:
             $ref: '#/components/schemas/PanchangSpan'
           type: array
           title: Karanas
+        region:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Region
+          description: GeoNames region used, e.g. "IN.36" (Uttar Pradesh)
         month:
           $ref: '#/components/schemas/LunarMonth'
+          description: Month in the system used (see month_system_reason)
         month_amanta:
           $ref: '#/components/schemas/LunarMonth'
+        month_purnimanta:
+          $ref: '#/components/schemas/LunarMonth'
+        month_system_reason:
+          type: string
+          enum:
+          - user
+          - region
+          - default
+          title: Month System Reason
+          description: user preference, the place's region, or Amanta when the region is unknown
         rahu_kaal:
           $ref: '#/components/schemas/engine__models__TimeWindow'
         yamaganda:
@@ -12822,6 +13411,10 @@ components:
           $ref: '#/components/schemas/engine__models__TimeWindow'
         abhijit_muhurat:
           $ref: '#/components/schemas/engine__models__TimeWindow'
+        abhijit_auspicious:
+          type: boolean
+          title: Abhijit Auspicious
+          description: False on Wednesdays when the exception is on
         brahma_muhurat:
           $ref: '#/components/schemas/engine__models__TimeWindow'
       additionalProperties: false
@@ -12844,12 +13437,16 @@ components:
       - nakshatras
       - yogas
       - karanas
+      - region
       - month
       - month_amanta
+      - month_purnimanta
+      - month_system_reason
       - rahu_kaal
       - yamaganda
       - gulika_kaal
       - abhijit_muhurat
+      - abhijit_auspicious
       - brahma_muhurat
       title: Panchang
       description: |-
@@ -12887,10 +13484,18 @@ components:
         month_system:
           type: string
           enum:
+          - auto
           - amanta
           - purnimanta
           title: Month System
-          default: amanta
+          description: 'auto: by region (Purnimanta in North Indian states, else Amanta); amanta/purnimanta:
+            user preference, overrides the region'
+          default: auto
+        abhijit_wednesday_exception:
+          type: boolean
+          title: Abhijit Wednesday Exception
+          description: Mark Abhijit muhurat as not auspicious on Wednesdays (Drik)
+          default: true
       additionalProperties: false
       type: object
       title: PanchangSettings
@@ -13034,6 +13639,12 @@ components:
         country:
           type: string
           title: Country
+        region:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Region
+          description: GeoNames "<country>.<admin1>" code, e.g. IN.36 (Uttar Pradesh)
         latitude:
           type: number
           title: Latitude
@@ -13801,6 +14412,20 @@ components:
           type: string
           format: date-time
           title: End
+        segments:
+          items:
+            $ref: '#/components/schemas/SaturnSegment'
+          type: array
+          title: Segments
+          description: Sign-by-sign stays, including retrograde exits and re-entries
+          default: []
+        retrograde_periods:
+          items:
+            $ref: '#/components/schemas/engine__models__TimeWindow'
+          type: array
+          title: Retrograde Periods
+          description: Saturn's retrograde spans overlapping this period (clipped)
+          default: []
       additionalProperties: false
       type: object
       required:
@@ -13808,7 +14433,46 @@ components:
       - start
       - end
       title: SaturnPhase
-      description: A continuous Saturn transit period relative to the natal Moon.
+      description: A Saturn transit period relative to the natal Moon (retrograde gaps merged).
+    SaturnSegment:
+      properties:
+        sign:
+          type: integer
+          maximum: 12.0
+          minimum: 1.0
+          title: Sign
+        house_from_moon:
+          type: integer
+          maximum: 12.0
+          minimum: 1.0
+          title: House From Moon
+        inside:
+          type: boolean
+          title: Inside
+          description: False for a gap where Saturn briefly left the period's signs
+        entered_retrograde:
+          type: boolean
+          title: Entered Retrograde
+          description: Saturn entered this sign while retrograde
+        start:
+          type: string
+          format: date-time
+          title: Start
+        end:
+          type: string
+          format: date-time
+          title: End
+      additionalProperties: false
+      type: object
+      required:
+      - sign
+      - house_from_moon
+      - inside
+      - entered_retrograde
+      - start
+      - end
+      title: SaturnSegment
+      description: One continuous stay of Saturn in a sign within a merged period.
     SaturnStatus:
       properties:
         at:

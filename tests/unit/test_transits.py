@@ -3,6 +3,7 @@
 import time as clock
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, time, timedelta
+from itertools import pairwise
 
 import pytest
 
@@ -155,3 +156,32 @@ def test_thread_safe() -> None:
 def test_bad_range() -> None:
     with pytest.raises(ValueError, match="after"):
         ingress_dates(Planet.SUN, utc(2026, 1, 2), utc(2026, 1, 1))
+
+
+def test_sade_sati_segments_and_retrograde_periods() -> None:
+    (whole,) = [
+        p
+        for p in saturn_periods(9, utc(2010, 1, 1), utc(2030, 1, 1))
+        if p.kind == "sade_sati" and p.phase is None
+    ]
+    segs = whole.segments
+    assert segs[0].start == whole.start and segs[-1].end == whole.end
+    for a, b in pairwise(segs):
+        assert a.end == b.start
+    # 2017: back into Scorpio by retrogression; 2022: brief exit to Aquarius and back.
+    assert [(g.sign, g.inside, g.entered_retrograde) for g in segs] == [
+        (8, True, False), (9, True, False), (8, True, True), (9, True, False),
+        (10, True, False), (11, False, False), (10, True, True),
+    ]  # fmt: skip
+    gap = segs[5]
+    assert ist_date(gap.start) == date(2022, 4, 29) and ist_date(gap.end) == date(2022, 7, 12)
+    retro = whole.retrograde_periods
+    assert len(retro) == 8  # one retrograde season per year 2015-2022
+    assert all(whole.start <= w.start < w.end <= whole.end for w in retro)
+    assert retro[0].start.date() == date(2015, 3, 14)
+
+
+def test_dhaiya_segments() -> None:
+    (k,) = [p for p in saturn_periods(9, utc(2024, 1, 1), utc(2030, 1, 1)) if p.kind == "kantaka"]
+    assert [(g.sign, g.inside) for g in k.segments] == [(12, True), (1, False), (12, True)]
+    assert ist_date(k.end) == date(2028, 2, 23)

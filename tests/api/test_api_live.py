@@ -235,3 +235,38 @@ def test_matching_preview_validation_points_at_person() -> None:
     bad = {**MATCH_BODY, "groom": {**MATCH_BODY["groom"], "date": "1700-01-01"}}
     r = client.post("/v1/matching/preview", json=bad, headers=TESTER)
     assert r.status_code == 422 and r.json()["errors"][0]["loc"] == "body.groom.date"
+
+
+def test_preview_month_system_from_region() -> None:
+    up = {
+        **LUCKNOW_BODY,
+        "birth": {
+            **LUCKNOW_BODY["birth"],
+            "place": {**LUCKNOW_BODY["birth"]["place"], "region": "IN.36"},
+        },
+    }
+    p = client.post("/v1/charts/preview", json=up, headers=TESTER).json()["data"][
+        "panchang_at_birth"
+    ]
+    assert p["region"] == "IN.36" and p["month_system_reason"] == "region"
+    assert p["month"] == p["month_purnimanta"]
+    assert {p["month_amanta"]["system"], p["month_purnimanta"]["system"]} == {
+        "amanta",
+        "purnimanta",
+    }
+    pref = {**up, "panchang_settings": {"month_system": "amanta"}}
+    q = client.post("/v1/charts/preview", json=pref, headers=TESTER).json()["data"][
+        "panchang_at_birth"
+    ]
+    assert q["month"] == q["month_amanta"] and q["month_system_reason"] == "user"
+
+
+def test_matching_preview_scores_flags_and_severity() -> None:
+    data = client.post("/v1/matching/preview", json=MATCH_BODY, headers=TESTER).json()["data"]
+    nadi = next(k for k in data["kootas"] if k["koota"] == "nadi")
+    assert nadi["raw_score"] == 0 and nadi["dosha"] and not nadi["cancelled"]
+    assert "matching.flag.nadi_dosha" in data["flags"]
+    assert data["total"] == data["total_raw"]
+    assert data["tables_version"] == "matching-tables-1"
+    assert data["bride_manglik"]["severity"] in ("none", "mild", "strong")
+    assert data["bride_manglik"]["status_key"].startswith("manglik.status.")

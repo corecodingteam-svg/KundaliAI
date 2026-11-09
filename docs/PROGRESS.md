@@ -19,6 +19,59 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 
 ---
 
+## Stage 3 owner decisions (2026-11-10)
+
+**Guiding principle:** match the software users trust. That means Jagannatha
+Hora for chart, dashas and Ashtakavarga; Drik Panchang for panchang; AstroSage
+for matching. This is recorded in ADR 0004.
+
+| # | Decision | Implemented |
+| --- | --- | --- |
+| 1 | Sunrise: upper limb + refraction (Drik) | ✅ approved, unchanged |
+| 2 | Month system by region (Purnimanta in 12 North Indian states, Amanta elsewhere); user preference overrides; both names returned | ✅ `month_system="auto"`; `engine/tables/month_system_regions.yaml`; `Panchang.month`, `month_amanta`, `month_purnimanta`, `month_system_reason`, `region`. Places carry `region` (e.g. `IN.36`); the API uses `birth.place.region` or the nearest indexed place. |
+| 3 | Abhijit not auspicious on Wednesday (Drik), setting, default on | ✅ `abhijit_auspicious`, `abhijit_wednesday_exception` |
+| 4 | Brahma muhurat as implemented | ✅ approved, unchanged |
+| 5 | Sade Sati: keep merging gaps < 3 years, also return the retrograde sub-periods | ✅ `segments` (sign stays, gaps outside, retrograde re-entries) and `retrograde_periods` on every merged Sade Sati/Dhaiya period |
+| 6 | Ashtakavarga: BPHS is the source of truth; list differences with Raman; BAV template for 5 JHora charts | ✅ `tests/golden/ashtakavarga_reference_template.csv` + `--ashtakavarga` import. ⚠️ **Differences not listed:** I could not compare the BPHS verses with Raman's book here and won't guess. The 5 JHora charts will show any difference cell by cell (ADR 0004 §3). |
+| 7 | Vashya, Yoni, Gana tables as versioned data files, with sources noted | ✅ `engine/tables/matching_v1.yaml` (`matching-tables-1`, reported as `tables_version`). Sources are noted in the file and the ADR; none is verified against AstroSage yet. |
+| 8 | Cancelled Nadi/Bhakoot: return raw and after-cancellation scores plus the rule; display raw | ✅ `raw_score`, `score_after_cancellation`, `cancellation_keys`, `total_raw`, `total_after_cancellation`; `display_score="raw"` default |
+| 9 | Manglik severity none/mild/strong, cancellations listed, calm wording | ✅ `severity`, `status_key` (`manglik.status.*`), with calm English and Hindi texts in `content/i18n` |
+| 10 | Verdict bands approved; always flag an uncancelled Nadi/Bhakoot dosha | ✅ `flags` (`matching.flag.nadi_dosha` / `bhakoot_dosha`), with calm English and Hindi texts |
+
+**Git:**
+- All 5 local commits were rewritten to author and committer **Core Coding
+  Team <corecodingteam@gmail.com>**. The `stage-2` and `stage-3` tags were
+  recreated on the rewritten commits; `stage-3` now points at "Stage 3: apply
+  owner decisions".
+- Repo `git config user.name/email` is set to the same identity.
+- A backup bundle of the pre-rewrite history is in the session scratchpad.
+
+**Contract changes (draft or internal endpoints):**
+- `BirthPlace.region` and `PlaceResult.region` added.
+- Panchang gains `month_purnimanta`, `month_system_reason`, `region` and
+  `abhijit_auspicious`; `PanchangSettings.month_system` defaults to `"auto"`.
+- `KootaResult` gains `raw_score`/`score_after_cancellation`;
+  `MatchingSettings.restore_points_on_cancellation` is replaced by
+  `display_score`.
+- `MatchingResult` gains `total_raw`, `total_after_cancellation`, `flags` and
+  `tables_version`.
+- `ManglikResult` gains `severity` and `status_key`.
+- `SaturnPhase` gains `segments` and `retrograde_periods`.
+
+**Tests after the decisions:**
+- **macOS (mock running):** **487 passed**, 2 skipped (empty matching and BAV
+  reference sets).
+- **Linux container (as CI):** 400 passed, 89 skipped.
+- ruff, black and both mypy runs are clean; Redocly lint is valid.
+- The real Docker API returns the new fields (the region was found from the
+  nearest place, giving Purnimanta Jyeshtha for Lucknow 1990).
+
+The OpenAPI drift check now also compares ISO datetimes within 5 s. Saturn
+station times move by up to ~0.5 s between the macOS and Linux Swiss
+Ephemeris builds.
+
+---
+
 ## Stage 3: Panchang, transits, Ashtakavarga, matching (2026-11-10)
 
 ### Done
@@ -105,12 +158,14 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 1. **Independent references:** panchang (Drik), matching (AstroSage/Drik)
    and BAV/SAV (JHora), in addition to the D1/varga/dasha references.
    See `docs/GOLDEN_CHARTS.md`.
-2. **Astrology choices to confirm** (ADR 0004 [CONFIRM]): sunrise definition;
-   default month system; Abhijit and Brahma muhurat rules; Sade Sati merge
-   rule; Ashtakavarga tables; Vashya, Yoni and Gana tables; points on dosha
-   cancellation; Manglik cancellation list; verdict bands.
-3. **GitHub push still blocked:** no remote, no `gh` login, no SSH key on this
-   Mac (unchanged since Stage 2). Commits and tags are local only.
+2. ~~Astrology choices to confirm~~ **Closed 2026-11-10** by the owner's
+   decisions (see "Stage 3 owner decisions" below). Two small follow-ups remain:
+   Chandigarh/Ladakh month system, and whether Manglik severity should weight
+   the Lagna.
+3. **GitHub push:** commit authors were rewritten to Core Coding Team
+   <corecodingteam@gmail.com> (see below). The owner will install and log in to
+   `gh`. Then: create private repo `kundali-engine`, push commits and tags, and
+   run Actions.
 4. Matching i18n texts (`matching.*`, `manglik.cancel.*`, `masa.*`,
    `tithi.*` …) are keys only; texts arrive in Stage 5.
 

@@ -1,15 +1,22 @@
 """Ashtakoota Guna Milan (36 points) and Manglik (Kuja) dosha.
 
 Inputs are the bride's and groom's D1 charts (the classical tables are
-role-specific for Varna, Vashya, Tara and Gana). Every koota returns points,
-an i18n ``explanation_key`` and ``params`` (keys, never text). Dosha
-cancellations are configurable rules in ``MatchingSettings``.
-Tables and choices: docs/adr/0004-panchang-transits-matching.md.
+role-specific for Varna, Vashya, Tara and Gana). Every koota returns its raw
+score, its score after any dosha cancellation, the displayed ``points``, an
+i18n ``explanation_key`` and ``params`` (keys, never text).
+
+Tables that vary between published sources (Vashya, Yoni, Gana) live in the
+versioned data file ``engine/tables/matching_v1.yaml``; every result reports
+``tables_version``. Varna, Tara, Graha Maitri, Bhakoot and Nadi are classical
+and fixed here. Choices: docs/adr/0004-panchang-transits-matching.md.
 """
 
 from __future__ import annotations
 
-from typing import Final
+from pathlib import Path
+from typing import Any, Final
+
+import yaml
 
 from engine.chart import sign_distance
 from engine.constants import NATURAL_FRIENDSHIP, SIGN_LORDS, SPECIAL_ASPECTS
@@ -23,88 +30,26 @@ from engine.models import (
     Relationship,
 )
 
-# ---------------------------------------------------------------- tables
+TABLES_FILE: Final = Path(__file__).resolve().parent / "tables" / "matching_v1.yaml"
+
+
+def _load_tables(path: Path) -> dict[str, Any]:
+    data: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return data
+
+
+_T: Final = _load_tables(TABLES_FILE)
+TABLES_VERSION: Final[str] = str(_T["version"])
+
+# ---------------------------------------------------------------- classical tables (code)
 
 # Varna by Moon sign (1-12): 4 Brahmin, 3 Kshatriya, 2 Vaishya, 1 Shudra.
 VARNA: Final = {4: 4, 8: 4, 12: 4, 1: 3, 5: 3, 9: 3, 2: 2, 6: 2, 10: 2, 3: 1, 7: 1, 11: 1}
 VARNA_KEYS: Final = {4: "brahmin", 3: "kshatriya", 2: "vaishya", 1: "shudra"}
 
-# Vashya group by Moon sign; Sagittarius and Capricorn split at 15°.
-CHATUSHPADA, MANAVA, JALACHARA, VANACHARA, KEETA = (
-    "chatushpada",
-    "manava",
-    "jalachara",
-    "vanachara",
-    "keeta",
-)
-_VASHYA_SIGN: Final = {
-    1: CHATUSHPADA,
-    2: CHATUSHPADA,
-    3: MANAVA,
-    4: JALACHARA,
-    5: VANACHARA,
-    6: MANAVA,
-    7: MANAVA,
-    8: KEETA,
-    11: MANAVA,
-    12: JALACHARA,
-}
-_VASHYA_POINTS: Final = {
-    frozenset({CHATUSHPADA}): 2.0,
-    frozenset({MANAVA}): 2.0,
-    frozenset({JALACHARA}): 2.0,
-    frozenset({VANACHARA}): 2.0,
-    frozenset({KEETA}): 2.0,
-    frozenset({CHATUSHPADA, MANAVA}): 1.0,
-    frozenset({CHATUSHPADA, JALACHARA}): 1.0,
-    frozenset({CHATUSHPADA, VANACHARA}): 0.5,
-    frozenset({CHATUSHPADA, KEETA}): 1.0,
-    frozenset({MANAVA, JALACHARA}): 0.5,
-    frozenset({MANAVA, VANACHARA}): 0.0,
-    frozenset({MANAVA, KEETA}): 1.0,
-    frozenset({JALACHARA, VANACHARA}): 1.0,
-    frozenset({JALACHARA, KEETA}): 1.0,
-    frozenset({VANACHARA, KEETA}): 0.0,
-}
-
 # Tara: count inclusive from one nakshatra to the other, mod 9.
 BAD_TARAS: Final = frozenset({3, 5, 7})  # Vipat, Pratyak, Naidhana
 
-# Yoni animal (and gender) per nakshatra 1-27.
-YONI_ANIMALS: Final = (
-    "horse", "elephant", "sheep", "serpent", "dog", "cat", "rat",
-    "cow", "buffalo", "tiger", "deer", "monkey", "mongoose", "lion",
-)  # fmt: skip
-NAKSHATRA_YONI: Final = (
-    ("horse", "male"), ("elephant", "male"), ("sheep", "female"), ("serpent", "male"),
-    ("serpent", "female"), ("dog", "female"), ("cat", "female"), ("sheep", "male"),
-    ("cat", "male"), ("rat", "male"), ("rat", "female"), ("cow", "male"),
-    ("buffalo", "female"), ("tiger", "female"), ("buffalo", "male"), ("tiger", "male"),
-    ("deer", "female"), ("deer", "male"), ("dog", "male"), ("monkey", "male"),
-    ("mongoose", "male"), ("monkey", "female"), ("lion", "female"), ("horse", "female"),
-    ("lion", "male"), ("cow", "female"), ("elephant", "female"),
-)  # fmt: skip
-# Symmetric 14x14 points (4 same, 3 friend, 2 neutral, 1 enemy, 0 sworn enemy),
-# rows/cols in YONI_ANIMALS order.
-YONI_MATRIX: Final = (
-    (4, 2, 2, 3, 2, 2, 2, 1, 0, 1, 3, 3, 2, 1),
-    (2, 4, 3, 3, 2, 2, 2, 2, 3, 1, 2, 3, 2, 0),
-    (2, 3, 4, 2, 1, 2, 1, 3, 3, 1, 2, 0, 3, 1),
-    (3, 3, 2, 4, 2, 1, 1, 1, 1, 2, 2, 2, 0, 2),
-    (2, 2, 1, 2, 4, 2, 1, 2, 2, 1, 0, 2, 1, 1),
-    (2, 2, 2, 1, 2, 4, 0, 2, 2, 1, 3, 3, 2, 1),
-    (2, 2, 1, 1, 1, 0, 4, 2, 2, 2, 2, 2, 1, 2),
-    (1, 2, 3, 1, 2, 2, 2, 4, 3, 0, 3, 2, 2, 1),
-    (0, 3, 3, 1, 2, 2, 2, 3, 4, 1, 2, 2, 2, 1),
-    (1, 1, 1, 2, 1, 1, 2, 0, 1, 4, 1, 1, 2, 1),
-    (3, 2, 2, 2, 0, 3, 2, 3, 2, 1, 4, 2, 2, 1),
-    (3, 3, 0, 2, 2, 3, 2, 2, 2, 1, 2, 4, 3, 2),
-    (2, 2, 3, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2),
-    (1, 0, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 2, 4),
-)  # fmt: skip
-
-# Graha Maitri: points by (relation of bride's lord to groom's lord,
-# relation of groom's lord to bride's lord), natural friendship.
 F, N, E = Relationship.FRIEND, Relationship.NEUTRAL, Relationship.ENEMY
 MAITRI_POINTS: Final = {
     frozenset({F}): 5.0,
@@ -114,19 +59,6 @@ MAITRI_POINTS: Final = {
     frozenset({N, E}): 0.5,
     frozenset({E}): 0.0,
 }
-
-# Gana per nakshatra 1-27: deva, manushya, rakshasa.
-_D, _M, _R = "deva", "manushya", "rakshasa"
-NAKSHATRA_GANA: Final = (
-    _D, _M, _R, _M, _D, _M, _D, _D, _R, _R, _M, _M, _D, _R,
-    _D, _R, _D, _R, _R, _M, _M, _D, _R, _R, _M, _M, _D,
-)  # fmt: skip
-# (bride gana, groom gana) -> points.
-GANA_POINTS: Final = {
-    (_D, _D): 6.0, (_D, _M): 5.0, (_D, _R): 1.0,
-    (_M, _D): 6.0, (_M, _M): 6.0, (_M, _R): 0.0,
-    (_R, _D): 0.0, (_R, _M): 0.0, (_R, _R): 6.0,
-}  # fmt: skip
 
 # Bhakoot: inclusive sign distances (from bride to groom) that are doshas.
 BHAKOOT_DOSHA: Final = frozenset({2, 12, 5, 9, 6, 8})
@@ -139,6 +71,24 @@ _NADI_CYCLE: Final = ("adi", "madhya", "antya", "antya", "madhya", "adi")
 # Sagittarius/Pisces, 12th Taurus/Libra).
 MANGLIK_HOUSE_SIGNS: Final = {2: (3, 6), 4: (1, 8), 7: (4, 10), 8: (9, 12), 12: (2, 7)}
 
+# ---------------------------------------------------------------- data-file tables
+
+_VASHYA_GROUPS: Final[dict[int, str | list[str]]] = {
+    int(k): v for k, v in _T["vashya"]["groups"].items()
+}
+_VASHYA_POINTS: Final[dict[frozenset[str], float]] = {
+    frozenset(pair.split("-")): float(v) for pair, v in _T["vashya"]["points"].items()
+}
+YONI_ANIMALS: Final[tuple[str, ...]] = tuple(_T["yoni"]["animals"])
+NAKSHATRA_YONI: Final[tuple[tuple[str, str], ...]] = tuple(
+    (a, g) for a, g in _T["yoni"]["nakshatras"]
+)
+YONI_MATRIX: Final[tuple[tuple[int, ...], ...]] = tuple(tuple(r) for r in _T["yoni"]["matrix"])
+NAKSHATRA_GANA: Final[tuple[str, ...]] = tuple(_T["gana"]["nakshatras"])
+GANA_POINTS: Final[dict[tuple[str, str], float]] = {
+    (k.split("-")[0], k.split("-")[1]): float(v) for k, v in _T["gana"]["points"].items()
+}
+
 
 def nadi(nakshatra: int) -> str:
     """Nadi of a nakshatra (1-27)."""
@@ -146,12 +96,11 @@ def nadi(nakshatra: int) -> str:
 
 
 def vashya(sign: int, degree_in_sign: float) -> str:
-    """Vashya group; Sagittarius and Capricorn change group at 15°."""
-    if sign == 9:
-        return MANAVA if degree_in_sign < 15 else CHATUSHPADA
-    if sign == 10:
-        return CHATUSHPADA if degree_in_sign < 15 else JALACHARA
-    return _VASHYA_SIGN[sign]
+    """Vashya group; split signs change group at 15°."""
+    g = _VASHYA_GROUPS[sign]
+    if isinstance(g, list):
+        return g[0] if degree_in_sign < 15 else g[1]
+    return g
 
 
 def tara(from_nak: int, to_nak: int) -> int:
@@ -173,9 +122,30 @@ def _koota(koota: str, points: float, max_points: float, key: str, **params: str
     return KootaResult(
         koota=koota,
         points=points,
+        raw_score=points,
+        score_after_cancellation=points,
         max_points=max_points,
         explanation_key=f"matching.{koota}.{key}",
         params=params,
+    )
+
+
+def _dosha(
+    koota: str, max_points: float, reasons: list[str], s: MatchingSettings, params: dict[str, str]
+) -> KootaResult:
+    cancelled = bool(reasons)
+    after = max_points if cancelled else 0.0
+    return KootaResult(
+        koota=koota,
+        points=after if s.display_score == "after_cancellation" else 0.0,
+        raw_score=0.0,
+        score_after_cancellation=after,
+        max_points=max_points,
+        explanation_key=f"matching.{koota}.{'dosha_cancelled' if cancelled else 'dosha'}",
+        params=params,
+        dosha=True,
+        cancelled=cancelled,
+        cancellation_keys=tuple(f"matching.cancel.{r}" for r in reasons),
     )
 
 
@@ -216,8 +186,7 @@ def _relation(a: Planet, b: Planet) -> Relationship:
 def _maitri(b: _Moon, g: _Moon) -> KootaResult:
     if b.lord == g.lord:
         return _koota("graha_maitri", 5, 5, "same_lord", bride=b.lord.value, groom=g.lord.value)
-    rel = frozenset({_relation(b.lord, g.lord), _relation(g.lord, b.lord)})
-    pts = MAITRI_POINTS[rel]
+    pts = MAITRI_POINTS[frozenset({_relation(b.lord, g.lord), _relation(g.lord, b.lord)})]
     key = {5.0: "friends", 4.0: "friend_neutral", 3.0: "neutral", 1.0: "friend_enemy",
            0.5: "neutral_enemy", 0.0: "enemies"}[pts]  # fmt: skip
     return _koota("graha_maitri", pts, 5, key, bride=b.lord.value, groom=g.lord.value)
@@ -245,20 +214,7 @@ def _bhakoot(b: _Moon, g: _Moon, s: MatchingSettings) -> KootaResult:
         and _relation(g.lord, b.lord) == F
     ):
         reasons.append("friendly_sign_lords")
-    cancelled = bool(reasons)
-    pts = 7.0 if cancelled and s.restore_points_on_cancellation else 0.0
-    return KootaResult(
-        koota="bhakoot",
-        points=pts,
-        max_points=7,
-        explanation_key=(
-            "matching.bhakoot.dosha_cancelled" if cancelled else "matching.bhakoot.dosha"
-        ),
-        params={"distance": pair},
-        dosha=True,
-        cancelled=cancelled,
-        cancellation_keys=tuple(f"matching.cancel.{r}" for r in reasons),
-    )
+    return _dosha("bhakoot", 7, reasons, s, {"distance": pair})
 
 
 def _nadi(b: _Moon, g: _Moon, s: MatchingSettings) -> KootaResult:
@@ -273,17 +229,7 @@ def _nadi(b: _Moon, g: _Moon, s: MatchingSettings) -> KootaResult:
         reasons.append("same_sign_different_nakshatra")
     if "different_pada" in rules and b.nak == g.nak and b.pada != g.pada:
         reasons.append("different_pada")
-    cancelled = bool(reasons)
-    return KootaResult(
-        koota="nadi",
-        points=8.0 if cancelled and s.restore_points_on_cancellation else 0.0,
-        max_points=8,
-        explanation_key="matching.nadi.dosha_cancelled" if cancelled else "matching.nadi.dosha",
-        params={"bride": nb, "groom": ng},
-        dosha=True,
-        cancelled=cancelled,
-        cancellation_keys=tuple(f"matching.cancel.{r}" for r in reasons),
-    )
+    return _dosha("nadi", 8, reasons, s, {"bride": nb, "groom": ng})
 
 
 # ---------------------------------------------------------------- manglik
@@ -291,7 +237,11 @@ def _nadi(b: _Moon, g: _Moon, s: MatchingSettings) -> KootaResult:
 
 def manglik(chart: Chart, settings: MatchingSettings | None = None) -> ManglikResult:
     """Mars in a Manglik house counted (whole sign) from Lagna, Moon and/or
-    Venus, with the enabled cancellation rules applied."""
+    Venus, with the enabled cancellation rules applied.
+
+    Severity (before cancellations): none, mild (one reference) or strong
+    (two or three). ``status_key`` is a calm wording key for the app.
+    """
     s = settings or MatchingSettings()
     mars = chart.planet(Planet.MARS)
     refs = {
@@ -320,9 +270,13 @@ def manglik(chart: Chart, settings: MatchingSettings | None = None) -> ManglikRe
 
     present = bool(flagged)
     cancelled = present and bool(reasons)
+    severity = "none" if not present else ("mild" if len(flagged) == 1 else "strong")
+    status = "not_present" if not present else ("balanced" if cancelled else severity)
     return ManglikResult(
         manglik=present and not cancelled,
         present=present,
+        severity=severity,
+        status_key=f"manglik.status.{status}",
         from_references=flagged,
         mars_houses=houses,
         cancelled=cancelled,
@@ -342,7 +296,11 @@ def verdict_key(total: float) -> str:
 
 
 def match(bride: Chart, groom: Chart, settings: MatchingSettings | None = None) -> MatchingResult:
-    """Ashtakoota Guna Milan between two D1 charts, plus Manglik for each."""
+    """Ashtakoota Guna Milan between two D1 charts, plus Manglik for each.
+
+    An uncancelled Nadi or Bhakoot dosha is always flagged in ``flags``,
+    whatever the total.
+    """
     s = settings or MatchingSettings()
     b, g = _Moon(bride), _Moon(groom)
     kootas = (
@@ -357,13 +315,17 @@ def match(bride: Chart, groom: Chart, settings: MatchingSettings | None = None) 
     )
     total = sum(k.points for k in kootas)
     bm, gm = manglik(bride, s), manglik(groom, s)
-    both = s.cancel_manglik_if_both and bm.manglik and gm.manglik
+    flags = tuple(f"matching.flag.{k.koota}_dosha" for k in kootas if k.dosha and not k.cancelled)
     return MatchingResult(
         settings=s,
+        tables_version=TABLES_VERSION,
         total=total,
+        total_raw=sum(k.raw_score for k in kootas),
+        total_after_cancellation=sum(k.score_after_cancellation for k in kootas),
         kootas=kootas,
         bride_manglik=bm,
         groom_manglik=gm,
-        manglik_cancelled_by_both=both,
+        manglik_cancelled_by_both=s.cancel_manglik_if_both and bm.manglik and gm.manglik,
         verdict_key=verdict_key(total),
+        flags=flags,
     )

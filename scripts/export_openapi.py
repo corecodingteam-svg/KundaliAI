@@ -11,7 +11,9 @@ The comparison is structural with a float tolerance of 1e-6: Swiss Ephemeris
 builds for macOS and Linux differ in the last digits of some floats (speeds,
 which Swiss Ephemeris differentiates numerically, by up to ~1e-8 relative),
 and the check must not depend on whose machine generated the file. 1e-6 deg
-is 0.0036 arc-seconds.
+is 0.0036 arc-seconds. ISO datetimes are compared within 5 seconds: retrograde
+station times (where the speed crosses zero) move by up to ~0.5 s between
+platforms for the same reason.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ from __future__ import annotations
 import argparse
 import math
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -56,8 +59,26 @@ def render() -> str:
     )
 
 
+DATETIME_TOLERANCE_S = 5.0
+
+
+def _as_datetime(value: Any) -> datetime | None:
+    if isinstance(value, datetime):
+        return value
+    if isinstance(value, str) and len(value) >= 19 and value[10] == "T":
+        try:
+            return datetime.fromisoformat(value)
+        except ValueError:
+            return None
+    return None
+
+
 def equivalent(a: Any, b: Any, tol: float = 1e-6) -> bool:
-    """Deep equality, with floats compared to ``tol`` (relative and absolute)."""
+    """Deep equality: floats within ``tol`` (relative and absolute), ISO
+    datetimes within DATETIME_TOLERANCE_S seconds."""
+    da, db = _as_datetime(a), _as_datetime(b)
+    if da is not None and db is not None:
+        return abs((da - db).total_seconds()) <= DATETIME_TOLERANCE_S
     if isinstance(a, float) or isinstance(b, float):
         return (
             isinstance(a, int | float)

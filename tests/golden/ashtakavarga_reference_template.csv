@@ -1,0 +1,2 @@
+id,name,date,time,place,lat,lng,tz,utc_offset,ayanamsa,node_type,source,notes,sav,bav_sun,bav_moon,bav_mars,bav_mercury,bav_jupiter,bav_venus,bav_saturn
+#example (rows starting with # are ignored),Example only,1990-05-15,10:30,Lucknow,26.8467,80.9462,Asia/Kolkata,,lahiri,mean,Jagannatha Hora 8.0 (Lahiri),Copy BAV tables before reduction; 12 numbers Aries..Pisces,30 31 22 23 27 28 30 29 31 27 30 29,4 3 5 4 2 6 3 5 4 4 5 3,,,,,,

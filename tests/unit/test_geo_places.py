@@ -91,3 +91,13 @@ def test_full_index_search() -> None:
     results = search_places("वाराणसी", lang="hi", limit=3)
     assert results and results[0].country == "भारत"
     assert search_places("Varanasi")[0].admin1 == "Uttar Pradesh"
+
+
+def test_region_codes(idx: PlaceIndex) -> None:
+    assert idx.search("Lucknow")[0].region == "IN.36"
+    assert idx.search("Mumbai")[0].region == "IN.16"
+
+
+def test_nearest_region(idx: PlaceIndex) -> None:
+    assert idx.nearest_region(26.85, 80.95) == "IN.36"  # Lucknow
+    assert idx.nearest_region(0.0, -30.0) is None  # mid-Atlantic

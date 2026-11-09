@@ -17,3 +17,14 @@ errors:
 disclaimer:
   guidance: >-
     Astrological guidance only. This is not medical, legal or financial advice.
+# Calm wording for Manglik and Guna Milan flags (owner decision, ADR 0004).
+manglik:
+  status:
+    not_present: Mars does not sit in the houses checked for Manglik influence.
+    mild: A mild Mars (Manglik) influence appears from one reference point in the chart.
+    strong: A noticeable Mars (Manglik) influence appears from more than one reference point.
+    balanced: A Mars (Manglik) placement is present and is balanced by other factors in the chart.
+matching:
+  flag:
+    nadi_dosha: Both charts share the same Nadi. Tradition suggests giving this match some extra thought.
+    bhakoot_dosha: The two Moon signs form a Bhakoot pairing that tradition looks at more closely.

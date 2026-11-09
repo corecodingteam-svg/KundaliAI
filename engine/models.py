@@ -104,6 +104,9 @@ class PlaceResult(_Frozen):
     admin1: str | None = Field(description="State / province in the requested language")
     country_code: str
     country: str
+    region: str | None = Field(
+        default=None, description='GeoNames "<country>.<admin1>" code, e.g. IN.36 (Uttar Pradesh)'
+    )
     latitude: float
     longitude: float
     timezone: str = Field(description="IANA time zone (timezonefinder; GeoNames as fallback)")
@@ -364,7 +367,14 @@ class PanchangSettings(_Frozen):
         description="upper_limb: upper edge + refraction (almanac); disc_center: centre + "
         "refraction; hindu: centre, no refraction",
     )
-    month_system: Literal["amanta", "purnimanta"] = "amanta"
+    month_system: Literal["auto", "amanta", "purnimanta"] = Field(
+        default="auto",
+        description="auto: by region (Purnimanta in North Indian states, else Amanta); "
+        "amanta/purnimanta: user preference, overrides the region",
+    )
+    abhijit_wednesday_exception: bool = Field(
+        default=True, description="Mark Abhijit muhurat as not auspicious on Wednesdays (Drik)"
+    )
 
 
 class PanchangSpan(_Frozen):
@@ -416,12 +426,18 @@ class Panchang(_Frozen):
     nakshatras: tuple[PanchangSpan, ...]
     yogas: tuple[PanchangSpan, ...]
     karanas: tuple[PanchangSpan, ...]
-    month: LunarMonth
+    region: str | None = Field(description='GeoNames region used, e.g. "IN.36" (Uttar Pradesh)')
+    month: LunarMonth = Field(description="Month in the system used (see month_system_reason)")
     month_amanta: LunarMonth
+    month_purnimanta: LunarMonth
+    month_system_reason: Literal["user", "region", "default"] = Field(
+        description="user preference, the place's region, or Amanta when the region is unknown"
+    )
     rahu_kaal: TimeWindow
     yamaganda: TimeWindow
     gulika_kaal: TimeWindow
     abhijit_muhurat: TimeWindow
+    abhijit_auspicious: bool = Field(description="False on Wednesdays when the exception is on")
     brahma_muhurat: TimeWindow
 
 
@@ -448,8 +464,19 @@ class NatalTransit(TransitPosition):
     house_from_moon: int = Field(ge=1, le=12)
 
 
+class SaturnSegment(_Frozen):
+    """One continuous stay of Saturn in a sign within a merged period."""
+
+    sign: int = Field(ge=1, le=12)
+    house_from_moon: int = Field(ge=1, le=12)
+    inside: bool = Field(description="False for a gap where Saturn briefly left the period's signs")
+    entered_retrograde: bool = Field(description="Saturn entered this sign while retrograde")
+    start: datetime
+    end: datetime
+
+
 class SaturnPhase(_Frozen):
-    """A continuous Saturn transit period relative to the natal Moon."""
+    """A Saturn transit period relative to the natal Moon (retrograde gaps merged)."""
 
     kind: Literal["sade_sati", "kantaka", "ashtama"]
     phase: int | None = Field(
@@ -457,6 +484,12 @@ class SaturnPhase(_Frozen):
     )
     start: datetime
     end: datetime
+    segments: tuple[SaturnSegment, ...] = Field(
+        default=(), description="Sign-by-sign stays, including retrograde exits and re-entries"
+    )
+    retrograde_periods: tuple[TimeWindow, ...] = Field(
+        default=(), description="Saturn's retrograde spans overlapping this period (clipped)"
+    )
 
 
 class SaturnStatus(_Frozen):
@@ -539,8 +572,9 @@ class MatchingSettings(_Frozen):
         default=("same_sign_lord", "friendly_sign_lords"),
         description="Enabled Bhakoot dosha cancellation rules",
     )
-    restore_points_on_cancellation: bool = Field(
-        default=False, description="If true, a cancelled Nadi/Bhakoot dosha scores full points"
+    display_score: Literal["raw", "after_cancellation"] = Field(
+        default="raw",
+        description="Which score `points`/`total` show for a cancelled Nadi/Bhakoot dosha",
     )
     manglik_houses: tuple[int, ...] = (1, 2, 4, 7, 8, 12)
     manglik_references: tuple[Literal["lagna", "moon", "venus"], ...] = ("lagna", "moon", "venus")
@@ -560,7 +594,9 @@ class KootaResult(_Frozen):
     """Score for one koota, with an i18n explanation key and parameters."""
 
     koota: Literal["varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", "nadi"]
-    points: float
+    points: float = Field(description="Displayed score (raw or after cancellation, per settings)")
+    raw_score: float = Field(description="Score before any dosha cancellation")
+    score_after_cancellation: float = Field(description="Full points if the dosha is cancelled")
     max_points: float
     explanation_key: str = Field(description="i18n key, e.g. matching.nadi.same")
     params: dict[str, str] = Field(description="Values for the i18n message (keys, not text)")
@@ -574,6 +610,11 @@ class ManglikResult(_Frozen):
 
     manglik: bool = Field(description="Present and not cancelled")
     present: bool = Field(description="Mars in a Manglik house from at least one reference")
+    severity: Literal["none", "mild", "strong"] = Field(
+        description="none: not present; mild: from one reference; strong: from two or three "
+        "(before cancellations)"
+    )
+    status_key: str = Field(description="Calm i18n wording key, e.g. manglik.status.mild")
     from_references: tuple[str, ...]
     mars_houses: dict[str, int] = Field(description="Mars's house from each reference")
     cancelled: bool
@@ -584,10 +625,16 @@ class MatchingResult(_Frozen):
     """Ashtakoota Guna Milan (36 points) and Manglik check."""
 
     settings: MatchingSettings
-    total: float
+    tables_version: str = Field(description="Version of the Vashya/Yoni/Gana data tables")
+    total: float = Field(description="Displayed total (per settings.display_score)")
+    total_raw: float
+    total_after_cancellation: float
     max_total: float = 36.0
     kootas: tuple[KootaResult, ...]
     bride_manglik: ManglikResult
     groom_manglik: ManglikResult
     manglik_cancelled_by_both: bool
     verdict_key: str = Field(description="i18n key, e.g. matching.verdict.good")
+    flags: tuple[str, ...] = Field(
+        description="Always present for an uncancelled Nadi or Bhakoot dosha, whatever the total"
+    )

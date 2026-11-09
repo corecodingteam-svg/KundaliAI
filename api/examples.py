@@ -61,6 +61,7 @@ SAMPLE_BIRTH = BirthDetails(
         latitude=26.8467,
         longitude=80.9462,
         timezone="Asia/Kolkata",
+        region="IN.36",
     ),
 )
 BRIDE_BIRTH = BirthDetails(
@@ -72,6 +73,7 @@ BRIDE_BIRTH = BirthDetails(
         latitude=19.0728,
         longitude=72.8826,
         timezone="Asia/Kolkata",
+        region="IN.16",
     ),
 )
 BRIDE_BIRTH_HI = BRIDE_BIRTH.model_copy(
@@ -128,7 +130,7 @@ def _computed() -> dict[str, Any]:
     timeline = vimshottari.dasha_timeline(
         chart, 2, datetime(2026, 1, 1, tzinfo=UTC), datetime(2028, 1, 1, tzinfo=UTC)
     )
-    today = panchang(date(2026, 11, 10), 26.8467, 80.9462, "Asia/Kolkata")
+    today = panchang(date(2026, 11, 10), 26.8467, 80.9462, "Asia/Kolkata", region="IN.36")
     match = {
         lang: _json(
             matching_preview(MatchingPreviewIn(bride=BRIDE_BIRTH, groom=SAMPLE_BIRTH), lang)

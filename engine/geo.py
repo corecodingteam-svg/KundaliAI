@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 import threading
 import unicodedata
 from bisect import bisect_left
@@ -219,6 +220,7 @@ class PlaceIndex:
                     for i in range(1, len(words)):
                         keys.append((" ".join(words[i:]), idx, _WORD_EXACT, alias))
         keys.sort()
+        self._grid_cache: dict[tuple[int, int], list[int]] | None = None
         self._places = places
         self._keys = keys
         self._key_strings = [k[0] for k in keys]
@@ -233,6 +235,32 @@ class PlaceIndex:
 
     def __len__(self) -> int:
         return len(self._places)
+
+    def _grid(self) -> dict[tuple[int, int], list[int]]:
+        if self._grid_cache is None:
+            grid: dict[tuple[int, int], list[int]] = {}
+            for i, p in enumerate(self._places):
+                grid.setdefault((math.floor(p.lat), math.floor(p.lng)), []).append(i)
+            self._grid_cache = grid
+        return self._grid_cache
+
+    def nearest_region(self, lat: float, lng: float, max_km: float = 75.0) -> str | None:
+        """Region code ("IN.36") of the nearest indexed place within ``max_km``;
+        None if there is none (e.g. at sea or in an unindexed area)."""
+        grid = self._grid()
+        cy, cx = math.floor(lat), math.floor(lng)
+        best: tuple[float, int] | None = None
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                for i in grid.get((cy + dy, cx + dx), ()):
+                    p = self._places[i]
+                    d = _haversine_km(lat, lng, p.lat, p.lng)
+                    if best is None or d < best[0]:
+                        best = (d, i)
+        if best is None or best[0] > max_km:
+            return None
+        place = self._places[best[1]]
+        return f"{place.country_code}.{place.admin1}" if place.admin1 else None
 
     def _qualifies(self, place: _Place, qualifiers: list[str]) -> bool:
         names = self._admin_norm.get(f"{place.country_code}.{place.admin1}", set())
@@ -287,6 +315,7 @@ class PlaceIndex:
                     matched_name=alias,
                     admin1=self._localized(admin_names, lang, "") or None if admin_names else None,
                     country_code=place.country_code,
+                    region=f"{place.country_code}.{place.admin1}" if place.admin1 else None,
                     country=self._localized(
                         self._countries.get(place.country_code, {}), lang, place.country_code
                     ),
@@ -305,6 +334,13 @@ _index_lock = threading.Lock()
 _default_index: PlaceIndex | None = None
 _tzf_lock = threading.Lock()
 _tzf: Any = None
+
+
+def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 6371.0 * 2 * math.asin(math.sqrt(a))
 
 
 def load_place_index(path: Path | None = None) -> PlaceIndex:

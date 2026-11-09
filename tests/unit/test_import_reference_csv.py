@@ -239,3 +239,36 @@ def test_stage3_templates_have_only_example_rows() -> None:
     golden = ROOT / "tests" / "golden"
     assert read_panchang_csv(golden / "panchang_reference_template.csv") == []
     assert read_matching_csv(golden / "matching_reference_template.csv") == []
+
+
+def test_ashtakavarga_csv_creates_and_merges(tmp_path: Path) -> None:
+    from scripts.import_reference_csv import AV_FILE_COLUMNS, read_ashtakavarga_csv
+    from tests.golden.schema import GoldenCase, GoldenInput
+
+    row = {c: "" for c in AV_FILE_COLUMNS}
+    row.update(
+        id="jh-av-01", date="1990-05-15", time="10:30", lat="26.8467", lng="80.9462",
+        tz="Asia/Kolkata", sav="30 31 22 23 27 28 30 29 31 27 30 29",
+        bav_sun="4 3 5 4 2 6 3 5 4 4 5 3",
+    )  # fmt: skip
+    path = tmp_path / "av.csv"
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=AV_FILE_COLUMNS)
+        w.writeheader()
+        w.writerow(row)
+    (new,) = read_ashtakavarga_csv(path, {})
+    assert new.expected == {} and new.ashtakavarga["sav"][0] == 30
+    assert set(new.ashtakavarga) == {"sav", "sun"}
+    existing = GoldenCase(
+        id="jh-av-01",
+        source="x",
+        input=GoldenInput(date="1990-05-15", time="10:30", tz="UTC", lat=0, lng=0),
+        expected={},
+        notes="keep me",
+    )
+    (merged,) = read_ashtakavarga_csv(path, {"jh-av-01": existing})
+    assert merged.notes == "keep me" and merged.ashtakavarga["sun"][0] == 4
+    assert (
+        read_ashtakavarga_csv(ROOT / "tests" / "golden" / "ashtakavarga_reference_template.csv", {})
+        == []
+    )
