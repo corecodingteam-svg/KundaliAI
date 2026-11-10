@@ -52,7 +52,7 @@ paths:
                       status: ok
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -64,7 +64,7 @@ paths:
                       status: ok
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -97,12 +97,12 @@ paths:
                   value:
                     data:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -112,12 +112,12 @@ paths:
                   value:
                     data:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -220,7 +220,7 @@ paths:
                         population: 195373
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -265,7 +265,7 @@ paths:
                         population: 195373
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -335,6 +335,7 @@ paths:
                     sunrise: upper_limb
                     month_system: auto
                     abhijit_wednesday_exception: true
+                  include_dasha_tree: false
                   at: '2026-11-10T06:00:00Z'
               hi:
                 summary: Hindi (हिन्दी)
@@ -372,6 +373,7 @@ paths:
                     sunrise: upper_limb
                     month_system: auto
                     abhijit_wednesday_exception: true
+                  include_dasha_tree: false
                   at: '2026-11-10T06:00:00Z'
         required: true
       responses:
@@ -1920,6 +1922,233 @@ paths:
                           - sun
                           start: '2108-12-10T05:29:50.063838Z'
                           end: '2114-12-10T17:29:50.063838Z'
+                        yogini_mahadashas:
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '1988-06-18T05:39:46.751784Z'
+                          end: '1996-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '1996-06-18T05:39:46.751784Z'
+                          end: '1997-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '1997-06-18T11:39:46.751784Z'
+                          end: '1999-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '1999-06-18T23:39:46.751784Z'
+                          end: '2002-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mars
+                          name: bhramari
+                          path:
+                          - bhramari
+                          start: '2002-06-18T17:39:46.751784Z'
+                          end: '2006-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mercury
+                          name: bhadrika
+                          path:
+                          - bhadrika
+                          start: '2006-06-18T17:39:46.751784Z'
+                          end: '2011-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: saturn
+                          name: ulka
+                          path:
+                          - ulka
+                          start: '2011-06-18T23:39:46.751784Z'
+                          end: '2017-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: venus
+                          name: siddha
+                          path:
+                          - siddha
+                          start: '2017-06-18T11:39:46.751784Z'
+                          end: '2024-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '2024-06-18T05:39:46.751784Z'
+                          end: '2032-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '2032-06-18T05:39:46.751784Z'
+                          end: '2033-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '2033-06-18T11:39:46.751784Z'
+                          end: '2035-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '2035-06-18T23:39:46.751784Z'
+                          end: '2038-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mars
+                          name: bhramari
+                          path:
+                          - bhramari
+                          start: '2038-06-18T17:39:46.751784Z'
+                          end: '2042-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mercury
+                          name: bhadrika
+                          path:
+                          - bhadrika
+                          start: '2042-06-18T17:39:46.751784Z'
+                          end: '2047-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: saturn
+                          name: ulka
+                          path:
+                          - ulka
+                          start: '2047-06-18T23:39:46.751784Z'
+                          end: '2053-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: venus
+                          name: siddha
+                          path:
+                          - siddha
+                          start: '2053-06-18T11:39:46.751784Z'
+                          end: '2060-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '2060-06-18T05:39:46.751784Z'
+                          end: '2068-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '2068-06-18T05:39:46.751784Z'
+                          end: '2069-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '2069-06-18T11:39:46.751784Z'
+                          end: '2071-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '2071-06-18T23:39:46.751784Z'
+                          end: '2074-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mars
+                          name: bhramari
+                          path:
+                          - bhramari
+                          start: '2074-06-18T17:39:46.751784Z'
+                          end: '2078-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mercury
+                          name: bhadrika
+                          path:
+                          - bhadrika
+                          start: '2078-06-18T17:39:46.751784Z'
+                          end: '2083-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: saturn
+                          name: ulka
+                          path:
+                          - ulka
+                          start: '2083-06-18T23:39:46.751784Z'
+                          end: '2089-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: venus
+                          name: siddha
+                          path:
+                          - siddha
+                          start: '2089-06-18T11:39:46.751784Z'
+                          end: '2096-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '2096-06-18T05:39:46.751784Z'
+                          end: '2104-06-19T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '2104-06-19T05:39:46.751784Z'
+                          end: '2105-06-19T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '2105-06-19T11:39:46.751784Z'
+                          end: '2107-06-19T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '2107-06-19T23:39:46.751784Z'
+                          end: '2110-06-19T17:39:46.751784Z'
+                        vimshottari_tree: null
+                        yogini_tree: null
                         balance_at_birth_years: 4.570898612817139
                       panchang_at_birth:
                         date: '1990-05-15'
@@ -4071,7 +4300,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -5614,6 +5843,233 @@ paths:
                           - sun
                           start: '2108-12-10T05:29:50.063838Z'
                           end: '2114-12-10T17:29:50.063838Z'
+                        yogini_mahadashas:
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '1988-06-18T05:39:46.751784Z'
+                          end: '1996-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '1996-06-18T05:39:46.751784Z'
+                          end: '1997-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '1997-06-18T11:39:46.751784Z'
+                          end: '1999-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '1999-06-18T23:39:46.751784Z'
+                          end: '2002-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mars
+                          name: bhramari
+                          path:
+                          - bhramari
+                          start: '2002-06-18T17:39:46.751784Z'
+                          end: '2006-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mercury
+                          name: bhadrika
+                          path:
+                          - bhadrika
+                          start: '2006-06-18T17:39:46.751784Z'
+                          end: '2011-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: saturn
+                          name: ulka
+                          path:
+                          - ulka
+                          start: '2011-06-18T23:39:46.751784Z'
+                          end: '2017-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: venus
+                          name: siddha
+                          path:
+                          - siddha
+                          start: '2017-06-18T11:39:46.751784Z'
+                          end: '2024-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '2024-06-18T05:39:46.751784Z'
+                          end: '2032-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '2032-06-18T05:39:46.751784Z'
+                          end: '2033-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '2033-06-18T11:39:46.751784Z'
+                          end: '2035-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '2035-06-18T23:39:46.751784Z'
+                          end: '2038-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mars
+                          name: bhramari
+                          path:
+                          - bhramari
+                          start: '2038-06-18T17:39:46.751784Z'
+                          end: '2042-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mercury
+                          name: bhadrika
+                          path:
+                          - bhadrika
+                          start: '2042-06-18T17:39:46.751784Z'
+                          end: '2047-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: saturn
+                          name: ulka
+                          path:
+                          - ulka
+                          start: '2047-06-18T23:39:46.751784Z'
+                          end: '2053-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: venus
+                          name: siddha
+                          path:
+                          - siddha
+                          start: '2053-06-18T11:39:46.751784Z'
+                          end: '2060-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '2060-06-18T05:39:46.751784Z'
+                          end: '2068-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '2068-06-18T05:39:46.751784Z'
+                          end: '2069-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '2069-06-18T11:39:46.751784Z'
+                          end: '2071-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '2071-06-18T23:39:46.751784Z'
+                          end: '2074-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mars
+                          name: bhramari
+                          path:
+                          - bhramari
+                          start: '2074-06-18T17:39:46.751784Z'
+                          end: '2078-06-18T17:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: mercury
+                          name: bhadrika
+                          path:
+                          - bhadrika
+                          start: '2078-06-18T17:39:46.751784Z'
+                          end: '2083-06-18T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: saturn
+                          name: ulka
+                          path:
+                          - ulka
+                          start: '2083-06-18T23:39:46.751784Z'
+                          end: '2089-06-18T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: venus
+                          name: siddha
+                          path:
+                          - siddha
+                          start: '2089-06-18T11:39:46.751784Z'
+                          end: '2096-06-18T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: rahu
+                          name: sankata
+                          path:
+                          - sankata
+                          start: '2096-06-18T05:39:46.751784Z'
+                          end: '2104-06-19T05:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: moon
+                          name: mangala
+                          path:
+                          - mangala
+                          start: '2104-06-19T05:39:46.751784Z'
+                          end: '2105-06-19T11:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: sun
+                          name: pingala
+                          path:
+                          - pingala
+                          start: '2105-06-19T11:39:46.751784Z'
+                          end: '2107-06-19T23:39:46.751784Z'
+                        - system: yogini
+                          level: 1
+                          lord: jupiter
+                          name: dhanya
+                          path:
+                          - dhanya
+                          start: '2107-06-19T23:39:46.751784Z'
+                          end: '2110-06-19T17:39:46.751784Z'
+                        vimshottari_tree: null
+                        yogini_tree: null
                         balance_at_birth_years: 4.570898612817139
                       panchang_at_birth:
                         date: '1990-05-15'
@@ -7765,7 +8221,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -8107,7 +8563,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -8281,7 +8737,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -8406,7 +8862,7 @@ paths:
                         - aspects 7th house
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -8451,7 +8907,7 @@ paths:
                         - सप्तम भाव पर दृष्टि
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -8586,7 +9042,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -8625,7 +9081,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -8716,7 +9172,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -8757,7 +9213,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -8836,7 +9292,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -8875,7 +9331,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -9018,7 +9474,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -9057,7 +9513,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -9690,7 +10146,7 @@ paths:
                         compound: great_friend
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -10225,7 +10681,7 @@ paths:
                         compound: great_friend
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -10341,7 +10797,7 @@ paths:
                         vargottama: false
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -10405,7 +10861,7 @@ paths:
                         vargottama: false
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -10653,7 +11109,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -10703,7 +11159,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -10835,7 +11291,7 @@ paths:
                         end: '2026-11-10T10:45:22.463838Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -10899,7 +11355,7 @@ paths:
                         end: '2026-11-10T10:45:22.463838Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -12698,7 +13154,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -14455,7 +14911,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -15396,7 +15852,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -16295,7 +16751,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -16379,7 +16835,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -16421,7 +16877,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -16580,7 +17036,7 @@ paths:
                       total: 337
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -16697,7 +17153,7 @@ paths:
                       total: 337
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -16966,7 +17422,7 @@ paths:
                             end: '2027-12-24T03:34:23.786553Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -17182,7 +17638,7 @@ paths:
                             end: '2027-12-24T03:34:23.786553Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -17286,7 +17742,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -17331,7 +17787,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -17429,7 +17885,7 @@ paths:
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -17466,7 +17922,7 @@ paths:
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -17565,7 +18021,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -17604,7 +18060,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -17686,7 +18142,7 @@ paths:
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -17705,7 +18161,7 @@ paths:
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -17786,7 +18242,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -17807,7 +18263,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -17956,7 +18412,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -18001,7 +18457,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -18175,7 +18631,7 @@ paths:
                         end: '2026-11-10T05:29:44.297168+05:30'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -18276,7 +18732,7 @@ paths:
                         end: '2026-11-10T05:29:44.297168+05:30'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -18495,7 +18951,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -18669,7 +19125,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -18743,7 +19199,7 @@ paths:
                       recorded_at: '2026-11-17T08:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -18758,7 +19214,7 @@ paths:
                       recorded_at: '2026-11-17T08:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -18827,7 +19283,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -18845,7 +19301,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -18904,7 +19360,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -18918,7 +19374,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19030,7 +19486,7 @@ paths:
                         updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19112,7 +19568,7 @@ paths:
                         updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19152,7 +19608,7 @@ paths:
                       scheduled_for: '2026-12-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19164,7 +19620,7 @@ paths:
                       scheduled_for: '2026-12-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19229,7 +19685,7 @@ paths:
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19245,7 +19701,7 @@ paths:
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19325,7 +19781,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19346,7 +19802,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19420,7 +19876,7 @@ paths:
                       version: '2'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19438,7 +19894,7 @@ paths:
                       version: '2'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19519,7 +19975,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19537,7 +19993,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19608,7 +20064,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19627,7 +20083,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19672,7 +20128,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19686,7 +20142,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19745,7 +20201,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19759,7 +20215,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -19815,7 +20271,7 @@ paths:
                       recommendation: Not enough data yet; keep shadow mode.
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: en
@@ -19838,7 +20294,7 @@ paths:
                       recommendation: अभी पर्याप्त डेटा नहीं है; शैडो मोड जारी रखें।
                     meta:
                       engine_version: 0.3.0
-                      ruleset_version: 0.0.0
+                      ruleset_version: 1.1.0
                       template_version: 0.0.0
                       model_version: none
                       language: hi
@@ -20401,6 +20857,11 @@ components:
         panchang_settings:
           $ref: '#/components/schemas/PanchangSettings'
           description: Sunrise definition and month system (ayanamsa follows `settings`)
+        include_dasha_tree:
+          type: boolean
+          title: Include Dasha Tree
+          description: Also return the full Vimshottari (3-level) and Yogini trees
+          default: false
         at:
           anyOf:
           - type: string
@@ -20617,6 +21078,27 @@ components:
             $ref: '#/components/schemas/DashaPeriod'
           type: array
           title: Vimshottari Mahadashas
+        yogini_mahadashas:
+          items:
+            $ref: '#/components/schemas/DashaPeriod'
+          type: array
+          title: Yogini Mahadashas
+        vimshottari_tree:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/DashaNode'
+            type: array
+          - type: 'null'
+          title: Vimshottari Tree
+          description: Maha > Antar > Pratyantar (only with include_dasha_tree)
+        yogini_tree:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/DashaNode'
+            type: array
+          - type: 'null'
+          title: Yogini Tree
+          description: Maha > Antar (only with include_dasha_tree)
         balance_at_birth_years:
           type: number
           title: Balance At Birth Years
@@ -20630,6 +21112,40 @@ components:
       - balance_at_birth_years
       title: DashaBlock
       description: Dasha summary in a chart preview.
+    DashaNode:
+      properties:
+        name:
+          type: string
+          title: Name
+        lord:
+          type: string
+          title: Lord
+        level:
+          type: integer
+          title: Level
+        start:
+          type: string
+          format: date-time
+          title: Start
+        end:
+          type: string
+          format: date-time
+          title: End
+        children:
+          items:
+            $ref: '#/components/schemas/DashaNode'
+          type: array
+          title: Children
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      - lord
+      - level
+      - start
+      - end
+      title: DashaNode
+      description: A dasha period with its sub-periods (tree for the console).
     DashaPeriod:
       properties:
         system:

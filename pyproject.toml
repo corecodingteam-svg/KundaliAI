@@ -56,6 +56,9 @@ dev = [
     "mypy==1.16.0",
     "pre-commit==4.2.0",
     "types-PyYAML==6.0.12.20250516",
+    # Test & Validation Console (tools/console): dev/tool only, never in the API image.
+    "streamlit==1.45.1",
+    "playwright==1.52.0",
 ]
 
 [build-system]
@@ -99,7 +102,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "PLR2004", "S310", "S311", "S603"]  # localhost calls, seeded test data, own scripts
+"tests/**" = ["S101", "S105", "S106", "PLR2004", "S310", "S311", "S603"]  # localhost calls, seeded test data, fake test secrets, own scripts
 "scripts/**" = ["S310"] # urllib on fixed https URLs is the point of fetch_data
 
 [tool.ruff.lint.isort]
@@ -134,4 +137,5 @@ markers = [
     "golden: golden-chart reference tests",
     "mock: needs the Prism mock server (docker compose up -d mock)",
     "db: needs PostgreSQL (KUNDALI_TEST_DATABASE_URL)",
+    "console: browser smoke test of the running Test Console (docker compose up -d console)",
 ]

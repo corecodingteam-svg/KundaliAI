@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hmac
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Annotated, Any
@@ -25,12 +26,19 @@ def language(
 Lang = Annotated[str, Depends(language)]
 
 
+def active_ruleset_version() -> str:
+    """Ruleset in force: an explicit KUNDALI_RULESET_VERSION, else the loaded library's."""
+    from rules.findings import default_library
+
+    return get_settings().ruleset_version or default_library().version
+
+
 def build_meta(lang: str) -> Meta:
     """Meta block for a response generated now."""
     s = get_settings()
     return Meta(
         engine_version=engine_version,
-        ruleset_version=s.ruleset_version,
+        ruleset_version=active_ruleset_version(),
         template_version=s.template_version,
         model_version=s.model_version,
         language=lang,
@@ -49,26 +57,44 @@ class Role(StrEnum):
 _RANK = {Role.USER: 0, Role.TESTER: 1, Role.ADMIN: 2}
 
 
-def require_role(minimum: Role) -> Any:
-    """Dependency enforcing a minimum role.
+INTERNAL_ENVS = ("dev", "staging")
 
-    Until Firebase verification lands (Stage 8), roles are accepted ONLY in the
-    ``dev`` environment via the ``X-Dev-Role`` header; in any other environment
-    internal endpoints are closed (401). This keeps tester/admin endpoints
-    unreachable outside local development.
+
+def require_role(minimum: Role) -> Any:
+    """Dependency enforcing a minimum role for internal endpoints.
+
+    Until Firebase verification lands (Stage 8):
+
+    * internal endpoints exist only in ``dev`` and ``staging``; any other
+      environment (prod) answers 401;
+    * the Test & Validation Console authenticates with ``X-Console-Token``
+      (``KUNDALI_CONSOLE_API_TOKEN``, constant-time compare) as tester;
+    * in ``dev`` only, ``X-Dev-Role: tester|admin`` is also accepted.
     """
 
     def check(
         x_dev_role: Annotated[str | None, Header(include_in_schema=False)] = None,
+        x_console_token: Annotated[str | None, Header(include_in_schema=False)] = None,
     ) -> Role:
-        if get_settings().env != "dev":
+        s = get_settings()
+        if s.env not in INTERNAL_ENVS:
             raise ApiError(
                 401, "unauthorized", "Internal endpoints require Firebase auth (Stage 8)"
             )
-        try:
-            role = Role(x_dev_role or "")
-        except ValueError as exc:
-            raise ApiError(401, "unauthorized", "Send X-Dev-Role: tester|admin (dev only)") from exc
+        role: Role | None = None
+        if x_console_token is not None:
+            if not s.console_api_token or not hmac.compare_digest(
+                x_console_token.encode(), s.console_api_token.encode()
+            ):
+                raise ApiError(401, "unauthorized", "Invalid console token")
+            role = Role.TESTER
+        elif s.env == "dev" and x_dev_role:
+            try:
+                role = Role(x_dev_role)
+            except ValueError as exc:
+                raise ApiError(401, "unauthorized", "X-Dev-Role must be tester or admin") from exc
+        if role is None:
+            raise ApiError(401, "unauthorized", "Tester credentials required")
         if _RANK[role] < _RANK[minimum]:
             raise ApiError(403, "forbidden", f"Requires role {minimum.value}")
         return role

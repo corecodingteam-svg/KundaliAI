@@ -6,6 +6,7 @@ The API layer supplies "now"; ``engine/`` never reads a clock.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Callable
 from datetime import datetime, timedelta
 
 from api.i18n import t
@@ -19,6 +20,7 @@ from api.schemas.profiles import (
     ChartPreviewIn,
     CurrentDasha,
     DashaBlock,
+    DashaNode,
 )
 from engine.chart import build_chart
 from engine.dasha import vimshottari, yogini
@@ -90,6 +92,27 @@ def _current(system: DashaSystem, at: datetime, periods: tuple[DashaPeriod, ...]
     return CurrentDasha(system=system, at=at, periods=list(periods))
 
 
+def _tree(
+    periods: list[DashaPeriod],
+    subdivide: Callable[[DashaPeriod], tuple[DashaPeriod, ...]],
+    depth: int,
+) -> list[DashaNode]:
+    nodes = []
+    for p in periods:
+        children = _tree(list(subdivide(p)), subdivide, depth - 1) if depth > 1 else []
+        nodes.append(
+            DashaNode(
+                name=p.name,
+                lord=p.lord.value,
+                level=p.level,
+                start=p.start,
+                end=p.end,
+                children=children,
+            )
+        )
+    return nodes
+
+
 def chart_preview(body: ChartPreviewIn, at: datetime, lang: str = "en") -> ChartPreview:
     """D1, vargas, dashas, panchang at birth, transits at ``at``, Ashtakavarga."""
     chart = chart_or_error(body.birth, body.settings, "body.birth")
@@ -108,6 +131,15 @@ def chart_preview(body: ChartPreviewIn, at: datetime, lang: str = "en") -> Chart
             vimshottari_current=_current(DashaSystem.VIMSHOTTARI, at, vim_now),
             yogini_current=_current(DashaSystem.YOGINI, at, yog_now),
             vimshottari_mahadashas=list(vim.periods),
+            yogini_mahadashas=list(yog.periods),
+            vimshottari_tree=(
+                _tree(list(vim.periods), vimshottari.sub_periods, 3)
+                if body.include_dasha_tree
+                else None
+            ),
+            yogini_tree=(
+                _tree(list(yog.periods), yogini.sub_periods, 2) if body.include_dasha_tree else None
+            ),
             balance_at_birth_years=vim.balance_years,
         ),
         panchang_at_birth=panchang_at_birth(

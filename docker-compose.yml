@@ -9,6 +9,8 @@ x-app-env: &app-env
   KUNDALI_REDIS_URL: redis://redis:6379/0
   KUNDALI_MLFLOW_TRACKING_URI: http://mlflow:5000
   KUNDALI_DATA_DIR: /app/data
+  # Shared secret the Test Console sends as X-Console-Token (dev/staging only).
+  KUNDALI_CONSOLE_API_TOKEN: ${CONSOLE_API_TOKEN:-dev-console-token}
 
 x-worker-build: &worker-build
   context: .
@@ -67,12 +69,53 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/v1/health', timeout=3)"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 10s
+
+  # One-shot: apply database migrations before the API and console start.
+  migrate:
+    image: kundali-api:dev
+    build:
+      context: .
+    environment: *app-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  # Internal Test & Validation Console (docs/CONSOLE.md). Local/staging only,
+  # never public. Talks to the engine only through the API.
+  # Dev login: tester / kundali-tester-dev (override CONSOLE_USERS in .env).
+  console:
+    build:
+      context: .
+      args:
+        EXTRAS: "--extra console"
+    image: kundali-console:dev
+    environment:
+      <<: *app-env
+      KUNDALI_API_URL: http://api:8000
+      KUNDALI_CONSOLE_USERS: ${CONSOLE_USERS:-tester:pbkdf2_sha256$$240000$$uNDVTVilAQO5cBqIFHnJuA==$$fha/JrewK6rCaLmgIVlGsJMmpPam+okmWOnR+5JuB84=}
+      KUNDALI_GOLDEN_DIR: /app/tests/golden
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    command: ["streamlit", "run", "tools/console/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports: ["127.0.0.1:${CONSOLE_PORT:-8501}:8501"]
+    volumes: ["./tests/golden:/app/tests/golden"]  # "Add to golden set" writes here
+    depends_on:
+      api: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
 
   worker:
     build: *worker-build

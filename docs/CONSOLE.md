@@ -1,0 +1,204 @@
+# Test & Validation Console
+
+An internal Streamlit tool for testers and astrologers. Use it to check charts,
+compare them with reference software, mark verdicts and track accuracy.
+
+> **Internal only.** It runs locally and on staging (behind VPN / IP allowlist),
+> **never in production and never on a public URL**. It refuses to start unless
+> `KUNDALI_ENV` is `dev` or `staging`. The API also blocks its preview endpoints
+> everywhere else.
+
+## How it works
+
+```text
+browser ──► console (Streamlit, :8501) ──► API (:8000)  POST /v1/charts/preview
+                    │                                    POST /v1/matching/preview
+                    │                                    GET  /v1/places/search
+                    └──► PostgreSQL: test_profiles, review_notes, golden_runs
+```
+
+- The console **never imports engine code**. Every chart, panchang, dasha,
+  finding and match comes from the API, so each check also tests the API path.
+- It sends the header `X-Console-Token` (shared secret `KUNDALI_CONSOLE_API_TOKEN`).
+  The API accepts it **only in dev and staging** and treats it as the *tester*
+  role. In Stage 8, Firebase tester/admin claims replace the token.
+- Saved profiles, verdict chart inputs and comments are stored encrypted
+  (AES-256-GCM, same field encryption as the rest of the database).
+
+## Start it
+
+```bash
+docker compose up -d --build console     # also starts postgres, redis, migrate, api
+open http://127.0.0.1:8501
+```
+
+Without Docker (API already running on :8000):
+
+```bash
+export KUNDALI_CONSOLE_API_TOKEN=dev-console-token     # same value the API has
+export KUNDALI_CONSOLE_USERS="$(uv run python scripts/console_user.py tester --generate)"
+export KUNDALI_DATABASE_URL=postgresql+psycopg://kundali:kundali@127.0.0.1:15432/kundali
+uv run streamlit run tools/console/app.py
+```
+
+| Variable | Meaning |
+| --- | --- |
+| `KUNDALI_API_URL` | API base URL (compose: `http://api:8000`) |
+| `KUNDALI_CONSOLE_API_TOKEN` | Shared secret; must match the API's value |
+| `KUNDALI_CONSOLE_USERS` | `name:hash;name2:hash` (PBKDF2-SHA256) |
+| `KUNDALI_ENV` | `dev` or `staging` only |
+| `KUNDALI_DATABASE_URL` | For test profiles, verdicts, golden runs |
+| `KUNDALI_GOLDEN_DIR` | Golden folder ("Add to golden set" writes here) |
+
+## Log in
+
+**Local development login** (docker-compose default, dev only):
+
+| Username | Password |
+| --- | --- |
+| `tester` | `kundali-tester-dev` |
+
+To create real tester accounts (staging, or your own local logins):
+
+```bash
+uv run python scripts/console_user.py alice              # prompts for a password (10+ chars)
+uv run python scripts/console_user.py bob --generate     # prints a random password once
+```
+
+Each command prints `name:<hash>`. Join entries with `;` and put them in
+`CONSOLE_USERS` in `.env` (write every `$` as `$$` there), or in the secret store
+on staging. Passwords are never stored, only salted hashes. After 5 failed
+attempts, a browser session is locked until it is reloaded.
+
+## Enter a chart (sidebar)
+
+1. **Language**: `en` or `hi`. Labels, sign and planet names switch. Any
+   missing Hindi text falls back to English (rule names are translated in Stage 5).
+2. **Load test profile** (optional): pick a saved profile.
+3. **Name** (optional).
+4. **Date of birth**: use the picker (1800–2100), or type `DD-MM-YYYY` in the
+   box below it. A typed date wins over the picker.
+5. **Time of birth**: `HH:MM` or `HH:MM:SS`, plus **accuracy** (exact, ±15 min,
+   ±1 hr, unknown). With no time, noon is used and accuracy is `unknown`.
+6. **Place**: type in English or Hindi (e.g. `Lucknow` or `लखनऊ`), press
+   **Search place**, then choose a match. The caption shows the name, lat/lng and
+   time zone. Under **Manual override** you can change lat, lng, the IANA zone,
+   or force a UTC offset such as `+05:21:10`.
+7. **Settings**: ayanamsa, house system, node (mean/true), chart style
+   (North/South), month system (by region / amanta / purnimanta), transit date
+   (default today).
+8. Press **Compute chart**. Below the button, the console shows the **UTC
+   offset actually used** (e.g. `+06:30` for 1942 war time) and any time flags.
+9. **Save test profile** stores the inputs for reuse.
+
+## Tabs
+
+| Tab | What to check |
+| --- | --- |
+| Summary | Lagna, Moon and Sun sign, nakshatra/pada, current dasha, Sade Sati, ayanamsa, UTC used, time flags, versions |
+| Charts | D1 and D9 side by side, plus any varga D1–D60 (simple console renderer; production SVG arrives in Stage 6) |
+| Planets | Sign, degree, nakshatra, pada, nakshatra lord, house, dignity, retrograde, combust, speed |
+| Houses | Sign, lord, where the lord sits, occupants, aspects received |
+| Dasha | Vimshottari Maha › Antar › Pratyantar; the current period is opened and highlighted; Yogini below |
+| Panchang at birth | Tithi, nakshatra, yoga, karana with end times; month in **both** amanta and purnimanta; Rahu Kaal, Abhijit |
+| Transits | Positions on the transit date; Sade Sati / Dhaiya with the sign-by-sign sub-periods |
+| Ashtakavarga | BAV grid for 7 planets plus the SAV row, with the **337 check** |
+| Yogas & Doshas | Life-area bar chart, dosha summary (Manglik severity), every yoga/dosha with strength, reason, "present but cancelled", activation windows, source with ⚠️ **unverified** flag, remedies with disclaimer |
+| Matching | Enter the second person, choose bride/groom: total, raw and after-cancellation scores, Nadi/Bhakoot flags, Manglik comparison, verdict band |
+| Raw JSON | The full API response; **Download JSON** |
+| Compare with reference | See below |
+| Horoscope / Ask a Question | Placeholders (Stages 6 and 7A) |
+
+## Mark verdicts
+
+Each tab ends with a **Your verdict** box, and every yoga/dosha has its own box:
+**Correct / Incorrect / Unsure**, an optional comment, then **Save verdict**.
+Each verdict saves to `review_notes` with:
+
+- your tester name
+- the tab
+- the finding id (rule id) for yogas and doshas
+- the exact chart inputs (encrypted)
+- the engine, ruleset, template and model versions
+
+Please always add a comment to **Incorrect** verdicts saying what the right
+answer is and where it comes from (software, book, chapter).
+
+## Compare with reference software
+
+**Compare with reference** tab:
+
+1. Choose **chart** or **panchang**.
+2. Upload or paste CSV in the template formats from `tests/golden/`:
+   - `reference_template.csv` (positions, signs, nakshatra/pada, varga signs)
+   - `dasha_reference_template.csv` (optional Maha/Antar start dates)
+   - `panchang_reference_template.csv`
+   See `docs/GOLDEN_CHARTS.md` for how to read values from Jagannatha Hora,
+   Drik Panchang or AstroSage.
+3. Press **Compare**. The console recomputes each case through the API using the
+   reference's own inputs. It shows a diff table (green = within tolerance,
+   red = outside):
+
+| Item | Tolerance |
+| --- | --- |
+| Planet longitude | 1 arc-second (widened to the reference's own precision, e.g. 60″ if it gives whole minutes) |
+| Lagna | 1 arc-minute |
+| Dasha start | 1 minute |
+| Panchang times | 2 minutes |
+| Signs, nakshatra, pada, varga signs, element names | exact |
+
+4. When a case fully matches, **Add … to golden set** writes it to
+   `tests/golden/charts_d1.json` (or `panchang.json`). It then runs in `pytest`
+   and in the golden page. Commit the file afterwards. Only add cases copied from
+   **independent** software, and fill in `source` honestly.
+
+## Golden suite page
+
+**Golden suite** (left navigation) → **Run golden suite**. Every case in
+`tests/golden` (charts with vargas and dashas, panchang, matching) runs
+**through the API**, using the same tolerances as `pytest tests/golden`. You get:
+
+- passed / failed counts
+- independent vs self-generated counts
+- the worst difference per case
+- a drill-down of every failing item
+
+**Self-generated** cases are labelled `SELF-GENERATED (not independent)`. They
+come from Swiss Ephemeris itself and only check our wrapper code. Each run is
+saved in `golden_runs` with the engine and ruleset versions.
+
+## Accuracy dashboard
+
+**Accuracy dashboard** (left navigation):
+
+- golden-suite pass rate per engine version (latest run each)
+- count of independent vs self-generated golden cases
+- verdicts by tab and by rule, with % correct
+- the list of **rules marked incorrect**
+- **Export all notes (CSV)**: one row per verdict with tester, tab, finding
+  id, verdict, comment, versions and chart input. The export holds birth
+  details, so keep it private and delete it when done.
+
+## Tests
+
+| Test | Command |
+| --- | --- |
+| Unit + API auth + views | `uv run pytest tests/console/test_console_unit.py` |
+| Golden runner equals pytest golden | `uv run pytest tests/console/test_console_golden.py` |
+| Full app (AppTest + live API thread + throwaway DB) | `uv run pytest tests/console/test_console_app.py` |
+| Browser smoke (login, Lucknow 15-08-1990 10:30, en + hi) | `docker compose up -d console && uv run playwright install chromium && uv run pytest -m console` |
+
+The browser smoke test skips itself when nothing listens on
+`KUNDALI_CONSOLE_URL` (default `http://127.0.0.1:8501`). Set
+`KUNDALI_CONSOLE_TEST_USER` / `KUNDALI_CONSOLE_TEST_PASSWORD` for non-default
+logins, and `KUNDALI_CONSOLE_SHOTS=<dir>` to keep a screenshot on failure.
+
+## Deploying (staging only)
+
+- Run the console as its own ECS service in the staging VPC only. Use no public
+  load balancer: reach it via VPN or an IP allowlist.
+- Store `KUNDALI_CONSOLE_USERS`, `KUNDALI_CONSOLE_API_TOKEN` and
+  `KUNDALI_FIELD_ENCRYPTION_KEY` in Secrets Manager. Use a long random token
+  (`python -c "import secrets; print(secrets.token_urlsafe(32))"`).
+- Never set `KUNDALI_CONSOLE_API_TOKEN` on the production API. Production
+  ignores it anyway (`/v1/*/preview` returns 401 there).

@@ -28,8 +28,14 @@ class Settings(BaseSettings):
     field_encryption_key_id: int = 1
     chart_cache_ttl_seconds: int = 30 * 24 * 3600
 
+    # Shared secret the internal Test & Validation Console sends as
+    # X-Console-Token. Accepted only in dev and staging (never prod); grants
+    # the tester role. Replaced by Firebase tester claims in Stage 8.
+    console_api_token: str | None = None
+
     # Version fields carried on every result (CLAUDE.md Part 3, rule 4).
-    ruleset_version: str = "0.0.0"
+    # None = the version of the loaded rules/library (see api.deps.active_ruleset_version).
+    ruleset_version: str | None = None
     template_version: str = "0.0.0"
     model_version: str = "none"
 

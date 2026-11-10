@@ -8,7 +8,7 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 1 | 1–2: place, time, D1 chart | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
 | 2 | 3–4: vargas, dashas, draft API spec + mock | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
 | 3 | 5–7: panchang, transits, Ashtakavarga, matching | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
-| 3A | Console part 1 | Not started (deferred by owner; Stage 4 done first) | |
+| 3A | Console part 1: test and validation console | ✅ Done (accuracy tools await independent references) | 2026-11-10 |
 | 4 | 8 + database: rule engine, launch rules | 🟡 Built and tested; **astrologer review and references pending** | 2026-11-10 |
 | 5 | 9: content, en + hi, i18n framework | Not started | |
 | 6 | 10–11: horoscopes, chart images | Not started | |
@@ -16,6 +16,105 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 7A | 13A + console part 2: questions, backtest | Not started | |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 3A: Test & Validation Console (2026-11-10)
+
+**Done.** Internal Streamlit console in `tools/console/`, served by the compose
+service `console` on http://127.0.0.1:8501. How to use it: `docs/CONSOLE.md`.
+
+### Built
+
+- **API path only.** The console calls `POST /v1/charts/preview`,
+  `POST /v1/matching/preview`, `GET /v1/places/search` and `GET /v1/version`.
+  It never imports `engine/`.
+- **Preview response extended:**
+  - `dasha.vimshottari_tree` (Maha › Antar › Pratyantar)
+  - `dasha.yogini_tree` and `dasha.yogini_mahadashas`
+  - request flag `include_dasha_tree`
+  - OpenAPI spec re-exported and the mock restarted
+- **Internal endpoint auth:**
+  - `X-Console-Token` (shared secret `KUNDALI_CONSOLE_API_TOKEN`) grants the tester role, in dev and staging only
+  - `X-Dev-Role` is now dev-only
+  - prod always returns 401
+  - Firebase claims replace this in Stage 8
+- **Login:**
+  - tester accounts from `KUNDALI_CONSOLE_USERS` (PBKDF2-SHA256, 240k iterations; `scripts/console_user.py`)
+  - session locked after 5 failures
+  - the console refuses to start unless `KUNDALI_ENV` is dev or staging
+- **Sidebar:**
+  - name
+  - date picker 1800–2100 or typed DD-MM-YYYY
+  - HH:MM[:SS]
+  - accuracy
+  - place autocomplete in en and hi, with lat, lng, zone and the **UTC offset actually used**, plus time flags; manual lat/lng/zone/offset override
+  - ayanamsa, house system, node, N/S style, month system (by region / amanta / purnimanta), transit date
+  - save/load test profiles (`test_profiles`, encrypted)
+- **Tabs:**
+  - Summary
+  - Charts: D1 + D9 side by side, any varga D1–D60, simple SVG
+  - Planets
+  - Houses: lord placement, occupants, aspects received
+  - Dasha: expandable tree, current period highlighted; Yogini below
+  - Panchang: both month systems
+  - Transits: Sade Sati / Dhaiya sub-periods
+  - Ashtakavarga: BAV + SAV with the 337 check
+  - Yogas & Doshas: strength, reason, present-but-cancelled, activation windows, source + unverified flag, Manglik severity, remedies with disclaimer, life-area chart
+  - Matching: raw / after-cancellation, Nadi/Bhakoot flags, Manglik comparison, verdict band
+  - Raw JSON: download
+  - placeholders for Horoscope (Stage 6) and Ask a Question (Stage 7A)
+- **Accuracy tools:**
+  - compare with reference CSV (chart + dasha, or panchang): colour-coded diff with tolerances planets 1″, Lagna 1′, dasha 1 min, panchang 2 min
+  - add matching cases to the golden set
+  - golden suite through the API, with self-generated cases labelled and runs saved in `golden_runs`
+  - verdicts (Correct/Incorrect/Unsure + comment) on every tab and every yoga/dosha, saved in `review_notes` with chart input (encrypted), tab, finding id, versions and tester
+  - accuracy dashboard: pass rate per engine version, independent vs self-generated counts, notes by tab and by rule with % correct, rules marked incorrect, CSV export
+- **Database:**
+  - migration `20261110_aeb9e974b942`: `test_profiles`, `golden_runs`, new `review_notes` columns
+  - one-shot compose service `migrate` runs `alembic upgrade head` before `api` and `console`
+- **Dependencies (owner-approved):** `streamlit==1.45.1` and `playwright==1.52.0`, dev group only. The `kundali-console` image adds the `console` extra; the API image has neither (checked).
+- **Fixed on the way:**
+  - `meta.ruleset_version` and `/v1/version` reported the settings default `0.0.0` instead of the loaded rule library (`1.1.0`). They now report the library version unless `KUNDALI_RULESET_VERSION` pins one. Test added.
+  - The console turns API transport failures into readable errors instead of tracebacks.
+
+### Tests
+
+| Check | Mac | Linux (CI container) |
+| --- | --- | --- |
+| ruff, black, mypy --strict engine, mypy . | ✅ | ✅ |
+| Full suite (`-m "not network"`) | ✅ 898 passed, 2 skipped (empty golden sets) | ✅ 811 passed, 89 skipped (mock tests off by design in this command) |
+| `docker compose up` starts console (healthy) and login works | ✅ | (compose runs on the Docker Linux VM) |
+| Playwright smoke: log in, Lucknow 15-08-1990 10:30; Lagna (Libra / तुला), charts, planets, yogas render with no errors, en + hi | ✅ | ✅ |
+| Matching returns a score | ✅ AppTest | ✅ |
+| Preview endpoints refuse requests without the tester role (no token, wrong token, dev header in staging, prod) | ✅ | ✅ |
+| Golden runner through API = pytest golden (same cases, all pass; a 6′ error is caught) | ✅ | ✅ |
+| Verdict saves, appears in dashboard ("rules marked incorrect") and CSV | ✅ | ✅ |
+| Console refuses prod; wrong password refused; profile save/load | ✅ | ✅ |
+
+New test files:
+
+- `tests/console/test_console_unit.py`
+- `test_console_golden.py`
+- `test_console_app.py`: Streamlit AppTest + live uvicorn thread + throwaway DB
+- `test_console_playwright.py`: marker `console`; skips if :8501 is down, so it is skipped in GitHub Actions
+
+### Open issues
+
+- **Accuracy tools have no independent data yet.** All 11 golden cases are
+  self-generated, so they check our code, not astrology correctness. The
+  console's compare and golden pages are ready for JHora / Drik / AstroSage values.
+- **Docker memory.** The Linux browser test first failed: the Docker VM (8 GB)
+  ran out of memory and the kernel killed Chromium. Containers from other
+  projects (Supabase "aria" and "cricket_academy", garment-erp) use about 3 GB.
+  It passed after pausing this project's idle mlflow, mock, worker and beat
+  services, which were then started again. Suggest raising Docker Desktop memory
+  to 12 GB or stopping unused stacks while testing.
+- **Hindi rule names and remedies** fall back to English until Stage 5 (logged as missing translations, never an error).
+- The dev login (`tester` / `kundali-tester-dev`) and token `dev-console-token` are local defaults. Staging must set its own via Secrets Manager (docs/CONSOLE.md).
+- The chart SVG is a simple console renderer. The production renderer (themes, fonts, < 30 KB) is Stage 6.
+
+**Next:** Stage 5 (content, en + hi, language framework).
 
 ---
 

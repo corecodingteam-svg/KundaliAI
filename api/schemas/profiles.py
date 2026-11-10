@@ -138,12 +138,30 @@ class CurrentDasha(ApiModel):
     periods: list[DashaPeriod]
 
 
+class DashaNode(ApiModel):
+    """A dasha period with its sub-periods (tree for the console)."""
+
+    name: str
+    lord: str
+    level: int
+    start: dt.datetime
+    end: dt.datetime
+    children: list[DashaNode] = Field(default_factory=list)
+
+
 class DashaBlock(ApiModel):
     """Dasha summary in a chart preview."""
 
     vimshottari_current: CurrentDasha
     yogini_current: CurrentDasha
     vimshottari_mahadashas: list[DashaPeriod]
+    yogini_mahadashas: list[DashaPeriod] = Field(default_factory=list)
+    vimshottari_tree: list[DashaNode] | None = Field(
+        default=None, description="Maha > Antar > Pratyantar (only with include_dasha_tree)"
+    )
+    yogini_tree: list[DashaNode] | None = Field(
+        default=None, description="Maha > Antar (only with include_dasha_tree)"
+    )
     balance_at_birth_years: float = Field(description="Years of the first Mahadasha left at birth")
 
 
@@ -157,6 +175,9 @@ class ChartPreviewIn(ApiModel):
     panchang_settings: PanchangSettings = Field(
         default_factory=PanchangSettings,
         description="Sunrise definition and month system (ayanamsa follows `settings`)",
+    )
+    include_dasha_tree: bool = Field(
+        default=False, description="Also return the full Vimshottari (3-level) and Yogini trees"
     )
     at: dt.datetime | None = Field(
         default=None,

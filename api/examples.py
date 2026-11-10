@@ -321,7 +321,7 @@ def operation_examples() -> dict[str, OpExamples]:
             _same(
                 {
                     "engine_version": c["chart"]["engine_version"],
-                    "ruleset_version": "0.0.0",
+                    "ruleset_version": c["findings"]["en"]["ruleset_version"],
                     "template_version": "0.0.0",
                     "model_version": "none",
                 }

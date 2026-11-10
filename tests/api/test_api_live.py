@@ -275,6 +275,13 @@ def test_matching_preview_scores_flags_and_severity() -> None:
 # ---------------------------------------------------------------- Stage 4: findings
 
 
+def test_meta_ruleset_version_is_the_loaded_library() -> None:
+    from rules.findings import default_library
+
+    v = client.get("/v1/version").json()
+    assert v["data"]["ruleset_version"] == v["meta"]["ruleset_version"] == default_library().version
+
+
 def test_preview_includes_findings() -> None:
     r = client.post(
         "/v1/charts/preview", json=LUCKNOW_BODY, headers={**TESTER, "Accept-Language": "hi"}

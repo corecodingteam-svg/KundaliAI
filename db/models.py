@@ -318,6 +318,40 @@ class ReviewNote(TimestampMixin, Base):
     subject_id: Mapped[str] = mapped_column(String(128))
     verdict: Mapped[str] = mapped_column(String(16), comment="correct | incorrect | unsure")
     comment: Mapped[str] = mapped_column(Text, default="")
+    # Console context (Stage 3A). Chart inputs are personal data: encrypted.
+    tester_name: Mapped[str | None] = mapped_column(String(64), index=True)
+    tab: Mapped[str | None] = mapped_column(String(32), index=True)
+    finding_id: Mapped[str | None] = mapped_column(String(96), index=True)
+    chart_input: Mapped[str | None] = mapped_column(EncryptedText("review_notes.chart_input"))
+    versions: Mapped[dict[str, Any]] = mapped_column(default=dict)
+
+
+class TestProfile(TimestampMixin, Base):
+    """Console-only saved test chart (separate from real users). The label and
+    inputs are encrypted because testers may enter real births."""
+
+    __tablename__ = "test_profiles"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    label: Mapped[str] = mapped_column(EncryptedText("test_profiles.label"))
+    inputs: Mapped[str] = mapped_column(EncryptedText("test_profiles.inputs"), comment="JSON")
+    created_by: Mapped[str] = mapped_column(String(64))
+
+
+class GoldenRun(TimestampMixin, Base):
+    """One run of the golden suite through the API (accuracy dashboard)."""
+
+    __tablename__ = "golden_runs"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    engine_version: Mapped[str] = mapped_column(String(32), index=True)
+    ruleset_version: Mapped[str] = mapped_column(String(32))
+    run_by: Mapped[str] = mapped_column(String(64))
+    total: Mapped[int] = mapped_column(Integer)
+    passed: Mapped[int] = mapped_column(Integer)
+    independent: Mapped[int] = mapped_column(Integer)
+    self_generated: Mapped[int] = mapped_column(Integer)
+    details: Mapped[dict[str, Any]] = mapped_column(default=dict)
 
 
 class AuditLog(Base):
@@ -341,4 +375,6 @@ ENCRYPTED_COLUMNS = {
     "life_events": ("note",),
     "prediction_feedback": ("comment",),
     "devices": ("token",),
+    "test_profiles": ("label", "inputs"),
+    "review_notes": ("chart_input",),
 }

@@ -6,6 +6,7 @@ Repositories take a ``Session`` and never commit; callers own the transaction
 
 from __future__ import annotations
 
+import json
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -18,8 +19,11 @@ from db.models import (
     AuditLog,
     BirthProfile,
     ComputedChart,
+    GoldenRun,
+    ReviewNote,
     Rule,
     RulesetVersion,
+    TestProfile,
     User,
 )
 
@@ -283,3 +287,82 @@ class RuleRepo:
             },
         )
         return version
+
+
+class ConsoleRepo:
+    """Test & Validation Console storage: test profiles, review notes, golden runs.
+
+    Test profiles live in their own table, separate from real users.
+    """
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    # -- test profiles -----------------------------------------------------------------
+
+    def save_profile(self, label: str, inputs: dict[str, Any], created_by: str) -> TestProfile:
+        row = TestProfile(
+            label=label, inputs=json.dumps(inputs, sort_keys=True), created_by=created_by
+        )
+        self.s.add(row)
+        self.s.flush()
+        return row
+
+    def list_profiles(self) -> list[TestProfile]:
+        return list(self.s.scalars(select(TestProfile).order_by(TestProfile.created_at.desc())))
+
+    def load_profile(self, profile_id: uuid.UUID) -> dict[str, Any] | None:
+        row = self.s.get(TestProfile, profile_id)
+        return None if row is None else dict(json.loads(row.inputs))
+
+    def delete_profile(self, profile_id: uuid.UUID) -> bool:
+        row = self.s.get(TestProfile, profile_id)
+        if row is None:
+            return False
+        self.s.delete(row)
+        self.s.flush()
+        return True
+
+    # -- review notes ------------------------------------------------------------------
+
+    def add_note(
+        self,
+        *,
+        tester_name: str,
+        tab: str,
+        verdict: str,
+        comment: str,
+        chart_input: dict[str, Any],
+        versions: dict[str, Any],
+        finding_id: str | None = None,
+    ) -> ReviewNote:
+        if verdict not in ("correct", "incorrect", "unsure"):
+            raise ValueError("verdict must be correct, incorrect or unsure")
+        note = ReviewNote(
+            subject_type="finding" if finding_id else "tab",
+            subject_id=finding_id or tab,
+            verdict=verdict,
+            comment=comment,
+            tester_name=tester_name,
+            tab=tab,
+            finding_id=finding_id,
+            chart_input=json.dumps(chart_input, sort_keys=True),
+            versions=versions,
+        )
+        self.s.add(note)
+        self.s.flush()
+        return note
+
+    def notes(self) -> list[ReviewNote]:
+        return list(self.s.scalars(select(ReviewNote).order_by(ReviewNote.created_at)))
+
+    # -- golden runs -------------------------------------------------------------------
+
+    def record_golden_run(self, **fields: Any) -> GoldenRun:
+        run = GoldenRun(**fields)
+        self.s.add(run)
+        self.s.flush()
+        return run
+
+    def golden_runs(self) -> list[GoldenRun]:
+        return list(self.s.scalars(select(GoldenRun).order_by(GoldenRun.created_at)))

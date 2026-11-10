@@ -115,3 +115,42 @@ remedy:
     jupiter: {mantra: Chanting the Guru mantra on Thursdays is traditionally suggested., fasting: A simple Thursday fast is a traditional practice for Jupiter., gemstone: Yellow sapphire is traditionally linked with Jupiter; consult a qualified astrologer before wearing any gemstone.}
     venus: {mantra: Chanting the Shukra mantra on Fridays is traditionally suggested., charity: Donating white rice or sugar on Fridays is a traditional practice., gemstone: Diamond is traditionally linked with Venus; consult a qualified astrologer before wearing any gemstone.}
     saturn: {mantra: Chanting the Shani mantra on Saturdays is traditionally suggested., charity: Donating black sesame or mustard oil on Saturdays is a traditional practice., fasting: A simple Saturday fast is a traditional practice for Saturn.}
+# Names used by the Test & Validation Console (Stage 3A); Stage 5 extends these.
+sign: {aries: Aries, taurus: Taurus, gemini: Gemini, cancer: Cancer, leo: Leo, virgo: Virgo, libra: Libra, scorpio: Scorpio, sagittarius: Sagittarius, capricorn: Capricorn, aquarius: Aquarius, pisces: Pisces}
+planet: {sun: Sun, moon: Moon, mars: Mars, mercury: Mercury, jupiter: Jupiter, venus: Venus, saturn: Saturn, rahu: Rahu, ketu: Ketu, lagna: Lagna}
+planet_abbr: {sun: Su, moon: Mo, mars: Ma, mercury: Me, jupiter: Ju, venus: Ve, saturn: Sa, rahu: Ra, ketu: Ke, lagna: Asc}
+console:
+  title: Kundali Test & Validation Console
+  login: Sign in
+  username: Username
+  password: Password
+  logout: Sign out
+  compute: Compute chart
+  tab:
+    summary: Summary
+    charts: Charts
+    planets: Planets
+    houses: Houses
+    dasha: Dasha
+    panchang: Panchang at birth
+    transits: Transits
+    ashtakavarga: Ashtakavarga
+    findings: Yogas & Doshas
+    matching: Matching
+    raw: Raw JSON
+    compare: Compare with reference
+    horoscope: Horoscope
+    question: Ask a Question
+  coming: Coming in Stage {stage}
+  lagna: Lagna
+  moon_sign: Moon sign
+  sun_sign: Sun sign
+  nakshatra: Birth nakshatra
+  current_dasha: Current dasha
+  sade_sati: Sade Sati
+  verdict: Your verdict
+  correct: Correct
+  incorrect: Incorrect
+  unsure: Unsure
+  comment: Comment
+  save_verdict: Save verdict
