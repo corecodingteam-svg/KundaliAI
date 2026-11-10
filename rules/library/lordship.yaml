@@ -17,7 +17,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h2
   family: lordship
   name_key: rule.lordship.l1_h2.name
@@ -37,7 +37,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h3
   family: lordship
   name_key: rule.lordship.l1_h3.name
@@ -57,7 +57,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h4
   family: lordship
   name_key: rule.lordship.l1_h4.name
@@ -69,6 +69,7 @@ rules:
   - health
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -77,7 +78,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h5
   family: lordship
   name_key: rule.lordship.l1_h5.name
@@ -89,6 +90,7 @@ rules:
   - health
   - education
   - love_marriage
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -97,7 +99,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h6
   family: lordship
   name_key: rule.lordship.l1_h6.name
@@ -108,6 +110,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -116,7 +119,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h7
   family: lordship
   name_key: rule.lordship.l1_h7.name
@@ -127,6 +130,7 @@ rules:
   life_areas:
   - health
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -135,7 +139,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h8
   family: lordship
   name_key: rule.lordship.l1_h8.name
@@ -145,7 +149,8 @@ rules:
       in: 8
   life_areas:
   - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -154,7 +159,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h9
   family: lordship
   name_key: rule.lordship.l1_h9.name
@@ -166,6 +171,8 @@ rules:
   - health
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -174,7 +181,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h10
   family: lordship
   name_key: rule.lordship.l1_h10.name
@@ -193,7 +200,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h11
   family: lordship
   name_key: rule.lordship.l1_h11.name
@@ -212,7 +219,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l1_h12
   family: lordship
   name_key: rule.lordship.l1_h12.name
@@ -224,6 +231,7 @@ rules:
   - health
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -232,7 +240,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h1
   family: lordship
   name_key: rule.lordship.l2_h1.name
@@ -252,7 +260,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h2
   family: lordship
   name_key: rule.lordship.l2_h2.name
@@ -271,7 +279,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h3
   family: lordship
   name_key: rule.lordship.l2_h3.name
@@ -291,7 +299,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h4
   family: lordship
   name_key: rule.lordship.l2_h4.name
@@ -311,7 +319,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h5
   family: lordship
   name_key: rule.lordship.l2_h5.name
@@ -332,7 +340,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h6
   family: lordship
   name_key: rule.lordship.l2_h6.name
@@ -353,7 +361,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h7
   family: lordship
   name_key: rule.lordship.l2_h7.name
@@ -365,6 +373,7 @@ rules:
   - wealth
   - family
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -373,7 +382,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h8
   family: lordship
   name_key: rule.lordship.l2_h8.name
@@ -384,8 +393,7 @@ rules:
   life_areas:
   - wealth
   - family
-  - health
-  - spirituality
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -394,7 +402,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h9
   family: lordship
   name_key: rule.lordship.l2_h9.name
@@ -407,6 +415,7 @@ rules:
   - family
   - spirituality
   - travel
+  - education
   nature: benefic
   activation:
     planets: involved
@@ -415,7 +424,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h10
   family: lordship
   name_key: rule.lordship.l2_h10.name
@@ -435,7 +444,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h11
   family: lordship
   name_key: rule.lordship.l2_h11.name
@@ -454,7 +463,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l2_h12
   family: lordship
   name_key: rule.lordship.l2_h12.name
@@ -475,7 +484,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h1
   family: lordship
   name_key: rule.lordship.l3_h1.name
@@ -495,7 +504,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h2
   family: lordship
   name_key: rule.lordship.l3_h2.name
@@ -515,7 +524,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h3
   family: lordship
   name_key: rule.lordship.l3_h3.name
@@ -534,7 +543,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h4
   family: lordship
   name_key: rule.lordship.l3_h4.name
@@ -546,6 +555,7 @@ rules:
   - family
   - travel
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -554,7 +564,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h5
   family: lordship
   name_key: rule.lordship.l3_h5.name
@@ -575,7 +585,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h6
   family: lordship
   name_key: rule.lordship.l3_h6.name
@@ -588,6 +598,7 @@ rules:
   - travel
   - health
   - career
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -596,7 +607,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h7
   family: lordship
   name_key: rule.lordship.l3_h7.name
@@ -608,6 +619,7 @@ rules:
   - family
   - travel
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -616,7 +628,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h8
   family: lordship
   name_key: rule.lordship.l3_h8.name
@@ -627,8 +639,8 @@ rules:
   life_areas:
   - family
   - travel
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -637,7 +649,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h9
   family: lordship
   name_key: rule.lordship.l3_h9.name
@@ -649,6 +661,7 @@ rules:
   - family
   - travel
   - spirituality
+  - education
   nature: benefic
   activation:
     planets: involved
@@ -657,7 +670,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h10
   family: lordship
   name_key: rule.lordship.l3_h10.name
@@ -677,7 +690,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h11
   family: lordship
   name_key: rule.lordship.l3_h11.name
@@ -697,7 +710,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l3_h12
   family: lordship
   name_key: rule.lordship.l3_h12.name
@@ -709,6 +722,7 @@ rules:
   - family
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -717,7 +731,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h1
   family: lordship
   name_key: rule.lordship.l4_h1.name
@@ -728,6 +742,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - health
   nature: benefic
   activation:
@@ -737,7 +752,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h2
   family: lordship
   name_key: rule.lordship.l4_h2.name
@@ -757,7 +772,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h3
   family: lordship
   name_key: rule.lordship.l4_h3.name
@@ -768,6 +783,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - travel
   nature: mixed
   activation:
@@ -777,7 +793,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h4
   family: lordship
   name_key: rule.lordship.l4_h4.name
@@ -788,6 +804,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -796,7 +813,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h5
   family: lordship
   name_key: rule.lordship.l4_h5.name
@@ -807,6 +824,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - love_marriage
   nature: benefic
   activation:
@@ -816,7 +834,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h6
   family: lordship
   name_key: rule.lordship.l4_h6.name
@@ -827,6 +845,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - health
   - career
   nature: malefic
@@ -837,7 +856,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h7
   family: lordship
   name_key: rule.lordship.l4_h7.name
@@ -848,7 +867,9 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -857,7 +878,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h8
   family: lordship
   name_key: rule.lordship.l4_h8.name
@@ -868,8 +889,7 @@ rules:
   life_areas:
   - family
   - education
-  - health
-  - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -878,7 +898,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h9
   family: lordship
   name_key: rule.lordship.l4_h9.name
@@ -889,6 +909,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - spirituality
   - travel
   nature: benefic
@@ -899,7 +920,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h10
   family: lordship
   name_key: rule.lordship.l4_h10.name
@@ -910,6 +931,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - career
   nature: benefic
   activation:
@@ -919,7 +941,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h11
   family: lordship
   name_key: rule.lordship.l4_h11.name
@@ -939,7 +961,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l4_h12
   family: lordship
   name_key: rule.lordship.l4_h12.name
@@ -950,6 +972,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   - travel
   - spirituality
   nature: malefic
@@ -960,7 +983,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h1
   family: lordship
   name_key: rule.lordship.l5_h1.name
@@ -971,6 +994,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   - health
   nature: benefic
   activation:
@@ -980,7 +1004,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h2
   family: lordship
   name_key: rule.lordship.l5_h2.name
@@ -991,8 +1015,8 @@ rules:
   life_areas:
   - education
   - love_marriage
-  - wealth
   - family
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1001,7 +1025,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h3
   family: lordship
   name_key: rule.lordship.l5_h3.name
@@ -1022,7 +1046,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h4
   family: lordship
   name_key: rule.lordship.l5_h4.name
@@ -1030,6 +1054,27 @@ rules:
     lord_of_house_in_house:
       house: 5
       in: 4
+  life_areas:
+  - education
+  - love_marriage
+  - family
+  - wealth
+  nature: benefic
+  activation:
+    planets: involved
+    level: maha
+  source:
+    text: BPHS
+    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
+  base_weight: 0.4
+  version: '2'
+- id: lordship.l5_h5
+  family: lordship
+  name_key: rule.lordship.l5_h5.name
+  condition:
+    lord_of_house_in_house:
+      house: 5
+      in: 5
   life_areas:
   - education
   - love_marriage
@@ -1042,26 +1087,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
-- id: lordship.l5_h5
-  family: lordship
-  name_key: rule.lordship.l5_h5.name
-  condition:
-    lord_of_house_in_house:
-      house: 5
-      in: 5
-  life_areas:
-  - education
-  - love_marriage
-  nature: benefic
-  activation:
-    planets: involved
-    level: maha
-  source:
-    text: BPHS
-    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
-  base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h6
   family: lordship
   name_key: rule.lordship.l5_h6.name
@@ -1072,8 +1098,10 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   - health
   - career
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -1082,7 +1110,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h7
   family: lordship
   name_key: rule.lordship.l5_h7.name
@@ -1093,6 +1121,8 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -1101,7 +1131,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h8
   family: lordship
   name_key: rule.lordship.l5_h8.name
@@ -1112,8 +1142,8 @@ rules:
   life_areas:
   - education
   - love_marriage
-  - health
-  - spirituality
+  - family
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -1122,7 +1152,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h9
   family: lordship
   name_key: rule.lordship.l5_h9.name
@@ -1133,6 +1163,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   - spirituality
   - travel
   nature: benefic
@@ -1143,7 +1174,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h10
   family: lordship
   name_key: rule.lordship.l5_h10.name
@@ -1154,6 +1185,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   - career
   nature: benefic
   activation:
@@ -1163,7 +1195,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h11
   family: lordship
   name_key: rule.lordship.l5_h11.name
@@ -1174,6 +1206,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   - wealth
   nature: mixed
   activation:
@@ -1183,7 +1216,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l5_h12
   family: lordship
   name_key: rule.lordship.l5_h12.name
@@ -1194,8 +1227,10 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -1204,7 +1239,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h1
   family: lordship
   name_key: rule.lordship.l6_h1.name
@@ -1215,6 +1250,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1223,7 +1259,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h2
   family: lordship
   name_key: rule.lordship.l6_h2.name
@@ -1244,7 +1280,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h3
   family: lordship
   name_key: rule.lordship.l6_h3.name
@@ -1255,6 +1291,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   - family
   - travel
   nature: mixed
@@ -1265,7 +1302,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h4
   family: lordship
   name_key: rule.lordship.l6_h4.name
@@ -1276,6 +1313,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   - family
   - education
   nature: mixed
@@ -1286,7 +1324,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h5
   family: lordship
   name_key: rule.lordship.l6_h5.name
@@ -1297,8 +1335,10 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1307,7 +1347,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h6
   family: lordship
   name_key: rule.lordship.l6_h6.name
@@ -1318,6 +1358,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1326,7 +1367,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h7
   family: lordship
   name_key: rule.lordship.l6_h7.name
@@ -1337,6 +1378,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   - love_marriage
   nature: mixed
   activation:
@@ -1346,7 +1388,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h8
   family: lordship
   name_key: rule.lordship.l6_h8.name
@@ -1357,7 +1399,8 @@ rules:
   life_areas:
   - health
   - career
-  - spirituality
+  - wealth
+  - education
   nature: mixed
   activation:
     planets: involved
@@ -1366,7 +1409,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h9
   family: lordship
   name_key: rule.lordship.l6_h9.name
@@ -1377,8 +1420,11 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   - spirituality
   - travel
+  - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1387,7 +1433,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h10
   family: lordship
   name_key: rule.lordship.l6_h10.name
@@ -1398,6 +1444,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1406,7 +1453,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h11
   family: lordship
   name_key: rule.lordship.l6_h11.name
@@ -1426,7 +1473,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l6_h12
   family: lordship
   name_key: rule.lordship.l6_h12.name
@@ -1437,6 +1484,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   - travel
   - spirituality
   nature: mixed
@@ -1447,7 +1495,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h1
   family: lordship
   name_key: rule.lordship.l7_h1.name
@@ -1457,6 +1505,7 @@ rules:
       in: 1
   life_areas:
   - love_marriage
+  - career
   - health
   nature: benefic
   activation:
@@ -1466,7 +1515,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h2
   family: lordship
   name_key: rule.lordship.l7_h2.name
@@ -1476,6 +1525,7 @@ rules:
       in: 2
   life_areas:
   - love_marriage
+  - career
   - wealth
   - family
   nature: mixed
@@ -1486,7 +1536,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h3
   family: lordship
   name_key: rule.lordship.l7_h3.name
@@ -1496,6 +1546,7 @@ rules:
       in: 3
   life_areas:
   - love_marriage
+  - career
   - family
   - travel
   nature: mixed
@@ -1506,7 +1557,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h4
   family: lordship
   name_key: rule.lordship.l7_h4.name
@@ -1516,8 +1567,10 @@ rules:
       in: 4
   life_areas:
   - love_marriage
+  - career
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -1526,7 +1579,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h5
   family: lordship
   name_key: rule.lordship.l7_h5.name
@@ -1536,7 +1589,9 @@ rules:
       in: 5
   life_areas:
   - love_marriage
+  - career
   - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -1545,7 +1600,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h6
   family: lordship
   name_key: rule.lordship.l7_h6.name
@@ -1555,8 +1610,9 @@ rules:
       in: 6
   life_areas:
   - love_marriage
-  - health
   - career
+  - health
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -1565,7 +1621,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h7
   family: lordship
   name_key: rule.lordship.l7_h7.name
@@ -1575,6 +1631,7 @@ rules:
       in: 7
   life_areas:
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -1583,7 +1640,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h8
   family: lordship
   name_key: rule.lordship.l7_h8.name
@@ -1593,8 +1650,9 @@ rules:
       in: 8
   life_areas:
   - love_marriage
-  - health
-  - spirituality
+  - career
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -1603,7 +1661,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h9
   family: lordship
   name_key: rule.lordship.l7_h9.name
@@ -1613,8 +1671,11 @@ rules:
       in: 9
   life_areas:
   - love_marriage
+  - career
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -1623,7 +1684,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h10
   family: lordship
   name_key: rule.lordship.l7_h10.name
@@ -1642,7 +1703,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h11
   family: lordship
   name_key: rule.lordship.l7_h11.name
@@ -1652,6 +1713,7 @@ rules:
       in: 11
   life_areas:
   - love_marriage
+  - career
   - wealth
   nature: mixed
   activation:
@@ -1661,7 +1723,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l7_h12
   family: lordship
   name_key: rule.lordship.l7_h12.name
@@ -1671,8 +1733,10 @@ rules:
       in: 12
   life_areas:
   - love_marriage
+  - career
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -1681,7 +1745,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h1
   family: lordship
   name_key: rule.lordship.l8_h1.name
@@ -1690,8 +1754,9 @@ rules:
       house: 8
       in: 1
   life_areas:
+  - wealth
+  - education
   - health
-  - spirituality
   nature: mixed
   activation:
     planets: involved
@@ -1700,7 +1765,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h2
   family: lordship
   name_key: rule.lordship.l8_h2.name
@@ -1709,9 +1774,8 @@ rules:
       house: 8
       in: 2
   life_areas:
-  - health
-  - spirituality
   - wealth
+  - education
   - family
   nature: mixed
   activation:
@@ -1721,7 +1785,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h3
   family: lordship
   name_key: rule.lordship.l8_h3.name
@@ -1730,8 +1794,8 @@ rules:
       house: 8
       in: 3
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   - family
   - travel
   nature: mixed
@@ -1742,7 +1806,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h4
   family: lordship
   name_key: rule.lordship.l8_h4.name
@@ -1751,10 +1815,9 @@ rules:
       house: 8
       in: 4
   life_areas:
-  - health
-  - spirituality
-  - family
+  - wealth
   - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1763,7 +1826,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h5
   family: lordship
   name_key: rule.lordship.l8_h5.name
@@ -1772,10 +1835,10 @@ rules:
       house: 8
       in: 5
   life_areas:
-  - health
-  - spirituality
+  - wealth
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1784,7 +1847,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h6
   family: lordship
   name_key: rule.lordship.l8_h6.name
@@ -1793,8 +1856,9 @@ rules:
       house: 8
       in: 6
   life_areas:
+  - wealth
+  - education
   - health
-  - spirituality
   - career
   nature: mixed
   activation:
@@ -1804,7 +1868,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h7
   family: lordship
   name_key: rule.lordship.l8_h7.name
@@ -1813,67 +1877,9 @@ rules:
       house: 8
       in: 7
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   - love_marriage
-  nature: mixed
-  activation:
-    planets: involved
-    level: maha
-  source:
-    text: BPHS
-    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
-  base_weight: 0.4
-  version: '1'
-- id: lordship.l8_h8
-  family: lordship
-  name_key: rule.lordship.l8_h8.name
-  condition:
-    lord_of_house_in_house:
-      house: 8
-      in: 8
-  life_areas:
-  - health
-  - spirituality
-  nature: mixed
-  activation:
-    planets: involved
-    level: maha
-  source:
-    text: BPHS
-    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
-  base_weight: 0.4
-  version: '1'
-- id: lordship.l8_h9
-  family: lordship
-  name_key: rule.lordship.l8_h9.name
-  condition:
-    lord_of_house_in_house:
-      house: 8
-      in: 9
-  life_areas:
-  - health
-  - spirituality
-  - travel
-  nature: mixed
-  activation:
-    planets: involved
-    level: maha
-  source:
-    text: BPHS
-    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
-  base_weight: 0.4
-  version: '1'
-- id: lordship.l8_h10
-  family: lordship
-  name_key: rule.lordship.l8_h10.name
-  condition:
-    lord_of_house_in_house:
-      house: 8
-      in: 10
-  life_areas:
-  - health
-  - spirituality
   - career
   nature: mixed
   activation:
@@ -1883,7 +1889,68 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
+- id: lordship.l8_h8
+  family: lordship
+  name_key: rule.lordship.l8_h8.name
+  condition:
+    lord_of_house_in_house:
+      house: 8
+      in: 8
+  life_areas:
+  - wealth
+  - education
+  nature: mixed
+  activation:
+    planets: involved
+    level: maha
+  source:
+    text: BPHS
+    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
+  base_weight: 0.4
+  version: '2'
+- id: lordship.l8_h9
+  family: lordship
+  name_key: rule.lordship.l8_h9.name
+  condition:
+    lord_of_house_in_house:
+      house: 8
+      in: 9
+  life_areas:
+  - wealth
+  - education
+  - spirituality
+  - travel
+  - family
+  nature: mixed
+  activation:
+    planets: involved
+    level: maha
+  source:
+    text: BPHS
+    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
+  base_weight: 0.4
+  version: '2'
+- id: lordship.l8_h10
+  family: lordship
+  name_key: rule.lordship.l8_h10.name
+  condition:
+    lord_of_house_in_house:
+      house: 8
+      in: 10
+  life_areas:
+  - wealth
+  - education
+  - career
+  nature: mixed
+  activation:
+    planets: involved
+    level: maha
+  source:
+    text: BPHS
+    chapter: Effects of the lords of houses placed in houses (bhavesha phala)
+  base_weight: 0.4
+  version: '2'
 - id: lordship.l8_h11
   family: lordship
   name_key: rule.lordship.l8_h11.name
@@ -1892,9 +1959,8 @@ rules:
       house: 8
       in: 11
   life_areas:
-  - health
-  - spirituality
   - wealth
+  - education
   nature: mixed
   activation:
     planets: involved
@@ -1903,7 +1969,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l8_h12
   family: lordship
   name_key: rule.lordship.l8_h12.name
@@ -1912,9 +1978,10 @@ rules:
       house: 8
       in: 12
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   - travel
+  - spirituality
   nature: mixed
   activation:
     planets: involved
@@ -1923,7 +1990,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h1
   family: lordship
   name_key: rule.lordship.l9_h1.name
@@ -1934,6 +2001,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   - health
   nature: benefic
   activation:
@@ -1943,7 +2012,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h2
   family: lordship
   name_key: rule.lordship.l9_h2.name
@@ -1954,8 +2023,9 @@ rules:
   life_areas:
   - spirituality
   - travel
-  - wealth
+  - education
   - family
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1964,7 +2034,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h3
   family: lordship
   name_key: rule.lordship.l9_h3.name
@@ -1975,6 +2045,7 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
   - family
   nature: mixed
   activation:
@@ -1984,7 +2055,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h4
   family: lordship
   name_key: rule.lordship.l9_h4.name
@@ -1995,8 +2066,9 @@ rules:
   life_areas:
   - spirituality
   - travel
-  - family
   - education
+  - family
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -2005,7 +2077,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h5
   family: lordship
   name_key: rule.lordship.l9_h5.name
@@ -2017,6 +2089,7 @@ rules:
   - spirituality
   - travel
   - education
+  - family
   - love_marriage
   nature: benefic
   activation:
@@ -2026,7 +2099,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h6
   family: lordship
   name_key: rule.lordship.l9_h6.name
@@ -2037,8 +2110,11 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   - health
   - career
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -2047,7 +2123,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h7
   family: lordship
   name_key: rule.lordship.l9_h7.name
@@ -2058,7 +2134,10 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -2067,7 +2146,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h8
   family: lordship
   name_key: rule.lordship.l9_h8.name
@@ -2078,7 +2157,9 @@ rules:
   life_areas:
   - spirituality
   - travel
-  - health
+  - education
+  - family
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -2087,7 +2168,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h9
   family: lordship
   name_key: rule.lordship.l9_h9.name
@@ -2098,6 +2179,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -2106,7 +2189,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h10
   family: lordship
   name_key: rule.lordship.l9_h10.name
@@ -2117,6 +2200,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   - career
   nature: benefic
   activation:
@@ -2126,7 +2211,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h11
   family: lordship
   name_key: rule.lordship.l9_h11.name
@@ -2137,6 +2222,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   - wealth
   nature: mixed
   activation:
@@ -2146,7 +2233,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l9_h12
   family: lordship
   name_key: rule.lordship.l9_h12.name
@@ -2157,6 +2244,9 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -2165,7 +2255,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h1
   family: lordship
   name_key: rule.lordship.l10_h1.name
@@ -2184,7 +2274,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h2
   family: lordship
   name_key: rule.lordship.l10_h2.name
@@ -2204,7 +2294,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h3
   family: lordship
   name_key: rule.lordship.l10_h3.name
@@ -2224,7 +2314,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h4
   family: lordship
   name_key: rule.lordship.l10_h4.name
@@ -2236,6 +2326,7 @@ rules:
   - career
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -2244,7 +2335,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h5
   family: lordship
   name_key: rule.lordship.l10_h5.name
@@ -2256,6 +2347,7 @@ rules:
   - career
   - education
   - love_marriage
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -2264,7 +2356,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h6
   family: lordship
   name_key: rule.lordship.l10_h6.name
@@ -2275,6 +2367,7 @@ rules:
   life_areas:
   - career
   - health
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -2283,7 +2376,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h7
   family: lordship
   name_key: rule.lordship.l10_h7.name
@@ -2302,7 +2395,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h8
   family: lordship
   name_key: rule.lordship.l10_h8.name
@@ -2312,8 +2405,8 @@ rules:
       in: 8
   life_areas:
   - career
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -2322,7 +2415,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h9
   family: lordship
   name_key: rule.lordship.l10_h9.name
@@ -2334,6 +2427,8 @@ rules:
   - career
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -2342,7 +2437,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h10
   family: lordship
   name_key: rule.lordship.l10_h10.name
@@ -2360,7 +2455,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h11
   family: lordship
   name_key: rule.lordship.l10_h11.name
@@ -2379,7 +2474,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l10_h12
   family: lordship
   name_key: rule.lordship.l10_h12.name
@@ -2391,6 +2486,7 @@ rules:
   - career
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -2399,7 +2495,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h1
   family: lordship
   name_key: rule.lordship.l11_h1.name
@@ -2418,7 +2514,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h2
   family: lordship
   name_key: rule.lordship.l11_h2.name
@@ -2437,7 +2533,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h3
   family: lordship
   name_key: rule.lordship.l11_h3.name
@@ -2457,7 +2553,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h4
   family: lordship
   name_key: rule.lordship.l11_h4.name
@@ -2477,7 +2573,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h5
   family: lordship
   name_key: rule.lordship.l11_h5.name
@@ -2489,6 +2585,7 @@ rules:
   - wealth
   - education
   - love_marriage
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -2497,7 +2594,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h6
   family: lordship
   name_key: rule.lordship.l11_h6.name
@@ -2517,7 +2614,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h7
   family: lordship
   name_key: rule.lordship.l11_h7.name
@@ -2528,6 +2625,7 @@ rules:
   life_areas:
   - wealth
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -2536,7 +2634,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h8
   family: lordship
   name_key: rule.lordship.l11_h8.name
@@ -2546,8 +2644,7 @@ rules:
       in: 8
   life_areas:
   - wealth
-  - health
-  - spirituality
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -2556,7 +2653,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h9
   family: lordship
   name_key: rule.lordship.l11_h9.name
@@ -2568,6 +2665,8 @@ rules:
   - wealth
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -2576,7 +2675,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h10
   family: lordship
   name_key: rule.lordship.l11_h10.name
@@ -2595,7 +2694,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h11
   family: lordship
   name_key: rule.lordship.l11_h11.name
@@ -2613,7 +2712,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l11_h12
   family: lordship
   name_key: rule.lordship.l11_h12.name
@@ -2633,7 +2732,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h1
   family: lordship
   name_key: rule.lordship.l12_h1.name
@@ -2644,6 +2743,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   - health
   nature: mixed
   activation:
@@ -2653,7 +2753,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h2
   family: lordship
   name_key: rule.lordship.l12_h2.name
@@ -2674,7 +2774,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h3
   family: lordship
   name_key: rule.lordship.l12_h3.name
@@ -2685,6 +2785,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   - family
   nature: mixed
   activation:
@@ -2694,7 +2795,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h4
   family: lordship
   name_key: rule.lordship.l12_h4.name
@@ -2705,6 +2806,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   - family
   - education
   nature: mixed
@@ -2715,7 +2817,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h5
   family: lordship
   name_key: rule.lordship.l12_h5.name
@@ -2726,8 +2828,10 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -2736,7 +2840,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h6
   family: lordship
   name_key: rule.lordship.l12_h6.name
@@ -2747,6 +2851,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   - health
   - career
   nature: mixed
@@ -2757,7 +2862,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h7
   family: lordship
   name_key: rule.lordship.l12_h7.name
@@ -2768,7 +2873,9 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   - love_marriage
+  - career
   nature: mixed
   activation:
     planets: involved
@@ -2777,7 +2884,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h8
   family: lordship
   name_key: rule.lordship.l12_h8.name
@@ -2788,7 +2895,8 @@ rules:
   life_areas:
   - travel
   - spirituality
-  - health
+  - wealth
+  - education
   nature: mixed
   activation:
     planets: involved
@@ -2797,7 +2905,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h9
   family: lordship
   name_key: rule.lordship.l12_h9.name
@@ -2808,6 +2916,9 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
+  - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -2816,7 +2927,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h10
   family: lordship
   name_key: rule.lordship.l12_h10.name
@@ -2827,6 +2938,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   - career
   nature: mixed
   activation:
@@ -2836,7 +2948,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h11
   family: lordship
   name_key: rule.lordship.l12_h11.name
@@ -2856,7 +2968,7 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'
 - id: lordship.l12_h12
   family: lordship
   name_key: rule.lordship.l12_h12.name
@@ -2867,6 +2979,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -2875,4 +2988,4 @@ rules:
     text: BPHS
     chapter: Effects of the lords of houses placed in houses (bhavesha phala)
   base_weight: 0.4
-  version: '1'
+  version: '2'

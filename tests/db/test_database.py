@@ -61,6 +61,7 @@ def db_url() -> Iterator[str]:
     with admin.connect() as c:
         c.execute(text(f'CREATE DATABASE "{name}"'))
     url = make_url(ADMIN_URL).set(database=name).render_as_string(hide_password=False)
+    command.upgrade(_alembic(url), "head")  # every test starts from a migrated schema
     try:
         yield url
     finally:
@@ -165,13 +166,8 @@ def test_rule_admin_creates_versions_and_audit(session: Session) -> None:
     v0 = sync_rules(session, actor="test")
     assert v0.endswith("+r0") or "+r" in v0
     rows = list_rules(session, family="mahapurusha_yoga")
-    assert {r.id for r in rows} == {
-        "yoga.ruchaka",
-        "yoga.bhadra",
-        "yoga.hamsa",
-        "yoga.malavya",
-        "yoga.sasa",
-    }
+    base = {"yoga.ruchaka", "yoga.bhadra", "yoga.hamsa", "yoga.malavya", "yoga.sasa"}
+    assert {r.id for r in rows} == base | {f"{b}_from_moon" for b in base}
     v1 = set_rule_weight(session, "yoga.sasa", 0.95, actor="admin@test")
     v2 = set_rule_enabled(session, "yoga.gaja_kesari", False, actor="admin@test")
     assert len({v0, v1, v2}) == 3

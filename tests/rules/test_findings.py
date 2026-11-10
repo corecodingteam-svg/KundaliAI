@@ -52,11 +52,12 @@ def test_uncancelled_dosha_brings_remedies_with_disclaimer() -> None:
 
 def test_afflicted_planet_remedies() -> None:
     """Saturn debilitated in Aries with no Neecha Bhanga: Taurus Lagna, Moon in
-    Virgo; Mars (lord of Aries) in Cancer and Venus (lord of Libra) in Aries are
-    in no kendra from either; Saturn's navamsa (Gemini) is not Libra."""
+    Virgo; Mars (lord of Aries) in Cancer, Venus (lord of Libra) in Aries and
+    the Sun (exalted in Aries) in Aries are in no kendra from either; Mars does
+    not aspect Aries; no exchange; Saturn's navamsa (Gemini) is not Libra."""
     c = synthetic(
         lagna=sign_lon(2, 5), saturn=sign_lon(1), mars=sign_lon(4), venus=sign_lon(1, 20),
-        moon=sign_lon(6), sun=sign_lon(12),
+        moon=sign_lon(6), sun=sign_lon(1, 28),
     )  # fmt: skip
     f = build_findings(c, with_activation=False)
     assert not any(r.rule_id == "yoga.neecha_bhanga.saturn" for r in f.active)

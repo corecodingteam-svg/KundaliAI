@@ -20,19 +20,31 @@ rules:
     base_weight: 0.5
     version: "1"
 
-  # Kaal Sarp: all seven planets on one side of the Rahu-Ketu axis; named by Rahu's house.
-  - {id: dosha.kaal_sarp.anant, family: dosha, name_key: rule.dosha.kaal_sarp.anant.name, condition: {kaal_sarp: {rahu_house: 1}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.kulik, family: dosha, name_key: rule.dosha.kaal_sarp.kulik.name, condition: {kaal_sarp: {rahu_house: 2}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [wealth, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.vasuki, family: dosha, name_key: rule.dosha.kaal_sarp.vasuki.name, condition: {kaal_sarp: {rahu_house: 3}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [family, travel], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.shankhpal, family: dosha, name_key: rule.dosha.kaal_sarp.shankhpal.name, condition: {kaal_sarp: {rahu_house: 4}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [family, education], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.padma, family: dosha, name_key: rule.dosha.kaal_sarp.padma.name, condition: {kaal_sarp: {rahu_house: 5}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [education, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.mahapadma, family: dosha, name_key: rule.dosha.kaal_sarp.mahapadma.name, condition: {kaal_sarp: {rahu_house: 6}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.takshak, family: dosha, name_key: rule.dosha.kaal_sarp.takshak.name, condition: {kaal_sarp: {rahu_house: 7}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [love_marriage], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.karkotak, family: dosha, name_key: rule.dosha.kaal_sarp.karkotak.name, condition: {kaal_sarp: {rahu_house: 8}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.shankhchud, family: dosha, name_key: rule.dosha.kaal_sarp.shankhchud.name, condition: {kaal_sarp: {rahu_house: 9}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [spirituality, travel], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.ghatak, family: dosha, name_key: rule.dosha.kaal_sarp.ghatak.name, condition: {kaal_sarp: {rahu_house: 10}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [career], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.vishdhar, family: dosha, name_key: rule.dosha.kaal_sarp.vishdhar.name, condition: {kaal_sarp: {rahu_house: 11}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [wealth], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
-  - {id: dosha.kaal_sarp.sheshnag, family: dosha, name_key: rule.dosha.kaal_sarp.sheshnag.name, condition: {kaal_sarp: {rahu_house: 12}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [travel, spirituality], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  # Kaal Sarp: all seven planets between Rahu and Ketu in zodiacal order (Rahu -> Ketu),
+  # by longitude; named by Rahu's house. Ketu -> Rahu is Kaal Amrit (separate, milder).
+  - {id: dosha.kaal_sarp.anant, family: dosha, name_key: rule.dosha.kaal_sarp.anant.name, condition: {kaal_sarp: {rahu_house: 1}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.kulik, family: dosha, name_key: rule.dosha.kaal_sarp.kulik.name, condition: {kaal_sarp: {rahu_house: 2}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [wealth, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.vasuki, family: dosha, name_key: rule.dosha.kaal_sarp.vasuki.name, condition: {kaal_sarp: {rahu_house: 3}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [family, travel], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.shankhpal, family: dosha, name_key: rule.dosha.kaal_sarp.shankhpal.name, condition: {kaal_sarp: {rahu_house: 4}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [family, education], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.padma, family: dosha, name_key: rule.dosha.kaal_sarp.padma.name, condition: {kaal_sarp: {rahu_house: 5}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [education, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.mahapadma, family: dosha, name_key: rule.dosha.kaal_sarp.mahapadma.name, condition: {kaal_sarp: {rahu_house: 6}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.takshak, family: dosha, name_key: rule.dosha.kaal_sarp.takshak.name, condition: {kaal_sarp: {rahu_house: 7}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [love_marriage], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.karkotak, family: dosha, name_key: rule.dosha.kaal_sarp.karkotak.name, condition: {kaal_sarp: {rahu_house: 8}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.shankhchud, family: dosha, name_key: rule.dosha.kaal_sarp.shankhchud.name, condition: {kaal_sarp: {rahu_house: 9}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [spirituality, travel], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.ghatak, family: dosha, name_key: rule.dosha.kaal_sarp.ghatak.name, condition: {kaal_sarp: {rahu_house: 10}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [career], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.vishdhar, family: dosha, name_key: rule.dosha.kaal_sarp.vishdhar.name, condition: {kaal_sarp: {rahu_house: 11}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [wealth], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+  - {id: dosha.kaal_sarp.sheshnag, family: dosha, name_key: rule.dosha.kaal_sarp.sheshnag.name, condition: {kaal_sarp: {rahu_house: 12}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [travel, spirituality], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "2"}
+
+  - id: dosha.kaal_amrit
+    family: dosha
+    name_key: rule.dosha.kaal_amrit.name
+    condition: {kaal_sarp: {direction: ketu_to_rahu}}
+    remedies: [remedy.kaal_sarp.mantra]
+    life_areas: [spirituality]
+    nature: mixed
+    source: {text: Popular tradition (Kaal Amrit), chapter: "Planets between Ketu and Rahu"}
+    base_weight: 0.25
+    version: "1"
 
   - id: dosha.pitra
     family: dosha
@@ -42,12 +54,20 @@ rules:
         - conjunct: {planets: [sun, rahu]}
         - conjunct: {planets: [sun, ketu]}
         - planet_in_house: {planet: rahu, house: 9}
+        # Wider definitions only with the pitra_wide setting (default off).
+        - all:
+            - setting_enabled: {name: pitra_wide}
+            - any:
+                - conjunct: {planets: [sun, saturn]}
+                - planet_in_house: {planet: saturn, house: 9}
+                - conjunct: {planets: [lord_of_9, rahu]}
+                - conjunct: {planets: [lord_of_9, ketu]}
     remedies: [remedy.pitra.charity, remedy.pitra.mantra]
     life_areas: [family, spirituality]
     nature: malefic
     source: {text: Popular tradition (Pitra dosha), chapter: "Sun with a node, or Rahu in the 9th"}
     base_weight: 0.4
-    version: "1"
+    version: "2"
 
   - id: dosha.grahan
     family: dosha

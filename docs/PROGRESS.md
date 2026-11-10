@@ -19,6 +19,42 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 
 ---
 
+## Stage 4 owner decisions (2026-11-10)
+
+Rule library **1.1.0** (321 rules). Every changed rule is now `version: "2"`.
+All decisions are recorded in ADR 0005 §4.
+
+| # | Decision | Implemented |
+| --- | --- | --- |
+| 1 | Whole-sign houses for rules | ✅ approved |
+| 2 | Mahapurusha from the Moon at 0.5 strength, labelled, default on | ✅ 5 `*_from_moon` rules (`strength_factor: 0.5`; only when not already from the Lagna) |
+| 3 | 4th sambandha; all Dhana pairs of lords of 1, 2, 5, 9, 11 | ✅ `placement_aspect` relation; 10 Dhana rules |
+| 4 | Viparita strength reduced by association with Lagna/non-dusthana lords | ✅ −0.25, recorded in reasons |
+| 5 | Neecha Bhanga: exalted-in-sign planet in kendra; aspect by dispositor; exchange | ✅ |
+| 6 | Adhi full (3 benefics, no malefic) / partial | ✅ `yoga.adhi` + `yoga.adhi_partial` (0.6) |
+| 7–8 | Budha-Aditya, Lakshmi | ✅ approved |
+| 9 | Kemadruma present-but-cancelled with the factor | ✅ `cancellation_reasons`; cancelled yogas included in the yoga lists |
+| 10 | Kaal Sarp (Rahu→Ketu) vs Kaal Amrit (Ketu→Rahu); partial setting off | ✅ new `dosha.kaal_amrit` (milder) |
+| 11 | Pitra narrow by default, wide as a setting | ✅ `pitra_wide` |
+| 12 | Mercury by association; Moon waxing, Ashtami option | ✅ `moon_benefic` setting |
+| 13 | Life-area mapping aligned to the owner's house topics | ✅ differences listed in ADR 0005 §4. Houses 4, 5, 6, 7, 9 and 12 gain areas; the 8th becomes wealth + education (never health, so no death/lifespan readings, tested). |
+| 14 | Scoring provisional until Stage 7 | ✅ approved |
+
+**Review file:** regenerated. Yogas and doshas are now listed in a table per
+chart, with **Source confirmed?** and verdict columns. Cancelled findings show
+their cancelling factor. Reasons read naturally (e.g. "strength reduced by
+0.20: Mercury is combust"). All sources remain `verified: false` (tested).
+
+**Tests:**
+- New `tests/rules/test_owner_decisions.py` covers every change on hand-worked
+  charts.
+- **macOS:** **867 passed**, 2 skipped. **Linux container (as CI, with
+  Postgres/Redis):** 780 passed, 89 skipped.
+- Lint, `mypy --strict engine` and `mypy .` are clean; the library is valid
+  and the generated files are current.
+
+---
+
 ## Stage 4: Database and rule engine (2026-11-10)
 
 ### Done
@@ -99,8 +135,7 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 ### Open issues / owner actions
 
 1. **Astrologer review:** mark `docs/review/findings_review.md`.
-2. **Astrology choices to confirm:** ADR 0005 [CONFIRM] items (see the stage
-   report).
+2. ~~Astrology choices to confirm~~ **Closed 2026-11-10** (see "Stage 4 owner decisions").
 3. **Rule sources:** all `verified: false` (chapters named by topic; verse
    numbers for the astrologer).
 4. **Hindi names** for rules and remedies arrive in Stage 5 (English

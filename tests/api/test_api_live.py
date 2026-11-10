@@ -283,7 +283,7 @@ def test_preview_includes_findings() -> None:
     f = data["findings"]
     ids = {a["rule_id"] for a in f["active"]}
     assert {"yoga.sasa", "yoga.gaja_kesari", "raja_yoga.lords_10_5"} <= ids
-    assert f["ruleset_version"] == "1.0.0"
+    assert f["ruleset_version"] == "1.1.0"
     assert set(f["life_area_scores"]) == {
         "career", "wealth", "love_marriage", "health", "family", "education", "travel", "spirituality",
     }  # fmt: skip

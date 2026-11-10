@@ -73,7 +73,8 @@ def _ref_text(ref: str) -> str:
         return "the Lagna"
     if ref.startswith("lord_of_"):
         return f"the lord of the {ordinal(int(ref.removeprefix('lord_of_')))} house"
-    return f"the {planet_name(Planet(ref))}"
+    name = planet_name(Planet(ref))
+    return f"the {name}" if ref in ("sun", "moon") else name
 
 
 # ---------------------------------------------------------------- results
@@ -199,6 +200,10 @@ class Node:
         """Static description (used for negations and cancellations)."""
         raise NotImplementedError
 
+    def negated(self) -> str:
+        """Plain-English statement that this condition does not hold."""
+        return "it is not the case that " + self.describe()
+
 
 _PREDICATES: dict[str, Callable[[_Args], Node]] = {}
 _ALLOWED: dict[str, tuple[str, ...]] = {}
@@ -256,7 +261,7 @@ class NoneOf(_Combinator):
         return Match(
             True,
             frozenset(),
-            ("not the case that " + " or ".join(c.describe() for c in self.children),),
+            ("; ".join(c.negated() for c in self.children),),
         )
 
     def describe(self) -> str:
@@ -294,7 +299,10 @@ class PlanetInHouse(Node):
         )
 
     def describe(self) -> str:
-        return f"{_ref_text(self.planet)} in the {_houses_text(self.houses)} house from {_ref_text(self.ref)}"
+        return (
+            f"{_ref_text(self.planet)} is in the {_houses_text(self.houses)} house "
+            f"from {_ref_text(self.ref)}"
+        )
 
 
 @predicate("planet_in_house_from", "planet", "house", "from")
@@ -500,6 +508,9 @@ class MutualExchange(Node):
         return f"{_ref_text(self.tokens[0])} and {_ref_text(self.tokens[1])} exchange signs"
 
 
+RELATIONS = ("conjunct", "exchange", "aspect", "placement_aspect")
+
+
 @predicate("lords_related", "lords_of", "relation", "same_planet")
 @dataclass(frozen=True)
 class LordsRelated(Node):
@@ -516,48 +527,46 @@ class LordsRelated(Node):
             and all(isinstance(h, int) and 1 <= h <= 12 for h in hs)
         ):
             raise RuleError(f"{a.path}.lords_of: must be two house numbers")
-        rel = (
-            a.choices("relation", ("conjunct", "exchange", "aspect"))
-            if "relation" in a.raw
-            else frozenset({"conjunct", "exchange", "aspect"})
-        )
+        rel = a.choices("relation", RELATIONS) if "relation" in a.raw else frozenset(RELATIONS)
         return cls((hs[0], hs[1]), rel, a.boolean("same_planet", True))
 
-    def evaluate(self, ctx: Context) -> Match:
-        p, q = ctx.house_lord(self.houses[0]), ctx.house_lord(self.houses[1])
-        h1, h2 = ordinal(self.houses[0]), ordinal(self.houses[1])
-        if p == q:
-            if self.same_planet:
-                return Match(
-                    True, frozenset({p}), (f"{planet_name(p)} rules both the {h1} and {h2} houses",)
-                )
-            return Match.no()
+    def _relation(self, ctx: Context, p: Planet, q: Planet, h1: str, h2: str) -> str | None:
+        """Plain-English reason for the first sambandha found, else None."""
         if "conjunct" in self.relations and ctx.sign[p] == ctx.sign[q]:
-            return Match(
-                True, frozenset({p, q}),
-                (f"the {h1} lord {planet_name(p)} and the {h2} lord {planet_name(q)} are together in {SIGN_NAMES[ctx.sign[p] - 1]}",),
-            )  # fmt: skip
-        if "exchange" in self.relations and _exchange(ctx, p, q):
-            return Match(
-                True,
-                frozenset({p, q}),
-                (
-                    f"the {h1} lord {planet_name(p)} and the {h2} lord {planet_name(q)} exchange signs",
-                ),
+            return (
+                f"the {h1} lord {planet_name(p)} and the {h2} lord {planet_name(q)} are together "
+                f"in {SIGN_NAMES[ctx.sign[p] - 1]}"
             )
+        if "exchange" in self.relations and _exchange(ctx, p, q):
+            return (
+                f"the {h1} lord {planet_name(p)} and the {h2} lord {planet_name(q)} exchange signs"
+            )
+        if "placement_aspect" in self.relations:
+            for x, y, hx, hy in ((p, q, h1, h2), (q, p, h2, h1)):
+                if SIGN_LORDS[ctx.sign[x]] == y and ctx.sign[x] in ctx.aspected_signs(y):
+                    return (
+                        f"the {hx} lord {planet_name(x)} sits in {SIGN_NAMES[ctx.sign[x] - 1]}, "
+                        f"a sign of the {hy} lord {planet_name(y)}, which aspects it"
+                    )
         if (
             "aspect" in self.relations
             and ctx.sign[q] in ctx.aspected_signs(p)
             and ctx.sign[p] in ctx.aspected_signs(q)
         ):
+            return f"the {h1} lord {planet_name(p)} and the {h2} lord {planet_name(q)} aspect each other"
+        return None
+
+    def evaluate(self, ctx: Context) -> Match:
+        p, q = ctx.house_lord(self.houses[0]), ctx.house_lord(self.houses[1])
+        h1, h2 = ordinal(self.houses[0]), ordinal(self.houses[1])
+        if p == q:
+            if not self.same_planet:
+                return Match.no()
             return Match(
-                True,
-                frozenset({p, q}),
-                (
-                    f"the {h1} lord {planet_name(p)} and the {h2} lord {planet_name(q)} aspect each other",
-                ),
+                True, frozenset({p}), (f"{planet_name(p)} rules both the {h1} and {h2} houses",)
             )
-        return Match.no()
+        reason = self._relation(ctx, p, q, h1, h2)
+        return Match(True, frozenset({p, q}), (reason,)) if reason else Match.no()
 
     def describe(self) -> str:
         return f"the {ordinal(self.houses[0])} and {ordinal(self.houses[1])} lords related ({', '.join(sorted(self.relations))})"
@@ -609,6 +618,9 @@ class NotCombust(Node):
     def describe(self) -> str:
         return f"{_ref_text(self.planet)} is not combust"
 
+    def negated(self) -> str:
+        return f"{_ref_text(self.planet)} is combust"
+
 
 @predicate("not_retrograde", "planet")
 @dataclass(frozen=True)
@@ -627,6 +639,9 @@ class NotRetrograde(Node):
 
     def describe(self) -> str:
         return f"{_ref_text(self.planet)} is not retrograde"
+
+    def negated(self) -> str:
+        return f"{_ref_text(self.planet)} is retrograde"
 
 
 def _who(ctx: Context, by: str | frozenset[str]) -> Callable[[Planet], bool]:
@@ -820,9 +835,17 @@ class StrengthAbove(Node):
 @predicate("neecha_bhanga", "planet")
 @dataclass(frozen=True)
 class NeechaBhanga(Node):
-    """Debilitated planet whose debilitation is cancelled when (any of):
-    the lord of its debilitation sign, or the lord of its exaltation sign, is
-    in a kendra from the Lagna or the Moon; or it is exalted in the Navamsa."""
+    """Debilitated planet whose debilitation is cancelled when any of these
+    holds (Phaladeepika and BPHS, Neecha Bhanga conditions):
+
+    * the lord of its debilitation sign is in a kendra from the Lagna or Moon;
+    * the lord of its exaltation sign is in a kendra from the Lagna or Moon;
+    * the planet exalted in its debilitation sign is in a kendra from the
+      Lagna or Moon (e.g. Saturn, exalted in Libra, for a debilitated Sun);
+    * it is aspected by the lord of its debilitation sign;
+    * it exchanges signs with the lord of its debilitation sign;
+    * it is exalted in the Navamsa.
+    """
 
     planet: str
 
@@ -841,17 +864,25 @@ class NeechaBhanga(Node):
         kendra = HOUSE_TYPES["kendra"]
         deb_lord = SIGN_LORDS[ctx.sign[p]]
         ex_lord = SIGN_LORDS[EXALTATION[p][0]]
+        exalted_here = [q for q, (sign, _, _) in EXALTATION.items() if sign == ctx.sign[p]]
         cancel: list[str] = []
-        for lord, label in (
+        candidates = [
             (deb_lord, "lord of its debilitation sign"),
             (ex_lord, "lord of its exaltation sign"),
-        ):
+        ] + [(q, f"planet exalted in {SIGN_NAMES[ctx.sign[p] - 1]}") for q in exalted_here]
+        for lord, label in candidates:
             for ref in ("lagna", "moon"):
                 if ctx.house_of(lord, ref) in kendra:
                     cancel.append(
                         f"the {label}, {planet_name(lord)}, is in a kendra from {_ref_text(ref)}"
                     )
                     break
+        if deb_lord != p and ctx.sign[p] in ctx.aspected_signs(deb_lord):
+            cancel.append(
+                f"{planet_name(p)} is aspected by {planet_name(deb_lord)}, its dispositor"
+            )
+        if _exchange(ctx, p, deb_lord):
+            cancel.append(f"{planet_name(p)} exchanges signs with {planet_name(deb_lord)}")
         if ctx.varga(9).planet(p).sign == EXALTATION[p][0]:
             cancel.append(f"{planet_name(p)} is exalted in the Navamsa")
         if not cancel:
@@ -890,37 +921,83 @@ class Manglik(Node):
         return "Manglik placement of Mars"
 
 
-@predicate("kaal_sarp", "rahu_house")
+@predicate("kaal_sarp", "rahu_house", "direction")
 @dataclass(frozen=True)
 class KaalSarp(Node):
-    """All seven planets on one side of the Rahu-Ketu axis (by longitude).
-    With the setting ``kaal_sarp_partial``, one planet may be outside."""
+    """All seven planets within the half of the zodiac running from Rahu to
+    Ketu in zodiacal order (Kaal Sarp), or from Ketu to Rahu (Kaal Amrit),
+    by longitude. With the setting ``kaal_sarp_partial``, one planet may be
+    outside."""
 
     rahu_house: int | None
+    direction: str
 
     @classmethod
     def parse(cls, a: _Args) -> Node:
-        return cls(a.int("rahu_house", 1, 12) if "rahu_house" in a.raw else None)
+        return cls(
+            a.int("rahu_house", 1, 12) if "rahu_house" in a.raw else None,
+            a.choice("direction", ("rahu_to_ketu", "ketu_to_rahu"), "rahu_to_ketu"),
+        )
 
     def evaluate(self, ctx: Context) -> Match:
         rahu = ctx.longitude[Planet.RAHU]
-        side = [((ctx.longitude[p] - rahu) % 360.0) < 180.0 for p in SEVEN]
-        outside = min(side.count(True), side.count(False))
+        ahead = [((ctx.longitude[p] - rahu) % 360.0) < 180.0 for p in SEVEN]
+        inside = ahead.count(True) if self.direction == "rahu_to_ketu" else ahead.count(False)
+        outside = len(SEVEN) - inside
         allowed = 1 if ctx.settings.kaal_sarp_partial else 0
         if outside > allowed:
             return Match.no()
         h = ctx.house_of(Planet.RAHU)
         if self.rahu_house is not None and h != self.rahu_house:
             return Match.no()
+        span = "from Rahu to Ketu" if self.direction == "rahu_to_ketu" else "from Ketu to Rahu"
         kind = "all seven planets lie" if outside == 0 else "six of the seven planets lie (partial)"
         return Match(
             True,
             frozenset({Planet.RAHU, Planet.KETU}),
-            (f"{kind} on one side of the Rahu-Ketu axis; Rahu is in the {ordinal(h)} house",),
+            (f"{kind} {span} in zodiacal order; Rahu is in the {ordinal(h)} house",),
         )
 
     def describe(self) -> str:
         return "planets hemmed between Rahu and Ketu"
+
+
+_DUSTHANAS = (6, 8, 12)
+
+
+@predicate("associated_with_lords", "planet", "houses", "include_lagna_lord")
+@dataclass(frozen=True)
+class AssociatedWithLords(Node):
+    """``planet`` is conjunct with, or aspected by, a lord of one of ``houses``.
+    Lords that also own a dusthana (6/8/12) are ignored, except the Lagna lord
+    when ``include_lagna_lord`` is true (default)."""
+
+    planet: str
+    houses: frozenset[int]
+    include_lagna_lord: bool
+
+    @classmethod
+    def parse(cls, a: _Args) -> Node:
+        return cls(a.planet() or "", a.ints("houses", 1, 12), a.boolean("include_lagna_lord", True))
+
+    def evaluate(self, ctx: Context) -> Match:
+        p = ctx.resolve(self.planet)
+        dusthana_owners = {ctx.house_lord(h) for h in _DUSTHANAS}
+        lords = {ctx.house_lord(h) for h in self.houses} - dusthana_owners
+        if self.include_lagna_lord:
+            lords.add(ctx.house_lord(1))
+        found = []
+        for q in sorted(lords - {p}):
+            if ctx.sign[q] == ctx.sign[p]:
+                found.append(f"{planet_name(p)} is with {planet_name(q)}")
+            elif ctx.sign[p] in ctx.aspected_signs(q):
+                found.append(f"{planet_name(p)} is aspected by {planet_name(q)}")
+        if not found:
+            return Match.no()
+        return Match(True, frozenset(), tuple(found))
+
+    def describe(self) -> str:
+        return f"{_ref_text(self.planet)} associated with non-dusthana lords"
 
 
 @predicate("setting_enabled", "name")

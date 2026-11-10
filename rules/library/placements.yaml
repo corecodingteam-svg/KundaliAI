@@ -17,7 +17,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h2
   family: placement
   name_key: rule.placement.sun_h2.name
@@ -36,7 +36,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h3
   family: placement
   name_key: rule.placement.sun_h3.name
@@ -55,7 +55,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h4
   family: placement
   name_key: rule.placement.sun_h4.name
@@ -66,6 +66,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -74,7 +75,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h5
   family: placement
   name_key: rule.placement.sun_h5.name
@@ -85,6 +86,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -93,7 +95,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h6
   family: placement
   name_key: rule.placement.sun_h6.name
@@ -104,6 +106,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -112,7 +115,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h7
   family: placement
   name_key: rule.placement.sun_h7.name
@@ -122,6 +125,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: mixed
   activation:
     planets: involved
@@ -130,7 +134,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h8
   family: placement
   name_key: rule.placement.sun_h8.name
@@ -139,8 +143,8 @@ rules:
       planet: sun
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -149,7 +153,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h9
   family: placement
   name_key: rule.placement.sun_h9.name
@@ -160,6 +164,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -168,7 +174,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h10
   family: placement
   name_key: rule.placement.sun_h10.name
@@ -186,7 +192,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h11
   family: placement
   name_key: rule.placement.sun_h11.name
@@ -204,7 +210,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.sun_h12
   family: placement
   name_key: rule.placement.sun_h12.name
@@ -215,6 +221,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -223,7 +230,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h1
   family: placement
   name_key: rule.placement.moon_h1.name
@@ -241,7 +248,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h2
   family: placement
   name_key: rule.placement.moon_h2.name
@@ -260,7 +267,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h3
   family: placement
   name_key: rule.placement.moon_h3.name
@@ -279,7 +286,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h4
   family: placement
   name_key: rule.placement.moon_h4.name
@@ -290,6 +297,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -298,7 +306,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h5
   family: placement
   name_key: rule.placement.moon_h5.name
@@ -309,6 +317,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -317,7 +326,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h6
   family: placement
   name_key: rule.placement.moon_h6.name
@@ -328,6 +337,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -336,7 +346,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h7
   family: placement
   name_key: rule.placement.moon_h7.name
@@ -346,6 +356,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -354,7 +365,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h8
   family: placement
   name_key: rule.placement.moon_h8.name
@@ -363,8 +374,8 @@ rules:
       planet: moon
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: mixed
   activation:
     planets: involved
@@ -373,7 +384,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h9
   family: placement
   name_key: rule.placement.moon_h9.name
@@ -384,6 +395,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -392,7 +405,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h10
   family: placement
   name_key: rule.placement.moon_h10.name
@@ -410,7 +423,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h11
   family: placement
   name_key: rule.placement.moon_h11.name
@@ -428,7 +441,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.moon_h12
   family: placement
   name_key: rule.placement.moon_h12.name
@@ -439,6 +452,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -447,7 +461,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h1
   family: placement
   name_key: rule.placement.mars_h1.name
@@ -465,7 +479,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h2
   family: placement
   name_key: rule.placement.mars_h2.name
@@ -484,7 +498,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h3
   family: placement
   name_key: rule.placement.mars_h3.name
@@ -503,7 +517,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h4
   family: placement
   name_key: rule.placement.mars_h4.name
@@ -514,6 +528,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -522,7 +537,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h5
   family: placement
   name_key: rule.placement.mars_h5.name
@@ -533,6 +548,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -541,7 +557,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h6
   family: placement
   name_key: rule.placement.mars_h6.name
@@ -552,6 +568,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -560,7 +577,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h7
   family: placement
   name_key: rule.placement.mars_h7.name
@@ -570,6 +587,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: mixed
   activation:
     planets: involved
@@ -578,7 +596,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h8
   family: placement
   name_key: rule.placement.mars_h8.name
@@ -587,8 +605,8 @@ rules:
       planet: mars
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -597,7 +615,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h9
   family: placement
   name_key: rule.placement.mars_h9.name
@@ -608,6 +626,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -616,7 +636,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h10
   family: placement
   name_key: rule.placement.mars_h10.name
@@ -634,7 +654,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h11
   family: placement
   name_key: rule.placement.mars_h11.name
@@ -652,7 +672,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mars_h12
   family: placement
   name_key: rule.placement.mars_h12.name
@@ -663,6 +683,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -671,7 +692,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h1
   family: placement
   name_key: rule.placement.mercury_h1.name
@@ -689,7 +710,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h2
   family: placement
   name_key: rule.placement.mercury_h2.name
@@ -708,7 +729,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h3
   family: placement
   name_key: rule.placement.mercury_h3.name
@@ -727,7 +748,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h4
   family: placement
   name_key: rule.placement.mercury_h4.name
@@ -738,6 +759,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -746,7 +768,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h5
   family: placement
   name_key: rule.placement.mercury_h5.name
@@ -757,6 +779,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -765,7 +788,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h6
   family: placement
   name_key: rule.placement.mercury_h6.name
@@ -776,6 +799,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -784,7 +808,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h7
   family: placement
   name_key: rule.placement.mercury_h7.name
@@ -794,6 +818,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -802,7 +827,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h8
   family: placement
   name_key: rule.placement.mercury_h8.name
@@ -811,8 +836,8 @@ rules:
       planet: mercury
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: mixed
   activation:
     planets: involved
@@ -821,7 +846,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h9
   family: placement
   name_key: rule.placement.mercury_h9.name
@@ -832,6 +857,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -840,7 +867,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h10
   family: placement
   name_key: rule.placement.mercury_h10.name
@@ -858,7 +885,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h11
   family: placement
   name_key: rule.placement.mercury_h11.name
@@ -876,7 +903,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.mercury_h12
   family: placement
   name_key: rule.placement.mercury_h12.name
@@ -887,6 +914,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -895,7 +923,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h1
   family: placement
   name_key: rule.placement.jupiter_h1.name
@@ -913,7 +941,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h2
   family: placement
   name_key: rule.placement.jupiter_h2.name
@@ -932,7 +960,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h3
   family: placement
   name_key: rule.placement.jupiter_h3.name
@@ -951,7 +979,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h4
   family: placement
   name_key: rule.placement.jupiter_h4.name
@@ -962,6 +990,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -970,7 +999,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h5
   family: placement
   name_key: rule.placement.jupiter_h5.name
@@ -981,6 +1010,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -989,7 +1019,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h6
   family: placement
   name_key: rule.placement.jupiter_h6.name
@@ -1000,6 +1030,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1008,7 +1039,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h7
   family: placement
   name_key: rule.placement.jupiter_h7.name
@@ -1018,6 +1049,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -1026,7 +1058,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h8
   family: placement
   name_key: rule.placement.jupiter_h8.name
@@ -1035,8 +1067,8 @@ rules:
       planet: jupiter
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: mixed
   activation:
     planets: involved
@@ -1045,7 +1077,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h9
   family: placement
   name_key: rule.placement.jupiter_h9.name
@@ -1056,6 +1088,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -1064,7 +1098,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h10
   family: placement
   name_key: rule.placement.jupiter_h10.name
@@ -1082,7 +1116,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h11
   family: placement
   name_key: rule.placement.jupiter_h11.name
@@ -1100,7 +1134,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.jupiter_h12
   family: placement
   name_key: rule.placement.jupiter_h12.name
@@ -1111,6 +1145,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1119,7 +1154,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h1
   family: placement
   name_key: rule.placement.venus_h1.name
@@ -1137,7 +1172,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h2
   family: placement
   name_key: rule.placement.venus_h2.name
@@ -1156,7 +1191,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h3
   family: placement
   name_key: rule.placement.venus_h3.name
@@ -1175,7 +1210,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h4
   family: placement
   name_key: rule.placement.venus_h4.name
@@ -1186,6 +1221,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -1194,7 +1230,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h5
   family: placement
   name_key: rule.placement.venus_h5.name
@@ -1205,6 +1241,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -1213,7 +1250,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h6
   family: placement
   name_key: rule.placement.venus_h6.name
@@ -1224,6 +1261,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1232,7 +1270,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h7
   family: placement
   name_key: rule.placement.venus_h7.name
@@ -1242,6 +1280,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: benefic
   activation:
     planets: involved
@@ -1250,7 +1289,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h8
   family: placement
   name_key: rule.placement.venus_h8.name
@@ -1259,8 +1298,8 @@ rules:
       planet: venus
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: mixed
   activation:
     planets: involved
@@ -1269,7 +1308,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h9
   family: placement
   name_key: rule.placement.venus_h9.name
@@ -1280,6 +1319,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: benefic
   activation:
     planets: involved
@@ -1288,7 +1329,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h10
   family: placement
   name_key: rule.placement.venus_h10.name
@@ -1306,7 +1347,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h11
   family: placement
   name_key: rule.placement.venus_h11.name
@@ -1324,7 +1365,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.venus_h12
   family: placement
   name_key: rule.placement.venus_h12.name
@@ -1335,6 +1376,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1343,7 +1385,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h1
   family: placement
   name_key: rule.placement.saturn_h1.name
@@ -1361,7 +1403,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h2
   family: placement
   name_key: rule.placement.saturn_h2.name
@@ -1380,7 +1422,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h3
   family: placement
   name_key: rule.placement.saturn_h3.name
@@ -1399,7 +1441,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h4
   family: placement
   name_key: rule.placement.saturn_h4.name
@@ -1410,6 +1452,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1418,7 +1461,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h5
   family: placement
   name_key: rule.placement.saturn_h5.name
@@ -1429,6 +1472,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1437,7 +1481,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h6
   family: placement
   name_key: rule.placement.saturn_h6.name
@@ -1448,6 +1492,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -1456,7 +1501,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h7
   family: placement
   name_key: rule.placement.saturn_h7.name
@@ -1466,6 +1511,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: mixed
   activation:
     planets: involved
@@ -1474,7 +1520,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h8
   family: placement
   name_key: rule.placement.saturn_h8.name
@@ -1483,8 +1529,8 @@ rules:
       planet: saturn
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -1493,7 +1539,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h9
   family: placement
   name_key: rule.placement.saturn_h9.name
@@ -1504,6 +1550,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1512,7 +1560,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h10
   family: placement
   name_key: rule.placement.saturn_h10.name
@@ -1530,7 +1578,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h11
   family: placement
   name_key: rule.placement.saturn_h11.name
@@ -1548,7 +1596,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.saturn_h12
   family: placement
   name_key: rule.placement.saturn_h12.name
@@ -1559,6 +1607,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -1567,7 +1616,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h1
   family: placement
   name_key: rule.placement.rahu_h1.name
@@ -1585,7 +1634,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h2
   family: placement
   name_key: rule.placement.rahu_h2.name
@@ -1604,7 +1653,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h3
   family: placement
   name_key: rule.placement.rahu_h3.name
@@ -1623,7 +1672,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h4
   family: placement
   name_key: rule.placement.rahu_h4.name
@@ -1634,6 +1683,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1642,7 +1692,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h5
   family: placement
   name_key: rule.placement.rahu_h5.name
@@ -1653,6 +1703,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1661,7 +1712,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h6
   family: placement
   name_key: rule.placement.rahu_h6.name
@@ -1672,6 +1723,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -1680,7 +1732,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h7
   family: placement
   name_key: rule.placement.rahu_h7.name
@@ -1690,6 +1742,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: mixed
   activation:
     planets: involved
@@ -1698,7 +1751,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h8
   family: placement
   name_key: rule.placement.rahu_h8.name
@@ -1707,8 +1760,8 @@ rules:
       planet: rahu
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -1717,7 +1770,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h9
   family: placement
   name_key: rule.placement.rahu_h9.name
@@ -1728,6 +1781,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1736,7 +1791,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h10
   family: placement
   name_key: rule.placement.rahu_h10.name
@@ -1754,7 +1809,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h11
   family: placement
   name_key: rule.placement.rahu_h11.name
@@ -1772,7 +1827,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.rahu_h12
   family: placement
   name_key: rule.placement.rahu_h12.name
@@ -1783,6 +1838,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -1791,7 +1847,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h1
   family: placement
   name_key: rule.placement.ketu_h1.name
@@ -1809,7 +1865,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h2
   family: placement
   name_key: rule.placement.ketu_h2.name
@@ -1828,7 +1884,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h3
   family: placement
   name_key: rule.placement.ketu_h3.name
@@ -1847,7 +1903,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h4
   family: placement
   name_key: rule.placement.ketu_h4.name
@@ -1858,6 +1914,7 @@ rules:
   life_areas:
   - family
   - education
+  - wealth
   nature: mixed
   activation:
     planets: involved
@@ -1866,7 +1923,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h5
   family: placement
   name_key: rule.placement.ketu_h5.name
@@ -1877,6 +1934,7 @@ rules:
   life_areas:
   - education
   - love_marriage
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1885,7 +1943,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h6
   family: placement
   name_key: rule.placement.ketu_h6.name
@@ -1896,6 +1954,7 @@ rules:
   life_areas:
   - health
   - career
+  - wealth
   nature: benefic
   activation:
     planets: involved
@@ -1904,7 +1963,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h7
   family: placement
   name_key: rule.placement.ketu_h7.name
@@ -1914,6 +1973,7 @@ rules:
       house: 7
   life_areas:
   - love_marriage
+  - career
   nature: mixed
   activation:
     planets: involved
@@ -1922,7 +1982,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h8
   family: placement
   name_key: rule.placement.ketu_h8.name
@@ -1931,8 +1991,8 @@ rules:
       planet: ketu
       house: 8
   life_areas:
-  - health
-  - spirituality
+  - wealth
+  - education
   nature: malefic
   activation:
     planets: involved
@@ -1941,7 +2001,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h9
   family: placement
   name_key: rule.placement.ketu_h9.name
@@ -1952,6 +2012,8 @@ rules:
   life_areas:
   - spirituality
   - travel
+  - education
+  - family
   nature: mixed
   activation:
     planets: involved
@@ -1960,7 +2022,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h10
   family: placement
   name_key: rule.placement.ketu_h10.name
@@ -1978,7 +2040,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h11
   family: placement
   name_key: rule.placement.ketu_h11.name
@@ -1996,7 +2058,7 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'
 - id: placement.ketu_h12
   family: placement
   name_key: rule.placement.ketu_h12.name
@@ -2007,6 +2069,7 @@ rules:
   life_areas:
   - travel
   - spirituality
+  - wealth
   nature: malefic
   activation:
     planets: involved
@@ -2015,4 +2078,4 @@ rules:
     text: Phaladeepika; BPHS
     chapter: Effects of planets in houses (bhava phala)
   base_weight: 0.3
-  version: '1'
+  version: '2'

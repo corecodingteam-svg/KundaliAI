@@ -2323,11 +2323,13 @@ paths:
                         total: 337
                       findings:
                         engine_version: 0.3.0
-                        ruleset_version: 1.0.0
+                        ruleset_version: 1.1.0
                         settings:
                           kaal_sarp_partial: false
                           guru_chandal_include_ketu: false
-                          mahapurusha_from_moon: false
+                          mahapurusha_from_moon: true
+                          moon_benefic: waxing
+                          pitra_wide: false
                         active:
                         - rule_id: dosha.manglik
                           family: dosha
@@ -2345,6 +2347,9 @@ paths:
                           cancellation_keys:
                           - manglik.cancel.leo_or_aquarius
                           - manglik.cancel.jupiter_conjunct_or_aspect
+                          cancellation_reasons:
+                          - leo or aquarius
+                          - jupiter conjunct or aspect
                           activation:
                           - level: antar
                             path:
@@ -2416,6 +2421,7 @@ paths:
                           - Saturn and Rahu are together in Capricorn
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -2536,6 +2542,7 @@ paths:
                           life_areas:
                           - health
                           - career
+                          - wealth
                           strength: 0.5
                           weight: 0.4
                           planets:
@@ -2544,6 +2551,7 @@ paths:
                           - the 1st lord Moon is in the 6th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2571,6 +2579,7 @@ paths:
                           - the 2nd lord Sun is in the 11th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2599,6 +2608,7 @@ paths:
                           - the 3rd lord Mercury is in the 10th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2618,6 +2628,7 @@ paths:
                           life_areas:
                           - family
                           - education
+                          - wealth
                           - spirituality
                           - travel
                           strength: 1.0
@@ -2628,6 +2639,7 @@ paths:
                           - the 4th lord Venus is in the 9th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2647,8 +2659,8 @@ paths:
                           life_areas:
                           - education
                           - love_marriage
-                          - health
-                          - spirituality
+                          - family
+                          - wealth
                           strength: 0.65
                           weight: 0.4
                           planets:
@@ -2657,6 +2669,7 @@ paths:
                           - the 5th lord Mars is in the 8th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2676,6 +2689,7 @@ paths:
                           life_areas:
                           - health
                           - career
+                          - wealth
                           - travel
                           - spirituality
                           strength: 0.55
@@ -2686,6 +2700,7 @@ paths:
                           - the 6th lord Jupiter is in the 12th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2704,6 +2719,7 @@ paths:
                           nature: benefic
                           life_areas:
                           - love_marriage
+                          - career
                           strength: 0.95
                           weight: 0.4
                           planets:
@@ -2712,6 +2728,7 @@ paths:
                           - the 7th lord Saturn is in the 7th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2729,9 +2746,10 @@ paths:
                           name_key: rule.lordship.l8_h7.name
                           nature: mixed
                           life_areas:
-                          - health
-                          - spirituality
+                          - wealth
+                          - education
                           - love_marriage
+                          - career
                           strength: 0.95
                           weight: 0.4
                           planets:
@@ -2740,6 +2758,7 @@ paths:
                           - the 8th lord Saturn is in the 7th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2759,6 +2778,9 @@ paths:
                           life_areas:
                           - spirituality
                           - travel
+                          - education
+                          - family
+                          - wealth
                           strength: 0.55
                           weight: 0.4
                           planets:
@@ -2767,6 +2789,7 @@ paths:
                           - the 9th lord Jupiter is in the 12th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2785,8 +2808,8 @@ paths:
                           nature: malefic
                           life_areas:
                           - career
-                          - health
-                          - spirituality
+                          - wealth
+                          - education
                           strength: 0.65
                           weight: 0.4
                           planets:
@@ -2795,6 +2818,7 @@ paths:
                           - the 10th lord Mars is in the 8th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2815,6 +2839,8 @@ paths:
                           - wealth
                           - spirituality
                           - travel
+                          - education
+                          - family
                           strength: 1.0
                           weight: 0.4
                           planets:
@@ -2823,6 +2849,7 @@ paths:
                           - the 11th lord Venus is in the 9th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2842,6 +2869,7 @@ paths:
                           life_areas:
                           - travel
                           - spirituality
+                          - wealth
                           - career
                           strength: 0.65
                           weight: 0.4
@@ -2851,6 +2879,7 @@ paths:
                           - the 12th lord Mercury is in the 10th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2877,6 +2906,7 @@ paths:
                           - Sun is in the 11th house from the Lagna (Taurus)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2896,6 +2926,7 @@ paths:
                           life_areas:
                           - health
                           - career
+                          - wealth
                           strength: 0.5
                           weight: 0.3
                           planets:
@@ -2904,6 +2935,7 @@ paths:
                           - Moon is in the 6th house from the Lagna (Sagittarius)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2921,8 +2953,8 @@ paths:
                           name_key: rule.placement.mars_h8.name
                           nature: malefic
                           life_areas:
-                          - health
-                          - spirituality
+                          - wealth
+                          - education
                           strength: 0.65
                           weight: 0.3
                           planets:
@@ -2931,6 +2963,7 @@ paths:
                           - Mars is in the 8th house from the Lagna (Aquarius)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2957,6 +2990,7 @@ paths:
                           - Mercury is in the 10th house from the Lagna (Aries)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -2976,6 +3010,7 @@ paths:
                           life_areas:
                           - travel
                           - spirituality
+                          - wealth
                           strength: 0.55
                           weight: 0.3
                           planets:
@@ -2984,6 +3019,7 @@ paths:
                           - Jupiter is in the 12th house from the Lagna (Gemini)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -3003,6 +3039,8 @@ paths:
                           life_areas:
                           - spirituality
                           - travel
+                          - education
+                          - family
                           strength: 1.0
                           weight: 0.3
                           planets:
@@ -3011,6 +3049,7 @@ paths:
                           - Venus is in the 9th house from the Lagna (Pisces)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -3029,6 +3068,7 @@ paths:
                           nature: mixed
                           life_areas:
                           - love_marriage
+                          - career
                           strength: 0.95
                           weight: 0.3
                           planets:
@@ -3037,6 +3077,7 @@ paths:
                           - Saturn is in the 7th house from the Lagna (Capricorn)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -3055,6 +3096,7 @@ paths:
                           nature: mixed
                           life_areas:
                           - love_marriage
+                          - career
                           strength: 0.5
                           weight: 0.3
                           planets:
@@ -3063,6 +3105,7 @@ paths:
                           - Rahu is in the 7th house from the Lagna (Capricorn)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -3089,6 +3132,7 @@ paths:
                           - Ketu is in the 1st house from the Lagna (Cancer)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -3117,6 +3161,7 @@ paths:
                           - Saturn is in the 7th house from the Lagna (Capricorn)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -3177,6 +3222,140 @@ paths:
                             verse: null
                             verified: false
                             note: ''
+                        - rule_id: yoga.malavya_from_moon
+                          family: mahapurusha_yoga
+                          name_key: rule.yoga.malavya_from_moon.name
+                          nature: benefic
+                          life_areas:
+                          - love_marriage
+                          - wealth
+                          strength: 0.375
+                          weight: 0.8
+                          planets:
+                          - moon
+                          - venus
+                          reasons:
+                          - Venus is in Pisces
+                          - Venus is in the 4th house from the Moon (Pisces)
+                          - it is not the case that Venus is in the 1st, 4th, 7th or 10th house from the
+                            Lagna
+                          - reported at 0.5 of full strength
+                          cancelled: false
+                          cancellation_keys: []
+                          cancellation_reasons: []
+                          activation:
+                          - level: antar
+                            path:
+                            - sun
+                            - venus
+                            start: '1993-12-09T11:29:50.063838Z'
+                            end: '1994-12-09T17:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '1995-10-10T02:29:50.063838Z'
+                          - level: maha
+                            path:
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '2004-12-09T05:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - venus
+                            start: '2002-10-09T20:29:50.063838Z'
+                            end: '2004-06-09T14:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - venus
+                            start: '2009-11-02T22:53:50.063838Z'
+                            end: '2011-01-03T01:53:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - moon
+                            start: '2011-05-10T21:59:50.063838Z'
+                            end: '2011-12-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - venus
+                            start: '2023-06-28T14:47:50.063838Z'
+                            end: '2026-06-28T08:47:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - moon
+                            start: '2027-05-23T02:11:50.063838Z'
+                            end: '2028-11-20T23:11:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - venus
+                            start: '2037-10-21T18:41:50.063838Z'
+                            end: '2040-06-21T18:41:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - moon
+                            start: '2041-04-09T23:29:50.063838Z'
+                            end: '2042-08-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - venus
+                            start: '2052-09-30T05:20:50.063838Z'
+                            end: '2055-11-30T20:20:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - moon
+                            start: '2056-11-11T20:02:50.063838Z'
+                            end: '2058-06-13T03:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - venus
+                            start: '2068-05-04T01:53:50.063838Z'
+                            end: '2071-03-04T22:53:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - moon
+                            start: '2072-01-09T09:59:50.063838Z'
+                            end: '2073-06-09T20:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - venus
+                            start: '2082-05-07T14:56:50.063838Z'
+                            end: '2083-07-07T17:56:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - moon
+                            start: '2083-11-12T14:02:50.063838Z'
+                            end: '2084-06-12T15:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - venus
+                            - venus
+                            start: '2088-12-09T05:29:50.063838Z'
+                            end: '2092-04-09T17:29:50.063838Z'
+                          - level: maha
+                            path:
+                            - venus
+                            start: '2088-12-09T05:29:50.063838Z'
+                            end: '2108-12-10T05:29:50.063838Z'
+                          source:
+                            text: BPHS; Phaladeepika
+                            chapter: Pancha Mahapurusha yogas (from the Moon)
+                            verse: null
+                            verified: false
+                            note: ''
                         - rule_id: raja_yoga.lords_1_9
                           family: raja_yoga
                           name_key: rule.raja_yoga.kendra_trikona.name
@@ -3190,9 +3369,11 @@ paths:
                           - jupiter
                           - moon
                           reasons:
-                          - the 1st lord Moon and the 9th lord Jupiter aspect each other
+                          - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                            aspects it
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -3315,6 +3496,7 @@ paths:
                           - Mars rules both the 10th and 5th houses
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -3369,6 +3551,130 @@ paths:
                             verse: null
                             verified: false
                             note: ''
+                        - rule_id: dhana_yoga.lords_1_9
+                          family: dhana_yoga
+                          name_key: rule.dhana_yoga.name
+                          nature: benefic
+                          life_areas:
+                          - wealth
+                          strength: 0.525
+                          weight: 0.55
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                            aspects it
+                          cancelled: false
+                          cancellation_keys: []
+                          cancellation_reasons: []
+                          activation:
+                          - level: antar
+                            path:
+                            - sun
+                            - jupiter
+                            start: '1990-12-27T23:47:50.063838Z'
+                            end: '1991-10-16T04:35:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '1995-10-10T02:29:50.063838Z'
+                          - level: maha
+                            path:
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '2004-12-09T05:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - jupiter
+                            start: '1997-11-09T00:59:50.063838Z'
+                            end: '1999-03-11T00:59:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - jupiter
+                            start: '2006-05-25T21:14:50.063838Z'
+                            end: '2007-05-01T18:50:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - moon
+                            start: '2011-05-10T21:59:50.063838Z'
+                            end: '2011-12-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - jupiter
+                            start: '2014-08-22T03:41:50.063838Z'
+                            end: '2017-01-14T18:05:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - moon
+                            start: '2027-05-23T02:11:50.063838Z'
+                            end: '2028-11-20T23:11:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - jupiter
+                            start: '2029-12-09T11:29:50.063838Z'
+                            end: '2032-01-27T16:17:50.063838Z'
+                          - level: maha
+                            path:
+                            - jupiter
+                            start: '2029-12-09T11:29:50.063838Z'
+                            end: '2045-12-09T11:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - moon
+                            start: '2041-04-09T23:29:50.063838Z'
+                            end: '2042-08-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - moon
+                            start: '2056-11-11T20:02:50.063838Z'
+                            end: '2058-06-13T03:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - jupiter
+                            start: '2062-05-28T22:17:50.063838Z'
+                            end: '2064-12-09T05:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - moon
+                            start: '2072-01-09T09:59:50.063838Z'
+                            end: '2073-06-09T20:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - jupiter
+                            start: '2076-12-24T10:44:50.063838Z'
+                            end: '2079-04-01T08:20:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - moon
+                            start: '2083-11-12T14:02:50.063838Z'
+                            end: '2084-06-12T15:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - jupiter
+                            start: '2085-11-27T07:17:50.063838Z'
+                            end: '2086-11-03T04:53:50.063838Z'
+                          source:
+                            text: BPHS
+                            chapter: Dhana yogas
+                            verse: null
+                            verified: false
+                            note: ''
                         - rule_id: viparita_raja_yoga.harsha
                           family: viparita_raja_yoga
                           name_key: rule.viparita_raja_yoga.harsha.name
@@ -3376,14 +3682,16 @@ paths:
                           life_areas:
                           - health
                           - career
-                          strength: 0.55
+                          strength: 0.3
                           weight: 0.6
                           planets:
                           - jupiter
                           reasons:
                           - the 6th lord Jupiter is in the 12th house from the Lagna
+                          - 'strength reduced by 0.25: Jupiter is aspected by Moon'
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -3461,6 +3769,7 @@ paths:
                           - Jupiter is in the 7th house from the Moon (Gemini)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -3580,9 +3889,10 @@ paths:
                           - mercury
                           reasons:
                           - Mercury in the 10th (from the Lagna)
-                          - not the case that the 10th house from the Lagna holds a malefic planet
+                          - it is not the case that the 10th house from the Lagna holds a malefic planet
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -3658,6 +3968,7 @@ paths:
                           - the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -3719,14 +4030,14 @@ paths:
                             verified: false
                             note: ''
                         life_area_scores:
-                          career: 84
-                          wealth: 88
-                          love_marriage: 55
-                          health: 44
-                          family: 57
-                          education: 58
+                          career: 88
+                          wealth: 89
+                          love_marriage: 60
+                          health: 52
+                          family: 61
+                          education: 60
                           travel: 70
-                          spirituality: 57
+                          spirituality: 67
                         doshas:
                         - rule_id: dosha.manglik
                           name_key: rule.dosha.manglik.name
@@ -5706,11 +6017,13 @@ paths:
                         total: 337
                       findings:
                         engine_version: 0.3.0
-                        ruleset_version: 1.0.0
+                        ruleset_version: 1.1.0
                         settings:
                           kaal_sarp_partial: false
                           guru_chandal_include_ketu: false
-                          mahapurusha_from_moon: false
+                          mahapurusha_from_moon: true
+                          moon_benefic: waxing
+                          pitra_wide: false
                         active:
                         - rule_id: dosha.manglik
                           family: dosha
@@ -5728,6 +6041,9 @@ paths:
                           cancellation_keys:
                           - manglik.cancel.leo_or_aquarius
                           - manglik.cancel.jupiter_conjunct_or_aspect
+                          cancellation_reasons:
+                          - leo or aquarius
+                          - jupiter conjunct or aspect
                           activation:
                           - level: antar
                             path:
@@ -5799,6 +6115,7 @@ paths:
                           - Saturn and Rahu are together in Capricorn
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -5919,6 +6236,7 @@ paths:
                           life_areas:
                           - health
                           - career
+                          - wealth
                           strength: 0.5
                           weight: 0.4
                           planets:
@@ -5927,6 +6245,7 @@ paths:
                           - the 1st lord Moon is in the 6th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -5954,6 +6273,7 @@ paths:
                           - the 2nd lord Sun is in the 11th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -5982,6 +6302,7 @@ paths:
                           - the 3rd lord Mercury is in the 10th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6001,6 +6322,7 @@ paths:
                           life_areas:
                           - family
                           - education
+                          - wealth
                           - spirituality
                           - travel
                           strength: 1.0
@@ -6011,6 +6333,7 @@ paths:
                           - the 4th lord Venus is in the 9th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6030,8 +6353,8 @@ paths:
                           life_areas:
                           - education
                           - love_marriage
-                          - health
-                          - spirituality
+                          - family
+                          - wealth
                           strength: 0.65
                           weight: 0.4
                           planets:
@@ -6040,6 +6363,7 @@ paths:
                           - the 5th lord Mars is in the 8th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6059,6 +6383,7 @@ paths:
                           life_areas:
                           - health
                           - career
+                          - wealth
                           - travel
                           - spirituality
                           strength: 0.55
@@ -6069,6 +6394,7 @@ paths:
                           - the 6th lord Jupiter is in the 12th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6087,6 +6413,7 @@ paths:
                           nature: benefic
                           life_areas:
                           - love_marriage
+                          - career
                           strength: 0.95
                           weight: 0.4
                           planets:
@@ -6095,6 +6422,7 @@ paths:
                           - the 7th lord Saturn is in the 7th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6112,9 +6440,10 @@ paths:
                           name_key: rule.lordship.l8_h7.name
                           nature: mixed
                           life_areas:
-                          - health
-                          - spirituality
+                          - wealth
+                          - education
                           - love_marriage
+                          - career
                           strength: 0.95
                           weight: 0.4
                           planets:
@@ -6123,6 +6452,7 @@ paths:
                           - the 8th lord Saturn is in the 7th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6142,6 +6472,9 @@ paths:
                           life_areas:
                           - spirituality
                           - travel
+                          - education
+                          - family
+                          - wealth
                           strength: 0.55
                           weight: 0.4
                           planets:
@@ -6150,6 +6483,7 @@ paths:
                           - the 9th lord Jupiter is in the 12th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6168,8 +6502,8 @@ paths:
                           nature: malefic
                           life_areas:
                           - career
-                          - health
-                          - spirituality
+                          - wealth
+                          - education
                           strength: 0.65
                           weight: 0.4
                           planets:
@@ -6178,6 +6512,7 @@ paths:
                           - the 10th lord Mars is in the 8th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6198,6 +6533,8 @@ paths:
                           - wealth
                           - spirituality
                           - travel
+                          - education
+                          - family
                           strength: 1.0
                           weight: 0.4
                           planets:
@@ -6206,6 +6543,7 @@ paths:
                           - the 11th lord Venus is in the 9th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6225,6 +6563,7 @@ paths:
                           life_areas:
                           - travel
                           - spirituality
+                          - wealth
                           - career
                           strength: 0.65
                           weight: 0.4
@@ -6234,6 +6573,7 @@ paths:
                           - the 12th lord Mercury is in the 10th house from the Lagna
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6260,6 +6600,7 @@ paths:
                           - Sun is in the 11th house from the Lagna (Taurus)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6279,6 +6620,7 @@ paths:
                           life_areas:
                           - health
                           - career
+                          - wealth
                           strength: 0.5
                           weight: 0.3
                           planets:
@@ -6287,6 +6629,7 @@ paths:
                           - Moon is in the 6th house from the Lagna (Sagittarius)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6304,8 +6647,8 @@ paths:
                           name_key: rule.placement.mars_h8.name
                           nature: malefic
                           life_areas:
-                          - health
-                          - spirituality
+                          - wealth
+                          - education
                           strength: 0.65
                           weight: 0.3
                           planets:
@@ -6314,6 +6657,7 @@ paths:
                           - Mars is in the 8th house from the Lagna (Aquarius)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6340,6 +6684,7 @@ paths:
                           - Mercury is in the 10th house from the Lagna (Aries)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6359,6 +6704,7 @@ paths:
                           life_areas:
                           - travel
                           - spirituality
+                          - wealth
                           strength: 0.55
                           weight: 0.3
                           planets:
@@ -6367,6 +6713,7 @@ paths:
                           - Jupiter is in the 12th house from the Lagna (Gemini)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6386,6 +6733,8 @@ paths:
                           life_areas:
                           - spirituality
                           - travel
+                          - education
+                          - family
                           strength: 1.0
                           weight: 0.3
                           planets:
@@ -6394,6 +6743,7 @@ paths:
                           - Venus is in the 9th house from the Lagna (Pisces)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6412,6 +6762,7 @@ paths:
                           nature: mixed
                           life_areas:
                           - love_marriage
+                          - career
                           strength: 0.95
                           weight: 0.3
                           planets:
@@ -6420,6 +6771,7 @@ paths:
                           - Saturn is in the 7th house from the Lagna (Capricorn)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6438,6 +6790,7 @@ paths:
                           nature: mixed
                           life_areas:
                           - love_marriage
+                          - career
                           strength: 0.5
                           weight: 0.3
                           planets:
@@ -6446,6 +6799,7 @@ paths:
                           - Rahu is in the 7th house from the Lagna (Capricorn)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6472,6 +6826,7 @@ paths:
                           - Ketu is in the 1st house from the Lagna (Cancer)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: maha
                             path:
@@ -6500,6 +6855,7 @@ paths:
                           - Saturn is in the 7th house from the Lagna (Capricorn)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -6560,6 +6916,140 @@ paths:
                             verse: null
                             verified: false
                             note: ''
+                        - rule_id: yoga.malavya_from_moon
+                          family: mahapurusha_yoga
+                          name_key: rule.yoga.malavya_from_moon.name
+                          nature: benefic
+                          life_areas:
+                          - love_marriage
+                          - wealth
+                          strength: 0.375
+                          weight: 0.8
+                          planets:
+                          - moon
+                          - venus
+                          reasons:
+                          - Venus is in Pisces
+                          - Venus is in the 4th house from the Moon (Pisces)
+                          - it is not the case that Venus is in the 1st, 4th, 7th or 10th house from the
+                            Lagna
+                          - reported at 0.5 of full strength
+                          cancelled: false
+                          cancellation_keys: []
+                          cancellation_reasons: []
+                          activation:
+                          - level: antar
+                            path:
+                            - sun
+                            - venus
+                            start: '1993-12-09T11:29:50.063838Z'
+                            end: '1994-12-09T17:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '1995-10-10T02:29:50.063838Z'
+                          - level: maha
+                            path:
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '2004-12-09T05:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - venus
+                            start: '2002-10-09T20:29:50.063838Z'
+                            end: '2004-06-09T14:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - venus
+                            start: '2009-11-02T22:53:50.063838Z'
+                            end: '2011-01-03T01:53:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - moon
+                            start: '2011-05-10T21:59:50.063838Z'
+                            end: '2011-12-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - venus
+                            start: '2023-06-28T14:47:50.063838Z'
+                            end: '2026-06-28T08:47:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - moon
+                            start: '2027-05-23T02:11:50.063838Z'
+                            end: '2028-11-20T23:11:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - venus
+                            start: '2037-10-21T18:41:50.063838Z'
+                            end: '2040-06-21T18:41:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - moon
+                            start: '2041-04-09T23:29:50.063838Z'
+                            end: '2042-08-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - venus
+                            start: '2052-09-30T05:20:50.063838Z'
+                            end: '2055-11-30T20:20:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - moon
+                            start: '2056-11-11T20:02:50.063838Z'
+                            end: '2058-06-13T03:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - venus
+                            start: '2068-05-04T01:53:50.063838Z'
+                            end: '2071-03-04T22:53:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - moon
+                            start: '2072-01-09T09:59:50.063838Z'
+                            end: '2073-06-09T20:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - venus
+                            start: '2082-05-07T14:56:50.063838Z'
+                            end: '2083-07-07T17:56:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - moon
+                            start: '2083-11-12T14:02:50.063838Z'
+                            end: '2084-06-12T15:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - venus
+                            - venus
+                            start: '2088-12-09T05:29:50.063838Z'
+                            end: '2092-04-09T17:29:50.063838Z'
+                          - level: maha
+                            path:
+                            - venus
+                            start: '2088-12-09T05:29:50.063838Z'
+                            end: '2108-12-10T05:29:50.063838Z'
+                          source:
+                            text: BPHS; Phaladeepika
+                            chapter: Pancha Mahapurusha yogas (from the Moon)
+                            verse: null
+                            verified: false
+                            note: ''
                         - rule_id: raja_yoga.lords_1_9
                           family: raja_yoga
                           name_key: rule.raja_yoga.kendra_trikona.name
@@ -6573,9 +7063,11 @@ paths:
                           - jupiter
                           - moon
                           reasons:
-                          - the 1st lord Moon and the 9th lord Jupiter aspect each other
+                          - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                            aspects it
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -6698,6 +7190,7 @@ paths:
                           - Mars rules both the 10th and 5th houses
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -6752,6 +7245,130 @@ paths:
                             verse: null
                             verified: false
                             note: ''
+                        - rule_id: dhana_yoga.lords_1_9
+                          family: dhana_yoga
+                          name_key: rule.dhana_yoga.name
+                          nature: benefic
+                          life_areas:
+                          - wealth
+                          strength: 0.525
+                          weight: 0.55
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                            aspects it
+                          cancelled: false
+                          cancellation_keys: []
+                          cancellation_reasons: []
+                          activation:
+                          - level: antar
+                            path:
+                            - sun
+                            - jupiter
+                            start: '1990-12-27T23:47:50.063838Z'
+                            end: '1991-10-16T04:35:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '1995-10-10T02:29:50.063838Z'
+                          - level: maha
+                            path:
+                            - moon
+                            start: '1994-12-09T17:29:50.063838Z'
+                            end: '2004-12-09T05:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - moon
+                            - jupiter
+                            start: '1997-11-09T00:59:50.063838Z'
+                            end: '1999-03-11T00:59:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - jupiter
+                            start: '2006-05-25T21:14:50.063838Z'
+                            end: '2007-05-01T18:50:50.063838Z'
+                          - level: antar
+                            path:
+                            - mars
+                            - moon
+                            start: '2011-05-10T21:59:50.063838Z'
+                            end: '2011-12-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - jupiter
+                            start: '2014-08-22T03:41:50.063838Z'
+                            end: '2017-01-14T18:05:50.063838Z'
+                          - level: antar
+                            path:
+                            - rahu
+                            - moon
+                            start: '2027-05-23T02:11:50.063838Z'
+                            end: '2028-11-20T23:11:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - jupiter
+                            start: '2029-12-09T11:29:50.063838Z'
+                            end: '2032-01-27T16:17:50.063838Z'
+                          - level: maha
+                            path:
+                            - jupiter
+                            start: '2029-12-09T11:29:50.063838Z'
+                            end: '2045-12-09T11:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - jupiter
+                            - moon
+                            start: '2041-04-09T23:29:50.063838Z'
+                            end: '2042-08-09T23:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - moon
+                            start: '2056-11-11T20:02:50.063838Z'
+                            end: '2058-06-13T03:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - saturn
+                            - jupiter
+                            start: '2062-05-28T22:17:50.063838Z'
+                            end: '2064-12-09T05:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - moon
+                            start: '2072-01-09T09:59:50.063838Z'
+                            end: '2073-06-09T20:29:50.063838Z'
+                          - level: antar
+                            path:
+                            - mercury
+                            - jupiter
+                            start: '2076-12-24T10:44:50.063838Z'
+                            end: '2079-04-01T08:20:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - moon
+                            start: '2083-11-12T14:02:50.063838Z'
+                            end: '2084-06-12T15:32:50.063838Z'
+                          - level: antar
+                            path:
+                            - ketu
+                            - jupiter
+                            start: '2085-11-27T07:17:50.063838Z'
+                            end: '2086-11-03T04:53:50.063838Z'
+                          source:
+                            text: BPHS
+                            chapter: Dhana yogas
+                            verse: null
+                            verified: false
+                            note: ''
                         - rule_id: viparita_raja_yoga.harsha
                           family: viparita_raja_yoga
                           name_key: rule.viparita_raja_yoga.harsha.name
@@ -6759,14 +7376,16 @@ paths:
                           life_areas:
                           - health
                           - career
-                          strength: 0.55
+                          strength: 0.3
                           weight: 0.6
                           planets:
                           - jupiter
                           reasons:
                           - the 6th lord Jupiter is in the 12th house from the Lagna
+                          - 'strength reduced by 0.25: Jupiter is aspected by Moon'
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -6844,6 +7463,7 @@ paths:
                           - Jupiter is in the 7th house from the Moon (Gemini)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -6963,9 +7583,10 @@ paths:
                           - mercury
                           reasons:
                           - Mercury in the 10th (from the Lagna)
-                          - not the case that the 10th house from the Lagna holds a malefic planet
+                          - it is not the case that the 10th house from the Lagna holds a malefic planet
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -7041,6 +7662,7 @@ paths:
                           - the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun)
                           cancelled: false
                           cancellation_keys: []
+                          cancellation_reasons: []
                           activation:
                           - level: antar
                             path:
@@ -7102,14 +7724,14 @@ paths:
                             verified: false
                             note: ''
                         life_area_scores:
-                          career: 84
-                          wealth: 88
-                          love_marriage: 55
-                          health: 44
-                          family: 57
-                          education: 58
+                          career: 88
+                          wealth: 89
+                          love_marriage: 60
+                          health: 52
+                          family: 61
+                          education: 60
                           travel: 70
-                          spirituality: 57
+                          spirituality: 67
                         doshas:
                         - rule_id: dosha.manglik
                           name_key: rule.dosha.manglik.name
@@ -10329,11 +10951,13 @@ paths:
                   value:
                     data:
                       engine_version: 0.3.0
-                      ruleset_version: 1.0.0
+                      ruleset_version: 1.1.0
                       settings:
                         kaal_sarp_partial: false
                         guru_chandal_include_ketu: false
-                        mahapurusha_from_moon: false
+                        mahapurusha_from_moon: true
+                        moon_benefic: waxing
+                        pitra_wide: false
                       active:
                       - rule_id: dosha.manglik
                         family: dosha
@@ -10351,6 +10975,9 @@ paths:
                         cancellation_keys:
                         - manglik.cancel.leo_or_aquarius
                         - manglik.cancel.jupiter_conjunct_or_aspect
+                        cancellation_reasons:
+                        - leo or aquarius
+                        - jupiter conjunct or aspect
                         activation:
                         - level: antar
                           path:
@@ -10421,6 +11048,7 @@ paths:
                         - Saturn and Rahu are together in Capricorn
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -10541,6 +11169,7 @@ paths:
                         life_areas:
                         - health
                         - career
+                        - wealth
                         strength: 0.5
                         weight: 0.4
                         planets:
@@ -10549,6 +11178,7 @@ paths:
                         - the 1st lord Moon is in the 6th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10576,6 +11206,7 @@ paths:
                         - the 2nd lord Sun is in the 11th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10604,6 +11235,7 @@ paths:
                         - the 3rd lord Mercury is in the 10th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10623,6 +11255,7 @@ paths:
                         life_areas:
                         - family
                         - education
+                        - wealth
                         - spirituality
                         - travel
                         strength: 1.0
@@ -10633,6 +11266,7 @@ paths:
                         - the 4th lord Venus is in the 9th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10652,8 +11286,8 @@ paths:
                         life_areas:
                         - education
                         - love_marriage
-                        - health
-                        - spirituality
+                        - family
+                        - wealth
                         strength: 0.65
                         weight: 0.4
                         planets:
@@ -10662,6 +11296,7 @@ paths:
                         - the 5th lord Mars is in the 8th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10681,6 +11316,7 @@ paths:
                         life_areas:
                         - health
                         - career
+                        - wealth
                         - travel
                         - spirituality
                         strength: 0.55
@@ -10691,6 +11327,7 @@ paths:
                         - the 6th lord Jupiter is in the 12th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10709,6 +11346,7 @@ paths:
                         nature: benefic
                         life_areas:
                         - love_marriage
+                        - career
                         strength: 0.95
                         weight: 0.4
                         planets:
@@ -10717,6 +11355,7 @@ paths:
                         - the 7th lord Saturn is in the 7th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10734,9 +11373,10 @@ paths:
                         name_key: rule.lordship.l8_h7.name
                         nature: mixed
                         life_areas:
-                        - health
-                        - spirituality
+                        - wealth
+                        - education
                         - love_marriage
+                        - career
                         strength: 0.95
                         weight: 0.4
                         planets:
@@ -10745,6 +11385,7 @@ paths:
                         - the 8th lord Saturn is in the 7th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10764,6 +11405,9 @@ paths:
                         life_areas:
                         - spirituality
                         - travel
+                        - education
+                        - family
+                        - wealth
                         strength: 0.55
                         weight: 0.4
                         planets:
@@ -10772,6 +11416,7 @@ paths:
                         - the 9th lord Jupiter is in the 12th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10790,8 +11435,8 @@ paths:
                         nature: malefic
                         life_areas:
                         - career
-                        - health
-                        - spirituality
+                        - wealth
+                        - education
                         strength: 0.65
                         weight: 0.4
                         planets:
@@ -10800,6 +11445,7 @@ paths:
                         - the 10th lord Mars is in the 8th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10820,6 +11466,8 @@ paths:
                         - wealth
                         - spirituality
                         - travel
+                        - education
+                        - family
                         strength: 1.0
                         weight: 0.4
                         planets:
@@ -10828,6 +11476,7 @@ paths:
                         - the 11th lord Venus is in the 9th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10847,6 +11496,7 @@ paths:
                         life_areas:
                         - travel
                         - spirituality
+                        - wealth
                         - career
                         strength: 0.65
                         weight: 0.4
@@ -10856,6 +11506,7 @@ paths:
                         - the 12th lord Mercury is in the 10th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10882,6 +11533,7 @@ paths:
                         - Sun is in the 11th house from the Lagna (Taurus)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10901,6 +11553,7 @@ paths:
                         life_areas:
                         - health
                         - career
+                        - wealth
                         strength: 0.5
                         weight: 0.3
                         planets:
@@ -10909,6 +11562,7 @@ paths:
                         - Moon is in the 6th house from the Lagna (Sagittarius)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10926,8 +11580,8 @@ paths:
                         name_key: rule.placement.mars_h8.name
                         nature: malefic
                         life_areas:
-                        - health
-                        - spirituality
+                        - wealth
+                        - education
                         strength: 0.65
                         weight: 0.3
                         planets:
@@ -10936,6 +11590,7 @@ paths:
                         - Mars is in the 8th house from the Lagna (Aquarius)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10962,6 +11617,7 @@ paths:
                         - Mercury is in the 10th house from the Lagna (Aries)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -10981,6 +11637,7 @@ paths:
                         life_areas:
                         - travel
                         - spirituality
+                        - wealth
                         strength: 0.55
                         weight: 0.3
                         planets:
@@ -10989,6 +11646,7 @@ paths:
                         - Jupiter is in the 12th house from the Lagna (Gemini)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -11008,6 +11666,8 @@ paths:
                         life_areas:
                         - spirituality
                         - travel
+                        - education
+                        - family
                         strength: 1.0
                         weight: 0.3
                         planets:
@@ -11016,6 +11676,7 @@ paths:
                         - Venus is in the 9th house from the Lagna (Pisces)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -11034,6 +11695,7 @@ paths:
                         nature: mixed
                         life_areas:
                         - love_marriage
+                        - career
                         strength: 0.95
                         weight: 0.3
                         planets:
@@ -11042,6 +11704,7 @@ paths:
                         - Saturn is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -11060,6 +11723,7 @@ paths:
                         nature: mixed
                         life_areas:
                         - love_marriage
+                        - career
                         strength: 0.5
                         weight: 0.3
                         planets:
@@ -11068,6 +11732,7 @@ paths:
                         - Rahu is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -11094,6 +11759,7 @@ paths:
                         - Ketu is in the 1st house from the Lagna (Cancer)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -11122,6 +11788,7 @@ paths:
                         - Saturn is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11182,6 +11849,140 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: yoga.malavya_from_moon
+                        family: mahapurusha_yoga
+                        name_key: rule.yoga.malavya_from_moon.name
+                        nature: benefic
+                        life_areas:
+                        - love_marriage
+                        - wealth
+                        strength: 0.375
+                        weight: 0.8
+                        planets:
+                        - moon
+                        - venus
+                        reasons:
+                        - Venus is in Pisces
+                        - Venus is in the 4th house from the Moon (Pisces)
+                        - it is not the case that Venus is in the 1st, 4th, 7th or 10th house from the
+                          Lagna
+                        - reported at 0.5 of full strength
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - venus
+                          start: '1993-12-09T11:29:50.063838Z'
+                          end: '1994-12-09T17:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - venus
+                          start: '2002-10-09T20:29:50.063838Z'
+                          end: '2004-06-09T14:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - venus
+                          start: '2009-11-02T22:53:50.063838Z'
+                          end: '2011-01-03T01:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - venus
+                          start: '2023-06-28T14:47:50.063838Z'
+                          end: '2026-06-28T08:47:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - venus
+                          start: '2037-10-21T18:41:50.063838Z'
+                          end: '2040-06-21T18:41:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - venus
+                          start: '2052-09-30T05:20:50.063838Z'
+                          end: '2055-11-30T20:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - venus
+                          start: '2068-05-04T01:53:50.063838Z'
+                          end: '2071-03-04T22:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - venus
+                          start: '2082-05-07T14:56:50.063838Z'
+                          end: '2083-07-07T17:56:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - venus
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2092-04-09T17:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2108-12-10T05:29:50.063838Z'
+                        source:
+                          text: BPHS; Phaladeepika
+                          chapter: Pancha Mahapurusha yogas (from the Moon)
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: raja_yoga.lords_1_9
                         family: raja_yoga
                         name_key: rule.raja_yoga.kendra_trikona.name
@@ -11195,9 +11996,11 @@ paths:
                         - jupiter
                         - moon
                         reasons:
-                        - the 1st lord Moon and the 9th lord Jupiter aspect each other
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11320,6 +12123,7 @@ paths:
                         - Mars rules both the 10th and 5th houses
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11374,6 +12178,130 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: dhana_yoga.lords_1_9
+                        family: dhana_yoga
+                        name_key: rule.dhana_yoga.name
+                        nature: benefic
+                        life_areas:
+                        - wealth
+                        strength: 0.525
+                        weight: 0.55
+                        planets:
+                        - jupiter
+                        - moon
+                        reasons:
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - jupiter
+                          start: '1990-12-27T23:47:50.063838Z'
+                          end: '1991-10-16T04:35:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - jupiter
+                          start: '1997-11-09T00:59:50.063838Z'
+                          end: '1999-03-11T00:59:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - jupiter
+                          start: '2006-05-25T21:14:50.063838Z'
+                          end: '2007-05-01T18:50:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - jupiter
+                          start: '2014-08-22T03:41:50.063838Z'
+                          end: '2017-01-14T18:05:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2032-01-27T16:17:50.063838Z'
+                        - level: maha
+                          path:
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2045-12-09T11:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - jupiter
+                          start: '2062-05-28T22:17:50.063838Z'
+                          end: '2064-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - jupiter
+                          start: '2076-12-24T10:44:50.063838Z'
+                          end: '2079-04-01T08:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - jupiter
+                          start: '2085-11-27T07:17:50.063838Z'
+                          end: '2086-11-03T04:53:50.063838Z'
+                        source:
+                          text: BPHS
+                          chapter: Dhana yogas
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: viparita_raja_yoga.harsha
                         family: viparita_raja_yoga
                         name_key: rule.viparita_raja_yoga.harsha.name
@@ -11381,14 +12309,16 @@ paths:
                         life_areas:
                         - health
                         - career
-                        strength: 0.55
+                        strength: 0.3
                         weight: 0.6
                         planets:
                         - jupiter
                         reasons:
                         - the 6th lord Jupiter is in the 12th house from the Lagna
+                        - 'strength reduced by 0.25: Jupiter is aspected by Moon'
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11466,6 +12396,7 @@ paths:
                         - Jupiter is in the 7th house from the Moon (Gemini)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11585,9 +12516,10 @@ paths:
                         - mercury
                         reasons:
                         - Mercury in the 10th (from the Lagna)
-                        - not the case that the 10th house from the Lagna holds a malefic planet
+                        - it is not the case that the 10th house from the Lagna holds a malefic planet
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11663,6 +12595,7 @@ paths:
                         - the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11724,14 +12657,14 @@ paths:
                           verified: false
                           note: ''
                       life_area_scores:
-                        career: 84
-                        wealth: 88
-                        love_marriage: 55
-                        health: 44
-                        family: 57
-                        education: 58
+                        career: 88
+                        wealth: 89
+                        love_marriage: 60
+                        health: 52
+                        family: 61
+                        education: 60
                         travel: 70
-                        spirituality: 57
+                        spirituality: 67
                       doshas:
                       - rule_id: dosha.manglik
                         name_key: rule.dosha.manglik.name
@@ -11775,11 +12708,13 @@ paths:
                   value:
                     data:
                       engine_version: 0.3.0
-                      ruleset_version: 1.0.0
+                      ruleset_version: 1.1.0
                       settings:
                         kaal_sarp_partial: false
                         guru_chandal_include_ketu: false
-                        mahapurusha_from_moon: false
+                        mahapurusha_from_moon: true
+                        moon_benefic: waxing
+                        pitra_wide: false
                       active:
                       - rule_id: dosha.manglik
                         family: dosha
@@ -11797,6 +12732,9 @@ paths:
                         cancellation_keys:
                         - manglik.cancel.leo_or_aquarius
                         - manglik.cancel.jupiter_conjunct_or_aspect
+                        cancellation_reasons:
+                        - leo or aquarius
+                        - jupiter conjunct or aspect
                         activation:
                         - level: antar
                           path:
@@ -11867,6 +12805,7 @@ paths:
                         - Saturn and Rahu are together in Capricorn
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -11987,6 +12926,7 @@ paths:
                         life_areas:
                         - health
                         - career
+                        - wealth
                         strength: 0.5
                         weight: 0.4
                         planets:
@@ -11995,6 +12935,7 @@ paths:
                         - the 1st lord Moon is in the 6th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12022,6 +12963,7 @@ paths:
                         - the 2nd lord Sun is in the 11th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12050,6 +12992,7 @@ paths:
                         - the 3rd lord Mercury is in the 10th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12069,6 +13012,7 @@ paths:
                         life_areas:
                         - family
                         - education
+                        - wealth
                         - spirituality
                         - travel
                         strength: 1.0
@@ -12079,6 +13023,7 @@ paths:
                         - the 4th lord Venus is in the 9th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12098,8 +13043,8 @@ paths:
                         life_areas:
                         - education
                         - love_marriage
-                        - health
-                        - spirituality
+                        - family
+                        - wealth
                         strength: 0.65
                         weight: 0.4
                         planets:
@@ -12108,6 +13053,7 @@ paths:
                         - the 5th lord Mars is in the 8th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12127,6 +13073,7 @@ paths:
                         life_areas:
                         - health
                         - career
+                        - wealth
                         - travel
                         - spirituality
                         strength: 0.55
@@ -12137,6 +13084,7 @@ paths:
                         - the 6th lord Jupiter is in the 12th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12155,6 +13103,7 @@ paths:
                         nature: benefic
                         life_areas:
                         - love_marriage
+                        - career
                         strength: 0.95
                         weight: 0.4
                         planets:
@@ -12163,6 +13112,7 @@ paths:
                         - the 7th lord Saturn is in the 7th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12180,9 +13130,10 @@ paths:
                         name_key: rule.lordship.l8_h7.name
                         nature: mixed
                         life_areas:
-                        - health
-                        - spirituality
+                        - wealth
+                        - education
                         - love_marriage
+                        - career
                         strength: 0.95
                         weight: 0.4
                         planets:
@@ -12191,6 +13142,7 @@ paths:
                         - the 8th lord Saturn is in the 7th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12210,6 +13162,9 @@ paths:
                         life_areas:
                         - spirituality
                         - travel
+                        - education
+                        - family
+                        - wealth
                         strength: 0.55
                         weight: 0.4
                         planets:
@@ -12218,6 +13173,7 @@ paths:
                         - the 9th lord Jupiter is in the 12th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12236,8 +13192,8 @@ paths:
                         nature: malefic
                         life_areas:
                         - career
-                        - health
-                        - spirituality
+                        - wealth
+                        - education
                         strength: 0.65
                         weight: 0.4
                         planets:
@@ -12246,6 +13202,7 @@ paths:
                         - the 10th lord Mars is in the 8th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12266,6 +13223,8 @@ paths:
                         - wealth
                         - spirituality
                         - travel
+                        - education
+                        - family
                         strength: 1.0
                         weight: 0.4
                         planets:
@@ -12274,6 +13233,7 @@ paths:
                         - the 11th lord Venus is in the 9th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12293,6 +13253,7 @@ paths:
                         life_areas:
                         - travel
                         - spirituality
+                        - wealth
                         - career
                         strength: 0.65
                         weight: 0.4
@@ -12302,6 +13263,7 @@ paths:
                         - the 12th lord Mercury is in the 10th house from the Lagna
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12328,6 +13290,7 @@ paths:
                         - Sun is in the 11th house from the Lagna (Taurus)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12347,6 +13310,7 @@ paths:
                         life_areas:
                         - health
                         - career
+                        - wealth
                         strength: 0.5
                         weight: 0.3
                         planets:
@@ -12355,6 +13319,7 @@ paths:
                         - Moon is in the 6th house from the Lagna (Sagittarius)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12372,8 +13337,8 @@ paths:
                         name_key: rule.placement.mars_h8.name
                         nature: malefic
                         life_areas:
-                        - health
-                        - spirituality
+                        - wealth
+                        - education
                         strength: 0.65
                         weight: 0.3
                         planets:
@@ -12382,6 +13347,7 @@ paths:
                         - Mars is in the 8th house from the Lagna (Aquarius)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12408,6 +13374,7 @@ paths:
                         - Mercury is in the 10th house from the Lagna (Aries)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12427,6 +13394,7 @@ paths:
                         life_areas:
                         - travel
                         - spirituality
+                        - wealth
                         strength: 0.55
                         weight: 0.3
                         planets:
@@ -12435,6 +13403,7 @@ paths:
                         - Jupiter is in the 12th house from the Lagna (Gemini)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12454,6 +13423,8 @@ paths:
                         life_areas:
                         - spirituality
                         - travel
+                        - education
+                        - family
                         strength: 1.0
                         weight: 0.3
                         planets:
@@ -12462,6 +13433,7 @@ paths:
                         - Venus is in the 9th house from the Lagna (Pisces)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12480,6 +13452,7 @@ paths:
                         nature: mixed
                         life_areas:
                         - love_marriage
+                        - career
                         strength: 0.95
                         weight: 0.3
                         planets:
@@ -12488,6 +13461,7 @@ paths:
                         - Saturn is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12506,6 +13480,7 @@ paths:
                         nature: mixed
                         life_areas:
                         - love_marriage
+                        - career
                         strength: 0.5
                         weight: 0.3
                         planets:
@@ -12514,6 +13489,7 @@ paths:
                         - Rahu is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12540,6 +13516,7 @@ paths:
                         - Ketu is in the 1st house from the Lagna (Cancer)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: maha
                           path:
@@ -12568,6 +13545,7 @@ paths:
                         - Saturn is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -12628,6 +13606,140 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: yoga.malavya_from_moon
+                        family: mahapurusha_yoga
+                        name_key: rule.yoga.malavya_from_moon.name
+                        nature: benefic
+                        life_areas:
+                        - love_marriage
+                        - wealth
+                        strength: 0.375
+                        weight: 0.8
+                        planets:
+                        - moon
+                        - venus
+                        reasons:
+                        - Venus is in Pisces
+                        - Venus is in the 4th house from the Moon (Pisces)
+                        - it is not the case that Venus is in the 1st, 4th, 7th or 10th house from the
+                          Lagna
+                        - reported at 0.5 of full strength
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - venus
+                          start: '1993-12-09T11:29:50.063838Z'
+                          end: '1994-12-09T17:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - venus
+                          start: '2002-10-09T20:29:50.063838Z'
+                          end: '2004-06-09T14:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - venus
+                          start: '2009-11-02T22:53:50.063838Z'
+                          end: '2011-01-03T01:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - venus
+                          start: '2023-06-28T14:47:50.063838Z'
+                          end: '2026-06-28T08:47:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - venus
+                          start: '2037-10-21T18:41:50.063838Z'
+                          end: '2040-06-21T18:41:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - venus
+                          start: '2052-09-30T05:20:50.063838Z'
+                          end: '2055-11-30T20:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - venus
+                          start: '2068-05-04T01:53:50.063838Z'
+                          end: '2071-03-04T22:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - venus
+                          start: '2082-05-07T14:56:50.063838Z'
+                          end: '2083-07-07T17:56:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - venus
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2092-04-09T17:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2108-12-10T05:29:50.063838Z'
+                        source:
+                          text: BPHS; Phaladeepika
+                          chapter: Pancha Mahapurusha yogas (from the Moon)
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: raja_yoga.lords_1_9
                         family: raja_yoga
                         name_key: rule.raja_yoga.kendra_trikona.name
@@ -12641,9 +13753,11 @@ paths:
                         - jupiter
                         - moon
                         reasons:
-                        - the 1st lord Moon and the 9th lord Jupiter aspect each other
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -12766,6 +13880,7 @@ paths:
                         - Mars rules both the 10th and 5th houses
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -12820,6 +13935,130 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: dhana_yoga.lords_1_9
+                        family: dhana_yoga
+                        name_key: rule.dhana_yoga.name
+                        nature: benefic
+                        life_areas:
+                        - wealth
+                        strength: 0.525
+                        weight: 0.55
+                        planets:
+                        - jupiter
+                        - moon
+                        reasons:
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - jupiter
+                          start: '1990-12-27T23:47:50.063838Z'
+                          end: '1991-10-16T04:35:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - jupiter
+                          start: '1997-11-09T00:59:50.063838Z'
+                          end: '1999-03-11T00:59:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - jupiter
+                          start: '2006-05-25T21:14:50.063838Z'
+                          end: '2007-05-01T18:50:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - jupiter
+                          start: '2014-08-22T03:41:50.063838Z'
+                          end: '2017-01-14T18:05:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2032-01-27T16:17:50.063838Z'
+                        - level: maha
+                          path:
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2045-12-09T11:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - jupiter
+                          start: '2062-05-28T22:17:50.063838Z'
+                          end: '2064-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - jupiter
+                          start: '2076-12-24T10:44:50.063838Z'
+                          end: '2079-04-01T08:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - jupiter
+                          start: '2085-11-27T07:17:50.063838Z'
+                          end: '2086-11-03T04:53:50.063838Z'
+                        source:
+                          text: BPHS
+                          chapter: Dhana yogas
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: viparita_raja_yoga.harsha
                         family: viparita_raja_yoga
                         name_key: rule.viparita_raja_yoga.harsha.name
@@ -12827,14 +14066,16 @@ paths:
                         life_areas:
                         - health
                         - career
-                        strength: 0.55
+                        strength: 0.3
                         weight: 0.6
                         planets:
                         - jupiter
                         reasons:
                         - the 6th lord Jupiter is in the 12th house from the Lagna
+                        - 'strength reduced by 0.25: Jupiter is aspected by Moon'
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -12912,6 +14153,7 @@ paths:
                         - Jupiter is in the 7th house from the Moon (Gemini)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13031,9 +14273,10 @@ paths:
                         - mercury
                         reasons:
                         - Mercury in the 10th (from the Lagna)
-                        - not the case that the 10th house from the Lagna holds a malefic planet
+                        - it is not the case that the 10th house from the Lagna holds a malefic planet
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13109,6 +14352,7 @@ paths:
                         - the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13170,14 +14414,14 @@ paths:
                           verified: false
                           note: ''
                       life_area_scores:
-                        career: 84
-                        wealth: 88
-                        love_marriage: 55
-                        health: 44
-                        family: 57
-                        education: 58
+                        career: 88
+                        wealth: 89
+                        love_marriage: 60
+                        health: 52
+                        family: 61
+                        education: 60
                         travel: 70
-                        spirituality: 57
+                        spirituality: 67
                       doshas:
                       - rule_id: dosha.manglik
                         name_key: rule.dosha.manglik.name
@@ -13279,6 +14523,7 @@ paths:
                         - Saturn is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13339,6 +14584,140 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: yoga.malavya_from_moon
+                        family: mahapurusha_yoga
+                        name_key: rule.yoga.malavya_from_moon.name
+                        nature: benefic
+                        life_areas:
+                        - love_marriage
+                        - wealth
+                        strength: 0.375
+                        weight: 0.8
+                        planets:
+                        - moon
+                        - venus
+                        reasons:
+                        - Venus is in Pisces
+                        - Venus is in the 4th house from the Moon (Pisces)
+                        - it is not the case that Venus is in the 1st, 4th, 7th or 10th house from the
+                          Lagna
+                        - reported at 0.5 of full strength
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - venus
+                          start: '1993-12-09T11:29:50.063838Z'
+                          end: '1994-12-09T17:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - venus
+                          start: '2002-10-09T20:29:50.063838Z'
+                          end: '2004-06-09T14:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - venus
+                          start: '2009-11-02T22:53:50.063838Z'
+                          end: '2011-01-03T01:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - venus
+                          start: '2023-06-28T14:47:50.063838Z'
+                          end: '2026-06-28T08:47:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - venus
+                          start: '2037-10-21T18:41:50.063838Z'
+                          end: '2040-06-21T18:41:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - venus
+                          start: '2052-09-30T05:20:50.063838Z'
+                          end: '2055-11-30T20:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - venus
+                          start: '2068-05-04T01:53:50.063838Z'
+                          end: '2071-03-04T22:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - venus
+                          start: '2082-05-07T14:56:50.063838Z'
+                          end: '2083-07-07T17:56:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - venus
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2092-04-09T17:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2108-12-10T05:29:50.063838Z'
+                        source:
+                          text: BPHS; Phaladeepika
+                          chapter: Pancha Mahapurusha yogas (from the Moon)
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: raja_yoga.lords_1_9
                         family: raja_yoga
                         name_key: rule.raja_yoga.kendra_trikona.name
@@ -13352,9 +14731,11 @@ paths:
                         - jupiter
                         - moon
                         reasons:
-                        - the 1st lord Moon and the 9th lord Jupiter aspect each other
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13477,6 +14858,7 @@ paths:
                         - Mars rules both the 10th and 5th houses
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13531,6 +14913,130 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: dhana_yoga.lords_1_9
+                        family: dhana_yoga
+                        name_key: rule.dhana_yoga.name
+                        nature: benefic
+                        life_areas:
+                        - wealth
+                        strength: 0.525
+                        weight: 0.55
+                        planets:
+                        - jupiter
+                        - moon
+                        reasons:
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - jupiter
+                          start: '1990-12-27T23:47:50.063838Z'
+                          end: '1991-10-16T04:35:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - jupiter
+                          start: '1997-11-09T00:59:50.063838Z'
+                          end: '1999-03-11T00:59:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - jupiter
+                          start: '2006-05-25T21:14:50.063838Z'
+                          end: '2007-05-01T18:50:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - jupiter
+                          start: '2014-08-22T03:41:50.063838Z'
+                          end: '2017-01-14T18:05:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2032-01-27T16:17:50.063838Z'
+                        - level: maha
+                          path:
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2045-12-09T11:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - jupiter
+                          start: '2062-05-28T22:17:50.063838Z'
+                          end: '2064-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - jupiter
+                          start: '2076-12-24T10:44:50.063838Z'
+                          end: '2079-04-01T08:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - jupiter
+                          start: '2085-11-27T07:17:50.063838Z'
+                          end: '2086-11-03T04:53:50.063838Z'
+                        source:
+                          text: BPHS
+                          chapter: Dhana yogas
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: viparita_raja_yoga.harsha
                         family: viparita_raja_yoga
                         name_key: rule.viparita_raja_yoga.harsha.name
@@ -13538,14 +15044,16 @@ paths:
                         life_areas:
                         - health
                         - career
-                        strength: 0.55
+                        strength: 0.3
                         weight: 0.6
                         planets:
                         - jupiter
                         reasons:
                         - the 6th lord Jupiter is in the 12th house from the Lagna
+                        - 'strength reduced by 0.25: Jupiter is aspected by Moon'
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13623,6 +15131,7 @@ paths:
                         - Jupiter is in the 7th house from the Moon (Gemini)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13742,9 +15251,10 @@ paths:
                         - mercury
                         reasons:
                         - Mercury in the 10th (from the Lagna)
-                        - not the case that the 10th house from the Lagna holds a malefic planet
+                        - it is not the case that the 10th house from the Lagna holds a malefic planet
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13820,6 +15330,7 @@ paths:
                         - the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13880,7 +15391,7 @@ paths:
                           verse: null
                           verified: false
                           note: ''
-                      ruleset_version: 1.0.0
+                      ruleset_version: 1.1.0
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
@@ -13911,6 +15422,7 @@ paths:
                         - Saturn is in the 7th house from the Lagna (Capricorn)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -13971,6 +15483,140 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: yoga.malavya_from_moon
+                        family: mahapurusha_yoga
+                        name_key: rule.yoga.malavya_from_moon.name
+                        nature: benefic
+                        life_areas:
+                        - love_marriage
+                        - wealth
+                        strength: 0.375
+                        weight: 0.8
+                        planets:
+                        - moon
+                        - venus
+                        reasons:
+                        - Venus is in Pisces
+                        - Venus is in the 4th house from the Moon (Pisces)
+                        - it is not the case that Venus is in the 1st, 4th, 7th or 10th house from the
+                          Lagna
+                        - reported at 0.5 of full strength
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - venus
+                          start: '1993-12-09T11:29:50.063838Z'
+                          end: '1994-12-09T17:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - venus
+                          start: '2002-10-09T20:29:50.063838Z'
+                          end: '2004-06-09T14:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - venus
+                          start: '2009-11-02T22:53:50.063838Z'
+                          end: '2011-01-03T01:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - venus
+                          start: '2023-06-28T14:47:50.063838Z'
+                          end: '2026-06-28T08:47:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - venus
+                          start: '2037-10-21T18:41:50.063838Z'
+                          end: '2040-06-21T18:41:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - venus
+                          start: '2052-09-30T05:20:50.063838Z'
+                          end: '2055-11-30T20:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - venus
+                          start: '2068-05-04T01:53:50.063838Z'
+                          end: '2071-03-04T22:53:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - venus
+                          start: '2082-05-07T14:56:50.063838Z'
+                          end: '2083-07-07T17:56:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - venus
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2092-04-09T17:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - venus
+                          start: '2088-12-09T05:29:50.063838Z'
+                          end: '2108-12-10T05:29:50.063838Z'
+                        source:
+                          text: BPHS; Phaladeepika
+                          chapter: Pancha Mahapurusha yogas (from the Moon)
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: raja_yoga.lords_1_9
                         family: raja_yoga
                         name_key: rule.raja_yoga.kendra_trikona.name
@@ -13984,9 +15630,11 @@ paths:
                         - jupiter
                         - moon
                         reasons:
-                        - the 1st lord Moon and the 9th lord Jupiter aspect each other
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -14109,6 +15757,7 @@ paths:
                         - Mars rules both the 10th and 5th houses
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -14163,6 +15812,130 @@ paths:
                           verse: null
                           verified: false
                           note: ''
+                      - rule_id: dhana_yoga.lords_1_9
+                        family: dhana_yoga
+                        name_key: rule.dhana_yoga.name
+                        nature: benefic
+                        life_areas:
+                        - wealth
+                        strength: 0.525
+                        weight: 0.55
+                        planets:
+                        - jupiter
+                        - moon
+                        reasons:
+                        - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                          aspects it
+                        cancelled: false
+                        cancellation_keys: []
+                        cancellation_reasons: []
+                        activation:
+                        - level: antar
+                          path:
+                          - sun
+                          - jupiter
+                          start: '1990-12-27T23:47:50.063838Z'
+                          end: '1991-10-16T04:35:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '1995-10-10T02:29:50.063838Z'
+                        - level: maha
+                          path:
+                          - moon
+                          start: '1994-12-09T17:29:50.063838Z'
+                          end: '2004-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - moon
+                          - jupiter
+                          start: '1997-11-09T00:59:50.063838Z'
+                          end: '1999-03-11T00:59:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - jupiter
+                          start: '2006-05-25T21:14:50.063838Z'
+                          end: '2007-05-01T18:50:50.063838Z'
+                        - level: antar
+                          path:
+                          - mars
+                          - moon
+                          start: '2011-05-10T21:59:50.063838Z'
+                          end: '2011-12-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - jupiter
+                          start: '2014-08-22T03:41:50.063838Z'
+                          end: '2017-01-14T18:05:50.063838Z'
+                        - level: antar
+                          path:
+                          - rahu
+                          - moon
+                          start: '2027-05-23T02:11:50.063838Z'
+                          end: '2028-11-20T23:11:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2032-01-27T16:17:50.063838Z'
+                        - level: maha
+                          path:
+                          - jupiter
+                          start: '2029-12-09T11:29:50.063838Z'
+                          end: '2045-12-09T11:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - jupiter
+                          - moon
+                          start: '2041-04-09T23:29:50.063838Z'
+                          end: '2042-08-09T23:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - moon
+                          start: '2056-11-11T20:02:50.063838Z'
+                          end: '2058-06-13T03:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - saturn
+                          - jupiter
+                          start: '2062-05-28T22:17:50.063838Z'
+                          end: '2064-12-09T05:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - moon
+                          start: '2072-01-09T09:59:50.063838Z'
+                          end: '2073-06-09T20:29:50.063838Z'
+                        - level: antar
+                          path:
+                          - mercury
+                          - jupiter
+                          start: '2076-12-24T10:44:50.063838Z'
+                          end: '2079-04-01T08:20:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - moon
+                          start: '2083-11-12T14:02:50.063838Z'
+                          end: '2084-06-12T15:32:50.063838Z'
+                        - level: antar
+                          path:
+                          - ketu
+                          - jupiter
+                          start: '2085-11-27T07:17:50.063838Z'
+                          end: '2086-11-03T04:53:50.063838Z'
+                        source:
+                          text: BPHS
+                          chapter: Dhana yogas
+                          verse: null
+                          verified: false
+                          note: ''
                       - rule_id: viparita_raja_yoga.harsha
                         family: viparita_raja_yoga
                         name_key: rule.viparita_raja_yoga.harsha.name
@@ -14170,14 +15943,16 @@ paths:
                         life_areas:
                         - health
                         - career
-                        strength: 0.55
+                        strength: 0.3
                         weight: 0.6
                         planets:
                         - jupiter
                         reasons:
                         - the 6th lord Jupiter is in the 12th house from the Lagna
+                        - 'strength reduced by 0.25: Jupiter is aspected by Moon'
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -14255,6 +16030,7 @@ paths:
                         - Jupiter is in the 7th house from the Moon (Gemini)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -14374,9 +16150,10 @@ paths:
                         - mercury
                         reasons:
                         - Mercury in the 10th (from the Lagna)
-                        - not the case that the 10th house from the Lagna holds a malefic planet
+                        - it is not the case that the 10th house from the Lagna holds a malefic planet
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -14452,6 +16229,7 @@ paths:
                         - the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun)
                         cancelled: false
                         cancellation_keys: []
+                        cancellation_reasons: []
                         activation:
                         - level: antar
                           path:
@@ -14512,7 +16290,7 @@ paths:
                           verse: null
                           verified: false
                           note: ''
-                      ruleset_version: 1.0.0
+                      ruleset_version: 1.1.0
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
@@ -14596,7 +16374,7 @@ paths:
                         kind: charity
                         linked_to: dosha.shrapit
                         requires_disclaimer: true
-                      ruleset_version: 1.0.0
+                      ruleset_version: 1.1.0
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
@@ -14638,7 +16416,7 @@ paths:
                         kind: charity
                         linked_to: dosha.shrapit
                         requires_disclaimer: true
-                      ruleset_version: 1.0.0
+                      ruleset_version: 1.1.0
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
@@ -18163,6 +19941,12 @@ components:
             type: string
           type: array
           title: Cancellation Keys
+        cancellation_reasons:
+          items:
+            type: string
+          type: array
+          title: Cancellation Reasons
+          description: Plain-English cancelling factors (shown, never hidden)
         activation:
           items:
             $ref: '#/components/schemas/ActivationWindow'
@@ -21357,7 +23141,20 @@ components:
         mahapurusha_from_moon:
           type: boolean
           title: Mahapurusha From Moon
-          description: Pancha Mahapurusha also counted from the Moon
+          description: Also report Pancha Mahapurusha from the Moon (at 0.5 strength, labelled)
+          default: true
+        moon_benefic:
+          type: string
+          enum:
+          - waxing
+          - ashtami
+          title: Moon Benefic
+          description: Moon is benefic when waxing (BPHS) or from Shukla to Krishna Ashtami
+          default: waxing
+        pitra_wide:
+          type: boolean
+          title: Pitra Wide
+          description: Wider Pitra dosha definition (Saturn links to Sun/9th)
           default: false
       additionalProperties: false
       type: object

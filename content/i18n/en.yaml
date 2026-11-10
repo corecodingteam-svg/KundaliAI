@@ -49,6 +49,12 @@ rule:
     durudhara: {name: Durudhara Yoga}
     kemadruma: {name: Kemadruma Yoga}
     shakata: {name: Shakata Yoga}
+    ruchaka_from_moon: {name: Ruchaka Yoga (from Moon)}
+    bhadra_from_moon: {name: Bhadra Yoga (from Moon)}
+    hamsa_from_moon: {name: Hamsa Yoga (from Moon)}
+    malavya_from_moon: {name: Malavya Yoga (from Moon)}
+    sasa_from_moon: {name: Sasa Yoga (from Moon)}
+    adhi_partial: {name: Adhi Yoga (partial)}
   raja_yoga:
     kendra_trikona: {name: Raja Yoga (kendra and trikona lords)}
     dharma_karmadhipati: {name: Dharma-Karmadhipati Raja Yoga}
@@ -63,6 +69,7 @@ rule:
     grahan: {name: Grahan Dosha}
     shrapit: {name: Shrapit Dosha}
     guru_chandal: {name: Guru Chandal Yoga}
+    kaal_amrit: {name: Kaal Amrit Yoga}
     kaal_sarp:
       anant: {name: Anant Kaal Sarp}
       kulik: {name: Kulik Kaal Sarp}

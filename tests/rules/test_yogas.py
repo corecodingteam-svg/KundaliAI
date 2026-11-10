@@ -24,11 +24,19 @@ def test_ruchaka_needs_own_or_exalted_mars_in_kendra() -> None:
     assert not hit("yoga.ruchaka", synthetic(lagna=sign_lon(2, 5), mars=sign_lon(5)))
 
 
-def test_mahapurusha_from_moon_setting() -> None:
-    # Mars exalted in the 9th from Lagna but 4th from the Moon.
+def test_mahapurusha_from_moon_half_strength_and_label() -> None:
+    # Mars exalted in the 9th from the Lagna but the 4th from the Moon.
     c = synthetic(lagna=sign_lon(2, 5), mars=sign_lon(10), moon=sign_lon(7))
     assert not hit("yoga.ruchaka", c)
-    assert hit("yoga.ruchaka", c, RuleSettings(mahapurusha_from_moon=True))
+    assert hit("yoga.ruchaka_from_moon", c)  # default setting: on
+    assert not hit("yoga.ruchaka_from_moon", c, RuleSettings(mahapurusha_from_moon=False))
+    f = build_findings(c, with_activation=False)
+    r = next(a for a in f.active if a.rule_id == "yoga.ruchaka_from_moon")
+    assert r.name_key == "rule.yoga.ruchaka_from_moon.name"
+    assert r.strength <= 0.5 and "reported at 0.5 of full strength" in r.reasons
+    # Present from the Lagna as well -> only the full-strength rule fires.
+    both = synthetic(lagna=sign_lon(1, 5), mars=sign_lon(10), moon=sign_lon(7))
+    assert hit("yoga.ruchaka", both) and not hit("yoga.ruchaka_from_moon", both)
 
 
 def test_gaja_kesari_and_strength_modifier() -> None:

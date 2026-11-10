@@ -59,7 +59,15 @@ class RuleSettings(_Strict):
         default=False, description="Jupiter with Ketu also forms Guru Chandal"
     )
     mahapurusha_from_moon: bool = Field(
-        default=False, description="Pancha Mahapurusha also counted from the Moon"
+        default=True,
+        description="Also report Pancha Mahapurusha from the Moon (at 0.5 strength, labelled)",
+    )
+    moon_benefic: Literal["waxing", "ashtami"] = Field(
+        default="waxing",
+        description="Moon is benefic when waxing (BPHS) or from Shukla to Krishna Ashtami",
+    )
+    pitra_wide: bool = Field(
+        default=False, description="Wider Pitra dosha definition (Saturn links to Sun/9th)"
     )
 
 
@@ -95,6 +103,9 @@ class Rule(_Strict):
     remedies: list[str] = Field(default_factory=list)
     source: Source
     base_weight: float = Field(ge=0, le=1)
+    strength_factor: float = Field(
+        default=1.0, gt=0, le=1, description="Multiplier on strength (e.g. 0.5 for 'from Moon')"
+    )
     version: str = Field(pattern=r"^\d+$")
 
 
@@ -132,6 +143,9 @@ class ActiveRule(_Strict):
     reasons: list[str] = Field(description="Plain-English reasons (internal / review)")
     cancelled: bool = False
     cancellation_keys: list[str] = Field(default_factory=list)
+    cancellation_reasons: list[str] = Field(
+        default_factory=list, description="Plain-English cancelling factors (shown, never hidden)"
+    )
     activation: list[ActivationWindow] = Field(default_factory=list)
     source: Source
 
@@ -169,5 +183,10 @@ class ChartFindings(_Strict):
     remedies: list[RemedyItem]
     disclaimer_key: str = "disclaimer.guidance"
 
-    def yogas(self) -> list[ActiveRule]:
-        return [r for r in self.active if r.family in YOGA_FAMILIES and not r.cancelled]
+    def yogas(self, include_cancelled: bool = True) -> list[ActiveRule]:
+        """Yogas found; cancelled ones are included (flagged) unless asked otherwise."""
+        return [
+            r
+            for r in self.active
+            if r.family in YOGA_FAMILIES and (include_cancelled or not r.cancelled)
+        ]

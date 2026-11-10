@@ -118,13 +118,28 @@ def evaluate_rule(
     m = rule.condition.evaluate(ctx)
     if not m.ok:
         return None
-    cancels = [key for key, node in rule.cancellations if node.evaluate(ctx).ok]
+    cancels: list[str] = []
+    cancel_reasons: list[str] = []
+    for key, node in rule.cancellations:
+        cm = node.evaluate(ctx)
+        if cm.ok:
+            cancels.append(key)
+            cancel_reasons += list(cm.reasons) or [key.replace("_", " ")]
     involved = m.planets
+    reasons = list(m.reasons)
     strength = sum(planet_strength(ctx, p) for p in involved) / len(involved) if involved else 0.5
-    for _key, node, add in rule.modifiers:
-        if node.evaluate(ctx).ok:
+    for key, node, add in rule.modifiers:
+        mm = node.evaluate(ctx)
+        if mm.ok:
             strength += add
-    strength = round(min(1.0, max(0.0, strength)), 4)
+            detail = "; ".join(mm.reasons) or key.replace("_", " ")
+            reasons.append(
+                f"strength {'reduced' if add < 0 else 'raised'} by {abs(add):.2f}: {detail}"
+            )
+    factor = rule.spec.strength_factor
+    if factor != 1.0:
+        reasons.append(f"reported at {factor:g} of full strength")
+    strength = round(min(1.0, max(0.0, strength * factor)), 4)
     acts = _activation_planets(rule, involved, ctx)
     return ActiveRule(
         rule_id=rule.spec.id,
@@ -135,9 +150,10 @@ def evaluate_rule(
         strength=strength,
         weight=weight,
         planets=sorted(p.value for p in involved),
-        reasons=list(m.reasons),
+        reasons=reasons,
         cancelled=bool(cancels),
         cancellation_keys=[f"rule.cancel.{k}" for k in cancels],
+        cancellation_reasons=cancel_reasons,
         activation=timeline.windows(acts, rule.spec.activation.level) if timeline and acts else [],
         source=rule.spec.source,
     )
@@ -248,7 +264,14 @@ def build_findings(
         hit = evaluate_rule(rule, ctx, timeline, weight)
         if hit is not None and hit.rule_id == "dosha.manglik" and hit.cancelled:
             # Show the specific Manglik cancellations from the engine (Stage 3 logic).
-            hit = hit.model_copy(update={"cancellation_keys": list(ctx.manglik.cancellation_keys)})
+            hit = hit.model_copy(
+                update={
+                    "cancellation_keys": list(ctx.manglik.cancellation_keys),
+                    "cancellation_reasons": [
+                        k.split(".")[-1].replace("_", " ") for k in ctx.manglik.cancellation_keys
+                    ],
+                }
+            )
         if hit is not None:
             active.append(hit)
     doshas, remedies = _doshas_and_remedies(active, lib, ctx)

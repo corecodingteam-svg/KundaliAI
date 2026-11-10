@@ -121,16 +121,38 @@ class Context:
     def moon_waxing(self) -> bool:
         return (self.longitude[Planet.MOON] - self.longitude[Planet.SUN]) % 360.0 < 180.0
 
-    def is_benefic(self, planet: Planet) -> bool:
-        """Natural benefics; the Moon is benefic when waxing (Shukla paksha)."""
+    @cached_property
+    def moon_benefic(self) -> bool:
+        """Waxing (BPHS default) or, with the 'ashtami' setting, from Shukla
+        Ashtami (elongation 84°) to Krishna Ashtami (elongation 276°)."""
+        elong = (self.longitude[Planet.MOON] - self.longitude[Planet.SUN]) % 360.0
+        if self.settings.moon_benefic == "ashtami":
+            return 84.0 <= elong < 276.0
+        return elong < 180.0
+
+    @cached_property
+    def mercury_benefic(self) -> bool:
+        """Mercury is benefic alone or with benefics, malefic with any malefic
+        in the same sign (owner decision, ADR 0005)."""
+        s = self.sign[Planet.MERCURY]
+        others = [p for p in GRAHAS if p is not Planet.MERCURY and self.sign[p] == s]
+        return not any(self._static_malefic(p) for p in others)
+
+    def _static_malefic(self, planet: Planet) -> bool:
         if planet is Planet.MOON:
-            return self.moon_waxing
+            return not self.moon_benefic
+        return planet in NATURAL_MALEFICS
+
+    def is_benefic(self, planet: Planet) -> bool:
+        """Jupiter and Venus always; Mercury by association; Moon per setting."""
+        if planet is Planet.MOON:
+            return self.moon_benefic
+        if planet is Planet.MERCURY:
+            return self.mercury_benefic
         return planet in NATURAL_BENEFICS
 
     def is_malefic(self, planet: Planet) -> bool:
-        if planet is Planet.MOON:
-            return not self.moon_waxing
-        return planet in NATURAL_MALEFICS
+        return not self.is_benefic(planet)
 
     def aspected_signs(self, planet: Planet) -> frozenset[int]:
         """Parashari sign aspects (7th for all; Mars 4/8, Jupiter 5/9, Saturn
