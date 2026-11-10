@@ -1,0 +1,93 @@
+# Doshas. Manglik reuses the Stage 3 engine logic (engine.matching.manglik:
+# severity and cancellations). Kaal Sarp, Pitra, Grahan, Shrapit and Guru
+# Chandal are modern popular traditions rather than BPHS yogas; the definitions
+# below are the most widely used ones (ADR 0005). Remedies are i18n keys and
+# are always shown with the guidance disclaimer.
+
+rules:
+  - id: dosha.manglik
+    family: dosha
+    name_key: rule.dosha.manglik.name
+    condition: {manglik: {state: present}}
+    cancellations:
+      - key: manglik_cancelled
+        condition: {manglik: {state: cancelled}}
+    remedies: [remedy.manglik.mantra, remedy.manglik.fasting, remedy.manglik.charity, remedy.manglik.gemstone]
+    life_areas: [love_marriage]
+    nature: malefic
+    activation: {planets: [mars], level: maha_antar}
+    source: {text: "Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations", chapter: Kuja dosha}
+    base_weight: 0.5
+    version: "1"
+
+  # Kaal Sarp: all seven planets on one side of the Rahu-Ketu axis; named by Rahu's house.
+  - {id: dosha.kaal_sarp.anant, family: dosha, name_key: rule.dosha.kaal_sarp.anant.name, condition: {kaal_sarp: {rahu_house: 1}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.kulik, family: dosha, name_key: rule.dosha.kaal_sarp.kulik.name, condition: {kaal_sarp: {rahu_house: 2}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [wealth, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.vasuki, family: dosha, name_key: rule.dosha.kaal_sarp.vasuki.name, condition: {kaal_sarp: {rahu_house: 3}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [family, travel], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.shankhpal, family: dosha, name_key: rule.dosha.kaal_sarp.shankhpal.name, condition: {kaal_sarp: {rahu_house: 4}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [family, education], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.padma, family: dosha, name_key: rule.dosha.kaal_sarp.padma.name, condition: {kaal_sarp: {rahu_house: 5}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [education, family], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.mahapadma, family: dosha, name_key: rule.dosha.kaal_sarp.mahapadma.name, condition: {kaal_sarp: {rahu_house: 6}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.takshak, family: dosha, name_key: rule.dosha.kaal_sarp.takshak.name, condition: {kaal_sarp: {rahu_house: 7}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [love_marriage], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.karkotak, family: dosha, name_key: rule.dosha.kaal_sarp.karkotak.name, condition: {kaal_sarp: {rahu_house: 8}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [health], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.shankhchud, family: dosha, name_key: rule.dosha.kaal_sarp.shankhchud.name, condition: {kaal_sarp: {rahu_house: 9}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [spirituality, travel], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.ghatak, family: dosha, name_key: rule.dosha.kaal_sarp.ghatak.name, condition: {kaal_sarp: {rahu_house: 10}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [career], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.vishdhar, family: dosha, name_key: rule.dosha.kaal_sarp.vishdhar.name, condition: {kaal_sarp: {rahu_house: 11}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [wealth], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+  - {id: dosha.kaal_sarp.sheshnag, family: dosha, name_key: rule.dosha.kaal_sarp.sheshnag.name, condition: {kaal_sarp: {rahu_house: 12}}, remedies: [remedy.kaal_sarp.mantra, remedy.kaal_sarp.charity], life_areas: [travel, spirituality], nature: malefic, source: {text: Popular tradition (Kaal Sarp), chapter: Kaal Sarp types}, base_weight: 0.45, version: "1"}
+
+  - id: dosha.pitra
+    family: dosha
+    name_key: rule.dosha.pitra.name
+    condition:
+      any:
+        - conjunct: {planets: [sun, rahu]}
+        - conjunct: {planets: [sun, ketu]}
+        - planet_in_house: {planet: rahu, house: 9}
+    remedies: [remedy.pitra.charity, remedy.pitra.mantra]
+    life_areas: [family, spirituality]
+    nature: malefic
+    source: {text: Popular tradition (Pitra dosha), chapter: "Sun with a node, or Rahu in the 9th"}
+    base_weight: 0.4
+    version: "1"
+
+  - id: dosha.grahan
+    family: dosha
+    name_key: rule.dosha.grahan.name
+    condition:
+      any:
+        - conjunct: {planets: [sun, rahu]}
+        - conjunct: {planets: [sun, ketu]}
+        - conjunct: {planets: [moon, rahu]}
+        - conjunct: {planets: [moon, ketu]}
+    remedies: [remedy.grahan.mantra, remedy.grahan.charity]
+    life_areas: [health, family]
+    nature: malefic
+    source: {text: Popular tradition (Grahan dosha), chapter: Sun or Moon with Rahu or Ketu}
+    base_weight: 0.4
+    version: "1"
+
+  - id: dosha.shrapit
+    family: dosha
+    name_key: rule.dosha.shrapit.name
+    condition: {conjunct: {planets: [saturn, rahu]}}
+    remedies: [remedy.shrapit.mantra, remedy.shrapit.charity]
+    life_areas: [career, family]
+    nature: malefic
+    source: {text: Popular tradition (Shrapit dosha), chapter: Saturn with Rahu}
+    base_weight: 0.4
+    version: "1"
+
+  - id: dosha.guru_chandal
+    family: dosha
+    name_key: rule.dosha.guru_chandal.name
+    condition:
+      any:
+        - conjunct: {planets: [jupiter, rahu]}
+        - all:
+            - setting_enabled: {name: guru_chandal_include_ketu}
+            - conjunct: {planets: [jupiter, ketu]}
+    remedies: [remedy.guru_chandal.mantra, remedy.guru_chandal.fasting]
+    life_areas: [education, spirituality]
+    nature: malefic
+    source: {text: Popular tradition (Guru Chandal yoga), chapter: Jupiter with Rahu}
+    base_weight: 0.4
+    version: "1"

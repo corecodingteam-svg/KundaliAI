@@ -126,6 +126,8 @@ def _profile_in(lang: str) -> dict[str, Any]:
 @lru_cache(maxsize=1)
 def _computed() -> dict[str, Any]:
     preview = chart_preview(ChartPreviewIn(birth=SAMPLE_BIRTH, at=AT), AT)
+    preview_hi = chart_preview(ChartPreviewIn(birth=SAMPLE_BIRTH_HI, at=AT), AT, "hi")
+    findings = preview.findings
     chart = preview.chart
     timeline = vimshottari.dasha_timeline(
         chart, 2, datetime(2026, 1, 1, tzinfo=UTC), datetime(2028, 1, 1, tzinfo=UTC)
@@ -140,7 +142,28 @@ def _computed() -> dict[str, Any]:
     return {
         "chart": _json(chart),
         "d9": _json(varga_chart(chart, 9)),
-        "preview": _json(preview),
+        "preview": {"en": _json(preview), "hi": _json(preview_hi)},
+        "findings": {
+            lang: {**_json(findings), "disclaimer": t("disclaimer.guidance", lang)}
+            for lang in ("en", "hi")
+        },
+        "yogas": {
+            lang: {
+                "items": [_json(r) for r in findings.yogas()],
+                "ruleset_version": findings.ruleset_version,
+                "disclaimer": t("disclaimer.guidance", lang),
+            }
+            for lang in ("en", "hi")
+        },
+        "doshas": {
+            lang: {
+                "items": [_json(d) for d in findings.doshas],
+                "remedies": [_json(r) for r in findings.remedies],
+                "ruleset_version": findings.ruleset_version,
+                "disclaimer": t("disclaimer.guidance", lang),
+            }
+            for lang in ("en", "hi")
+        },
         "timeline": [_json(p) for p in timeline],
         "current": [_json(p) for p in preview.dasha.vimshottari_current.periods],
         "transits": _json(preview.transits),
@@ -159,59 +182,6 @@ def _places() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- hand-written examples
-
-
-FINDING = {
-    "en": {
-        "rule_id": "yoga.gaja_kesari",
-        "family": "yoga",
-        "name": "Gaja Kesari Yoga",
-        "summary": "Jupiter in a kendra from the Moon supports reputation, wisdom and steady growth, "
-        "especially during Jupiter periods.",
-        "strength": 0.62,
-        "planets": ["jupiter", "moon"],
-        "life_areas": ["career", "education"],
-        "nature": "benefic",
-        "activation": [
-            {"start": "2029-12-09", "end": "2045-12-09", "dasha_path": ["jupiter"]},
-        ],
-        "source": "BPHS ch. 36",
-    },
-    "hi": {
-        "rule_id": "yoga.gaja_kesari",
-        "family": "yoga",
-        "name": "गजकेसरी योग",
-        "summary": "चंद्रमा से केंद्र में गुरु प्रतिष्ठा, ज्ञान और स्थिर उन्नति देता है, " "विशेषकर गुरु की दशा में।",
-        "strength": 0.62,
-        "planets": ["jupiter", "moon"],
-        "life_areas": ["career", "education"],
-        "nature": "benefic",
-        "activation": [
-            {"start": "2029-12-09", "end": "2045-12-09", "dasha_path": ["jupiter"]},
-        ],
-        "source": "BPHS ch. 36",
-    },
-}
-DOSHA = {
-    "en": {
-        "dosha": "manglik",
-        "name": "Manglik Dosha",
-        "present": True,
-        "severity": 0.35,
-        "cancelled": True,
-        "cancellations": ["Mars in its own sign"],
-        "remedies": ["Recite Hanuman Chalisa on Tuesdays"],
-    },
-    "hi": {
-        "dosha": "manglik",
-        "name": "मांगलिक दोष",
-        "present": True,
-        "severity": 0.35,
-        "cancelled": True,
-        "cancellations": ["मंगल अपनी राशि में"],
-        "remedies": ["मंगलवार को हनुमान चालीसा का पाठ करें"],
-    },
-}
 
 
 def _horoscope(lang: str, moon_sign: str | None) -> dict[str, Any]:
@@ -337,7 +307,6 @@ def operation_examples() -> dict[str, OpExamples]:
     """operationId -> examples."""
     c = _computed()
     page = {"next_cursor": None}
-    vis = {"en": t("disclaimer.guidance", "en"), "hi": t("disclaimer.guidance", "hi")}
     preview_req = ChartPreviewIn(birth=SAMPLE_BIRTH, at=AT)
     preview_req_hi = preview_req.model_copy(update={"birth": SAMPLE_BIRTH_HI})
     match_req = {
@@ -363,7 +332,7 @@ def operation_examples() -> dict[str, OpExamples]:
         ),
         "preview_chart": OpExamples(
             200,
-            _same(c["preview"]),
+            c["preview"],
             request={"en": _json(preview_req), "hi": _json(preview_req_hi)},
         ),
         "preview_question": OpExamples(
@@ -419,28 +388,9 @@ def operation_examples() -> dict[str, OpExamples]:
         "get_current_dasha": OpExamples(
             200, _same({"system": "vimshottari", "at": GENERATED_AT, "periods": c["current"]})
         ),
-        "get_findings": OpExamples(
-            200,
-            {
-                lang: {
-                    "findings": [FINDING[lang]],
-                    "life_area_scores": {
-                        "career": 72, "wealth": 64, "love_marriage": 58, "health": 61,
-                        "family": 70, "education": 77, "travel": 55, "spirituality": 66,
-                    },  # fmt: skip
-                    "doshas": [DOSHA[lang]],
-                    "disclaimer": vis[lang],
-                }
-                for lang in ("en", "hi")
-            },
-        ),
-        "get_yogas": OpExamples(
-            200,
-            {lang: {"items": [FINDING[lang]], "disclaimer": vis[lang]} for lang in ("en", "hi")},
-        ),
-        "get_doshas": OpExamples(
-            200, {lang: {"items": [DOSHA[lang]], "disclaimer": vis[lang]} for lang in ("en", "hi")}
-        ),
+        "get_findings": OpExamples(200, c["findings"]),
+        "get_yogas": OpExamples(200, c["yogas"]),
+        "get_doshas": OpExamples(200, c["doshas"]),
         "get_ashtakavarga": OpExamples(200, _same(c["ashtakavarga"])),
         "get_transits": OpExamples(200, _same(c["transits"])),
         "get_personal_horoscope": OpExamples(

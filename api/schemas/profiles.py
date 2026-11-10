@@ -24,6 +24,7 @@ from engine.models import (
     VargaChart,
     VargaMethods,
 )
+from rules.models import ChartFindings
 
 OFFSET_PATTERN = r"^[+-](0\d|1[0-4]):[0-5]\d(:[0-5]\d)?$"
 
@@ -175,6 +176,10 @@ class ChartPreview(ApiModel):
     )
     transits: TransitReport = Field(description="Gochar at `at`, incl. Sade Sati / Dhaiya")
     ashtakavarga: Ashtakavarga
+    findings: ChartFindings = Field(
+        description="Rule-engine findings (library weights; admin overrides apply from Stage 8)"
+    )
+    disclaimer: str = Field(description="Guidance-only disclaimer for findings and remedies")
 
 
 class DashaTimeline(Page):

@@ -16,7 +16,6 @@ from api.schemas.responses import (
     CurrentDashaResponse,
     DashaTimelineResponse,
     DoshaListResponse,
-    FindingListResponse,
     FindingsResponse,
     HoroscopeResponse,
     LifeEventPageResponse,
@@ -27,6 +26,7 @@ from api.schemas.responses import (
     QuestionPageResponse,
     TransitsResponse,
     VargaChartResponse,
+    YogaListResponse,
 )
 from engine.models import Ayanamsa, DashaSystem, HouseSystem
 
@@ -176,9 +176,9 @@ def get_findings(profile_id: ProfileId, lang: Lang) -> FindingsResponse:
 
 
 @router.get(
-    "/v1/profiles/{profile_id}/yogas", response_model=FindingListResponse, tags=["interpretation"]
+    "/v1/profiles/{profile_id}/yogas", response_model=YogaListResponse, tags=["interpretation"]
 )
-def get_yogas(profile_id: ProfileId, lang: Lang) -> FindingListResponse:
+def get_yogas(profile_id: ProfileId, lang: Lang) -> YogaListResponse:
     """Yogas present in the chart."""
     raise not_implemented("Stage 4")
 

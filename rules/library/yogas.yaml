@@ -1,0 +1,299 @@
+# Yogas (launch set). Houses are whole-sign from the Lagna unless `from` says
+# otherwise. Sources: chapter names follow the usual translations (BPHS:
+# R. Santhanam; Phaladeepika: G. S. Kapoor / S. S. Sareen); verse numbers are
+# left for the astrologer to confirm (`verified: false`). Secondary reference
+# for definitions: B. V. Raman, "Three Hundred Important Combinations".
+
+rules:
+  # ---------------------------------------------------------------- Pancha Mahapurusha
+  - id: yoga.ruchaka
+    family: mahapurusha_yoga
+    name_key: rule.yoga.ruchaka.name
+    condition:
+      all:
+        - planet_in_sign: {planet: mars, sign: [1, 8, 10]}
+        - any:
+            - planet_in_house: {planet: mars, house: [1, 4, 7, 10]}
+            - all:
+                - setting_enabled: {name: mahapurusha_from_moon}
+                - planet_in_house: {planet: mars, house: [1, 4, 7, 10], from: moon}
+    life_areas: [career, health]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Pancha Mahapurusha yogas}
+    base_weight: 0.8
+    version: "1"
+
+  - id: yoga.bhadra
+    family: mahapurusha_yoga
+    name_key: rule.yoga.bhadra.name
+    condition:
+      all:
+        - planet_in_sign: {planet: mercury, sign: [3, 6]}
+        - any:
+            - planet_in_house: {planet: mercury, house: [1, 4, 7, 10]}
+            - all:
+                - setting_enabled: {name: mahapurusha_from_moon}
+                - planet_in_house: {planet: mercury, house: [1, 4, 7, 10], from: moon}
+    strength_modifiers:
+      - {key: combust, when: {none: [{not_combust: {planet: mercury}}]}, add: -0.2}
+    life_areas: [education, career]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Pancha Mahapurusha yogas}
+    base_weight: 0.8
+    version: "1"
+
+  - id: yoga.hamsa
+    family: mahapurusha_yoga
+    name_key: rule.yoga.hamsa.name
+    condition:
+      all:
+        - planet_in_sign: {planet: jupiter, sign: [4, 9, 12]}
+        - any:
+            - planet_in_house: {planet: jupiter, house: [1, 4, 7, 10]}
+            - all:
+                - setting_enabled: {name: mahapurusha_from_moon}
+                - planet_in_house: {planet: jupiter, house: [1, 4, 7, 10], from: moon}
+    life_areas: [spirituality, education, wealth]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Pancha Mahapurusha yogas}
+    base_weight: 0.8
+    version: "1"
+
+  - id: yoga.malavya
+    family: mahapurusha_yoga
+    name_key: rule.yoga.malavya.name
+    condition:
+      all:
+        - planet_in_sign: {planet: venus, sign: [2, 7, 12]}
+        - any:
+            - planet_in_house: {planet: venus, house: [1, 4, 7, 10]}
+            - all:
+                - setting_enabled: {name: mahapurusha_from_moon}
+                - planet_in_house: {planet: venus, house: [1, 4, 7, 10], from: moon}
+    life_areas: [love_marriage, wealth]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Pancha Mahapurusha yogas}
+    base_weight: 0.8
+    version: "1"
+
+  - id: yoga.sasa
+    family: mahapurusha_yoga
+    name_key: rule.yoga.sasa.name
+    condition:
+      all:
+        - planet_in_sign: {planet: saturn, sign: [7, 10, 11]}
+        - any:
+            - planet_in_house: {planet: saturn, house: [1, 4, 7, 10]}
+            - all:
+                - setting_enabled: {name: mahapurusha_from_moon}
+                - planet_in_house: {planet: saturn, house: [1, 4, 7, 10], from: moon}
+    life_areas: [career, wealth]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Pancha Mahapurusha yogas}
+    base_weight: 0.8
+    version: "1"
+
+  # ---------------------------------------------------------------- Raja yogas (kendra + trikona lords)
+  # Related = together in a sign, sign exchange, or mutual aspect. One planet
+  # ruling both houses (yogakaraka) also counts.
+  - {id: raja_yoga.lords_1_5, family: raja_yoga, name_key: rule.raja_yoga.kendra_trikona.name, condition: {lords_related: {lords_of: [1, 5]}}, life_areas: [career, wealth], nature: benefic, source: {text: BPHS, chapter: Raja yogas}, base_weight: 0.7, version: "1"}
+  - {id: raja_yoga.lords_1_9, family: raja_yoga, name_key: rule.raja_yoga.kendra_trikona.name, condition: {lords_related: {lords_of: [1, 9]}}, life_areas: [career, wealth], nature: benefic, source: {text: BPHS, chapter: Raja yogas}, base_weight: 0.7, version: "1"}
+  - {id: raja_yoga.lords_4_5, family: raja_yoga, name_key: rule.raja_yoga.kendra_trikona.name, condition: {lords_related: {lords_of: [4, 5]}}, life_areas: [career, wealth, family], nature: benefic, source: {text: BPHS, chapter: Raja yogas}, base_weight: 0.7, version: "1"}
+  - {id: raja_yoga.lords_4_9, family: raja_yoga, name_key: rule.raja_yoga.kendra_trikona.name, condition: {lords_related: {lords_of: [4, 9]}}, life_areas: [career, wealth, family], nature: benefic, source: {text: BPHS, chapter: Raja yogas}, base_weight: 0.7, version: "1"}
+  - {id: raja_yoga.lords_7_5, family: raja_yoga, name_key: rule.raja_yoga.kendra_trikona.name, condition: {lords_related: {lords_of: [7, 5]}}, life_areas: [career, love_marriage], nature: benefic, source: {text: BPHS, chapter: Raja yogas}, base_weight: 0.7, version: "1"}
+  - {id: raja_yoga.lords_7_9, family: raja_yoga, name_key: rule.raja_yoga.kendra_trikona.name, condition: {lords_related: {lords_of: [7, 9]}}, life_areas: [career, love_marriage], nature: benefic, source: {text: BPHS, chapter: Raja yogas}, base_weight: 0.7, version: "1"}
+  - {id: raja_yoga.lords_10_5, family: raja_yoga, name_key: rule.raja_yoga.kendra_trikona.name, condition: {lords_related: {lords_of: [10, 5]}}, life_areas: [career, wealth], nature: benefic, source: {text: BPHS, chapter: Raja yogas}, base_weight: 0.75, version: "1"}
+  - {id: raja_yoga.lords_10_9, family: raja_yoga, name_key: rule.raja_yoga.dharma_karmadhipati.name, condition: {lords_related: {lords_of: [10, 9]}}, life_areas: [career, wealth, spirituality], nature: benefic, source: {text: BPHS, chapter: Raja yogas (Dharma-Karmadhipati)}, base_weight: 0.8, version: "1"}
+
+  # ---------------------------------------------------------------- Dhana yogas
+  - {id: dhana_yoga.lords_2_11, family: dhana_yoga, name_key: rule.dhana_yoga.name, condition: {lords_related: {lords_of: [2, 11]}}, life_areas: [wealth], nature: benefic, source: {text: BPHS, chapter: Dhana yogas}, base_weight: 0.65, version: "1"}
+  - {id: dhana_yoga.lords_2_5, family: dhana_yoga, name_key: rule.dhana_yoga.name, condition: {lords_related: {lords_of: [2, 5]}}, life_areas: [wealth], nature: benefic, source: {text: BPHS, chapter: Dhana yogas}, base_weight: 0.6, version: "1"}
+  - {id: dhana_yoga.lords_2_9, family: dhana_yoga, name_key: rule.dhana_yoga.name, condition: {lords_related: {lords_of: [2, 9]}}, life_areas: [wealth], nature: benefic, source: {text: BPHS, chapter: Dhana yogas}, base_weight: 0.6, version: "1"}
+  - {id: dhana_yoga.lords_5_11, family: dhana_yoga, name_key: rule.dhana_yoga.name, condition: {lords_related: {lords_of: [5, 11]}}, life_areas: [wealth], nature: benefic, source: {text: BPHS, chapter: Dhana yogas}, base_weight: 0.6, version: "1"}
+  - {id: dhana_yoga.lords_9_11, family: dhana_yoga, name_key: rule.dhana_yoga.name, condition: {lords_related: {lords_of: [9, 11]}}, life_areas: [wealth], nature: benefic, source: {text: BPHS, chapter: Dhana yogas}, base_weight: 0.6, version: "1"}
+  - {id: dhana_yoga.lords_1_2, family: dhana_yoga, name_key: rule.dhana_yoga.name, condition: {lords_related: {lords_of: [1, 2]}}, life_areas: [wealth], nature: benefic, source: {text: BPHS, chapter: Dhana yogas}, base_weight: 0.55, version: "1"}
+  - {id: dhana_yoga.lords_1_11, family: dhana_yoga, name_key: rule.dhana_yoga.name, condition: {lords_related: {lords_of: [1, 11]}}, life_areas: [wealth], nature: benefic, source: {text: BPHS, chapter: Dhana yogas}, base_weight: 0.55, version: "1"}
+
+  # ---------------------------------------------------------------- Viparita Raja yogas
+  - {id: viparita_raja_yoga.harsha, family: viparita_raja_yoga, name_key: rule.viparita_raja_yoga.harsha.name, condition: {lord_of_house_in_house: {house: 6, in: [6, 8, 12]}}, life_areas: [health, career], nature: benefic, source: {text: Phaladeepika, chapter: Yogas (Harsha)}, base_weight: 0.6, version: "1"}
+  - {id: viparita_raja_yoga.sarala, family: viparita_raja_yoga, name_key: rule.viparita_raja_yoga.sarala.name, condition: {lord_of_house_in_house: {house: 8, in: [6, 8, 12]}}, life_areas: [health, career], nature: benefic, source: {text: Phaladeepika, chapter: Yogas (Sarala)}, base_weight: 0.6, version: "1"}
+  - {id: viparita_raja_yoga.vimala, family: viparita_raja_yoga, name_key: rule.viparita_raja_yoga.vimala.name, condition: {lord_of_house_in_house: {house: 12, in: [6, 8, 12]}}, life_areas: [wealth, spirituality], nature: benefic, source: {text: Phaladeepika, chapter: Yogas (Vimala)}, base_weight: 0.6, version: "1"}
+
+  # ---------------------------------------------------------------- Neecha Bhanga Raja yoga (per planet)
+  - {id: yoga.neecha_bhanga.sun, family: yoga, name_key: rule.yoga.neecha_bhanga.name, condition: {neecha_bhanga: {planet: sun}}, life_areas: [career], nature: benefic, source: {text: Phaladeepika; BPHS, chapter: Neecha Bhanga Raja yoga}, base_weight: 0.6, version: "1"}
+  - {id: yoga.neecha_bhanga.moon, family: yoga, name_key: rule.yoga.neecha_bhanga.name, condition: {neecha_bhanga: {planet: moon}}, life_areas: [career, family], nature: benefic, source: {text: Phaladeepika; BPHS, chapter: Neecha Bhanga Raja yoga}, base_weight: 0.6, version: "1"}
+  - {id: yoga.neecha_bhanga.mars, family: yoga, name_key: rule.yoga.neecha_bhanga.name, condition: {neecha_bhanga: {planet: mars}}, life_areas: [career], nature: benefic, source: {text: Phaladeepika; BPHS, chapter: Neecha Bhanga Raja yoga}, base_weight: 0.6, version: "1"}
+  - {id: yoga.neecha_bhanga.mercury, family: yoga, name_key: rule.yoga.neecha_bhanga.name, condition: {neecha_bhanga: {planet: mercury}}, life_areas: [career, education], nature: benefic, source: {text: Phaladeepika; BPHS, chapter: Neecha Bhanga Raja yoga}, base_weight: 0.6, version: "1"}
+  - {id: yoga.neecha_bhanga.jupiter, family: yoga, name_key: rule.yoga.neecha_bhanga.name, condition: {neecha_bhanga: {planet: jupiter}}, life_areas: [career, wealth], nature: benefic, source: {text: Phaladeepika; BPHS, chapter: Neecha Bhanga Raja yoga}, base_weight: 0.6, version: "1"}
+  - {id: yoga.neecha_bhanga.venus, family: yoga, name_key: rule.yoga.neecha_bhanga.name, condition: {neecha_bhanga: {planet: venus}}, life_areas: [career, love_marriage], nature: benefic, source: {text: Phaladeepika; BPHS, chapter: Neecha Bhanga Raja yoga}, base_weight: 0.6, version: "1"}
+  - {id: yoga.neecha_bhanga.saturn, family: yoga, name_key: rule.yoga.neecha_bhanga.name, condition: {neecha_bhanga: {planet: saturn}}, life_areas: [career], nature: benefic, source: {text: Phaladeepika; BPHS, chapter: Neecha Bhanga Raja yoga}, base_weight: 0.6, version: "1"}
+
+  # ---------------------------------------------------------------- Other named yogas
+  - id: yoga.gaja_kesari
+    family: lunar_yoga
+    name_key: rule.yoga.gaja_kesari.name
+    condition: {planet_in_house: {planet: jupiter, house: [1, 4, 7, 10], from: moon}}
+    strength_modifiers:
+      - {key: jupiter_debilitated, when: {dignity_is: {planet: jupiter, dignity: [debilitated]}}, add: -0.3}
+      - {key: jupiter_combust, when: {none: [{not_combust: {planet: jupiter}}]}, add: -0.2}
+    life_areas: [career, education, wealth]
+    nature: benefic
+    source: {text: Phaladeepika; BPHS, chapter: Lunar yogas (Gaja Kesari)}
+    base_weight: 0.7
+    version: "1"
+
+  - id: yoga.budha_aditya
+    family: solar_yoga
+    name_key: rule.yoga.budha_aditya.name
+    condition: {conjunct: {planets: [sun, mercury]}}
+    strength_modifiers:
+      - {key: mercury_combust, when: {none: [{not_combust: {planet: mercury}}]}, add: -0.2}
+    life_areas: [education, career]
+    nature: benefic
+    source: {text: "B. V. Raman, Three Hundred Important Combinations", chapter: Budha-Aditya yoga, note: popular tradition}
+    base_weight: 0.5
+    version: "1"
+
+  - id: yoga.chandra_mangal
+    family: lunar_yoga
+    name_key: rule.yoga.chandra_mangal.name
+    condition: {conjunct: {planets: [moon, mars]}}
+    life_areas: [wealth]
+    nature: mixed
+    source: {text: "B. V. Raman, Three Hundred Important Combinations", chapter: Chandra-Mangala yoga}
+    base_weight: 0.5
+    version: "1"
+
+  - id: yoga.adhi
+    family: lunar_yoga
+    name_key: rule.yoga.adhi.name
+    condition:
+      all:
+        - planet_in_house: {planet: mercury, house: [6, 7, 8], from: moon}
+        - planet_in_house: {planet: jupiter, house: [6, 7, 8], from: moon}
+        - planet_in_house: {planet: venus, house: [6, 7, 8], from: moon}
+    life_areas: [career, wealth]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Lunar yogas (Adhi)}
+    base_weight: 0.7
+    version: "1"
+
+  - id: yoga.amala
+    family: yoga
+    name_key: rule.yoga.amala.name
+    condition:
+      any:
+        - all:
+            - house_occupied: {house: 10, by: benefic}
+            - none: [{house_occupied: {house: 10, by: malefic}}]
+        - all:
+            - house_occupied: {house: 10, from: moon, by: benefic}
+            - none: [{house_occupied: {house: 10, from: moon, by: malefic}}]
+    life_areas: [career]
+    nature: benefic
+    source: {text: Phaladeepika, chapter: Yogas (Amala)}
+    base_weight: 0.55
+    version: "1"
+
+  - id: yoga.saraswati
+    family: yoga
+    name_key: rule.yoga.saraswati.name
+    condition:
+      all:
+        - planet_in_house: {planet: jupiter, house: [1, 2, 4, 5, 7, 9, 10]}
+        - planet_in_house: {planet: venus, house: [1, 2, 4, 5, 7, 9, 10]}
+        - planet_in_house: {planet: mercury, house: [1, 2, 4, 5, 7, 9, 10]}
+        - dignity_is: {planet: jupiter, dignity: [exalted, moolatrikona, own_sign, great_friend, friend]}
+    life_areas: [education]
+    nature: benefic
+    source: {text: Phaladeepika, chapter: Yogas (Saraswati)}
+    base_weight: 0.7
+    version: "1"
+
+  - id: yoga.lakshmi
+    family: yoga
+    name_key: rule.yoga.lakshmi.name
+    condition:
+      all:
+        - any:
+            - lord_of_house_in_sign_type: {house: 9, type: kendra}
+            - lord_of_house_in_sign_type: {house: 9, type: trikona}
+        - dignity_is: {planet: lord_of_9, dignity: [exalted, moolatrikona, own_sign]}
+        - none: [{dignity_is: {planet: lord_of_1, dignity: [debilitated]}}]
+        - not_combust: {planet: lord_of_1}
+    life_areas: [wealth, family]
+    nature: benefic
+    source: {text: BPHS, chapter: Lakshmi yoga}
+    base_weight: 0.75
+    version: "1"
+
+  - id: yoga.sunapha
+    family: lunar_yoga
+    name_key: rule.yoga.sunapha.name
+    condition:
+      all:
+        - house_occupied: {house: 2, from: moon, exclude: [sun, rahu, ketu]}
+        - house_empty: {house: 12, from: moon, exclude: [sun, rahu, ketu]}
+    life_areas: [wealth]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Lunar yogas (Sunapha)}
+    base_weight: 0.45
+    version: "1"
+
+  - id: yoga.anapha
+    family: lunar_yoga
+    name_key: rule.yoga.anapha.name
+    condition:
+      all:
+        - house_occupied: {house: 12, from: moon, exclude: [sun, rahu, ketu]}
+        - house_empty: {house: 2, from: moon, exclude: [sun, rahu, ketu]}
+    life_areas: [health, career]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Lunar yogas (Anapha)}
+    base_weight: 0.45
+    version: "1"
+
+  - id: yoga.durudhara
+    family: lunar_yoga
+    name_key: rule.yoga.durudhara.name
+    condition:
+      all:
+        - house_occupied: {house: 2, from: moon, exclude: [sun, rahu, ketu]}
+        - house_occupied: {house: 12, from: moon, exclude: [sun, rahu, ketu]}
+    life_areas: [wealth]
+    nature: benefic
+    source: {text: BPHS; Phaladeepika, chapter: Lunar yogas (Durudhara)}
+    base_weight: 0.5
+    version: "1"
+
+  - id: yoga.kemadruma
+    family: lunar_yoga
+    name_key: rule.yoga.kemadruma.name
+    condition:
+      house_empty: {house: [2, 12], from: moon, exclude: [sun, rahu, ketu]}
+    cancellations:
+      - key: kendra_from_moon_occupied
+        condition: {house_occupied: {house: [1, 4, 7, 10], from: moon, exclude: [moon, sun, rahu, ketu]}}
+      - key: kendra_from_lagna_occupied
+        condition: {house_occupied: {house: [1, 4, 7, 10], exclude: [sun, rahu, ketu]}}
+      - key: moon_aspected_by_jupiter
+        condition: {aspects: {planet: jupiter, target: moon}}
+    remedies: [remedy.kemadruma.mantra]
+    life_areas: [wealth, family]
+    nature: malefic
+    source: {text: BPHS; Phaladeepika, chapter: Lunar yogas (Kemadruma and its cancellation)}
+    base_weight: 0.6
+    version: "1"
+
+  - id: yoga.shakata
+    family: lunar_yoga
+    name_key: rule.yoga.shakata.name
+    condition: {planet_in_house: {planet: moon, house: [6, 8, 12], from: jupiter}}
+    cancellations:
+      - key: moon_in_kendra_from_lagna
+        condition: {planet_in_house: {planet: moon, house: [1, 4, 7, 10]}}
+    life_areas: [wealth]
+    nature: malefic
+    source: {text: Phaladeepika, chapter: Yogas (Shakata and its cancellation)}
+    base_weight: 0.45
+    version: "1"

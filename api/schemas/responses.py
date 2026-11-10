@@ -23,13 +23,13 @@ from api.schemas.account import (
 from api.schemas.common import ApiModel, Envelope
 from api.schemas.insights import (
     DoshaList,
-    FindingList,
-    Findings,
+    FindingsOut,
     Horoscope,
     MatchingOut,
     QuestionAnswer,
     QuestionPage,
     QuestionPreview,
+    YogaList,
 )
 from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
 from engine.models import Ashtakavarga, Chart, Panchang, PlaceResult, TransitReport, VargaChart
@@ -67,8 +67,8 @@ class ChartResponse(Envelope): data: Chart  # noqa: E701
 class VargaChartResponse(Envelope): data: VargaChart  # noqa: E701
 class DashaTimelineResponse(Envelope): data: DashaTimeline  # noqa: E701
 class CurrentDashaResponse(Envelope): data: CurrentDasha  # noqa: E701
-class FindingsResponse(Envelope): data: Findings  # noqa: E701
-class FindingListResponse(Envelope): data: FindingList  # noqa: E701
+class FindingsResponse(Envelope): data: FindingsOut  # noqa: E701
+class YogaListResponse(Envelope): data: YogaList  # noqa: E701
 class DoshaListResponse(Envelope): data: DoshaList  # noqa: E701
 class AshtakavargaResponse(Envelope): data: Ashtakavarga  # noqa: E701
 class TransitsResponse(Envelope): data: TransitReport  # noqa: E701

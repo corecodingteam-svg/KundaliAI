@@ -13,6 +13,7 @@ from pydantic import Field
 from api.schemas.common import DISCLAIMER_DESCRIPTION, ApiModel, Page
 from api.schemas.profiles import BirthDetails
 from engine.models import ChartSettings, MatchingResult, MatchingSettings, Planet
+from rules.models import ActiveRule, ChartFindings, DoshaSummary, RemedyItem
 
 
 class LifeArea(StrEnum):
@@ -46,63 +47,29 @@ class SignKey(StrEnum):
 
 
 # ---------------------------------------------------------------- findings (Stage 4)
+# The rule engine's models are used directly (rules.models).
 
 
-class ActivationWindow(ApiModel):
-    """When a combination is expected to give results."""
+class FindingsOut(ChartFindings):
+    """All matched rules, life-area scores, doshas and remedies, plus disclaimer."""
 
-    start: dt.date
-    end: dt.date
-    dasha_path: list[str] = Field(description="e.g. ['jupiter', 'venus']")
-
-
-class Finding(ApiModel):
-    """One matched rule (yoga, placement, ...)."""
-
-    rule_id: str
-    family: str
-    name: str = Field(description="Localised name")
-    summary: str = Field(description="Localised one-paragraph interpretation")
-    strength: float = Field(ge=0, le=1)
-    planets: list[Planet]
-    life_areas: list[LifeArea]
-    nature: Literal["benefic", "malefic", "mixed"]
-    activation: list[ActivationWindow]
-    source: str = Field(description="Classical source, e.g. BPHS ch. 34")
-
-
-class Dosha(ApiModel):
-    """A dosha check result."""
-
-    dosha: str = Field(examples=["manglik"])
-    name: str
-    present: bool
-    severity: float = Field(ge=0, le=1)
-    cancelled: bool
-    cancellations: list[str]
-    remedies: list[str] = Field(description="Shown with the disclaimer")
-
-
-class Findings(ApiModel):
-    """All interpreted combinations for a chart."""
-
-    findings: list[Finding]
-    life_area_scores: dict[LifeArea, int] = Field(description="0-100 per area")
-    doshas: list[Dosha]
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
 
 
-class FindingList(ApiModel):
-    """Yogas only."""
+class YogaList(ApiModel):
+    """Yogas present (uncancelled) in the chart."""
 
-    items: list[Finding]
+    items: list[ActiveRule]
+    ruleset_version: str
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
 
 
 class DoshaList(ApiModel):
-    """Doshas only."""
+    """Dosha checks with cancellations and remedies (remedies need the disclaimer)."""
 
-    items: list[Dosha]
+    items: list[DoshaSummary]
+    remedies: list[RemedyItem]
+    ruleset_version: str
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
 
 

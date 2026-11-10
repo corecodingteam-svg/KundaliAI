@@ -1,0 +1,40 @@
+# Remedies are i18n keys (text in content/i18n). Every remedy is shown with the
+# guidance disclaimer. `planet` links planet remedies to afflictions
+# (debilitated without Neecha Bhanga, or combust).
+remedies:
+  - {id: remedy.manglik.mantra, kind: mantra}
+  - {id: remedy.manglik.fasting, kind: fasting}
+  - {id: remedy.manglik.charity, kind: charity}
+  - {id: remedy.manglik.gemstone, kind: gemstone}
+  - {id: remedy.kaal_sarp.mantra, kind: mantra}
+  - {id: remedy.kaal_sarp.charity, kind: charity}
+  - {id: remedy.pitra.charity, kind: charity}
+  - {id: remedy.pitra.mantra, kind: mantra}
+  - {id: remedy.grahan.mantra, kind: mantra}
+  - {id: remedy.grahan.charity, kind: charity}
+  - {id: remedy.shrapit.mantra, kind: mantra}
+  - {id: remedy.shrapit.charity, kind: charity}
+  - {id: remedy.guru_chandal.mantra, kind: mantra}
+  - {id: remedy.guru_chandal.fasting, kind: fasting}
+  - {id: remedy.kemadruma.mantra, kind: mantra}
+  - {id: remedy.planet.sun.mantra, kind: mantra, planet: sun}
+  - {id: remedy.planet.sun.charity, kind: charity, planet: sun}
+  - {id: remedy.planet.sun.gemstone, kind: gemstone, planet: sun}
+  - {id: remedy.planet.moon.mantra, kind: mantra, planet: moon}
+  - {id: remedy.planet.moon.charity, kind: charity, planet: moon}
+  - {id: remedy.planet.moon.gemstone, kind: gemstone, planet: moon}
+  - {id: remedy.planet.mars.mantra, kind: mantra, planet: mars}
+  - {id: remedy.planet.mars.fasting, kind: fasting, planet: mars}
+  - {id: remedy.planet.mars.gemstone, kind: gemstone, planet: mars}
+  - {id: remedy.planet.mercury.mantra, kind: mantra, planet: mercury}
+  - {id: remedy.planet.mercury.charity, kind: charity, planet: mercury}
+  - {id: remedy.planet.mercury.gemstone, kind: gemstone, planet: mercury}
+  - {id: remedy.planet.jupiter.mantra, kind: mantra, planet: jupiter}
+  - {id: remedy.planet.jupiter.fasting, kind: fasting, planet: jupiter}
+  - {id: remedy.planet.jupiter.gemstone, kind: gemstone, planet: jupiter}
+  - {id: remedy.planet.venus.mantra, kind: mantra, planet: venus}
+  - {id: remedy.planet.venus.charity, kind: charity, planet: venus}
+  - {id: remedy.planet.venus.gemstone, kind: gemstone, planet: venus}
+  - {id: remedy.planet.saturn.mantra, kind: mantra, planet: saturn}
+  - {id: remedy.planet.saturn.charity, kind: charity, planet: saturn}
+  - {id: remedy.planet.saturn.fasting, kind: fasting, planet: saturn}

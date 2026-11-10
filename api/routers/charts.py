@@ -27,7 +27,7 @@ def preview_chart(body: ChartPreviewIn, lang: Lang) -> ChartPreviewResponse:
     dashas, panchang at birth, transits (Sade Sati/Dhaiya) at ``at`` and
     Ashtakavarga out. **Nothing is stored.** Tester/admin role only."""
     at = body.at or datetime.now(UTC)
-    return ChartPreviewResponse(data=chart_preview(body, at), meta=build_meta(lang))
+    return ChartPreviewResponse(data=chart_preview(body, at, lang), meta=build_meta(lang))
 
 
 @router.post(

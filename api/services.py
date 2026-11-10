@@ -30,6 +30,7 @@ from engine.panchang import PanchangError, panchang
 from engine.strength.ashtakavarga import ashtakavarga
 from engine.transits import transits_on_natal
 from engine.vargas import all_vargas, vargottama_bodies
+from rules.findings import build_findings
 
 MIN_DATE, MAX_DATE = dt.date(1800, 1, 2), dt.date(2399, 12, 30)
 
@@ -89,7 +90,7 @@ def _current(system: DashaSystem, at: datetime, periods: tuple[DashaPeriod, ...]
     return CurrentDasha(system=system, at=at, periods=list(periods))
 
 
-def chart_preview(body: ChartPreviewIn, at: datetime) -> ChartPreview:
+def chart_preview(body: ChartPreviewIn, at: datetime, lang: str = "en") -> ChartPreview:
     """D1, vargas, dashas, panchang at birth, transits at ``at``, Ashtakavarga."""
     chart = chart_or_error(body.birth, body.settings, "body.birth")
     vim = vimshottari.vimshottari(chart, body.dasha_settings)
@@ -116,6 +117,8 @@ def chart_preview(body: ChartPreviewIn, at: datetime) -> ChartPreview:
         ),
         transits=transits_on_natal(chart, at),
         ashtakavarga=ashtakavarga(chart),
+        findings=build_findings(chart),
+        disclaimer=t("disclaimer.guidance", lang),
     )
 
 

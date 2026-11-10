@@ -25,6 +25,7 @@ dependencies = [
     "babel==2.17.0",
     "pyyaml==6.0.2",
     "httpx==0.28.1",
+    "cryptography==46.0.0",
 ]
 
 [project.optional-dependencies]
@@ -98,7 +99,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "PLR2004", "S310"]  # tests call localhost (mock server)
+"tests/**" = ["S101", "PLR2004", "S310", "S311", "S603"]  # localhost calls, seeded test data, own scripts
 "scripts/**" = ["S310"] # urllib on fixed https URLs is the point of fetch_data
 
 [tool.ruff.lint.isort]
@@ -132,4 +133,5 @@ markers = [
     "network: test needs internet access (skipped in CI)",
     "golden: golden-chart reference tests",
     "mock: needs the Prism mock server (docker compose up -d mock)",
+    "db: needs PostgreSQL (KUNDALI_TEST_DATABASE_URL)",
 ]

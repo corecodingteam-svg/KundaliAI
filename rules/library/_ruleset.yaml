@@ -1,0 +1,3 @@
+# Rule library manifest. Bump `version` whenever any rule file changes meaning.
+# The database adds admin revisions on top: "<version>+r<n>".
+version: "1.0.0"

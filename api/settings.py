@@ -22,6 +22,12 @@ class Settings(BaseSettings):
     data_dir: str = "data"
     log_level: str = "INFO"
 
+    # Field-level encryption key: base64 of 32 random bytes (AES-256-GCM).
+    # Required outside dev/test; moves to AWS KMS in Stage 9.
+    field_encryption_key: str | None = None
+    field_encryption_key_id: int = 1
+    chart_cache_ttl_seconds: int = 30 * 24 * 3600
+
     # Version fields carried on every result (CLAUDE.md Part 3, rule 4).
     ruleset_version: str = "0.0.0"
     template_version: str = "0.0.0"

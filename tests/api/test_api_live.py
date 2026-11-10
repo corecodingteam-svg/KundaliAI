@@ -270,3 +270,25 @@ def test_matching_preview_scores_flags_and_severity() -> None:
     assert data["tables_version"] == "matching-tables-1"
     assert data["bride_manglik"]["severity"] in ("none", "mild", "strong")
     assert data["bride_manglik"]["status_key"].startswith("manglik.status.")
+
+
+# ---------------------------------------------------------------- Stage 4: findings
+
+
+def test_preview_includes_findings() -> None:
+    r = client.post(
+        "/v1/charts/preview", json=LUCKNOW_BODY, headers={**TESTER, "Accept-Language": "hi"}
+    )
+    data = r.json()["data"]
+    f = data["findings"]
+    ids = {a["rule_id"] for a in f["active"]}
+    assert {"yoga.sasa", "yoga.gaja_kesari", "raja_yoga.lords_10_5"} <= ids
+    assert f["ruleset_version"] == "1.0.0"
+    assert set(f["life_area_scores"]) == {
+        "career", "wealth", "love_marriage", "health", "family", "education", "travel", "spirituality",
+    }  # fmt: skip
+    assert {d["rule_id"] for d in f["doshas"]} >= {"dosha.manglik", "dosha.shrapit"}
+    assert all(rem["requires_disclaimer"] for rem in f["remedies"])
+    assert "ज्योतिषीय" in data["disclaimer"]
+    sasa = next(a for a in f["active"] if a["rule_id"] == "yoga.sasa")
+    assert sasa["reasons"] and sasa["activation"] and sasa["source"]["verified"] is False
