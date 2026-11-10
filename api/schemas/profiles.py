@@ -9,6 +9,7 @@ from uuid import UUID
 from pydantic import Field
 
 from api.schemas.common import ApiModel, Page
+from content.localize import LocalizedFindings
 from engine.models import (
     Ashtakavarga,
     BirthInput,
@@ -24,7 +25,6 @@ from engine.models import (
     VargaChart,
     VargaMethods,
 )
-from rules.models import ChartFindings
 
 OFFSET_PATTERN = r"^[+-](0\d|1[0-4]):[0-5]\d(:[0-5]\d)?$"
 
@@ -197,8 +197,9 @@ class ChartPreview(ApiModel):
     )
     transits: TransitReport = Field(description="Gochar at `at`, incl. Sade Sati / Dhaiya")
     ashtakavarga: Ashtakavarga
-    findings: ChartFindings = Field(
-        description="Rule-engine findings (library weights; admin overrides apply from Stage 8)"
+    findings: LocalizedFindings = Field(
+        description="Rule-engine findings with names, interpretations, reasons and remedies in "
+        "the response language (library weights; admin overrides apply from Stage 8)"
     )
     disclaimer: str = Field(description="Guidance-only disclaimer for findings and remedies")
 

@@ -1,0 +1,243 @@
+# टेस्ट एवं सत्यापन कंसोल के लेबल (आंतरिक)।
+console:
+  title: कुंडली परीक्षण एवं सत्यापन कंसोल
+  page_title: कुंडली कंसोल
+  page: {kundali: कुंडली, golden: गोल्डन सूट, dashboard: सटीकता डैशबोर्ड}
+  login: साइन इन करें
+  username: उपयोगकर्ता नाम
+  password: पासवर्ड
+  logout: साइन आउट
+  login_hint: आंतरिक टूल। अपने टेस्टर खाते से साइन इन करें।
+  login_locked: बहुत अधिक असफल प्रयास। दोबारा कोशिश करने के लिए कंसोल सत्र फिर से शुरू करें।
+  login_failed: उपयोगकर्ता नाम या पासवर्ड ग़लत है।
+  signed_in_as: "**{user}** के रूप में साइन इन"
+  env_refused: "कंसोल केवल {envs} में चलता है (KUNDALI_ENV={env})।"
+  no_users: कोई टेस्टर खाता सेट नहीं है (KUNDALI_CONSOLE_USERS)।
+  language: Language / भाषा
+  compute: कुंडली बनाएँ
+  start_hint: "साइडबार में जन्म विवरण भरें और **{button}** दबाएँ।"
+  name_optional: नाम (वैकल्पिक)
+  place: जन्म स्थान (अंग्रेज़ी या हिन्दी)
+  search_place: स्थान खोजें
+  matches: मिलते स्थान
+  manual_override: मैन्युअल बदलाव (अक्षांश / देशांतर / समय क्षेत्र / UTC अंतर)
+  latitude: अक्षांश
+  longitude: देशांतर
+  timezone: IANA समय क्षेत्र
+  utc_offset_override: UTC अंतर बदलें (जैसे +04:51), खाली = समय क्षेत्र के नियम
+  place_summary: "{name} · अक्षांश {lat}, देशांतर {lng}, {tz}"
+  date_of_birth: जन्म तिथि
+  date_typed: …या DD-MM-YYYY लिखें
+  date_invalid: तिथि DD-MM-YYYY रूप में होनी चाहिए
+  time_of_birth: जन्म समय (HH:MM या HH:MM:SS)
+  time_invalid: समय HH:MM या HH:MM:SS रूप में होना चाहिए
+  time_accuracy: जन्म समय की सटीकता
+  settings: सेटिंग्स
+  ayanamsa: अयनांश
+  house_system: भाव पद्धति
+  node: राहु-केतु
+  chart_style: कुंडली शैली
+  style: {north: उत्तर भारतीय, south: दक्षिण भारतीय}
+  month_system: मास पद्धति
+  month_option: {auto: क्षेत्र के अनुसार, amanta: अमांत, purnimanta: पूर्णिमांत}
+  transit_date: गोचर तिथि
+  utc_offset_used: "प्रयुक्त UTC अंतर: **{offset}** → {utc} UTC"
+  save_profile: टेस्ट प्रोफ़ाइल सहेजें
+  saved: सहेजा गया
+  load_profile: टेस्ट प्रोफ़ाइल खोलें
+  profile_label: "{name} ({tester} द्वारा)"
+  profiles_unavailable: "सहेजी गई प्रोफ़ाइलें उपलब्ध नहीं ({detail})"
+  error:
+    api: "API त्रुटि: {detail}"
+    store: "डेटाबेस त्रुटि: {detail}"
+  flag:
+    dst_ambiguous: DST अस्पष्ट समय
+    dst_nonexistent: DST में अस्तित्वहीन समय
+    historical_offset_used: ऐतिहासिक अंतर प्रयुक्त
+    manual_offset_used: मैन्युअल अंतर प्रयुक्त
+    india_local_time_warning: भारत के स्थानीय समय पर सावधानी
+  tab:
+    summary: सारांश
+    charts: कुंडली चार्ट
+    planets: ग्रह
+    houses: भाव
+    dasha: दशा
+    panchang: जन्म का पंचांग
+    transits: गोचर
+    ashtakavarga: अष्टकवर्ग
+    findings: योग और दोष
+    matching: मिलान
+    raw: रॉ JSON
+    compare: संदर्भ से तुलना
+    horoscope: राशिफल
+    question: प्रश्न पूछें
+  coming: चरण {stage} में आ रहा है
+  lagna: लग्न
+  moon_sign: चंद्र राशि
+  sun_sign: सूर्य राशि
+  nakshatra: जन्म नक्षत्र
+  nakshatra_pada: "{nakshatra}, चरण {pada}"
+  current_dasha: वर्तमान दशा
+  sade_sati: साढ़े साती
+  sade_sati_active: "सक्रिय, चरण {phase}"
+  sade_sati_next: "सक्रिय नहीं (अगली {date} से)"
+  utc_used: प्रयुक्त UTC
+  utc_used_value: "{utc} (अंतर {offset})"
+  time_flags: समय संकेत
+  version:
+    engine_version: इंजन संस्करण
+    ruleset_version: नियम-संग्रह संस्करण
+    template_version: टेम्पलेट संस्करण
+    model_version: मॉडल संस्करण
+    findings_ruleset: नियम-संग्रह (योग-दोष)
+  d1_title: D1 राशि
+  d9_title: D9 नवांश
+  any_varga: कोई भी वर्ग
+  renderer_note: कंसोल का सरल चार्ट; उत्पादन SVG रेंडरर चरण 6 में आएगा।
+  mark: {retro: व, combust: अ}
+  house_in_sign: "भाव {house} ({sign})"
+  sav: सर्वाष्टकवर्ग
+  sav_total: "सर्वाष्टकवर्ग योग = {total} (अपेक्षित 337)"
+  current_dasha_value: "**वर्तमान:** {path}"
+  mahadasha_label: "{lord} महादशा  {start} → {end}"
+  yogini_dasha: योगिनी दशा
+  yogini_label: "{name} ({lord})  {start} → {end}"
+  no_panchang: "पंचांग नहीं: इस स्थान और तिथि पर सूर्योदय नहीं है।"
+  hindu_day: तिथि (हिन्दू दिन)
+  hindu_date: हिन्दू तिथि
+  vara: वार
+  paksha: पक्ष
+  tithi: तिथि
+  nakshatra_col: नक्षत्र
+  yoga_col: योग
+  karana: करण
+  month_shown: मास (दिखाया गया)
+  transits_at: "**{at} UTC** पर गोचर"
+  dhaiya: ढैया
+  period_dates: "{label} अवधि: {start} → {end}"
+  life_area_scores: जीवन क्षेत्रों के अंक
+  doshas: दोष
+  every_finding: "योग और दोष: सभी परिणाम"
+  finding_label: "{name} · {status} · बल {strength}"
+  why: कारण
+  cancelled_by: निरस्त करने वाले कारक
+  source: स्रोत
+  verified: सत्यापित
+  unverified: असत्यापित
+  lords_and_placements: भावेश और ग्रहों की स्थिति
+  remedies: उपाय
+  sidebar_chart_is: साइडबार की कुंडली है
+  bride: कन्या
+  groom: वर
+  second_person: "दूसरा व्यक्ति:"
+  compute_match: मिलान करें
+  total_shown: कुल (दिखाया गया)
+  verdict_label: निष्कर्ष
+  manglik_comparison: मांगलिक तुलना
+  verdict: आपका निर्णय
+  correct: सही
+  incorrect: ग़लत
+  unsure: निश्चित नहीं
+  comment: टिप्पणी
+  save_verdict: निर्णय सहेजें
+  verdict_saved: निर्णय सहेजा गया
+  download_json: JSON डाउनलोड करें
+  compare_help: >-
+    संदर्भ मान `tests/golden/reference_template.csv`, `dasha_reference_template.csv` और
+    `panchang_reference_template.csv` के प्रारूप में पेस्ट या अपलोड करें। कुंडली संदर्भ के अपने इनपुट
+    से API द्वारा फिर से बनाई जाती है और मानक सहनशीलता (ग्रह 1 विकला, लग्न 1 कला, दशा 1 मिनट,
+    पंचांग 2 मिनट) से तुलना की जाती है।
+  reference_type: संदर्भ का प्रकार
+  reference: {chart: कुंडली (+ वैकल्पिक दशा), panchang: पंचांग, chart_csv: कुंडली, dasha_csv: दशा, panchang_csv: पंचांग}
+  csv_upload: "{label} CSV"
+  csv_paste: "…या {label} CSV पेस्ट करें (हेडर सहित)"
+  compare: तुलना करें
+  within_tolerance: सब सहनशीलता के भीतर
+  differences: अंतर मिले
+  add_golden: "{id} को गोल्डन सेट में जोड़ें"
+  saved_to: "{path} में सहेजा गया"
+  compare_failed: "तुलना नहीं हो सकी: {detail}"
+  pass: सफल
+  fail: असफल
+  golden_help: >-
+    `{dir}` के हर केस को API से चलाता है। **स्वयं-निर्मित** केस स्विस एफ़ेमेरिस से ही बनते हैं और
+    **स्वतंत्र सत्यापन नहीं** हैं; केवल JHora / Drik / AstroSage से लिए गए संदर्भ केस स्वतंत्र हैं।
+  run_golden: गोल्डन सूट चलाएँ
+  run_not_recorded: "परिणाम दर्ज नहीं हुआ: {detail}"
+  passed: सफल
+  independent: स्वतंत्र
+  self_generated: स्वयं-निर्मित
+  failed: असफल
+  self_generated_case: स्वयं-निर्मित (स्वतंत्र नहीं)
+  reference_case: संदर्भ
+  worst_value: "{item}: {difference} (सहनशीलता {tolerance})"
+  independent_cases: स्वतंत्र संदर्भ केस
+  self_generated_cases: स्वयं-निर्मित केस
+  pass_rate_by_version: इंजन संस्करण के अनुसार गोल्डन सूट सफलता दर
+  no_runs: अभी कोई गोल्डन रन दर्ज नहीं (गोल्डन सूट पेज)।
+  reviewer_verdicts: समीक्षकों के निर्णय
+  no_verdicts: अभी कोई निर्णय नहीं।
+  by_tab: टैब के अनुसार
+  by_rule: नियम के अनुसार
+  rules_marked_incorrect: ग़लत चिह्नित नियम
+  export_notes: सभी टिप्पणियाँ निर्यात करें (CSV)
+  export_warning: "निर्यात में कुंडली के इनपुट (जन्म विवरण) हैं: इसे सुरक्षित रखें।"
+  col:
+    value: मान
+    body: ग्रह/लग्न
+    sign: राशि
+    degree: अंश
+    nakshatra: नक्षत्र
+    pada: चरण
+    nak_lord: नक्षत्र स्वामी
+    house: भाव
+    dignity: अवस्था
+    retro: वक्री
+    combust: अस्त
+    speed: गति °/दिन
+    lord: स्वामी
+    lord_placed: स्वामी की स्थिति
+    occupants: स्थित ग्रह
+    aspected_by: दृष्टि डालने वाले
+    total: योग
+    level: स्तर
+    period: अवधि
+    start_utc: आरंभ (UTC)
+    end_utc: समाप्ति (UTC)
+    start: आरंभ
+    end: समाप्ति
+    dasha: दशा
+    planet: ग्रह
+    from_lagna: लग्न से
+    from_moon: चंद्र से
+    inside: भीतर
+    entered_retrograde: वक्री होकर प्रवेश
+    rule: नियम
+    id: id
+    family: वर्ग
+    status: स्थिति
+    strength: बल
+    why: कारण
+    cancelled_by: निरस्त करने वाले कारक
+    interpretation: फल
+    windows: दशा अवधियाँ
+    source: स्रोत
+    verified: सत्यापित
+    dosha: दोष
+    cancellations: निरस्तीकरण
+    koota: कूट
+    score: अंक
+    raw: मूल अंक
+    after_cancellation: निरस्तीकरण के बाद
+    max: अधिकतम
+    cancelled: निरस्त
+    explanation: विवरण
+    person: व्यक्ति
+    severity: तीव्रता
+    manglik: मांगलिक
+    from: किससे
+    kind: प्रकार
+    case: केस
+    type: प्रकार
+    result: परिणाम
+    worst: सबसे बड़ा अंतर

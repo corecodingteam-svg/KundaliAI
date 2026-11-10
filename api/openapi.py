@@ -15,7 +15,7 @@ from typing import Any
 from fastapi import FastAPI
 from fastapi.openapi.utils import get_openapi
 
-from api.deps import active_ruleset_version
+from api.deps import active_ruleset_version, active_template_version
 from api.examples import GENERATED_AT, PARAM_EXAMPLES, operation_examples
 from api.i18n import t
 from api.problems import PROBLEM_MEDIA_TYPE, PROBLEM_TYPE_BASE
@@ -93,7 +93,7 @@ def _meta(lang: str) -> dict[str, Any]:
     return {
         "engine_version": engine_version,
         "ruleset_version": active_ruleset_version(),
-        "template_version": s.template_version,
+        "template_version": active_template_version(),
         "model_version": s.model_version,
         "language": lang,
         "generated_at": GENERATED_AT,

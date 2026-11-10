@@ -6,7 +6,7 @@ from rules.context import Context
 from rules.dsl import load_library
 from rules.findings import build_findings
 from rules.models import RuleSettings
-from tests.rules.helpers import sign_lon, synthetic
+from tests.rules.helpers import en, sign_lon, synthetic
 
 LIB = load_library()
 RULES = LIB.by_id()
@@ -17,7 +17,7 @@ def hit(rule_id: str, chart: Chart, settings: RuleSettings | None = None) -> boo
 
 
 def reasons(rule_id: str, chart: Chart) -> tuple[str, ...]:
-    return RULES[rule_id].condition.evaluate(Context(chart)).reasons
+    return tuple(en(RULES[rule_id].condition.evaluate(Context(chart)).reasons))
 
 
 # 3. Fourth sambandha + all Dhana pairs among lords of 1, 2, 5, 9, 11
@@ -55,8 +55,10 @@ def test_viparita_reduced_by_lagna_lord_association() -> None:
     joined = build_findings(_viparita(8), with_activation=False)  # Mars with Mercury
     a = next(r for r in alone.active if r.rule_id == "viparita_raja_yoga.harsha")
     j = next(r for r in joined.active if r.rule_id == "viparita_raja_yoga.harsha")
-    assert not any("strength reduced" in x for x in a.reasons)
-    assert any(x.startswith("strength reduced by 0.25: Mercury is with Mars") for x in j.reasons)
+    assert not any("strength reduced" in x for x in en(a.reasons))
+    assert any(
+        x.startswith("strength reduced by 0.25: Mercury is with Mars") for x in en(j.reasons)
+    )
     assert j.strength < a.strength
 
 
@@ -66,7 +68,7 @@ def test_viparita_reduced_by_lagna_lord_association() -> None:
 def _bhanga_reasons(chart: Chart) -> tuple[str, ...]:
     m = RULES["yoga.neecha_bhanga.sun"].condition.evaluate(Context(chart))
     assert m.ok
-    return m.reasons
+    return tuple(en(m.reasons))
 
 
 def test_neecha_bhanga_planet_exalted_in_debilitation_sign() -> None:
@@ -118,7 +120,7 @@ def test_adhi_full_requires_three_benefics_and_no_malefic() -> None:
     assert not hit("yoga.adhi", malefic) and hit("yoga.adhi_partial", malefic)
     f = build_findings(two, with_activation=False)
     p = next(r for r in f.active if r.rule_id == "yoga.adhi_partial")
-    assert p.strength <= 0.6 and "reported at 0.6 of full strength" in p.reasons
+    assert p.strength <= 0.6 and "reported at 0.6 of full strength" in en(p.reasons)
 
 
 # 9. Kemadruma shown as present-but-cancelled with the factor
@@ -133,7 +135,7 @@ def test_kemadruma_cancelled_is_reported_with_factor() -> None:
     f = build_findings(c, with_activation=False)
     k = next(r for r in f.active if r.rule_id == "yoga.kemadruma")
     assert k.cancelled and k.cancellation_keys == ["rule.cancel.moon_aspected_by_jupiter"]
-    assert k.cancellation_reasons == ["Jupiter aspects Moon (Aries)"]
+    assert en(k.cancellation_reasons) == ["Jupiter aspects Moon (Aries)"]
     assert k in f.yogas()  # not hidden
     assert k not in f.yogas(include_cancelled=False)
 

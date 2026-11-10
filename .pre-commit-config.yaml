@@ -37,3 +37,15 @@ repos:
         language: system
         pass_filenames: false
         types: [python]
+      - id: i18n-check
+        name: translations, templates, banned phrases
+        entry: uv run --frozen python scripts/i18n_check.py
+        language: system
+        pass_filenames: false
+        files: ^(content/|rules/library/)
+      - id: hardcoded-text
+        name: no hard-coded user-facing text
+        entry: uv run --frozen python scripts/check_hardcoded_text.py
+        language: system
+        pass_filenames: false
+        types: [python]

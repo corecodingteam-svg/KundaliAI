@@ -36,7 +36,8 @@ class Settings(BaseSettings):
     # Version fields carried on every result (CLAUDE.md Part 3, rule 4).
     # None = the version of the loaded rules/library (see api.deps.active_ruleset_version).
     ruleset_version: str | None = None
-    template_version: str = "0.0.0"
+    # None = the version of the loaded content/templates set (_meta.yaml).
+    template_version: str | None = None
     model_version: str = "none"
 
 

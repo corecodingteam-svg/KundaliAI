@@ -1,0 +1,58 @@
+# मूल API शब्द (हिन्दी)।
+errors:
+  validation_error: कुछ जानकारी अधूरी या ग़लत है
+  bad_request: अनुरोध समझा नहीं जा सका
+  unauthorized: कृपया आगे बढ़ने के लिए साइन इन करें
+  forbidden: आपको इसकी अनुमति नहीं है
+  not_found: यह नहीं मिला
+  method_not_allowed: यह कार्य यहाँ उपलब्ध नहीं है
+  conflict: यह मौजूदा जानकारी से टकराता है
+  payload_too_large: अनुरोध बहुत बड़ा है
+  rate_limited: बहुत अधिक अनुरोध, कृपया थोड़ी देर बाद प्रयास करें
+  not_implemented: यह सुविधा अभी उपलब्ध नहीं है
+  place_index_unavailable: स्थान खोज अभी उपलब्ध नहीं है
+  ephemeris_unavailable: कुंडली गणना अभी उपलब्ध नहीं है
+  birth_outside_range: जन्म तिथि 1800 और 2399 के बीच होनी चाहिए
+  internal_error: हमारी ओर से कुछ गड़बड़ हो गई
+disclaimer:
+  guidance: >-
+    केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं है।
+  remedies: >-
+    उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ की सलाह का विकल्प नहीं हैं।
+  health: >-
+    ज्योतिष किसी रोग का निदान या उपचार नहीं कर सकता। स्वास्थ्य से जुड़ी किसी भी चिंता के लिए कृपया डॉक्टर से मिलें।
+panchang:
+  hindu_date: "{month} {tithi}"
+  adhika_month: अधिक {month}
+  month_system: {amanta: अमांत, purnimanta: पूर्णिमांत}
+  month_reason: {user: आपकी सेटिंग, default: डिफ़ॉल्ट, region: क्षेत्र के अनुसार}
+  sunrise: सूर्योदय
+  sunset: सूर्यास्त
+  moonrise: चंद्रोदय
+  moonset: चंद्रास्त
+  rahu_kaal: राहु काल
+  yamaganda: यमगंड
+  gulika_kaal: गुलिक काल
+  abhijit: अभिजित मुहूर्त
+  brahma: ब्रह्म मुहूर्त
+  abhijit_not_auspicious: बुधवार को शुभ नहीं माना जाता
+common:
+  "yes": हाँ
+  "no": नहीं
+  none: कोई नहीं
+  "until": "{time} तक"
+  from_to: "{start} से {end}"
+  active: सक्रिय
+  not_active: सक्रिय नहीं
+  present: उपस्थित
+  cancelled: उपस्थित पर निरस्त
+  strength: बल
+interpretation:
+  activation: इसका प्रभाव {start} से {end} तक {period} में सबसे अधिक दिख सकता है।
+  activation_none: अगली सदी में कोई दशा इसे सक्रिय नहीं करती।
+  dasha_period: "{lord} की {level}"
+# सूची के जोड़ (CLDR के "क, ख, और ग" के बजाय "क, ख और ग")।
+list:
+  sep: ", "
+  and: " और "
+  or: " या "

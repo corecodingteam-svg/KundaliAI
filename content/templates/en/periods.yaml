@@ -1,0 +1,88 @@
+# Opening line of a horoscope per period and overall score band (low < 40,
+# mixed 40-59, good 60-74, strong 75+). Variables: period, score, date.
+# Used by Stage 6 horoscopes.
+daily:
+  low:
+    - "Today calls for patience; keep plans simple and avoid rushing decisions."
+    - "Take today one step at a time; steady effort beats haste."
+    - "A quieter day suits you best; focus on routine tasks and rest well."
+  mixed:
+    - "Today brings a mix of ease and effort; prioritise what matters most."
+    - "A balanced day: some things flow, others need a little extra care."
+    - "Today rewards planning; keep a calm pace and you will do well."
+  good:
+    - "Today looks supportive; it is a good day to move plans forward."
+    - "A positive day for steady progress and good conversations."
+    - "Today favours effort and cooperation."
+  strong:
+    - "Today looks especially favourable; make the most of the momentum."
+    - "A strong day for initiative and new beginnings."
+    - "Today brings good energy and support; act on your priorities."
+weekly:
+  low:
+    - "This week asks for patience; pace yourself and keep commitments realistic."
+    - "A steady, careful approach serves you best this week."
+    - "This week favours consolidation over new ventures."
+  mixed:
+    - "This week brings a mix of progress and adjustment; plan your key tasks early."
+    - "A balanced week: some areas move easily, others need attention."
+    - "This week rewards organisation and clear communication."
+  good:
+    - "This week looks supportive for progress and cooperation."
+    - "A positive week to follow through on your plans."
+    - "This week favours steady effort and teamwork."
+  strong:
+    - "This week looks especially favourable; aim for meaningful progress."
+    - "A strong week for initiative, decisions and new starts."
+    - "This week brings good momentum; use it well."
+monthly:
+  low:
+    - "This month asks for patience and careful planning."
+    - "A month to consolidate, review and build a strong base."
+    - "Go steady this month; small consistent steps add up."
+  mixed:
+    - "This month brings both opportunities and adjustments; keep priorities clear."
+    - "A balanced month: steady effort brings steady results."
+    - "This month rewards planning and good timing."
+  good:
+    - "This month looks supportive for growth and progress."
+    - "A positive month to advance your goals."
+    - "This month favours effort, learning and cooperation."
+  strong:
+    - "This month looks especially favourable; aim high."
+    - "A strong month for progress and recognition."
+    - "This month brings good momentum across many areas."
+quarterly:
+  low:
+    - "This quarter favours patience, review and careful planning."
+    - "A quarter to strengthen foundations before expanding."
+    - "Steady effort over these three months builds lasting results."
+  mixed:
+    - "This quarter brings a mix of progress and adjustment."
+    - "A balanced quarter: clear goals help you make the most of it."
+    - "These three months reward organisation and persistence."
+  good:
+    - "This quarter looks supportive for growth."
+    - "A positive quarter to move important plans ahead."
+    - "These three months favour steady progress."
+  strong:
+    - "This quarter looks especially favourable for major steps."
+    - "A strong quarter for achievement and recognition."
+    - "These three months bring good momentum; plan ambitiously."
+yearly:
+  low:
+    - "This year asks for patience and steady effort; build strong foundations."
+    - "A year to consolidate, learn and prepare for the next rise."
+    - "Steady, careful choices this year bring lasting stability."
+  mixed:
+    - "This year brings a mix of opportunities and lessons."
+    - "A balanced year: progress comes with planning and persistence."
+    - "This year rewards clear goals and good timing."
+  good:
+    - "This year looks supportive for growth in several areas."
+    - "A positive year to advance your plans."
+    - "This year favours effort, learning and new opportunities."
+  strong:
+    - "This year looks especially favourable; aim for meaningful milestones."
+    - "A strong year for achievement and recognition."
+    - "This year brings good momentum; use it with purpose."

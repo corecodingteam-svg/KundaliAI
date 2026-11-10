@@ -22,12 +22,22 @@ from api.schemas.profiles import (
     DashaBlock,
     DashaNode,
 )
+from content.i18n import SIGN_KEYS
+from content.localize import localize_findings, localize_matching
 from engine.chart import build_chart
 from engine.dasha import vimshottari, yogini
 from engine.ephemeris import EphemerisError
 from engine.geo import load_place_index
 from engine.matching import match
-from engine.models import Chart, ChartSettings, DashaPeriod, DashaSystem, Panchang, PanchangSettings
+from engine.models import (
+    Chart,
+    ChartSettings,
+    DashaPeriod,
+    DashaSystem,
+    Panchang,
+    PanchangSettings,
+    Planet,
+)
 from engine.panchang import PanchangError, panchang
 from engine.strength.ashtakavarga import ashtakavarga
 from engine.transits import transits_on_natal
@@ -149,7 +159,14 @@ def chart_preview(body: ChartPreviewIn, at: datetime, lang: str = "en") -> Chart
         ),
         transits=transits_on_natal(chart, at),
         ashtakavarga=ashtakavarga(chart),
-        findings=build_findings(chart),
+        findings=localize_findings(
+            build_findings(chart),
+            chart,
+            lang,
+            seed=SIGN_KEYS[chart.planet(Planet.MOON).sign - 1],
+            on=at.date(),
+            at=at,
+        ),
         disclaimer=t("disclaimer.guidance", lang),
     )
 
@@ -159,4 +176,8 @@ def matching_preview(body: MatchingPreviewIn, lang: str) -> MatchingOut:
     bride = chart_or_error(body.bride, body.settings, "body.bride")
     groom = chart_or_error(body.groom, body.settings, "body.groom")
     result = match(bride, groom, body.matching)
-    return MatchingOut(**result.model_dump(), disclaimer=t("disclaimer.guidance", lang))
+    return MatchingOut(
+        **result.model_dump(),
+        text=localize_matching(result, lang),
+        disclaimer=t("disclaimer.guidance", lang),
+    )

@@ -1,0 +1,38 @@
+# Language metadata (one entry per BCP-47 code). Adding a language needs only
+# files: an entry here (scripts/new_language.py writes it), a pack folder
+# content/i18n/<code>/ and a template folder content/templates/<code>/.
+#
+# status:     launched (served and fully reviewed) | beta (served, partly
+#             translated) | scaffold (served, English fallback) | planned
+#             (metadata only, not served yet)
+# direction:  ltr | rtl
+# font:       Noto family used by chart images and the app
+# numerals:   digits used in output by default (CLDR numbering system id);
+#             native_numerals is what "native digits" switches to.
+# babel:      CLDR locale used for plurals, numbers and dates (falls back to
+#             the base language, then English, when CLDR has no data).
+version: 1
+languages:
+  en: {native_name: English, english_name: English, script: Latn, direction: ltr, font: Noto Sans, numerals: latn, native_numerals: latn, babel: en_IN, status: launched}
+  hi: {native_name: हिन्दी, english_name: Hindi, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: hi, status: launched}
+  as: {native_name: অসমীয়া, english_name: Assamese, script: Beng, direction: ltr, font: Noto Sans Bengali, numerals: latn, native_numerals: beng, babel: as, status: planned}
+  bn: {native_name: বাংলা, english_name: Bengali, script: Beng, direction: ltr, font: Noto Sans Bengali, numerals: latn, native_numerals: beng, babel: bn, status: planned}
+  brx: {native_name: बड़ो, english_name: Bodo, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: brx, status: planned}
+  doi: {native_name: डोगरी, english_name: Dogri, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: doi, status: planned}
+  gu: {native_name: ગુજરાતી, english_name: Gujarati, script: Gujr, direction: ltr, font: Noto Sans Gujarati, numerals: latn, native_numerals: gujr, babel: gu, status: planned}
+  kn: {native_name: ಕನ್ನಡ, english_name: Kannada, script: Knda, direction: ltr, font: Noto Sans Kannada, numerals: latn, native_numerals: knda, babel: kn, status: planned}
+  kok: {native_name: कोंकणी, english_name: Konkani, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: kok, status: planned}
+  ks: {native_name: کٲشُر, english_name: Kashmiri, script: Arab, direction: rtl, font: Noto Nastaliq Urdu, numerals: latn, native_numerals: arabext, babel: ks, status: planned}
+  mai: {native_name: मैथिली, english_name: Maithili, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: mai, status: planned}
+  ml: {native_name: മലയാളം, english_name: Malayalam, script: Mlym, direction: ltr, font: Noto Sans Malayalam, numerals: latn, native_numerals: mlym, babel: ml, status: planned}
+  mni: {native_name: মৈতৈলোন্, english_name: Manipuri, script: Beng, direction: ltr, font: Noto Sans Bengali, numerals: latn, native_numerals: beng, babel: mni, status: planned}
+  mr: {native_name: मराठी, english_name: Marathi, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: mr, status: planned}
+  ne: {native_name: नेपाली, english_name: Nepali, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: ne, status: planned}
+  or: {native_name: ଓଡ଼ିଆ, english_name: Odia, script: Orya, direction: ltr, font: Noto Sans Oriya, numerals: latn, native_numerals: orya, babel: or, status: planned}
+  pa: {native_name: ਪੰਜਾਬੀ, english_name: Punjabi, script: Guru, direction: ltr, font: Noto Sans Gurmukhi, numerals: latn, native_numerals: guru, babel: pa, status: planned}
+  sa: {native_name: संस्कृतम्, english_name: Sanskrit, script: Deva, direction: ltr, font: Noto Sans Devanagari, numerals: latn, native_numerals: deva, babel: sa, status: planned}
+  sat: {native_name: ᱥᱟᱱᱛᱟᱲᱤ, english_name: Santali, script: Olck, direction: ltr, font: Noto Sans Ol Chiki, numerals: latn, native_numerals: olck, babel: sat, status: planned}
+  sd: {native_name: سنڌي, english_name: Sindhi, script: Arab, direction: rtl, font: Noto Naskh Arabic, numerals: latn, native_numerals: arab, babel: sd, status: planned}
+  ta: {native_name: தமிழ், english_name: Tamil, script: Taml, direction: ltr, font: Noto Sans Tamil, numerals: latn, native_numerals: taml, babel: ta, status: planned}
+  te: {native_name: తెలుగు, english_name: Telugu, script: Telu, direction: ltr, font: Noto Sans Telugu, numerals: latn, native_numerals: telu, babel: te, status: planned}
+  ur: {native_name: اردو, english_name: Urdu, script: Arab, direction: rtl, font: Noto Nastaliq Urdu, numerals: latn, native_numerals: arabext, babel: ur_IN, status: planned}

@@ -49,6 +49,25 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+class Msg(_Strict):
+    """A translatable message: an i18n key plus arguments (keys and numbers,
+    never display text). Rendered per language by ``content.messages``.
+
+    Argument names carry their type (see ``content.messages.render``):
+    ``planet*`` planet key, ``sign*`` sign number, ``house*`` house number
+    (ordinal), ``houses`` list of house numbers, ``lord*`` house number (its
+    lord), ``ref*`` reference token (lagna / planet / lord_of_N), ``planets``
+    list of planet keys, nested ``Msg`` values and lists of them.
+    """
+
+    key: str
+    args: dict[str, MsgArg] = Field(default_factory=dict)
+
+
+MsgArg = str | int | float | list[int] | list[str] | Msg | list[Msg]
+Msg.model_rebuild()
+
+
 class RuleSettings(_Strict):
     """Switches for alternative definitions (ADR 0005)."""
 
@@ -140,11 +159,11 @@ class ActiveRule(_Strict):
     strength: float = Field(ge=0, le=1)
     weight: float = Field(ge=0, le=1)
     planets: list[str]
-    reasons: list[str] = Field(description="Plain-English reasons (internal / review)")
+    reasons: list[Msg] = Field(description="Why the rule matched (translatable messages)")
     cancelled: bool = False
     cancellation_keys: list[str] = Field(default_factory=list)
-    cancellation_reasons: list[str] = Field(
-        default_factory=list, description="Plain-English cancelling factors (shown, never hidden)"
+    cancellation_reasons: list[Msg] = Field(
+        default_factory=list, description="Cancelling factors (shown, never hidden)"
     )
     activation: list[ActivationWindow] = Field(default_factory=list)
     source: Source

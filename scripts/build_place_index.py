@@ -25,6 +25,7 @@ import argparse
 import gzip
 import json
 import sys
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -118,14 +119,15 @@ def read_alternate_names(
     return out
 
 
-def read_overrides(path: Path) -> dict[tuple[int, str], str]:
-    """Hand-curated display names: TSV of geonameid, lang, name ('#' comments)."""
-    out: dict[tuple[int, str], str] = {}
+def read_overrides(path: Path) -> dict[tuple[str, str], str]:
+    """Hand-curated display names: TSV of id, lang, name[, reason] ('#' comments).
+    ``id`` is a geonameid or ``admin1:<CC.code>``."""
+    out: dict[tuple[str, str], str] = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip() and not line.startswith("#"):
-                gid, lang, name = line.split("\t")
-                out[(int(gid), lang)] = name.strip()
+                gid, lang, name = line.split("\t")[:3]
+                out[(gid.strip(), lang.strip())] = unicodedata.normalize("NFC", name.strip())
     return out
 
 
@@ -160,6 +162,7 @@ def build(geonames: Path, out_path: Path, langs: list[str]) -> int:
         "languages": langs,
         "admin1": {
             code: localized(alts.get(gid), langs, name)
+            | {lang: n for (o_id, lang), n in overrides.items() if o_id == f"admin1:{code}"}
             for code, (name, gid) in sorted(admin1.items())
         },
         "countries": {
@@ -180,9 +183,10 @@ def build(geonames: Path, out_path: Path, langs: list[str]) -> int:
         for c in sorted(cities, key=lambda r: int(r[0])):
             gid = int(c[0])
             alt = alts.get(gid)
-            names = {c[1], c[2]} | (alt.all_names() if alt else set())
+            own = {lang: n for (o_id, lang), n in overrides.items() if o_id == str(gid)}
+            names = {c[1], c[2]} | (alt.all_names() if alt else set()) | set(own.values())
             display = localized(alt, langs, c[1])
-            display.update({lang: n for (o_gid, lang), n in overrides.items() if o_gid == gid})
+            display.update(own)
             rec = {
                 "id": gid,
                 "name": c[1],

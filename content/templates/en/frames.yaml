@@ -1,0 +1,89 @@
+# Strength-aware frames that wrap a rule's meaning. Groups: yoga (supportive
+# yogas), challenge (doshas and difficult yogas), mixed, lordship, placement.
+# Variables: see content/templates.py FRAME_VARS. Tone: warm, practical,
+# never fatalistic. At least 3 variants per level.
+yoga:
+  strong:
+    - "{{ name }} is clearly formed in your chart. {{ meaning }}"
+    - "Your chart shows a strong {{ name }}. {{ meaning }}"
+    - "{{ name }} stands out in your chart. {{ meaning }}"
+  moderate:
+    - "{{ name }} is present with moderate strength. {{ meaning }} Its results tend to come with steady effort."
+    - "Your chart holds {{ name }} in a balanced form. {{ meaning }}"
+    - "{{ name }} is formed with moderate strength. {{ meaning }} Expect its support to build gradually."
+  weak:
+    - "{{ name }} is present in a mild form. {{ meaning }} Its effects may be subtle and grow with conscious effort."
+    - "A mild {{ name }} appears in your chart. {{ meaning }} Think of it as a quiet support rather than a headline."
+    - "{{ name }} is formed, but gently. {{ meaning }} Its results tend to show when you work with it patiently."
+  cancelled:
+    - "{{ name }} appears in your chart, but its usual effect is modified because {{ cancel_reasons }}. Other parts of the chart carry more weight here."
+    - "The pattern of {{ name }} is present, though tradition treats it as cancelled since {{ cancel_reasons }}."
+    - "{{ name }} is formed but cancelled ({{ cancel_reasons }}), so it is not counted in your overall reading."
+challenge:
+  strong:
+    - "{{ name }} shows a noticeable influence in your chart. {{ meaning }} This is a tendency to work with, not a fixed outcome."
+    - "Your chart has a clear {{ name }}. {{ meaning }} Awareness and steady habits help you handle it well."
+    - "{{ name }} is prominent here. {{ meaning }} Many people with this placement live full, happy lives by working with it consciously."
+  moderate:
+    - "{{ name }} is present with moderate influence. {{ meaning }} Patience and practical planning soften it."
+    - "A moderate {{ name }} appears in your chart. {{ meaning }} It asks for attention, not worry."
+    - "{{ name }} is present in a balanced way. {{ meaning }} Small, consistent steps make a real difference."
+  weak:
+    - "{{ name }} is present only mildly. {{ meaning }} Its influence is light and easy to manage."
+    - "A mild {{ name }} appears in your chart. {{ meaning }} There is little cause for concern."
+    - "{{ name }} is faint in your chart. {{ meaning }} Other supportive factors carry more weight."
+  cancelled:
+    - "{{ name }} appears in your chart, but it is balanced because {{ cancel_reasons }}. Tradition treats its effect as largely neutralised."
+    - "The placement behind {{ name }} is present, yet {{ cancel_reasons }}, which traditionally cancels it."
+    - "{{ name }} is formed but cancelled ({{ cancel_reasons }}). It needs no special concern."
+mixed:
+  strong:
+    - "{{ name }} is strongly marked in your chart. {{ meaning }} It brings both opportunities and lessons."
+    - "Your chart shows a strong {{ name }}. {{ meaning }} Used wisely, it becomes a real asset."
+    - "{{ name }} is prominent here. {{ meaning }} Balance is the key to its best results."
+  moderate:
+    - "{{ name }} is present with moderate strength. {{ meaning }}"
+    - "A balanced {{ name }} appears in your chart. {{ meaning }} Its effects are mixed and manageable."
+    - "{{ name }} is formed with moderate strength. {{ meaning }} Steady choices bring out its better side."
+  weak:
+    - "{{ name }} is present in a mild form. {{ meaning }}"
+    - "A mild {{ name }} appears in your chart. {{ meaning }} Its influence is light."
+    - "{{ name }} is faint here. {{ meaning }} Other factors in the chart matter more."
+  cancelled:
+    - "{{ name }} appears in your chart, but it is modified because {{ cancel_reasons }}."
+    - "The pattern of {{ name }} is present, though tradition treats it as cancelled since {{ cancel_reasons }}."
+    - "{{ name }} is formed but cancelled ({{ cancel_reasons }})."
+lordship:
+  strong:
+    - "{{ meaning }} This link is well supported in your chart."
+    - "{{ meaning }} The connection is strong and tends to show clearly."
+    - "{{ meaning }} Your chart gives this connection good strength."
+  moderate:
+    - "{{ meaning }} This link works in a balanced way."
+    - "{{ meaning }} The connection has moderate strength."
+    - "{{ meaning }} Its effects tend to unfold steadily."
+  weak:
+    - "{{ meaning }} This link is mild and shows mostly with effort."
+    - "{{ meaning }} The connection is gentle and may stay in the background."
+    - "{{ meaning }} Its influence is light in your chart."
+  cancelled:
+    - "{{ meaning }} Tradition treats this link as modified by other factors."
+    - "{{ meaning }} Other factors in your chart balance this link."
+    - "{{ meaning }} This connection is softened by the rest of the chart."
+placement:
+  strong:
+    - "{{ meaning }} {{ planet }} is strong here, so this shows clearly."
+    - "{{ meaning }} With a strong {{ planet }}, these themes come forward easily."
+    - "{{ meaning }} This placement is well supported."
+  moderate:
+    - "{{ meaning }} {{ planet }} has moderate strength here."
+    - "{{ meaning }} These themes unfold at a steady pace."
+    - "{{ meaning }} The placement works in a balanced way."
+  weak:
+    - "{{ meaning }} {{ planet }} is mild here, so these themes need conscious effort."
+    - "{{ meaning }} Its influence is gentle in your chart."
+    - "{{ meaning }} These themes may stay in the background unless you nurture them."
+  cancelled:
+    - "{{ meaning }} Other factors in your chart balance this placement."
+    - "{{ meaning }} Tradition treats this placement as modified by other factors."
+    - "{{ meaning }} This placement is softened by the rest of the chart."

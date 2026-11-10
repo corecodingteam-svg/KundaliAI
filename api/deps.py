@@ -19,7 +19,8 @@ from engine import __version__ as engine_version
 def language(
     accept_language: Annotated[str | None, Header(include_in_schema=False)] = None,
 ) -> str:
-    """Response language from Accept-Language (en, hi; fallback en)."""
+    """Response language from Accept-Language: any served language pack
+    (exact tag, then base language), else English."""
     return negotiate_language(accept_language)
 
 
@@ -33,13 +34,20 @@ def active_ruleset_version() -> str:
     return get_settings().ruleset_version or default_library().version
 
 
+def active_template_version() -> str:
+    """Template set in force: an explicit KUNDALI_TEMPLATE_VERSION, else content/templates."""
+    from content.templates import template_version
+
+    return get_settings().template_version or template_version()
+
+
 def build_meta(lang: str) -> Meta:
     """Meta block for a response generated now."""
     s = get_settings()
     return Meta(
         engine_version=engine_version,
         ruleset_version=active_ruleset_version(),
-        template_version=s.template_version,
+        template_version=active_template_version(),
         model_version=s.model_version,
         language=lang,
         generated_at=datetime.now(UTC),

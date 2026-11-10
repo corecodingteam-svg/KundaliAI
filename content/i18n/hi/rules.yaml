@@ -1,0 +1,191 @@
+# नियमों के नाम, कारण, निरस्तीकरण और उपाय (हिन्दी)।
+rule:
+  yoga:
+    ruchaka: {name: रुचक योग}
+    bhadra: {name: भद्र योग}
+    hamsa: {name: हंस योग}
+    malavya: {name: मालव्य योग}
+    sasa: {name: शश योग}
+    neecha_bhanga: {name: नीचभंग राज योग}
+    gaja_kesari: {name: गजकेसरी योग}
+    budha_aditya: {name: बुधादित्य योग}
+    chandra_mangal: {name: चंद्र-मंगल योग}
+    adhi: {name: अधि योग}
+    amala: {name: अमला योग}
+    saraswati: {name: सरस्वती योग}
+    lakshmi: {name: लक्ष्मी योग}
+    sunapha: {name: सुनफा योग}
+    anapha: {name: अनफा योग}
+    durudhara: {name: दुरुधरा योग}
+    kemadruma: {name: केमद्रुम योग}
+    shakata: {name: शकट योग}
+    ruchaka_from_moon: {name: रुचक योग (चंद्र से)}
+    bhadra_from_moon: {name: भद्र योग (चंद्र से)}
+    hamsa_from_moon: {name: हंस योग (चंद्र से)}
+    malavya_from_moon: {name: मालव्य योग (चंद्र से)}
+    sasa_from_moon: {name: शश योग (चंद्र से)}
+    adhi_partial: {name: अधि योग (आंशिक)}
+  raja_yoga:
+    kendra_trikona: {name: राज योग (केंद्र और त्रिकोण के स्वामी)}
+    dharma_karmadhipati: {name: धर्म-कर्माधिपति राज योग}
+  dhana_yoga: {name: धन योग}
+  viparita_raja_yoga:
+    harsha: {name: हर्ष विपरीत राज योग}
+    sarala: {name: सरल विपरीत राज योग}
+    vimala: {name: विमल विपरीत राज योग}
+  dosha:
+    manglik: {name: मांगलिक (मंगल की स्थिति)}
+    pitra: {name: पितृ दोष}
+    grahan: {name: ग्रहण दोष}
+    shrapit: {name: श्रापित दोष}
+    guru_chandal: {name: गुरु चांडाल योग}
+    kaal_amrit: {name: काल अमृत योग}
+    kaal_sarp:
+      anant: {name: अनंत काल सर्प}
+      kulik: {name: कुलिक काल सर्प}
+      vasuki: {name: वासुकि काल सर्प}
+      shankhpal: {name: शंखपाल काल सर्प}
+      padma: {name: पद्म काल सर्प}
+      mahapadma: {name: महापद्म काल सर्प}
+      takshak: {name: तक्षक काल सर्प}
+      karkotak: {name: कर्कोटक काल सर्प}
+      shankhchud: {name: शंखचूड़ काल सर्प}
+      ghatak: {name: घातक काल सर्प}
+      vishdhar: {name: विषधर काल सर्प}
+      sheshnag: {name: शेषनाग काल सर्प}
+  lordship:
+    pattern: "{lord} {house} भाव में"
+  placement:
+    pattern: "{planet} {house} भाव में"
+  cancel:
+    manglik_cancelled: मांगलिक स्थिति कुंडली के अन्य कारकों से संतुलित है
+    kendra_from_moon_occupied: चंद्र से केंद्र में कोई ग्रह है
+    kendra_from_lagna_occupied: लग्न से केंद्र में कोई ग्रह है
+    moon_aspected_by_jupiter: चंद्र पर गुरु की दृष्टि है
+    moon_in_kendra_from_lagna: चंद्र लग्न से केंद्र में है
+  modifier:
+    combust: ग्रह अस्त है
+    jupiter_debilitated: गुरु नीच का है
+    jupiter_combust: गुरु अस्त है
+    mercury_combust: बुध अस्त है
+    associated_with_non_dusthana_lords: ग्रह शुभ भावों के स्वामियों से जुड़ा है
+reason:
+  not: ऐसा नहीं है कि {what}
+  all_of: "{all}"
+  either: या तो {any}
+  list: "{items}"
+  none_of: "इनमें से कोई नहीं: {items}"
+  planet_in_house: "{planet}, {ref} से {house} भाव में है ({sign})"
+  lord_planet_in_house: "{planet} ({ref_lord}), {ref} से {house} भाव में है ({sign})"
+  planet_in_sign: "{planet} {sign} राशि में है"
+  lord_in_house: "{lord} {planet}, {ref} से {house2} भाव में है"
+  lord_in_house_type: "{lord} {planet} {htype} में है ({house2} भाव)"
+  conjunct: "{planets} {sign} राशि में साथ हैं"
+  aspects_house: "{planet} की दृष्टि {house} भाव पर है ({sign})"
+  aspects_planet: "{planet} की दृष्टि {planet2} पर है ({sign})"
+  mutual_exchange: "{planet} और {planet2} में राशि परिवर्तन (परिवर्तन योग) है"
+  lords_conjunct: "{lord} {planet} और {lord2} {planet2} {sign} राशि में साथ हैं"
+  lords_exchange: "{lord} {planet} और {lord2} {planet2} में राशि परिवर्तन है"
+  lords_placement_aspect: "{lord} {planet}, {lord2} {planet2} की राशि {sign} में है, और {planet2} की उस पर दृष्टि है"
+  lords_aspect: "{lord} {planet} और {lord2} {planet2} की एक-दूसरे पर दृष्टि है"
+  lords_same_planet: "{planet} {house} और {house2} दोनों भावों का स्वामी है"
+  dignity_is: "{planet} {dignity} है"
+  not_combust: "{planet} अस्त नहीं है"
+  not_retrograde: "{planet} वक्री नहीं है"
+  occupant: "{planet} {house} भाव में"
+  house_occupied: "{items} ({ref} से)"
+  house_empty: "{ref} से {houses} भाव खाली है"
+  house_empty_ignoring: "{ref} से {houses} भाव खाली है ({planets} को छोड़कर)"
+  varga_sign: "D{division} में {planet} {sign} राशि में है"
+  varga_sign_lagna: "D{division} में लग्न {sign} राशि में है"
+  bav_bindus: "{planet} के अपने अष्टकवर्ग में उसकी राशि में {n} बिंदु हैं"
+  sav_bindus: "{house} भाव में सर्वाष्टकवर्ग के {n} बिंदु हैं"
+  nb:
+    debilitated: "{planet} {sign} राशि में नीच का है"
+    deb_lord_kendra: "नीच राशि का स्वामी {planet}, {ref} से केंद्र में है"
+    ex_lord_kendra: "उच्च राशि का स्वामी {planet}, {ref} से केंद्र में है"
+    exalted_here_kendra: "{sign} में उच्च होने वाला ग्रह {planet}, {ref} से केंद्र में है"
+    aspected_by_dispositor: "{planet} पर उसके राशि स्वामी {planet2} की दृष्टि है"
+    exchange: "{planet} और {planet2} में राशि परिवर्तन है"
+    navamsa_exalted: "{planet} नवांश में उच्च का है"
+  manglik_ref: "{mref} (भाव {n})"
+  manglik: "मंगल इनसे मांगलिक भाव में है: {all}"
+  kaal_sarp:
+    full_rahu_to_ketu: सातों ग्रह राशि क्रम में राहु से केतु के बीच हैं; राहु {house} भाव में है
+    full_ketu_to_rahu: सातों ग्रह राशि क्रम में केतु से राहु के बीच हैं; राहु {house} भाव में है
+    partial_rahu_to_ketu: सात में से छह ग्रह राशि क्रम में राहु से केतु के बीच हैं (आंशिक); राहु {house} भाव में है
+    partial_ketu_to_rahu: सात में से छह ग्रह राशि क्रम में केतु से राहु के बीच हैं (आंशिक); राहु {house} भाव में है
+  with_planet: "{planet} के साथ {planet2} है"
+  aspected_by: "{planet} पर {planet2} की दृष्टि है"
+  strength_reduced: "बल {amount} कम हुआ: {items}"
+  strength_raised: "बल {amount} बढ़ा: {items}"
+  reported_at: पूर्ण बल का {factor} गुना माना गया
+  d:
+    planet_in_house: "{ref_planet}, {ref} से {houses} भाव में है"
+    planet_in_sign: "{ref_planet} {signs} राशि में"
+    lord_in_house: "{lord} {houses} भाव में"
+    lord_in_house_type: "{lord} {htype} में"
+    conjunct: "{refs} एक ही राशि में"
+    aspects_house: "{ref_planet} की दृष्टि {house} भाव पर"
+    aspects_planet: "{ref_planet} की दृष्टि {ref_target} पर"
+    mutual_exchange: "{ref_a} और {ref_b} में राशि परिवर्तन"
+    lords_related: "{lord} और {lord2} में संबंध ({relations})"
+    dignity_is: "{ref_planet} {dignities} है"
+    not_combust: "{ref_planet} अस्त नहीं है"
+    combust: "{ref_planet} अस्त है"
+    not_retrograde: "{ref_planet} वक्री नहीं है"
+    retrograde: "{ref_planet} वक्री है"
+    house_occupied_kind: "{ref} से {houses} भाव में {okind} है"
+    house_occupied_by: "{ref} से {houses} भाव में इनमें से कोई है: {refs}"
+    varga_sign: "D{division} में {ref_who} की स्थिति"
+    strength_above: अष्टकवर्ग बल सीमा से अधिक
+    neecha_bhanga: "{ref_planet} का नीचभंग"
+    manglik: मंगल की मांगलिक स्थिति
+    kaal_sarp: ग्रह राहु और केतु के बीच घिरे हैं
+    associated_with_lords: "{ref_planet} शुभ भावों के स्वामियों से जुड़ा है"
+    setting_enabled: "सेटिंग {setting} चालू है"
+house_type_short: {kendra: केंद्र, trikona: त्रिकोण, dusthana: दुःस्थान, upachaya: उपचय भाव}
+occupant_kind: {any: कोई ग्रह, benefic: कोई शुभ ग्रह, malefic: कोई पाप ग्रह}
+relation: {conjunct: युति, exchange: राशि परिवर्तन, aspect: परस्पर दृष्टि, placement_aspect: स्थिति और दृष्टि}
+rule_setting:
+  kaal_sarp_partial: आंशिक काल सर्प
+  guru_chandal_include_ketu: केतु के साथ गुरु चांडाल
+  mahapurusha_from_moon: चंद्र से महापुरुष योग
+  moon_benefic: शुभ चंद्र
+  pitra_wide: पितृ दोष की विस्तृत परिभाषा
+remedy:
+  manglik:
+    mantra: मंगलवार को हनुमान चालीसा या मंगल मंत्र का पाठ परंपरागत रूप से सुझाया जाता है।
+    fasting: मंगलवार का सरल व्रत मंगल के लिए एक पारंपरिक उपाय है।
+    charity: मंगलवार को लाल मसूर दाल का दान एक पारंपरिक उपाय है।
+    gemstone: मूंगा परंपरागत रूप से मंगल से जुड़ा है; कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से सलाह लें।
+  kaal_sarp:
+    mantra: महामृत्युंजय मंत्र का जाप परंपरागत रूप से सुझाया जाता है।
+    charity: सोमवार को शिव मंदिर में दूध अर्पित करना एक पारंपरिक उपाय है।
+  pitra:
+    charity: ज़रूरतमंदों को भोजन कराना और पितरों को जल अर्पित करना (तर्पण) एक पारंपरिक उपाय है।
+    mantra: पितृ पक्ष में पितरों के लिए प्रार्थना परंपरागत रूप से सुझाई जाती है।
+  grahan:
+    mantra: आवश्यकता के अनुसार सूर्य या चंद्र मंत्र का जाप परंपरागत रूप से सुझाया जाता है।
+    charity: ग्रहण के समय दान एक पारंपरिक उपाय है।
+  shrapit:
+    mantra: शनिवार को शनि मंत्र का जाप परंपरागत रूप से सुझाया जाता है।
+    charity: शनिवार को काले तिल का दान एक पारंपरिक उपाय है।
+  guru_chandal:
+    mantra: गुरुवार को गुरु (बृहस्पति) मंत्र का जाप परंपरागत रूप से सुझाया जाता है।
+    fasting: गुरुवार का सरल व्रत गुरु के लिए एक पारंपरिक उपाय है।
+  kemadruma:
+    mantra: सोमवार को चंद्र मंत्र का जाप परंपरागत रूप से सुझाया जाता है।
+  planet:
+    sun: {mantra: सूर्योदय के समय आदित्य हृदय स्तोत्र या सूर्य मंत्र का पाठ परंपरागत रूप से सुझाया जाता है।, charity: रविवार को गेहूँ या गुड़ का दान एक पारंपरिक उपाय है।, gemstone: माणिक्य परंपरागत रूप से सूर्य से जुड़ा है; कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से सलाह लें।}
+    moon: {mantra: सोमवार को चंद्र मंत्र का जाप परंपरागत रूप से सुझाया जाता है।, charity: सोमवार को चावल या दूध का दान एक पारंपरिक उपाय है।, gemstone: मोती परंपरागत रूप से चंद्र से जुड़ा है; कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से सलाह लें।}
+    mars: {mantra: मंगलवार को हनुमान चालीसा का पाठ परंपरागत रूप से सुझाया जाता है।, fasting: मंगलवार का सरल व्रत मंगल के लिए एक पारंपरिक उपाय है।, gemstone: मूंगा परंपरागत रूप से मंगल से जुड़ा है; कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से सलाह लें।}
+    mercury: {mantra: बुधवार को बुध मंत्र का जाप परंपरागत रूप से सुझाया जाता है।, charity: बुधवार को हरी मूंग का दान एक पारंपरिक उपाय है।, gemstone: पन्ना परंपरागत रूप से बुध से जुड़ा है; कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से सलाह लें।}
+    jupiter: {mantra: गुरुवार को गुरु मंत्र का जाप परंपरागत रूप से सुझाया जाता है।, fasting: गुरुवार का सरल व्रत गुरु के लिए एक पारंपरिक उपाय है।, gemstone: पुखराज परंपरागत रूप से गुरु से जुड़ा है; कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से सलाह लें।}
+    venus: {mantra: शुक्रवार को शुक्र मंत्र का जाप परंपरागत रूप से सुझाया जाता है।, charity: शुक्रवार को सफ़ेद चावल या चीनी का दान एक पारंपरिक उपाय है।, gemstone: हीरा परंपरागत रूप से शुक्र से जुड़ा है; कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से सलाह लें।}
+    saturn: {mantra: शनिवार को शनि मंत्र का जाप परंपरागत रूप से सुझाया जाता है।, charity: शनिवार को काले तिल या सरसों के तेल का दान एक पारंपरिक उपाय है।, fasting: शनिवार का सरल व्रत शनि के लिए एक पारंपरिक उपाय है।}
+remedy_link:
+  dosha: "{name} के लिए"
+  planet: "{planet} ({affliction}) के लिए"
+affliction: {debilitated: नीच, combust: अस्त}
+remedy_kind: {gemstone: रत्न, mantra: मंत्र, charity: दान, fasting: व्रत}

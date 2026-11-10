@@ -1,0 +1,54 @@
+# Core API strings (English, source language).
+errors:
+  validation_error: Some details are missing or invalid
+  bad_request: The request could not be understood
+  unauthorized: Please sign in to continue
+  forbidden: You do not have access to this
+  not_found: We could not find that
+  method_not_allowed: This action is not supported here
+  conflict: This conflicts with existing data
+  payload_too_large: The request is too large
+  rate_limited: Too many requests, please try again shortly
+  not_implemented: This feature is not available yet
+  place_index_unavailable: Place search is temporarily unavailable
+  ephemeris_unavailable: Chart calculation is temporarily unavailable
+  birth_outside_range: Birth date must be between 1800 and 2399
+  internal_error: Something went wrong on our side
+disclaimer:
+  guidance: >-
+    Astrological guidance only. This is not medical, legal or financial advice.
+  remedies: >-
+    Remedies are traditional suggestions for reflection and are optional. They are not a
+    substitute for professional advice.
+  health: >-
+    Astrology cannot diagnose or treat any condition. For any health concern, please see a doctor.
+panchang:
+  hindu_date: "{month} {tithi}"
+  adhika_month: Adhika {month}
+  month_system: {amanta: Amanta, purnimanta: Purnimanta}
+  month_reason: {user: your setting, default: default, region: by region}
+  sunrise: Sunrise
+  sunset: Sunset
+  moonrise: Moonrise
+  moonset: Moonset
+  rahu_kaal: Rahu Kaal
+  yamaganda: Yamaganda
+  gulika_kaal: Gulika Kaal
+  abhijit: Abhijit Muhurat
+  brahma: Brahma Muhurat
+  abhijit_not_auspicious: Not considered auspicious on Wednesday
+common:
+  "yes": "Yes"
+  "no": "No"
+  none: None
+  "until": until {time}
+  from_to: "{start} to {end}"
+  active: Active
+  not_active: Not active
+  present: Present
+  cancelled: Present but cancelled
+  strength: Strength
+interpretation:
+  activation: This is most likely to show results during {period}, from {start} to {end}.
+  activation_none: No dasha period activates this within the next century.
+  dasha_period: the {lord} {level}

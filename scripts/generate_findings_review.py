@@ -21,9 +21,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from api.i18n import t  # noqa: E402
+from content.i18n import planet as planet_name  # noqa: E402
+from content.i18n import sign as sign_name  # noqa: E402
+from content.messages import render_all  # noqa: E402
 from engine.chart import build_chart  # noqa: E402
 from engine.models import Ayanamsa, BirthInput, Chart, ChartSettings, NodeType  # noqa: E402
-from rules.context import SIGN_NAMES  # noqa: E402
 from rules.findings import build_findings, default_library  # noqa: E402
 from rules.models import ActiveRule, ChartFindings  # noqa: E402
 from tests.golden.schema import GoldenCase, load_cases  # noqa: E402
@@ -96,7 +98,7 @@ def placements_table(chart: Chart) -> list[str]:
     ]
     lg = chart.lagna
     rows.append(
-        f"| Lagna | {SIGN_NAMES[lg.sign - 1]} | {_dms(lg.degree_in_sign)} | 1 | "
+        f"| Lagna | {sign_name(lg.sign, 'en')} | {_dms(lg.degree_in_sign)} | 1 | "
         f"{NAKSHATRAS[lg.nakshatra - 1]} ({lg.pada}) | | |"
     )
     for p in chart.planets:
@@ -106,7 +108,7 @@ def placements_table(chart: Chart) -> list[str]:
         )
         dignity = p.dignity.value.replace("_", " ") if p.dignity else ""
         rows.append(
-            f"| {p.planet.value.capitalize()} | {SIGN_NAMES[p.sign - 1]} | {_dms(p.degree_in_sign)} | "
+            f"| {planet_name(p.planet.value, 'en')} | {sign_name(p.sign, 'en')} | {_dms(p.degree_in_sign)} | "
             f"{house} | {NAKSHATRAS[p.nakshatra - 1]} ({p.pada}) | {dignity} | {notes} |"
         )
     return rows
@@ -126,7 +128,7 @@ def _cell(text: str) -> str:
 def _rule_row(n: int, r: ActiveRule) -> str:
     status = "present"
     if r.cancelled:
-        why = "; ".join(r.cancellation_reasons) or ", ".join(
+        why = "; ".join(render_all(r.cancellation_reasons, "en")) or ", ".join(
             k.split(".")[-1].replace("_", " ") for k in r.cancellation_keys
         )
         status = f"**cancelled** ({why})"
@@ -135,7 +137,7 @@ def _rule_row(n: int, r: ActiveRule) -> str:
     )
     return (
         f"| {n} | {_cell(t(r.name_key))} (`{r.rule_id}`) | {_cell(status)} | "
-        f"{_cell('; '.join(r.reasons))} | {r.strength:.2f} | {_cell(source)} | "
+        f"{_cell('; '.join(render_all(r.reasons, 'en')))} | {r.strength:.2f} | {_cell(source)} | "
         "[ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |"
     )
 
@@ -169,7 +171,7 @@ def chart_section(case: GoldenCase, chart: Chart, findings: ChartFindings) -> li
     yogas = [r for r in special if r.family != "dosha"]
     doshas = [r for r in special if r.family == "dosha"]
     lines += ["### Yogas found", "", *_table(yogas), "### Doshas found", "", *_table(doshas)]
-    lordships = [r.reasons[0] for r in findings.active if r.family == "lordship"]
+    lordships = [render_all(r.reasons, "en")[0] for r in findings.active if r.family == "lordship"]
     lines += [
         "### House lords (summary)",
         "",

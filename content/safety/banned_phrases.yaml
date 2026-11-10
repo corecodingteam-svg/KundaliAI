@@ -1,0 +1,71 @@
+# Phrases that must never appear in interpretations, remedies, reasons or
+# matching wording (CLAUDE.md Part 8, step 15; Stage 5). Checked in CI by
+# scripts/i18n_check.py for every template variant and every prediction-like
+# i18n string, in every language that has a list here (a new language falls
+# back to the English list until it adds its own).
+#
+# banned: case-insensitive. Latin-script entries match whole words; other
+#         scripts match as substrings.
+# allowed: longer phrases that contain a banned word but are fine (checked
+#          first and removed before matching), e.g. a mantra name.
+en:
+  banned:
+    - guaranteed
+    - guarantee
+    - certain
+    - certainly
+    - definitely will
+    - will definitely
+    - surely will
+    - without doubt
+    - death
+    - die
+    - dies
+    - dying
+    - fatal
+    - incurable
+    - terminal illness
+    - lifespan
+    - life span
+    - longevity
+    - early demise
+    - cursed
+    - doomed
+    - disaster awaits
+    - you will never
+    - cancer diagnosis
+  allowed: []
+hi:
+  banned:
+    - निश्चित रूप से
+    - निश्चित ही
+    - अवश्य होगा
+    - अवश्य होगी
+    - पक्का होगा
+    - गारंटी
+    - मृत्यु
+    - मौत
+    - मरण
+    - अकाल मृत्यु
+    - आयु सीमा
+    - आयुष्य
+    - लाइलाज
+    - असाध्य रोग
+    - विनाश
+    - शापित जीवन
+    - कभी नहीं होगा
+  allowed:
+    - महामृत्युंजय
+# Prediction-like i18n sections that are checked as well as all templates.
+# (Names, glossary and life-event labels are not predictions.)
+checked_i18n_prefixes:
+  - remedy.
+  - manglik.
+  - matching.
+  - reason.
+  - rule.cancel.
+  - rule.modifier.
+  - disclaimer.
+  - interpretation.
+  - house.topic.
+  - planet_drive.

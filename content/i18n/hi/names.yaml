@@ -1,0 +1,190 @@
+# ज्योतिषीय नाम (हिन्दी)। शब्दावली: content/i18n/glossary_hi.yaml
+sign: {aries: मेष, taurus: वृषभ, gemini: मिथुन, cancer: कर्क, leo: सिंह, virgo: कन्या, libra: तुला, scorpio: वृश्चिक, sagittarius: धनु, capricorn: मकर, aquarius: कुंभ, pisces: मीन}
+planet: {sun: सूर्य, moon: चंद्र, mars: मंगल, mercury: बुध, jupiter: गुरु, venus: शुक्र, saturn: शनि, rahu: राहु, ketu: केतु, lagna: लग्न, uranus: यूरेनस, neptune: नेपच्यून, pluto: प्लूटो}
+planet_abbr: {sun: सू, moon: चं, mars: मं, mercury: बु, jupiter: गु, venus: शु, saturn: श, rahu: रा, ketu: के, lagna: ल, uranus: यू, neptune: ने, pluto: प्लू}
+ref:
+  lagna: लग्न
+  sun: सूर्य
+  moon: चंद्र
+  mars: मंगल
+  mercury: बुध
+  jupiter: गुरु
+  venus: शुक्र
+  saturn: शनि
+  rahu: राहु
+  ketu: केतु
+  lord_of: "{lord}"
+nakshatra:
+  ashwini: अश्विनी
+  bharani: भरणी
+  krittika: कृत्तिका
+  rohini: रोहिणी
+  mrigashira: मृगशिरा
+  ardra: आर्द्रा
+  punarvasu: पुनर्वसु
+  pushya: पुष्य
+  ashlesha: आश्लेषा
+  magha: मघा
+  purva_phalguni: पूर्वा फाल्गुनी
+  uttara_phalguni: उत्तरा फाल्गुनी
+  hasta: हस्त
+  chitra: चित्रा
+  swati: स्वाति
+  vishakha: विशाखा
+  anuradha: अनुराधा
+  jyeshtha: ज्येष्ठा
+  mula: मूल
+  purva_ashadha: पूर्वाषाढ़ा
+  uttara_ashadha: उत्तराषाढ़ा
+  shravana: श्रवण
+  dhanishta: धनिष्ठा
+  shatabhisha: शतभिषा
+  purva_bhadrapada: पूर्वा भाद्रपद
+  uttara_bhadrapada: उत्तरा भाद्रपद
+  revati: रेवती
+tithi:
+  shukla_pratipada: शुक्ल प्रतिपदा
+  shukla_dwitiya: शुक्ल द्वितीया
+  shukla_tritiya: शुक्ल तृतीया
+  shukla_chaturthi: शुक्ल चतुर्थी
+  shukla_panchami: शुक्ल पंचमी
+  shukla_shashthi: शुक्ल षष्ठी
+  shukla_saptami: शुक्ल सप्तमी
+  shukla_ashtami: शुक्ल अष्टमी
+  shukla_navami: शुक्ल नवमी
+  shukla_dashami: शुक्ल दशमी
+  shukla_ekadashi: शुक्ल एकादशी
+  shukla_dwadashi: शुक्ल द्वादशी
+  shukla_trayodashi: शुक्ल त्रयोदशी
+  shukla_chaturdashi: शुक्ल चतुर्दशी
+  purnima: पूर्णिमा
+  krishna_pratipada: कृष्ण प्रतिपदा
+  krishna_dwitiya: कृष्ण द्वितीया
+  krishna_tritiya: कृष्ण तृतीया
+  krishna_chaturthi: कृष्ण चतुर्थी
+  krishna_panchami: कृष्ण पंचमी
+  krishna_shashthi: कृष्ण षष्ठी
+  krishna_saptami: कृष्ण सप्तमी
+  krishna_ashtami: कृष्ण अष्टमी
+  krishna_navami: कृष्ण नवमी
+  krishna_dashami: कृष्ण दशमी
+  krishna_ekadashi: कृष्ण एकादशी
+  krishna_dwadashi: कृष्ण द्वादशी
+  krishna_trayodashi: कृष्ण त्रयोदशी
+  krishna_chaturdashi: कृष्ण चतुर्दशी
+  amavasya: अमावस्या
+paksha: {shukla: शुक्ल पक्ष, krishna: कृष्ण पक्ष}
+yoga:
+  vishkambha: विष्कुम्भ
+  priti: प्रीति
+  ayushman: आयुष्मान
+  saubhagya: सौभाग्य
+  shobhana: शोभन
+  atiganda: अतिगण्ड
+  sukarma: सुकर्मा
+  dhriti: धृति
+  shula: शूल
+  ganda: गण्ड
+  vriddhi: वृद्धि
+  dhruva: ध्रुव
+  vyaghata: व्याघात
+  harshana: हर्षण
+  vajra: वज्र
+  siddhi: सिद्धि
+  vyatipata: व्यतीपात
+  variyana: वरीयान
+  parigha: परिघ
+  shiva: शिव
+  siddha: सिद्ध
+  sadhya: साध्य
+  shubha: शुभ
+  shukla: शुक्ल
+  brahma: ब्रह्म
+  indra: इन्द्र
+  vaidhriti: वैधृति
+karana: {bava: बव, balava: बालव, kaulava: कौलव, taitila: तैतिल, garaja: गर, vanija: वणिज, vishti: विष्टि (भद्रा), shakuni: शकुनि, chatushpada: चतुष्पद, naga: नाग, kimstughna: किंस्तुघ्न}
+weekday: {sunday: रविवार, monday: सोमवार, tuesday: मंगलवार, wednesday: बुधवार, thursday: गुरुवार, friday: शुक्रवार, saturday: शनिवार}
+vara: {sunday: रविवार, monday: सोमवार, tuesday: मंगलवार, wednesday: बुधवार, thursday: गुरुवार, friday: शुक्रवार, saturday: शनिवार}
+masa: {chaitra: चैत्र, vaishakha: वैशाख, jyeshtha: ज्येष्ठ, ashadha: आषाढ़, shravana: श्रावण, bhadrapada: भाद्रपद, ashwin: आश्विन, kartika: कार्तिक, margashirsha: मार्गशीर्ष, pausha: पौष, magha: माघ, phalguna: फाल्गुन}
+house:
+  ordinal: {1: प्रथम, 2: द्वितीय, 3: तृतीय, 4: चतुर्थ, 5: पंचम, 6: षष्ठ, 7: सप्तम, 8: अष्टम, 9: नवम, 10: दशम, 11: एकादश, 12: द्वादश}
+  # भावेश (भाव के स्वामी) के मानक नाम।
+  lord: {1: लग्नेश, 2: द्वितीयेश, 3: तृतीयेश, 4: चतुर्थेश, 5: पंचमेश, 6: षष्ठेश, 7: सप्तमेश, 8: अष्टमेश, 9: नवमेश, 10: दशमेश, 11: एकादशेश, 12: द्वादशेश}
+  name: {1: तनु भाव (स्वयं), 2: धन भाव, 3: सहज भाव (पराक्रम), 4: सुख भाव, 5: पुत्र भाव (संतान), 6: रिपु भाव (स्वास्थ्य और सेवा), 7: कलत्र भाव (साझेदारी), 8: रंध्र भाव (परिवर्तन), 9: धर्म भाव (भाग्य), 10: कर्म भाव (करियर), 11: लाभ भाव, 12: व्यय भाव}
+  topic:
+    1: व्यक्तित्व, ऊर्जा और सामान्य कुशलता
+    2: बचत, पारिवारिक जीवन और वाणी
+    3: साहस, संवाद, भाई-बहन और छोटी यात्रा
+    4: घर, माता, संपत्ति, वाहन और मन की शांति
+    5: संतान, शिक्षा, रचनात्मकता और प्रेम
+    6: दैनिक काम, सेवा, प्रतियोगिता, ऋण और स्वास्थ्य की दिनचर्या
+    7: विवाह और साझेदारी
+    8: शोध, गूढ़ विषय, विरासत और अचानक बदलाव
+    9: भाग्य, पिता, गुरु, उच्च शिक्षा और लंबी यात्रा
+    10: करियर, पद और सामाजिक प्रतिष्ठा
+    11: आय, लाभ, मित्र और इच्छाओं की पूर्ति
+    12: खर्च, विदेश, विश्राम और आध्यात्मिक एकांत
+house_type: {kendra: केंद्र, trikona: त्रिकोण, dusthana: दुःस्थान (त्रिक भाव), upachaya: उपचय भाव}
+planet_drive:
+  sun: आपका उद्देश्य, आत्मविश्वास और अधिकार
+  moon: आपका मन, भावनाएँ और सुकून की ज़रूरत
+  mars: आपकी ऊर्जा, उत्साह और साहस
+  mercury: आपकी बुद्धि, वाणी और बारीकियों की समझ
+  jupiter: ज्ञान, मार्गदर्शन और विकास
+  venus: प्रेम, सौंदर्य, सुख-सुविधा और सामंजस्य
+  saturn: अनुशासन, धैर्य और लंबी मेहनत
+  rahu: महत्वाकांक्षा, अलग राहें और सांसारिक इच्छाएँ
+  ketu: वैराग्य, अंतर्ज्ञान और आत्म-खोज
+life_area: {career: करियर, wealth: धन, love_marriage: प्रेम और विवाह, health: स्वास्थ्य, family: परिवार, education: शिक्षा, travel: यात्रा, spirituality: आध्यात्मिकता}
+life_area_lower: {career: करियर, wealth: आर्थिक स्थिति, love_marriage: दांपत्य जीवन, health: स्वास्थ्य, family: पारिवारिक जीवन, education: शिक्षा, travel: यात्रा, spirituality: आध्यात्मिक जीवन}
+dignity: {exalted: उच्च का, moolatrikona: मूलत्रिकोण में, own_sign: स्वराशि में, great_friend: अधिमित्र की राशि में, friend: मित्र राशि में, neutral: सम राशि में, enemy: शत्रु राशि में, great_enemy: अधिशत्रु की राशि में, debilitated: नीच का}
+strength: {strong: प्रबल, moderate: मध्यम, weak: हल्का}
+nature: {benefic: सहायक, malefic: चुनौतीपूर्ण, mixed: मिश्रित}
+family: {mahapurusha_yoga: पंच महापुरुष योग, raja_yoga: राज योग, dhana_yoga: धन योग, viparita_raja_yoga: विपरीत राज योग, lunar_yoga: चंद्र योग, solar_yoga: सूर्य योग, yoga: योग, dosha: दोष, lordship: भावेश की स्थिति, placement: भाव में ग्रह}
+dasha:
+  maha: महादशा
+  antar: अंतर्दशा
+  pratyantar: प्रत्यंतर दशा
+  sookshma: सूक्ष्म दशा
+  prana: प्राण दशा
+  system: {vimshottari: विंशोत्तरी, yogini: योगिनी}
+yogini: {mangala: मंगला, pingala: पिंगला, dhanya: धान्या, bhramari: भ्रामरी, bhadrika: भद्रिका, ulka: उल्का, siddha: सिद्धा, sankata: संकटा}
+ayanamsa: {lahiri: लाहिड़ी (चित्रापक्ष), raman: रमन, kp: केपी (कृष्णमूर्ति), true_chitra: ट्रू चित्रा}
+house_system: {whole_sign: संपूर्ण राशि (होल साइन), equal: समान भाव, sripati: श्रीपति (पोर्फ़िरी)}
+node_type: {mean: मध्यम राहु, "true": स्पष्ट (ट्रू) राहु}
+koota: {varna: वर्ण, vashya: वश्य, tara: तारा, yoni: योनि, graha_maitri: ग्रह मैत्री, gana: गण, bhakoot: भकूट, nadi: नाड़ी}
+varna: {brahmin: ब्राह्मण, kshatriya: क्षत्रिय, vaishya: वैश्य, shudra: शूद्र}
+vashya: {chatushpada: चतुष्पद, manava: मानव, jalachara: जलचर, vanachara: वनचर, keeta: कीट}
+yoni: {horse: अश्व, elephant: गज, sheep: मेष, serpent: सर्प, dog: श्वान, cat: मार्जार, rat: मूषक, cow: गौ, buffalo: महिष, tiger: व्याघ्र, deer: मृग, monkey: वानर, mongoose: नकुल, lion: सिंह}
+gana: {deva: देव, manushya: मनुष्य, rakshasa: राक्षस}
+nadi: {adi: आदि, madhya: मध्य, antya: अंत्य}
+manglik_severity: {none: नहीं, mild: हल्का, strong: ध्यान देने योग्य}
+manglik_reference: {lagna: लग्न, moon: चंद्र, venus: शुक्र}
+saturn_phase: {sade_sati: साढ़े साती, kantaka: कंटक शनि (ढैया, चंद्र से चतुर्थ), ashtama: अष्टम शनि (ढैया, चंद्र से अष्टम)}
+life_event:
+  marriage: विवाह
+  engagement: सगाई
+  divorce: तलाक
+  childbirth: संतान का जन्म
+  first_job: पहली नौकरी
+  job_change: नौकरी बदलना
+  promotion: पदोन्नति
+  job_loss: नौकरी छूटना
+  business_start: व्यवसाय की शुरुआत
+  relocation: स्थान परिवर्तन
+  foreign_travel: विदेश यात्रा
+  property_purchase: संपत्ति ख़रीदना
+  vehicle_purchase: वाहन ख़रीदना
+  education_milestone: शिक्षा में उपलब्धि
+  major_illness: गंभीर बीमारी
+  surgery: शल्य चिकित्सा (सर्जरी)
+  accident: दुर्घटना
+  death_of_parent: माता या पिता को खोना
+  financial_gain: आर्थिक लाभ
+  financial_loss: आर्थिक हानि
+  legal_case: कानूनी मामला
+  spiritual_initiation: आध्यात्मिक दीक्षा
+  other: अन्य
+date_precision: {day: सटीक दिन, month: केवल महीना, year: केवल वर्ष}
+time_accuracy: {exact: सटीक, approx_15min: 15 मिनट के भीतर, approx_1hr: 1 घंटे के भीतर, unknown: अज्ञात}
+period: {daily: दैनिक, weekly: साप्ताहिक, monthly: मासिक, quarterly: त्रैमासिक, yearly: वार्षिक}

@@ -111,7 +111,7 @@ def get_varga_chart(profile_id: ProfileId, varga: Varga, lang: Lang) -> VargaCha
     tags=["charts"],
     responses={
         200: {
-            "description": "Chart image",
+            "description": "Chart image",  # i18n: ignore (OpenAPI doc)
             "content": {
                 "image/svg+xml": {"schema": {"type": "string"}},
                 "image/png": {"schema": {"type": "string", "format": "binary"}},

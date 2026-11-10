@@ -66,7 +66,7 @@ def north(lagna_sign: int, bodies: list[tuple[str, int]], title: str = "") -> st
 
 
 def south(
-    lagna_sign: int, bodies: list[tuple[str, int]], title: str = "", lagna_label: str = "Asc"
+    lagna_sign: int, bodies: list[tuple[str, int]], title: str = "", lagna_label: str = ""
 ) -> str:
     """South Indian grid: signs fixed, the Lagna marked."""
     s = SIZE

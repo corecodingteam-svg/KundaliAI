@@ -5,7 +5,7 @@ from rules.context import Context
 from rules.dsl import load_library
 from rules.findings import build_findings
 from rules.models import RuleSettings
-from tests.rules.helpers import BASE, sign_lon, synthetic
+from tests.rules.helpers import BASE, en, sign_lon, synthetic
 
 LIB = load_library()
 RULES = LIB.by_id()
@@ -33,7 +33,7 @@ def test_mahapurusha_from_moon_half_strength_and_label() -> None:
     f = build_findings(c, with_activation=False)
     r = next(a for a in f.active if a.rule_id == "yoga.ruchaka_from_moon")
     assert r.name_key == "rule.yoga.ruchaka_from_moon.name"
-    assert r.strength <= 0.5 and "reported at 0.5 of full strength" in r.reasons
+    assert r.strength <= 0.5 and "reported at 0.5 of full strength" in en(r.reasons)
     # Present from the Lagna as well -> only the full-strength rule fires.
     both = synthetic(lagna=sign_lon(1, 5), mars=sign_lon(10), moon=sign_lon(7))
     assert hit("yoga.ruchaka", both) and not hit("yoga.ruchaka_from_moon", both)
@@ -92,7 +92,7 @@ def test_neecha_bhanga() -> None:
     # Sun debilitated in Libra; Venus (Libra's lord) in Capricorn = 10th from Aries Lagna.
     c = synthetic(lagna=sign_lon(1, 1), sun=sign_lon(7), venus=sign_lon(10), moon=sign_lon(2))
     m = RULES["yoga.neecha_bhanga.sun"].condition.evaluate(Context(c))
-    assert m.ok and any("debilitation sign" in r for r in m.reasons)
+    assert m.ok and any("debilitation sign" in r for r in en(m.reasons))
     # Sun not debilitated -> no.
     assert not hit("yoga.neecha_bhanga.sun", synthetic(sun=sign_lon(5)))
 
@@ -101,7 +101,7 @@ def test_yogakaraka_counts_as_raja_yoga() -> None:
     # Cancer Lagna: Mars rules 5th (Scorpio) and 10th (Aries).
     c = synthetic(lagna=sign_lon(4, 5))
     m = RULES["raja_yoga.lords_10_5"].condition.evaluate(Context(c))
-    assert m.ok and "rules both" in m.reasons[0]
+    assert m.ok and "rules both" in en(m.reasons)[0]
 
 
 def test_guru_chandal_ketu_setting() -> None:
@@ -121,11 +121,11 @@ def test_lakshmi_uses_house_lord_tokens() -> None:
     # Aries Lagna: 9th lord Jupiter exalted in Cancer (4th, kendra); Lagna lord Mars fine.
     c = synthetic(lagna=sign_lon(1, 1), jupiter=sign_lon(4), mars=sign_lon(5), sun=sign_lon(11))
     m = RULES["yoga.lakshmi"].condition.evaluate(Context(c))
-    assert m.ok and any("9th lord Jupiter" in r for r in m.reasons)
+    assert m.ok and any("9th lord Jupiter" in r for r in en(m.reasons))
 
 
 def test_reasons_are_plain_english() -> None:
     f = build_findings(BASE, with_activation=False)
     for r in f.active:
         assert r.reasons, r.rule_id
-        assert all(isinstance(x, str) and x and "{" not in x for x in r.reasons)
+        assert all(isinstance(x, str) and x and "{" not in x for x in en(r.reasons))

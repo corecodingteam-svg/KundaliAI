@@ -1,0 +1,199 @@
+# Rule meanings. Key = rule id or rule group (the longest matching prefix of
+# the rule id wins: dhana_yoga.lords_2_11 → dhana_yoga). `alias` reuses another
+# entry. `meaning` (3+ variants) is wrapped by the strength frame of the
+# rule's group (frames.yaml); an entry may instead give its own full text per
+# level (strong / moderate / weak / cancelled). Variables: RULE_VARS in
+# content/templates.py. Never predict death or lifespan; health text is
+# non-diagnostic.
+
+# -- house lords and planets in houses (252 rules) -----------------------------
+lordship:
+  meaning:
+    - "The {{ lord }} sits in the {{ house2 }} house, linking {{ house_topic }} with {{ house2_topic }}."
+    - "In your chart, matters of {{ house_topic }} connect closely with {{ house2_topic }}, because the {{ lord }} is placed in the {{ house2 }} house."
+    - "With the {{ lord }} in the {{ house2 }} house, what you build in {{ house_topic }} tends to flow into {{ house2_topic }}."
+lordship_own:
+  meaning:
+    - "The {{ lord }} sits in its own house, strengthening {{ house_topic }}."
+    - "With the {{ lord }} at home in the {{ house }} house, matters of {{ house_topic }} rest on a steady base."
+    - "The {{ lord }} occupies its own house, so {{ house_topic }} stay well looked after."
+placement:
+  meaning:
+    - "{{ planet }} in your {{ house }} house brings {{ planet_drive }} into {{ house_topic }}."
+    - "With {{ planet }} placed in the {{ house }} house, {{ planet_drive }} shape matters of {{ house_topic }}."
+    - "{{ planet }} occupies the {{ house }} house, so {{ planet_drive }} play an active part in {{ house_topic }}."
+
+# -- Pancha Mahapurusha ----------------------------------------------------------
+yoga.ruchaka:
+  meaning:
+    - "Mars is strong in an angular house, giving courage, drive and the ability to lead under pressure."
+    - "This yoga adds energy and determination; you tend to take charge and act decisively."
+    - "A strong Mars here supports vitality, leadership and success in competitive fields."
+yoga.bhadra:
+  meaning:
+    - "Mercury is strong in an angular house, sharpening intellect, speech and business sense."
+    - "This yoga supports clear thinking, good communication and skill with numbers and trade."
+    - "A strong Mercury helps you learn quickly and express ideas with ease."
+yoga.hamsa:
+  meaning:
+    - "Jupiter is strong in an angular house, bringing wisdom, good values and respect from others."
+    - "This yoga supports learning, guidance, generosity and a principled outlook."
+    - "A strong Jupiter here favours teaching, counselling and growth through knowledge."
+yoga.malavya:
+  meaning:
+    - "Venus is strong in an angular house, supporting comfort, artistic taste and harmony in relationships."
+    - "This yoga favours a refined lifestyle, creativity and warmth in partnerships."
+    - "A strong Venus here brings charm, an eye for beauty and ease with people."
+yoga.sasa:
+  meaning:
+    - "Saturn is strong in an angular house, giving discipline, endurance and the capacity to manage people and resources."
+    - "This yoga rewards patience and hard work with steady, lasting progress."
+    - "A strong Saturn here supports responsibility, organisation and long-term achievement."
+yoga.ruchaka_from_moon: {alias: yoga.ruchaka}
+yoga.bhadra_from_moon: {alias: yoga.bhadra}
+yoga.hamsa_from_moon: {alias: yoga.hamsa}
+yoga.malavya_from_moon: {alias: yoga.malavya}
+yoga.sasa_from_moon: {alias: yoga.sasa}
+
+# -- Raja and Dhana yogas ----------------------------------------------------------
+raja_yoga:
+  meaning:
+    - "The {{ lord }} and the {{ lord2 }} are connected, joining effort with good fortune. This supports recognition and progress in {{ areas }}."
+    - "A link between the {{ lord }} and the {{ lord2 }} forms a Raja yoga, which traditionally supports status, opportunity and progress in {{ areas }}."
+    - "Because the {{ lord }} and the {{ lord2 }} work together, your efforts are well placed to bring advancement in {{ areas }}."
+raja_yoga.lords_10_9:
+  meaning:
+    - "The lords of fortune (9th) and career (10th) are connected, a classic combination for meaningful work and rising status."
+    - "Your sense of purpose and your career support each other; work done with integrity tends to be rewarded."
+    - "This yoga links dharma and karma: right action in your profession brings recognition and good fortune."
+dhana_yoga:
+  meaning:
+    - "The {{ lord }} and the {{ lord2 }} are connected, a traditional combination for building wealth and resources."
+    - "This Dhana yoga supports income and savings, especially through steady effort and good judgement."
+    - "A link between the {{ lord }} and the {{ lord2 }} favours financial growth over time."
+
+# -- Viparita Raja yogas ------------------------------------------------------------
+viparita_raja_yoga.harsha:
+  meaning:
+    - "The 6th lord is placed in a house of challenge, which traditionally turns obstacles and competition to your advantage."
+    - "This yoga helps you recover from setbacks and outlast rivals; difficulties often become stepping stones."
+    - "You tend to handle pressure well; problems with competitors or routine tend to resolve in your favour."
+viparita_raja_yoga.sarala:
+  meaning:
+    - "The 8th lord is placed in a house of challenge, which traditionally gives resilience and fearlessness in difficult times."
+    - "This yoga supports steady courage and the ability to come through sudden changes stronger."
+    - "Unexpected turns tend to work out for you, and you can learn deeply from them."
+viparita_raja_yoga.vimala:
+  meaning:
+    - "The 12th lord is placed in a house of challenge, which traditionally supports careful spending, independence and good conduct."
+    - "This yoga helps you manage expenses wisely and find contentment."
+    - "You tend to use resources thoughtfully, and inner peace grows with simplicity."
+
+# -- other yogas -------------------------------------------------------------------
+yoga.neecha_bhanga:
+  meaning:
+    - "{{ planet }} is debilitated, but the weakness is cancelled. Traditionally this can turn early struggles into later strength."
+    - "Although {{ planet }} sits in its sign of debilitation, other factors lift it, so what starts slowly can rise well."
+    - "The debilitation of {{ planet }} is cancelled; effort in the areas it rules often brings results that improve with time."
+yoga.gaja_kesari:
+  meaning:
+    - "Jupiter is in a kendra from the Moon, a well-known yoga for good reputation, wisdom and support from others."
+    - "This combination favours clear judgement, respect and growth through knowledge."
+    - "Gaja Kesari brings optimism and the ability to earn goodwill."
+yoga.budha_aditya:
+  meaning:
+    - "The Sun and Mercury are together, supporting intelligence, communication and administrative skill."
+    - "This yoga favours learning, writing and speaking with confidence."
+    - "Your thinking and self-expression work together, helping in studies and work."
+yoga.chandra_mangal:
+  meaning:
+    - "The Moon and Mars are together, giving drive to earn and quick emotional responses."
+    - "This yoga supports enterprise and income through initiative; calm decision-making keeps it balanced."
+    - "Energy and feeling combine here; practical goals channel them well."
+yoga.adhi:
+  meaning:
+    - "Benefic planets occupy the 6th, 7th and 8th houses from the Moon, a classical yoga for capability, comfort and steady advancement."
+    - "Adhi yoga supports leadership, good habits and the respect of others."
+    - "This yoga favours a stable, comfortable life and progress in your work."
+yoga.adhi_partial: {alias: yoga.adhi}
+yoga.amala:
+  meaning:
+    - "A benefic planet in the 10th house supports a good reputation and ethical conduct at work."
+    - "Amala yoga favours lasting goodwill and recognition for honest work."
+    - "Your public image tends to stay clean and respected."
+yoga.saraswati:
+  meaning:
+    - "Jupiter, Venus and Mercury are well placed, a classical yoga for learning, the arts and eloquence."
+    - "Saraswati yoga supports study, creativity and skill with words."
+    - "This yoga favours scholarship, music, writing and teaching."
+yoga.lakshmi:
+  meaning:
+    - "The lord of fortune and Venus are well placed, forming Lakshmi yoga, traditionally linked with prosperity and grace."
+    - "This yoga supports comfort, good fortune and generosity."
+    - "Lakshmi yoga favours abundance that grows with good conduct."
+yoga.sunapha:
+  meaning:
+    - "A planet occupies the 2nd house from the Moon, supporting self-earned wealth and a resourceful mind."
+    - "Sunapha yoga favours income through your own effort and a good name."
+    - "This yoga supports building resources step by step."
+yoga.anapha:
+  meaning:
+    - "A planet occupies the 12th house from the Moon, supporting a pleasant personality, good habits and contentment."
+    - "Anapha yoga favours self-respect, grace and a calm mind."
+    - "This yoga supports a balanced life and inner contentment."
+yoga.durudhara:
+  meaning:
+    - "Planets occupy both sides of the Moon, supporting comfort, resources and generosity."
+    - "Durudhara yoga favours a well-supported life and the means to share with others."
+    - "This yoga brings support from many directions."
+yoga.kemadruma:
+  meaning:
+    - "No planets accompany the Moon on either side, which tradition reads as phases of feeling alone or unsupported."
+    - "Kemadruma suggests the mind may sometimes feel unsettled; routines and close friendships help a great deal."
+    - "This yoga asks you to build your own support systems; doing so steadily brings stability."
+yoga.shakata:
+  meaning:
+    - "The Moon is in the 6th, 8th or 12th from Jupiter, which tradition links with ups and downs in fortune."
+    - "Shakata yoga suggests results that rise and fall; steady saving and patience smooth the ride."
+    - "Fortunes may move in cycles; planning for lean phases keeps you secure."
+
+# -- doshas ----------------------------------------------------------------------
+dosha.manglik:
+  meaning:
+    - "Mars is placed in a house traditionally checked for Manglik influence, which can bring intensity and strong will into partnerships."
+    - "This placement asks for patience and good communication in close relationships."
+    - "Mars here adds energy to married life; channelling it into shared goals keeps harmony."
+  cancelled:
+    - "Mars sits in a house checked for Manglik influence, but this is balanced because {{ cancel_reasons }}. Tradition treats the Manglik effect as cancelled."
+    - "A Manglik placement of Mars is present, yet {{ cancel_reasons }}, so tradition does not count it as a dosha."
+    - "Your chart has a Manglik placement that is cancelled ({{ cancel_reasons }}). It needs no special concern in matching."
+dosha.kaal_sarp:
+  meaning:
+    - "All planets lie on one side of the Rahu-Ketu axis, with Rahu in the {{ house }} house. Tradition reads this as phases of effort before results, especially in {{ house_topic }}."
+    - "This pattern can bring delays followed by breakthroughs; persistence in {{ house_topic }} pays off."
+    - "Life may move in strong waves; staying grounded and patient helps you make the most of the rising phases."
+dosha.kaal_amrit:
+  meaning:
+    - "All planets lie between Ketu and Rahu (Kaal Amrit), a milder pattern that tradition links with inner growth after early effort."
+    - "This pattern supports spiritual depth and resilience."
+    - "Early effort tends to mature into wisdom and steady progress."
+dosha.pitra:
+  meaning:
+    - "Tradition links this placement with ancestral matters; honouring family elders and traditions brings peace."
+    - "This dosha suggests responsibilities connected with family and father; gratitude and service help."
+    - "Respect for ancestors and acts of charity are traditionally recommended with this placement."
+dosha.grahan:
+  meaning:
+    - "The Sun or Moon is joined by Rahu or Ketu, which tradition associates with phases of confusion or self-doubt."
+    - "This placement asks for clarity and rest; a calm routine helps your mind and energy."
+    - "Tradition suggests patience with yourself; clarity grows with time and reflection."
+dosha.shrapit:
+  meaning:
+    - "Saturn and Rahu are together, which tradition links with delays that reward patience."
+    - "This placement asks for steady, honest effort; progress comes with time."
+    - "Tradition reads this as karmic lessons; discipline turns them into strength."
+dosha.guru_chandal:
+  meaning:
+    - "Jupiter is with Rahu, which tradition reads as unconventional views on learning and belief."
+    - "This placement asks you to choose teachers and advice carefully."
+    - "Original thinking is a strength here; staying grounded in good values keeps it positive."

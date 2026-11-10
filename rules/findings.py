@@ -26,6 +26,7 @@ from rules.models import (
     ActiveRule,
     ChartFindings,
     DoshaSummary,
+    Msg,
     RemedyItem,
     RuleSettings,
 )
@@ -119,12 +120,12 @@ def evaluate_rule(
     if not m.ok:
         return None
     cancels: list[str] = []
-    cancel_reasons: list[str] = []
+    cancel_reasons: list[Msg] = []
     for key, node in rule.cancellations:
         cm = node.evaluate(ctx)
         if cm.ok:
             cancels.append(key)
-            cancel_reasons += list(cm.reasons) or [key.replace("_", " ")]
+            cancel_reasons += list(cm.reasons) or [Msg(key=f"rule.cancel.{key}")]
     involved = m.planets
     reasons = list(m.reasons)
     strength = sum(planet_strength(ctx, p) for p in involved) / len(involved) if involved else 0.5
@@ -132,13 +133,16 @@ def evaluate_rule(
         mm = node.evaluate(ctx)
         if mm.ok:
             strength += add
-            detail = "; ".join(mm.reasons) or key.replace("_", " ")
+            detail: list[Msg] = list(mm.reasons) or [Msg(key=f"rule.modifier.{key}")]
             reasons.append(
-                f"strength {'reduced' if add < 0 else 'raised'} by {abs(add):.2f}: {detail}"
+                Msg(
+                    key=f"reason.strength_{'reduced' if add < 0 else 'raised'}",
+                    args={"amount": f"{abs(add):.2f}", "items": detail},
+                )
             )
     factor = rule.spec.strength_factor
     if factor != 1.0:
-        reasons.append(f"reported at {factor:g} of full strength")
+        reasons.append(Msg(key="reason.reported_at", args={"factor": f"{factor:g}"}))
     strength = round(min(1.0, max(0.0, strength * factor)), 4)
     acts = _activation_planets(rule, involved, ctx)
     return ActiveRule(
@@ -267,9 +271,7 @@ def build_findings(
             hit = hit.model_copy(
                 update={
                     "cancellation_keys": list(ctx.manglik.cancellation_keys),
-                    "cancellation_reasons": [
-                        k.split(".")[-1].replace("_", " ") for k in ctx.manglik.cancellation_keys
-                    ],
+                    "cancellation_reasons": [Msg(key=k) for k in ctx.manglik.cancellation_keys],
                 }
             )
         if hit is not None:

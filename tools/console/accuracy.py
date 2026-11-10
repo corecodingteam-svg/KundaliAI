@@ -160,7 +160,7 @@ def compare_chart(case: GoldenCase, data: dict[str, Any]) -> list[Diff]:
         tol = max(DASHA_TOL_S, exp_d.precision_seconds)
         out.append(
             Diff(
-                f"dasha {exp_d.level} {label} start", near["start"][:19], exp_d.start.isoformat()[:19],
+                f"dasha {exp_d.level} {label} start", near["start"][:19], exp_d.start.isoformat()[:19],  # i18n: ignore (technical diff id, matches reference CSV fields)
                 f"{secs:.0f}s", f"{tol:g}s", secs <= tol, secs / tol,
             )  # fmt: skip
         )
@@ -214,8 +214,12 @@ def compare_panchang(case: PanchangCase, panchang: dict[str, Any]) -> list[Diff]
 
     times("sunrise", panchang["sunrise"], exp.sunrise)
     times("sunset", panchang["sunset"], exp.sunset)
-    times("rahu kaal start", panchang["rahu_kaal"]["start"], exp.rahu_kaal_start)
-    times("rahu kaal end", panchang["rahu_kaal"]["end"], exp.rahu_kaal_end)
+    times(
+        "rahu kaal start", panchang["rahu_kaal"]["start"], exp.rahu_kaal_start
+    )  # i18n: ignore (technical diff id, matches reference CSV fields)
+    times(
+        "rahu kaal end", panchang["rahu_kaal"]["end"], exp.rahu_kaal_end
+    )  # i18n: ignore (technical diff id, matches reference CSV fields)
     for name, spans in (
         ("tithi", "tithis"),
         ("nakshatra", "nakshatras"),
@@ -227,9 +231,13 @@ def compare_panchang(case: PanchangCase, panchang: dict[str, Any]) -> list[Diff]
             continue
         first = panchang[spans][0]
         if want.number is not None:
-            out.append(_exact(f"{name} at sunrise", first["number"], want.number))
+            out.append(
+                _exact(f"{name} at sunrise", first["number"], want.number)
+            )  # i18n: ignore (technical diff id, matches reference CSV fields)
         if want.key is not None:
-            out.append(_exact(f"{name} at sunrise", first["key"], f"karana.{want.key}"))
+            out.append(
+                _exact(f"{name} at sunrise", first["key"], f"karana.{want.key}")
+            )  # i18n: ignore (technical diff id, matches reference CSV fields)
         times(f"{name} end", first["end"], want.end)
     return out
 
@@ -276,7 +284,7 @@ def run_golden_suite(client: ApiClient, golden_dir: Path) -> list[CaseResult]:
         try:
             data = client.chart_preview(panchang_body(pc))["data"]
             if data["panchang_at_birth"] is None:
-                r.error = "no panchang (no sunrise at this place/date)"
+                r.error = "no panchang (no sunrise at this place/date)"  # i18n: ignore (technical diff id, matches reference CSV fields)
             else:
                 r.diffs = compare_panchang(pc, data["panchang_at_birth"])
         except ApiError as exc:

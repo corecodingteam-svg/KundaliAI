@@ -1,0 +1,65 @@
+# Guna Milan and Manglik wording (calm, non-fatalistic; ADR 0004).
+manglik:
+  status:
+    not_present: Mars does not sit in the houses checked for Manglik influence.
+    mild: A mild Mars (Manglik) influence appears from one reference point in the chart.
+    strong: A noticeable Mars (Manglik) influence appears from more than one reference point.
+    balanced: A Mars (Manglik) placement is present and is balanced by other factors in the chart.
+  cancel:
+    own_or_exalted_sign: Mars is in its own or exaltation sign (Aries, Scorpio or Capricorn).
+    leo_or_aquarius: Mars is in Leo or Aquarius.
+    house_specific_sign: Mars is in a sign that traditionally balances this house position.
+    jupiter_conjunct_or_aspect: Jupiter is with Mars or aspects it.
+  both: Both charts have a Manglik placement, which tradition treats as balancing each other.
+matching:
+  verdict:
+    not_recommended: Low compatibility score; tradition suggests a careful, fuller look before deciding.
+    average: Average compatibility score.
+    good: Good compatibility score.
+    excellent: Excellent compatibility score.
+  flag:
+    nadi_dosha: Both charts share the same Nadi. Tradition suggests giving this match some extra thought.
+    bhakoot_dosha: The two Moon signs form a Bhakoot pairing that tradition looks at more closely.
+  cancel:
+    same_sign_lord: Both Moon signs have the same lord, which traditionally cancels this dosha.
+    friendly_sign_lords: The lords of the two Moon signs are friends, which traditionally cancels this dosha.
+    same_nakshatra_different_sign: Same nakshatra but different Moon signs, which traditionally cancels this dosha.
+    same_sign_different_nakshatra: Same Moon sign but different nakshatras, which traditionally cancels this dosha.
+    different_pada: Same nakshatra but different padas, which traditionally cancels this dosha.
+  varna:
+    compatible: Varna is compatible (bride {bride}, groom {groom}).
+    groom_lower: Varna differs (bride {bride}, groom {groom}); no point here.
+  vashya:
+    same: Both belong to the same Vashya group ({bride}).
+    compatible: Vashya groups get along (bride {bride}, groom {groom}).
+    incompatible: Vashya groups are less aligned (bride {bride}, groom {groom}).
+  tara:
+    both_auspicious: Tara is favourable both ways ({bride_to_groom} and {groom_to_bride}).
+    one_auspicious: Tara is favourable one way ({bride_to_groom} and {groom_to_bride}).
+    both_inauspicious: Tara is less favourable both ways ({bride_to_groom} and {groom_to_bride}).
+  yoni:
+    same: Same Yoni ({bride}), a natural match.
+    friendly: Friendly Yonis (bride {bride}, groom {groom}).
+    neutral: Neutral Yonis (bride {bride}, groom {groom}).
+    enemy: Yonis that are traditionally less compatible (bride {bride}, groom {groom}).
+    sworn_enemy: Yonis that tradition treats as opposed (bride {bride}, groom {groom}).
+  graha_maitri:
+    same_lord: Both Moon signs share the same lord ({bride}).
+    friends: The Moon-sign lords are friends (bride {bride}, groom {groom}).
+    friend_neutral: The Moon-sign lords are friendly and neutral (bride {bride}, groom {groom}).
+    neutral: The Moon-sign lords are neutral to each other (bride {bride}, groom {groom}).
+    friend_enemy: The Moon-sign lords are mixed in friendship (bride {bride}, groom {groom}).
+    neutral_enemy: The Moon-sign lords are less friendly (bride {bride}, groom {groom}).
+    enemies: The Moon-sign lords are not friendly (bride {bride}, groom {groom}).
+  gana:
+    same: Same Gana ({bride}).
+    compatible: Compatible Ganas (bride {bride}, groom {groom}).
+    incompatible: Ganas that are less aligned (bride {bride}, groom {groom}).
+  bhakoot:
+    auspicious: The Moon signs form a favourable Bhakoot ({distance}).
+    dosha: The Moon signs form a Bhakoot pairing ({distance}) that tradition looks at more closely.
+    dosha_cancelled: The Bhakoot pairing ({distance}) is traditionally cancelled.
+  nadi:
+    different: Different Nadis (bride {bride}, groom {groom}).
+    dosha: Both share the {bride} Nadi, which tradition looks at more closely.
+    dosha_cancelled: Both share the {bride} Nadi, but this is traditionally cancelled.

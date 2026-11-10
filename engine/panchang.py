@@ -174,7 +174,9 @@ def panchang(
 
         sr = need(s.rise_set(jd0, Planet.SUN, "rise", latitude, longitude, rise), "sunrise")
         ss = need(s.rise_set(sr, Planet.SUN, "set", latitude, longitude, rise), "sunset")
-        nsr = need(s.rise_set(ss, Planet.SUN, "rise", latitude, longitude, rise), "next sunrise")
+        nsr = need(
+            s.rise_set(ss, Planet.SUN, "rise", latitude, longitude, rise), "next sunrise"
+        )  # i18n: ignore (error detail key)
         pss = need(s.rise_set(sr - 1.0, Planet.SUN, "set", latitude, longitude, rise), "sunset")
         mr = s.rise_set(jd0, Planet.MOON, "rise", latitude, longitude, rise)
         ms = s.rise_set(jd0, Planet.MOON, "set", latitude, longitude, rise)

@@ -299,3 +299,62 @@ def test_preview_includes_findings() -> None:
     assert "ज्योतिषीय" in data["disclaimer"]
     sasa = next(a for a in f["active"] if a["rule_id"] == "yoga.sasa")
     assert sasa["reasons"] and sasa["activation"] and sasa["source"]["verified"] is False
+
+
+# ---------------------------------------------------------------- Stage 5: languages
+
+DEVANAGARI = range(0x0900, 0x0980)
+
+
+def _deva(text: str) -> bool:
+    return any(ord(c) in DEVANAGARI for c in text)
+
+
+def test_preview_text_follows_accept_language() -> None:
+    from content.templates import template_version
+
+    en = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER).json()
+    hi = client.post(
+        "/v1/charts/preview",
+        json=LUCKNOW_BODY,
+        headers={**TESTER, "Accept-Language": "hi-IN,hi;q=0.9,en;q=0.5"},
+    ).json()
+    assert en["meta"]["language"] == "en" and hi["meta"]["language"] == "hi"
+    assert hi["meta"]["template_version"] == template_version() == "1.0.0"
+    assert en["meta"]["template_version"] == "1.0.0"
+    f_en, f_hi = en["data"]["findings"], hi["data"]["findings"]
+    assert f_hi["language"] == "hi" and f_hi["template_version"] == "1.0.0"
+    assert [r["rule_id"] for r in f_en["active"]] == [r["rule_id"] for r in f_hi["active"]]
+    for r in f_hi["active"]:
+        assert _deva(r["name"]) and _deva(r["interpretation"]), r["rule_id"]
+        assert all(_deva(x) for x in r["reason_texts"]), r["rule_id"]
+    for r in f_en["active"]:
+        assert not _deva(r["interpretation"]) and r["reason_texts"]
+    assert all(_deva(a["name"]) and _deva(a["text"]) for a in f_hi["life_areas"])
+    assert all(_deva(x["text"]) and _deva(x["for_text"]) for x in f_hi["remedies"])
+    assert _deva(f_hi["disclaimer"]) and _deva(hi["data"]["disclaimer"])
+    assert hi["data"]["findings"]["active"][0]["reasons"][0]["key"].startswith("reason.")
+
+
+def test_unserved_language_falls_back_to_english() -> None:
+    r = client.post(
+        "/v1/charts/preview", json=LUCKNOW_BODY, headers={**TESTER, "Accept-Language": "ta"}
+    ).json()
+    assert r["meta"]["language"] == "en"
+
+
+def test_matching_preview_text_in_hindi() -> None:
+    hi = client.post(
+        "/v1/matching/preview", json=MATCH_BODY, headers={**TESTER, "Accept-Language": "hi"}
+    ).json()
+    text = hi["data"]["text"]
+    assert text["language"] == "hi" and _deva(text["verdict"])
+    assert len(text["kootas"]) == 8
+    assert all(_deva(k["name"]) and _deva(k["explanation"]) for k in text["kootas"])
+    assert _deva(text["bride_manglik"]["status"])
+
+
+def test_problem_title_in_hindi() -> None:
+    r = client.post("/v1/charts/preview", json={}, headers={**TESTER, "Accept-Language": "hi"})
+    assert r.status_code == 422 and _deva(r.json()["title"])
+    assert r.headers["content-language"] == "hi"

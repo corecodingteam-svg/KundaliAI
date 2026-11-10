@@ -63,3 +63,10 @@ def synthetic_from(base: Chart, lagna: float | None, lons: dict[str, float]) -> 
 def sign_lon(sign: int, deg: float = 10.0) -> float:
     """Longitude of a degree within a sign (1 = Aries)."""
     return (sign - 1) * 30.0 + deg
+
+
+def en(msgs: object) -> list[str]:
+    """Reasons rendered in English (the rule layer returns i18n messages)."""
+    from content.messages import render
+
+    return [render(m, "en") for m in msgs]  # type: ignore[attr-defined]

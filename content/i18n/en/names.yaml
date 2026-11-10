@@ -1,0 +1,195 @@
+# Names of astrological entities (English, source language).
+sign: {aries: Aries, taurus: Taurus, gemini: Gemini, cancer: Cancer, leo: Leo, virgo: Virgo, libra: Libra, scorpio: Scorpio, sagittarius: Sagittarius, capricorn: Capricorn, aquarius: Aquarius, pisces: Pisces}
+planet: {sun: Sun, moon: Moon, mars: Mars, mercury: Mercury, jupiter: Jupiter, venus: Venus, saturn: Saturn, rahu: Rahu, ketu: Ketu, lagna: Lagna, uranus: Uranus, neptune: Neptune, pluto: Pluto}
+planet_abbr: {sun: Su, moon: Mo, mars: Ma, mercury: Me, jupiter: Ju, venus: Ve, saturn: Sa, rahu: Ra, ketu: Ke, lagna: Asc, uranus: Ur, neptune: Ne, pluto: Pl}
+# "from <ref>" forms used in reasons.
+ref:
+  lagna: the Lagna
+  sun: the Sun
+  moon: the Moon
+  mars: Mars
+  mercury: Mercury
+  jupiter: Jupiter
+  venus: Venus
+  saturn: Saturn
+  rahu: Rahu
+  ketu: Ketu
+  lord_of: the lord of the {house} house
+nakshatra:
+  ashwini: Ashwini
+  bharani: Bharani
+  krittika: Krittika
+  rohini: Rohini
+  mrigashira: Mrigashira
+  ardra: Ardra
+  punarvasu: Punarvasu
+  pushya: Pushya
+  ashlesha: Ashlesha
+  magha: Magha
+  purva_phalguni: Purva Phalguni
+  uttara_phalguni: Uttara Phalguni
+  hasta: Hasta
+  chitra: Chitra
+  swati: Swati
+  vishakha: Vishakha
+  anuradha: Anuradha
+  jyeshtha: Jyeshtha
+  mula: Mula
+  purva_ashadha: Purva Ashadha
+  uttara_ashadha: Uttara Ashadha
+  shravana: Shravana
+  dhanishta: Dhanishta
+  shatabhisha: Shatabhisha
+  purva_bhadrapada: Purva Bhadrapada
+  uttara_bhadrapada: Uttara Bhadrapada
+  revati: Revati
+tithi:
+  shukla_pratipada: Shukla Pratipada
+  shukla_dwitiya: Shukla Dwitiya
+  shukla_tritiya: Shukla Tritiya
+  shukla_chaturthi: Shukla Chaturthi
+  shukla_panchami: Shukla Panchami
+  shukla_shashthi: Shukla Shashthi
+  shukla_saptami: Shukla Saptami
+  shukla_ashtami: Shukla Ashtami
+  shukla_navami: Shukla Navami
+  shukla_dashami: Shukla Dashami
+  shukla_ekadashi: Shukla Ekadashi
+  shukla_dwadashi: Shukla Dwadashi
+  shukla_trayodashi: Shukla Trayodashi
+  shukla_chaturdashi: Shukla Chaturdashi
+  purnima: Purnima
+  krishna_pratipada: Krishna Pratipada
+  krishna_dwitiya: Krishna Dwitiya
+  krishna_tritiya: Krishna Tritiya
+  krishna_chaturthi: Krishna Chaturthi
+  krishna_panchami: Krishna Panchami
+  krishna_shashthi: Krishna Shashthi
+  krishna_saptami: Krishna Saptami
+  krishna_ashtami: Krishna Ashtami
+  krishna_navami: Krishna Navami
+  krishna_dashami: Krishna Dashami
+  krishna_ekadashi: Krishna Ekadashi
+  krishna_dwadashi: Krishna Dwadashi
+  krishna_trayodashi: Krishna Trayodashi
+  krishna_chaturdashi: Krishna Chaturdashi
+  amavasya: Amavasya
+paksha: {shukla: Shukla Paksha, krishna: Krishna Paksha}
+# Panchang yogas (nitya yoga), not rule yogas.
+yoga:
+  vishkambha: Vishkambha
+  priti: Priti
+  ayushman: Ayushman
+  saubhagya: Saubhagya
+  shobhana: Shobhana
+  atiganda: Atiganda
+  sukarma: Sukarma
+  dhriti: Dhriti
+  shula: Shula
+  ganda: Ganda
+  vriddhi: Vriddhi
+  dhruva: Dhruva
+  vyaghata: Vyaghata
+  harshana: Harshana
+  vajra: Vajra
+  siddhi: Siddhi
+  vyatipata: Vyatipata
+  variyana: Variyana
+  parigha: Parigha
+  shiva: Shiva
+  siddha: Siddha
+  sadhya: Sadhya
+  shubha: Shubha
+  shukla: Shukla
+  brahma: Brahma
+  indra: Indra
+  vaidhriti: Vaidhriti
+karana: {bava: Bava, balava: Balava, kaulava: Kaulava, taitila: Taitila, garaja: Garaja, vanija: Vanija, vishti: Vishti (Bhadra), shakuni: Shakuni, chatushpada: Chatushpada, naga: Naga, kimstughna: Kimstughna}
+weekday: {sunday: Sunday, monday: Monday, tuesday: Tuesday, wednesday: Wednesday, thursday: Thursday, friday: Friday, saturday: Saturday}
+vara: {sunday: Ravivara, monday: Somavara, tuesday: Mangalavara, wednesday: Budhavara, thursday: Guruvara, friday: Shukravara, saturday: Shanivara}
+masa: {chaitra: Chaitra, vaishakha: Vaishakha, jyeshtha: Jyeshtha, ashadha: Ashadha, shravana: Shravana, bhadrapada: Bhadrapada, ashwin: Ashwin, kartika: Kartika, margashirsha: Margashirsha, pausha: Pausha, magha: Magha, phalguna: Phalguna}
+house:
+  ordinal: {1: 1st, 2: 2nd, 3: 3rd, 4: 4th, 5: 5th, 6: 6th, 7: 7th, 8: 8th, 9: 9th, 10: 10th, 11: 11th, 12: 12th}
+  lord: {1: Lagna lord, 2: 2nd lord, 3: 3rd lord, 4: 4th lord, 5: 5th lord, 6: 6th lord, 7: 7th lord, 8: 8th lord, 9: 9th lord, 10: 10th lord, 11: 11th lord, 12: 12th lord}
+  name: {1: Tanu Bhava (self), 2: Dhana Bhava (wealth), 3: Sahaja Bhava (courage), 4: Sukha Bhava (home), 5: Putra Bhava (children), 6: Ripu Bhava (health and service), 7: Kalatra Bhava (partnership), 8: Randhra Bhava (transformation), 9: Dharma Bhava (fortune), 10: Karma Bhava (career), 11: Labha Bhava (gains), 12: Vyaya Bhava (expenses)}
+  # Plain topic phrases used inside interpretations (owner's house topics, ADR 0005).
+  topic:
+    1: your personality, vitality and general well-being
+    2: savings, family life and speech
+    3: courage, communication, siblings and short journeys
+    4: home, mother, property, vehicles and inner peace
+    5: children, learning, creativity and romance
+    6: daily work, service, competition and managing debts and health routines
+    7: marriage and partnerships
+    8: research, hidden matters, inheritance and sudden changes
+    9: fortune, father, teachers, higher learning and long journeys
+    10: career, status and public standing
+    11: income, gains, friends and fulfilment of wishes
+    12: expenses, foreign lands, rest and spiritual retreat
+house_type: {kendra: kendra (angular house), trikona: trikona (trinal house), dusthana: dusthana (house of challenge), upachaya: upachaya (house of growth)}
+# What each planet represents, for interpretations.
+planet_drive:
+  sun: your sense of purpose, confidence and authority
+  moon: your mind, emotions and need for comfort
+  mars: your energy, drive and courage
+  mercury: your intellect, speech and skill with details
+  jupiter: wisdom, guidance and growth
+  venus: love, beauty, comfort and harmony
+  saturn: discipline, patience and long-term effort
+  rahu: ambition, unusual paths and worldly desire
+  ketu: detachment, intuition and inner search
+life_area: {career: Career, wealth: Wealth, love_marriage: Love and marriage, health: Health, family: Family, education: Education, travel: Travel, spirituality: Spirituality}
+life_area_lower: {career: career, wealth: finances, love_marriage: relationships, health: health, family: family life, education: education, travel: travel, spirituality: spiritual life}
+dignity: {exalted: exalted, moolatrikona: in moolatrikona, own_sign: in its own sign, great_friend: in a great friend's sign, friend: in a friend's sign, neutral: in a neutral sign, enemy: in an enemy's sign, great_enemy: in a great enemy's sign, debilitated: debilitated}
+strength: {strong: strong, moderate: moderate, weak: mild}
+nature: {benefic: supportive, malefic: challenging, mixed: mixed}
+family: {mahapurusha_yoga: Pancha Mahapurusha yoga, raja_yoga: Raja yoga, dhana_yoga: Dhana yoga, viparita_raja_yoga: Viparita Raja yoga, lunar_yoga: Lunar yoga, solar_yoga: Solar yoga, yoga: Yoga, dosha: Dosha, lordship: House lord placement, placement: Planet in house}
+dasha:
+  maha: Mahadasha
+  antar: Antardasha
+  pratyantar: Pratyantar dasha
+  sookshma: Sookshma dasha
+  prana: Prana dasha
+  system: {vimshottari: Vimshottari, yogini: Yogini}
+yogini: {mangala: Mangala, pingala: Pingala, dhanya: Dhanya, bhramari: Bhramari, bhadrika: Bhadrika, ulka: Ulka, siddha: Siddha, sankata: Sankata}
+ayanamsa: {lahiri: Lahiri (Chitrapaksha), raman: Raman, kp: KP (Krishnamurti), true_chitra: True Chitra}
+house_system: {whole_sign: Whole sign, equal: Equal, sripati: Sripati (Porphyry)}
+node_type: {mean: Mean node, "true": True node}
+# Guna Milan (Ashtakoota)
+koota: {varna: Varna, vashya: Vashya, tara: Tara, yoni: Yoni, graha_maitri: Graha Maitri, gana: Gana, bhakoot: Bhakoot, nadi: Nadi}
+varna: {brahmin: Brahmin, kshatriya: Kshatriya, vaishya: Vaishya, shudra: Shudra}
+vashya: {chatushpada: Chatushpada (quadruped), manava: Manava (human), jalachara: Jalachara (water), vanachara: Vanachara (wild), keeta: Keeta (insect)}
+yoni: {horse: Horse, elephant: Elephant, sheep: Sheep, serpent: Serpent, dog: Dog, cat: Cat, rat: Rat, cow: Cow, buffalo: Buffalo, tiger: Tiger, deer: Deer, monkey: Monkey, mongoose: Mongoose, lion: Lion}
+gana: {deva: Deva, manushya: Manushya, rakshasa: Rakshasa}
+nadi: {adi: Adi, madhya: Madhya, antya: Antya}
+manglik_severity: {none: None, mild: Mild, strong: Noticeable}
+manglik_reference: {lagna: Lagna, moon: Moon, venus: Venus}
+saturn_phase: {sade_sati: Sade Sati, kantaka: Kantaka Shani (4th from Moon), ashtama: Ashtama Shani (8th from Moon)}
+# Life-event taxonomy (Stage 7 uses these labels).
+life_event:
+  marriage: Marriage
+  engagement: Engagement
+  divorce: Divorce
+  childbirth: Birth of a child
+  first_job: First job
+  job_change: Job change
+  promotion: Promotion
+  job_loss: Job loss
+  business_start: Started a business
+  relocation: Relocation
+  foreign_travel: Foreign travel
+  property_purchase: Property purchase
+  vehicle_purchase: Vehicle purchase
+  education_milestone: Education milestone
+  major_illness: Major illness
+  surgery: Surgery
+  accident: Accident
+  death_of_parent: Loss of a parent
+  financial_gain: Financial gain
+  financial_loss: Financial loss
+  legal_case: Legal case
+  spiritual_initiation: Spiritual initiation
+  other: Other
+date_precision: {day: Exact day, month: Month only, year: Year only}
+time_accuracy: {exact: Exact, approx_15min: Within 15 minutes, approx_1hr: Within 1 hour, unknown: Unknown}
+period: {daily: Daily, weekly: Weekly, monthly: Monthly, quarterly: Quarterly, yearly: Yearly}

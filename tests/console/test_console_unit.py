@@ -132,10 +132,11 @@ def test_views_build_every_table(resp: dict[str, Any], lang: str) -> None:
     assert summary[t("console.lagna", lang)].startswith(t("sign.libra", lang))
     assert len(views.planet_rows(data["chart"], t, lang)) == 10
     houses = views.house_rows(data["chart"], t, lang)
-    assert [h["House"] for h in houses] == list(range(1, 13))
+    assert [h[t("console.col.house", lang)] for h in houses] == list(range(1, 13))
     rows, ok = views.ashtakavarga_rows(data["ashtakavarga"], t, lang)
-    assert ok and len(rows) == 8 and rows[-1]["Total"] == 337
-    assert views.finding_rows(data["findings"], t, lang)
+    assert ok and len(rows) == 8 and rows[-1][t("console.col.total", lang)] == 337
+    found = views.finding_rows(data["findings"], t, lang)
+    assert found and all(r[t("console.col.interpretation", lang)] for r in found)
 
 
 def test_dasha_tree_marks_exactly_one_current_path(resp: dict[str, Any]) -> None:
@@ -143,9 +144,9 @@ def test_dasha_tree_marks_exactly_one_current_path(resp: dict[str, Any]) -> None
 
     tree = resp["data"]["dasha"]["vimshottari_tree"]
     assert len(tree) >= 9 and all(len(m["children"]) == 9 for m in tree)
-    rows = views.dasha_tree_rows(tree, datetime.fromisoformat("2026-11-10T06:00:00+00:00"))
+    rows = views.dasha_tree_rows(tree, datetime.fromisoformat("2026-11-10T06:00:00+00:00"), t, "en")
     current = [r for r in rows if r["current"]]
-    assert [r["Level"] for r in current] == [1, 2, 3]
+    assert [r["Level"] for r in current] == ["Mahadasha", "Antardasha", "Pratyantar dasha"]
     assert current[1]["Period"].startswith(current[0]["Period"])
     assert resp["data"]["dasha"]["yogini_tree"] and resp["data"]["dasha"]["yogini_mahadashas"]
 

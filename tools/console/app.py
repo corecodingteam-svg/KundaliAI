@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+from collections.abc import Sequence
 from datetime import UTC, date, datetime, time
 from pathlib import Path
 from typing import Any
@@ -23,7 +24,9 @@ if str(ROOT) not in sys.path:
 import pandas as pd  # type: ignore[import-untyped]  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from api.i18n import t  # noqa: E402
+from api.i18n import served_languages, t  # noqa: E402
+from content.i18n import WEEKDAY_KEYS as WEEKDAYS  # noqa: E402
+from content.i18n import catalog, hindu_date  # noqa: E402
 from tests.golden.schema import (  # noqa: E402
     load_cases,
     load_panchang_cases,
@@ -46,17 +49,36 @@ from tools.console.config import ALLOWED_ENVS, ConsoleConfig, load_config  # noq
 from tools.console.render import chart_svg  # noqa: E402
 
 DIVISIONS = (1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60)
-ACCURACY = {
-    "exact": "exact",
-    "±15 min": "approx_15min",
-    "±1 hr": "approx_1hr",
-    "unknown": "unknown",
-}
+ACCURACY = ("exact", "approx_15min", "approx_1hr", "unknown")
 MAX_LOGIN_FAILURES = 5
 
 
-def L(key: str) -> str:  # noqa: N802 (short i18n helper)
-    return t(key, st.session_state.get("lang", "en"))
+def L(key: str, **args: Any) -> str:  # noqa: N802 (short i18n helper)
+    return t(key, st.session_state.get("lang", "en"), **args)
+
+
+def lang() -> str:
+    return str(st.session_state.get("lang", "en"))
+
+
+def choose(label: str, options: Sequence[str], key: str, prefix: str) -> str:
+    """Selectbox whose option labels are translated (``<prefix>.<option>``).
+
+    The widget key includes the language so a language switch re-renders it
+    with new labels; the chosen value is kept across the switch.
+    """
+    keep = f"{key}__value"
+    current = st.session_state.get(keep, options[0])
+    labels = [L(f"{prefix}.{o}") for o in options]
+    shown = st.selectbox(
+        label,
+        labels,
+        index=list(options).index(current) if current in options else 0,
+        key=f"{key}_{lang()}",
+    )
+    value = options[labels.index(shown)] if shown in labels else options[0]
+    st.session_state[keep] = value
+    return str(value)
 
 
 def client(cfg: ConsoleConfig) -> ApiClient:
@@ -78,9 +100,9 @@ def login(cfg: ConsoleConfig) -> bool:
     box = st.empty()
     with box.container():
         st.title(L("console.title"))
-        st.caption("Internal tool. Sign in with your tester account.")
+        st.caption(L("console.login_hint"))
         if st.session_state.get("failures", 0) >= MAX_LOGIN_FAILURES:
-            st.error("Too many failed attempts. Restart the console session to try again.")
+            st.error(L("console.login_locked"))
             return False
         with st.form("login"):
             name = st.text_input(L("console.username"), key="login_user")
@@ -90,7 +112,7 @@ def login(cfg: ConsoleConfig) -> bool:
             return False
         if not authenticate(cfg.users, name, password):
             st.session_state.failures = st.session_state.get("failures", 0) + 1
-            st.error("Wrong username or password.")
+            st.error(L("console.login_failed"))
             return False
     st.session_state.user = name.strip()
     box.empty()
@@ -119,14 +141,12 @@ def _parse_time(text: str) -> str | None:
 
 def place_picker(cfg: ConsoleConfig, prefix: str, defaults: dict[str, Any]) -> dict[str, Any]:
     """Search + choose a place; returns place dict (name, lat, lng, tz, region)."""
-    q = st.text_input(
-        "Place of birth (English or Hindi)", value=defaults.get("name", ""), key=f"{prefix}_q"
-    )
-    if st.button("Search place", key=f"{prefix}_search") and q.strip():
+    q = st.text_input(L("console.place"), value=defaults.get("name", ""), key=f"{prefix}_q")
+    if st.button(L("console.search_place"), key=f"{prefix}_search") and q.strip():
         try:
             st.session_state[f"{prefix}_results"] = client(cfg).search_places(q)
         except ApiError as exc:
-            st.error(str(exc))
+            st.error(L("console.error.api", detail=str(exc)))
     results = st.session_state.get(f"{prefix}_results", [])
     place = dict(defaults)
     if results:
@@ -135,7 +155,10 @@ def place_picker(cfg: ConsoleConfig, prefix: str, defaults: dict[str, Any]) -> d
             for r in results
         ]
         i = st.selectbox(
-            "Matches", range(len(results)), format_func=lambda k: labels[k], key=f"{prefix}_pick"
+            L("console.matches"),
+            range(len(results)),
+            format_func=lambda k: labels[k],
+            key=f"{prefix}_pick",
         )
         r = results[i]
         place = {
@@ -145,33 +168,45 @@ def place_picker(cfg: ConsoleConfig, prefix: str, defaults: dict[str, Any]) -> d
             "timezone": r["timezone"],
             "region": r.get("region"),
         }
-    with st.expander("Manual override (lat / lng / time zone / UTC offset)"):
+    with st.expander(L("console.manual_override")):
         place["latitude"] = st.number_input(
-            "Latitude", -90.0, 90.0, float(place["latitude"]), format="%.4f", key=f"{prefix}_lat"
+            L("console.latitude"),
+            -90.0,
+            90.0,
+            float(place["latitude"]),
+            format="%.4f",
+            key=f"{prefix}_lat",
         )
         place["longitude"] = st.number_input(
-            "Longitude",
+            L("console.longitude"),
             -180.0,
             180.0,
             float(place["longitude"]),
             format="%.4f",
             key=f"{prefix}_lng",
         )
-        place["timezone"] = st.text_input("IANA time zone", place["timezone"], key=f"{prefix}_tz")
+        place["timezone"] = st.text_input(
+            L("console.timezone"), place["timezone"], key=f"{prefix}_tz"
+        )
         place["utc_offset"] = st.text_input(
-            "UTC offset override (e.g. +04:51), blank = time-zone rules",
+            L("console.utc_offset_override"),
             place.get("utc_offset") or "",
             key=f"{prefix}_off",
         )
     st.caption(
-        f"{place['name']} · lat {place['latitude']:.4f}, lng {place['longitude']:.4f}, "
-        f"{place['timezone']}"
+        L(
+            "console.place_summary",
+            name=place["name"],
+            lat=f"{place['latitude']:.4f}",
+            lng=f"{place['longitude']:.4f}",
+            tz=place["timezone"],
+        )
     )
     return place
 
 
 DEFAULT_PLACE = {
-    "name": "Lucknow, Uttar Pradesh, India",
+    "name": "Lucknow, Uttar Pradesh, India",  # i18n: ignore (default test place data)
     "latitude": 26.8467,
     "longitude": 80.9462,
     "timezone": "Asia/Kolkata",
@@ -186,27 +221,24 @@ def birth_inputs(
     saved = saved or {}
     d0 = date.fromisoformat(saved["date"]) if saved.get("date") else date(1990, 8, 15)
     picked = st.date_input(
-        "Date of birth",
+        L("console.date_of_birth"),
         d0,
         min_value=date(1800, 1, 2),
         max_value=date(2100, 12, 31),
         key=f"{prefix}_date",
     )
-    typed = st.text_input("…or type DD-MM-YYYY", "", key=f"{prefix}_date_typed")
+    typed = st.text_input(L("console.date_typed"), "", key=f"{prefix}_date_typed")
     if typed.strip():
         parsed = _parse_date(typed)
         if parsed is None:
-            st.error("Date must be DD-MM-YYYY")
+            st.error(L("console.date_invalid"))
             return None
         picked = parsed
-    tm = st.text_input(
-        "Time of birth (HH:MM or HH:MM:SS)", saved.get("time", "10:30"), key=f"{prefix}_time"
-    )
-    acc_label = st.selectbox("Birth-time accuracy", list(ACCURACY), key=f"{prefix}_acc")
-    accuracy = ACCURACY[acc_label]
+    tm = st.text_input(L("console.time_of_birth"), saved.get("time", "10:30"), key=f"{prefix}_time")
+    accuracy = choose(L("console.time_accuracy"), ACCURACY, f"{prefix}_acc", "time_accuracy")
     time_iso = _parse_time(tm) if tm.strip() else None
     if tm.strip() and time_iso is None:
-        st.error("Time must be HH:MM or HH:MM:SS")
+        st.error(L("console.time_invalid"))
         return None
     place = place_picker(cfg, prefix, saved.get("place", DEFAULT_PLACE))
     offset = place.pop("utc_offset", "") or None
@@ -223,30 +255,48 @@ def birth_inputs(
 
 def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
     with st.sidebar:
-        st.write(f"Signed in as **{st.session_state.user}**")
+        st.write(L("console.signed_in_as", user=st.session_state.user))
         if st.button(L("console.logout")):
             for k in list(st.session_state):
                 del st.session_state[k]
             st.rerun()
+        langs = served_languages()
         st.session_state.lang = st.radio(
-            "Language / भाषा", ["en", "hi"], horizontal=True, key="lang_pick"
+            L("console.language"),
+            langs,
+            format_func=lambda c: catalog().info(c).native_name,
+            horizontal=True,
+            key="lang_pick",
         )
         st.divider()
         saved = profile_loader(cfg)
-        name = st.text_input("Name (optional)", saved.get("name", "") if saved else "", key="name")
-        birth = birth_inputs(cfg, "p1", saved)
-        st.subheader("Settings")
-        ayanamsa = st.selectbox("Ayanamsa", ["lahiri", "raman", "kp", "true_chitra"], key="ayan")
-        house = st.selectbox("House system", ["whole_sign", "equal", "sripati"], key="house")
-        node = st.selectbox("Node", ["mean", "true"], key="node")
-        st.session_state.style = st.selectbox("Chart style", ["north", "south"], key="style_pick")
-        month = st.selectbox(
-            "Month system",
-            ["auto", "amanta", "purnimanta"],
-            format_func=lambda m: "by region" if m == "auto" else m,
-            key="month",
+        name = st.text_input(
+            L("console.name_optional"), saved.get("name", "") if saved else "", key="name"
         )
-        transit = st.date_input("Transit date", date.today(), key="transit")  # noqa: DTZ011
+        birth = birth_inputs(cfg, "p1", saved)
+        st.subheader(L("console.settings"))
+        ayanamsa = choose(
+            L("console.ayanamsa"), ["lahiri", "raman", "kp", "true_chitra"], "ayan", "ayanamsa"
+        )
+        house = choose(
+            L("console.house_system"),
+            ["whole_sign", "equal", "sripati"],
+            "house",
+            "house_system",
+        )
+        node = choose(L("console.node"), ["mean", "true"], "node", "node_type")
+        st.session_state.style = choose(
+            L("console.chart_style"), ["north", "south"], "style_pick", "console.style"
+        )
+        month = choose(
+            L("console.month_system"),
+            ["auto", "amanta", "purnimanta"],
+            "month",
+            "console.month_option",
+        )
+        transit = st.date_input(
+            L("console.transit_date"), date.today(), key="transit"  # noqa: DTZ011
+        )
         if birth is None:
             return None
         body = {
@@ -261,13 +311,16 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
             compute(cfg, body)
         if st.session_state.get("resp"):
             m = st.session_state.resp["data"]["chart"]["moment"]
-            flags = [k for k in ("historical_offset_used", "manual_offset_used",
-                                 "dst_ambiguous", "dst_nonexistent", "india_local_time_warning") if m[k]]  # fmt: skip
+            flags = [L(f"console.flag.{k}") for k in views.TIME_FLAGS if m[k]]
             st.caption(
-                f"UTC offset used: **{views.offset_text(m['utc_offset'])}** → {m['utc_datetime'][:19]} UTC"
+                L(
+                    "console.utc_offset_used",
+                    offset=views.offset_text(m["utc_offset"]),
+                    utc=m["utc_datetime"][:19],
+                )
                 + (f" ({', '.join(flags)})" if flags else "")
             )
-        if c2.button("Save test profile", key="save_profile"):
+        if c2.button(L("console.save_profile"), key="save_profile"):
             try:
                 store.save_profile(
                     cfg.database_url,
@@ -275,9 +328,9 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
                     {**birth, "name": name},
                     st.session_state.user,
                 )
-                st.success("Saved")
+                st.success(L("console.saved"))
             except store.StoreError as exc:
-                st.error(str(exc))
+                st.error(L("console.error.store", detail=str(exc)))
         return body
 
 
@@ -285,14 +338,17 @@ def profile_loader(cfg: ConsoleConfig) -> dict[str, Any] | None:
     try:
         profiles = store.list_profiles(cfg.database_url)
     except store.StoreError as exc:
-        st.caption(f"Saved profiles unavailable ({exc})")
+        st.caption(L("console.profiles_unavailable", detail=str(exc)))
         return None
     if not profiles:
         return None
     options = ["—"] + [p[0] for p in profiles]
-    labels = {p[0]: f"{p[1]} (by {p[2]})" for p in profiles}
+    labels = {p[0]: L("console.profile_label", name=p[1], tester=p[2]) for p in profiles}
     pick = st.selectbox(
-        "Load test profile", options, format_func=lambda k: labels.get(k, "—"), key="profile_pick"
+        L("console.load_profile"),
+        options,
+        format_func=lambda k: labels.get(k, "—"),
+        key="profile_pick",
     )
     if pick == "—":
         return None
@@ -305,7 +361,7 @@ def compute(cfg: ConsoleConfig, body: dict[str, Any]) -> None:
         st.session_state.body = body
     except ApiError as exc:
         st.session_state.resp = None
-        st.error(f"API error: {exc}")
+        st.error(L("console.error.api", detail=str(exc)))
 
 
 # ---------------------------------------------------------------- verdicts
@@ -314,7 +370,10 @@ def compute(cfg: ConsoleConfig, body: dict[str, Any]) -> None:
 def verdict_box(cfg: ConsoleConfig, tab: str, finding_id: str | None = None) -> None:
     key = f"v_{tab}_{finding_id or 'tab'}"
     with st.form(key):
-        st.caption(L("console.verdict") + (f" — `{finding_id}`" if finding_id else f" — {tab}"))
+        st.caption(
+            L("console.verdict")
+            + (f" — `{finding_id}`" if finding_id else f" — {L(f'console.tab.{tab}')}")
+        )
         choice = st.radio(
             L("console.verdict"),
             ["correct", "incorrect", "unsure"],
@@ -336,17 +395,17 @@ def verdict_box(cfg: ConsoleConfig, tab: str, finding_id: str | None = None) -> 
                     versions=st.session_state.resp["meta"],
                     finding_id=finding_id,
                 )
-                st.success("Verdict saved")
+                st.success(L("console.verdict_saved"))
             except store.StoreError as exc:
-                st.error(str(exc))
+                st.error(L("console.error.store", detail=str(exc)))
 
 
 # ---------------------------------------------------------------- tabs
 
 
 def tab_summary(resp: dict[str, Any]) -> None:
-    rows = views.summary_rows(resp, t, st.session_state.lang)
-    st.table(pd.DataFrame(rows, columns=["", "Value"]).set_index(""))
+    rows = views.summary_rows(resp, t, lang())
+    st.table(pd.DataFrame(rows, columns=["", L("console.col.value")]).set_index(""))
 
 
 def tab_charts(resp: dict[str, Any]) -> None:
@@ -354,11 +413,11 @@ def tab_charts(resp: dict[str, Any]) -> None:
     chart = data["chart"]
     vargas = {v["division"]: v for v in data["vargas"]}
     c1, c2 = st.columns(2)
-    c1.image(chart_svg(style, chart["lagna"]["sign"], chart["planets"], a, "D1 Rashi"))
+    c1.image(chart_svg(style, chart["lagna"]["sign"], chart["planets"], a, L("console.d1_title")))
     d9 = vargas[9]
-    c2.image(chart_svg(style, d9["lagna"]["sign"], d9["planets"], a, "D9 Navamsa"))
+    c2.image(chart_svg(style, d9["lagna"]["sign"], d9["planets"], a, L("console.d9_title")))
     div = st.selectbox(
-        "Any varga",
+        L("console.any_varga"),
         DIVISIONS,
         index=DIVISIONS.index(10),
         format_func=lambda d: f"D{d}",
@@ -366,18 +425,23 @@ def tab_charts(resp: dict[str, Any]) -> None:
     )
     v = vargas[div]
     st.image(chart_svg(style, v["lagna"]["sign"], v["planets"], a, f"D{div}"))
-    st.caption("Simple console renderer; the production SVG renderer arrives in Stage 6.")
+    st.caption(L("console.renderer_note"))
 
 
 def tab_dasha(resp: dict[str, Any]) -> None:
     dasha = resp["data"]["dasha"]
     at = datetime.fromisoformat(st.session_state.body["at"])
-    st.write(f"**Current:** {views.current_dasha(resp['data'], 5)}")
+    st.write(L("console.current_dasha_value", path=views.current_dasha(resp["data"], t, lang(), 5)))
     for maha in dasha["vimshottari_tree"] or []:
         current = datetime.fromisoformat(maha["start"]) <= at < datetime.fromisoformat(maha["end"])
-        label = f"{'▶ ' if current else ''}{maha['name'].capitalize()} Mahadasha  {maha['start'][:10]} → {maha['end'][:10]}"
+        label = ("▶ " if current else "") + L(
+            "console.mahadasha_label",
+            lord=L(f"planet.{maha['name']}"),
+            start=maha["start"][:10],
+            end=maha["end"][:10],
+        )
         with st.expander(label, expanded=current):
-            rows = views.dasha_tree_rows(maha["children"], at)
+            rows = views.dasha_tree_rows(maha["children"], at, t, lang())
             df = pd.DataFrame(rows)
             st.dataframe(
                 df.style.apply(
@@ -387,51 +451,87 @@ def tab_dasha(resp: dict[str, Any]) -> None:
                 hide_index=True,
                 use_container_width=True,
             )
-    st.subheader("Yogini dasha")
+    st.subheader(L("console.yogini_dasha"))
     for maha in dasha["yogini_tree"] or []:
         with st.expander(
-            f"{maha['name'].capitalize()} ({maha['lord']})  {maha['start'][:10]} → {maha['end'][:10]}"
+            L(
+                "console.yogini_label",
+                name=L(f"yogini.{maha['name']}"),
+                lord=L(f"planet.{maha['lord']}"),
+                start=maha["start"][:10],
+                end=maha["end"][:10],
+            )
         ):
-            st.dataframe(pd.DataFrame(views.dasha_tree_rows(maha["children"], at)), hide_index=True)
+            st.dataframe(
+                pd.DataFrame(views.dasha_tree_rows(maha["children"], at, t, lang())),
+                hide_index=True,
+            )
 
 
 def tab_panchang(resp: dict[str, Any]) -> None:
     p = resp["data"]["panchang_at_birth"]
     if p is None:
-        st.info("No panchang: no sunrise at this place and date.")
+        st.info(L("console.no_panchang"))
         return
+
+    def spans(key: str) -> str:
+        return ", ".join(f"{L(s['key'])} {L('common.until', time=s['end'][11:16])}" for s in p[key])
+
+    def month(m: dict[str, Any]) -> str:
+        name = L(m["key"])
+        return L("panchang.adhika_month", month=name) if m["adhika"] else name
+
+    def window(w: dict[str, Any]) -> str:
+        return L("common.from_to", start=w["start"][11:16], end=w["end"][11:16])
+
     rows = [
-        ("Date (Hindu day)", p["date"]),
-        ("Vara", L(f"planet.{p['vara_lord']}") + f" ({p['vara']})"),
-        ("Paksha", p["paksha"]),
-        *((name.capitalize(), ", ".join(f"{s['key'].split('.')[-1]} until {s['end'][11:16]}" for s in p[key]))
-          for name, key in (("tithi", "tithis"), ("nakshatra", "nakshatras"), ("yoga", "yogas"), ("karana", "karanas"))),
-        ("Month (shown)", f"{p['month']['key'].split('.')[-1]} ({p['month_system_reason']})"),
-        ("Month amanta", p["month_amanta"]["key"].split(".")[-1] + (" (adhika)" if p["month_amanta"]["adhika"] else "")),
-        ("Month purnimanta", p["month_purnimanta"]["key"].split(".")[-1]),
-        ("Sunrise / sunset", f"{p['sunrise'][11:19]} / {p['sunset'][11:19]}"),
-        ("Rahu Kaal", f"{p['rahu_kaal']['start'][11:16]} to {p['rahu_kaal']['end'][11:16]}"),
-        ("Abhijit", f"{p['abhijit_muhurat']['start'][11:16]} to {p['abhijit_muhurat']['end'][11:16]}"
-         + ("" if p["abhijit_auspicious"] else " (not auspicious on Wednesday)")),
-    ]  # fmt: skip
-    st.table(pd.DataFrame(rows, columns=["", "Value"]).set_index(""))
+        (L("console.hindu_day"), p["date"]),
+        (L("console.hindu_date"), hindu_date(p, lang())),
+        (L("console.vara"), L(f"weekday.{WEEKDAYS[p['vara'] - 1]}")),
+        (L("console.paksha"), L(f"paksha.{p['paksha']}")),
+        (L("console.tithi"), spans("tithis")),
+        (L("console.nakshatra_col"), spans("nakshatras")),
+        (L("console.yoga_col"), spans("yogas")),
+        (L("console.karana"), spans("karanas")),
+        (
+            L("console.month_shown"),
+            f"{month(p['month'])} ({L('panchang.month_reason.' + p['month_system_reason'])})",
+        ),
+        (L("panchang.month_system.amanta"), month(p["month_amanta"])),
+        (L("panchang.month_system.purnimanta"), month(p["month_purnimanta"])),
+        (
+            f"{L('panchang.sunrise')} / {L('panchang.sunset')}",
+            f"{p['sunrise'][11:19]} / {p['sunset'][11:19]}",
+        ),
+        (L("panchang.rahu_kaal"), window(p["rahu_kaal"])),
+        (
+            L("panchang.abhijit"),
+            window(p["abhijit_muhurat"])
+            + ("" if p["abhijit_auspicious"] else f" ({L('panchang.abhijit_not_auspicious')})"),
+        ),
+    ]
+    st.table(pd.DataFrame(rows, columns=["", L("console.col.value")]).set_index(""))
 
 
 def tab_transits(resp: dict[str, Any]) -> None:
     tr = resp["data"]["transits"]
-    lang = st.session_state.lang
-    st.write(f"Transits at **{tr['at'][:16]} UTC**")
+    lg = lang()
+
+    def c(key: str) -> str:
+        return L(f"console.col.{key}")
+
+    st.write(L("console.transits_at", at=tr["at"][:16]))
     st.dataframe(
         pd.DataFrame(
             [
                 {
-                    "Planet": views.planet_name(p["planet"], t, lang),
-                    "Sign": views.sign_name(p["sign"], t, lang),
-                    "Degree": views.dms(p["degree_in_sign"]),
-                    "Nakshatra": views.NAKSHATRAS[p["nakshatra"] - 1],
-                    "From Lagna": p["house_from_lagna"],
-                    "From Moon": p["house_from_moon"],
-                    "Retro": "R" if p["retrograde"] else "",
+                    c("planet"): views.planet_name(p["planet"], t, lg),
+                    c("sign"): views.sign_name(p["sign"], t, lg),
+                    c("degree"): views.dms(p["degree_in_sign"]),
+                    c("nakshatra"): views.nakshatra_name(p["nakshatra"], t, lg),
+                    c("from_lagna"): p["house_from_lagna"],
+                    c("from_moon"): p["house_from_moon"],
+                    c("retro"): L("console.mark.retro") if p["retrograde"] else "",
                 }
                 for p in tr["positions"]
             ]
@@ -439,22 +539,41 @@ def tab_transits(resp: dict[str, Any]) -> None:
         hide_index=True,
     )
     s = tr["saturn"]
-    st.write(f"**Sade Sati:** {'active, phase ' + str(s['sade_sati_phase']) if s['sade_sati_active'] else 'not active'}"
-             f" · **Dhaiya:** {'active (' + s['dhaiya']['kind'] + ')' if s['dhaiya_active'] else 'not active'}")  # fmt: skip
-    for label, period in (("Sade Sati", s["sade_sati"]), ("Dhaiya", s["dhaiya"])):
+    sade = (
+        L("console.sade_sati_active", phase=str(s["sade_sati_phase"]))
+        if s["sade_sati_active"]
+        else L("common.not_active")
+    )
+    dhaiya = (
+        f"{L('common.active')} ({L('saturn_phase.' + s['dhaiya']['kind'])})"
+        if s["dhaiya_active"]
+        else L("common.not_active")
+    )
+    st.write(f"**{L('saturn_phase.sade_sati')}:** {sade} · **{L('console.dhaiya')}:** {dhaiya}")
+    for label, period in (
+        (L("saturn_phase.sade_sati"), s["sade_sati"]),
+        (L("console.dhaiya"), s["dhaiya"]),
+    ):
         if not period:
             continue
-        st.write(f"{label} period: {period['start'][:10]} → {period['end'][:10]}")
+        st.write(
+            L(
+                "console.period_dates",
+                label=label,
+                start=period["start"][:10],
+                end=period["end"][:10],
+            )
+        )
         st.dataframe(
             pd.DataFrame(
                 [
                     {
-                        "Sign": views.sign_name(g["sign"], t, lang),
-                        "From Moon": g["house_from_moon"],
-                        "Inside": g["inside"],
-                        "Entered retrograde": g["entered_retrograde"],
-                        "Start": g["start"][:10],
-                        "End": g["end"][:10],
+                        c("sign"): views.sign_name(g["sign"], t, lg),
+                        c("from_moon"): g["house_from_moon"],
+                        c("inside"): views.yes_no(g["inside"], t, lg),
+                        c("entered_retrograde"): views.yes_no(g["entered_retrograde"], t, lg),
+                        c("start"): g["start"][:10],
+                        c("end"): g["end"][:10],
                     }  # fmt: skip
                     for g in period["segments"]
                 ]
@@ -464,76 +583,97 @@ def tab_transits(resp: dict[str, Any]) -> None:
 
 
 def tab_ashtakavarga(resp: dict[str, Any]) -> None:
-    rows, ok = views.ashtakavarga_rows(resp["data"]["ashtakavarga"], t, st.session_state.lang)
+    rows, ok = views.ashtakavarga_rows(resp["data"]["ashtakavarga"], t, lang())
     st.dataframe(pd.DataFrame(rows), hide_index=True)
     (st.success if ok else st.error)(
-        f"SAV total = {resp['data']['ashtakavarga']['total']} (expected 337)"
+        L("console.sav_total", total=resp["data"]["ashtakavarga"]["total"])
     )
 
 
 def tab_findings(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
-    f, lang = resp["data"]["findings"], st.session_state.lang
-    st.caption(resp["data"]["disclaimer"])
-    st.subheader("Life-area scores")
-    st.bar_chart(pd.Series(f["life_area_scores"]))
-    st.subheader("Doshas")
+    f, lg = resp["data"]["findings"], lang()
+
+    def c(key: str) -> str:
+        return L(f"console.col.{key}")
+
+    st.caption(f["disclaimer"])
+    st.subheader(L("console.life_area_scores"))
+    st.bar_chart(pd.Series({a["name"]: a["score"] for a in f["life_areas"]}))
+    for a in f["life_areas"]:
+        st.write(f"**{a['name']} ({a['score']})** {a['text']}")
+    st.subheader(L("console.doshas"))
     st.dataframe(
         pd.DataFrame(
             [
                 {
-                    "Dosha": t(d["name_key"], lang),
-                    "Cancelled": d["cancelled"],
-                    "Severity": d["severity"] or "",
-                    "Cancellations": ", ".join(k.split(".")[-1] for k in d["cancellation_keys"]),
+                    c("dosha"): d["name"],
+                    c("status"): d["status_text"],
+                    c("cancellations"): "; ".join(d["cancellation_texts"]),
                 }  # fmt: skip
                 for d in f["doshas"]
             ]
         ),
         hide_index=True,
     )
-    st.subheader("Yogas and doshas: every finding")
+    st.subheader(L("console.every_finding"))
     special = [r for r in f["active"] if r["family"] not in ("lordship", "placement")]
     for r in special:
-        status = "present but cancelled" if r["cancelled"] else "present"
-        with st.expander(f"{t(r['name_key'], lang)} · {status} · strength {r['strength']:.2f}"):
-            st.write("**Why:** " + "; ".join(r["reasons"]))
-            if r["cancelled"]:
-                st.write(
-                    "**Cancelled by:** "
-                    + ("; ".join(r["cancellation_reasons"]) or ", ".join(r["cancellation_keys"]))
-                )
-            src = r["source"]
-            st.write(
-                f"**Source:** {src['text']}, {src['chapter']} — {'verified' if src['verified'] else '⚠️ unverified'}"
+        with st.expander(
+            L(
+                "console.finding_label",
+                name=r["name"],
+                status=views.status_text(r, t, lg),
+                strength=f"{r['strength']:.2f}",
             )
+        ):
+            st.write(r["interpretation"])
+            if r["timing"]:
+                st.caption(r["timing"])
+            st.write(f"**{L('console.why')}:** " + "; ".join(r["reason_texts"]))
+            if r["cancelled"]:
+                st.write(f"**{L('console.cancelled_by')}:** " + "; ".join(r["cancellation_texts"]))
+            src = r["source"]
+            verified = L("console.verified") if src["verified"] else "⚠️ " + L("console.unverified")
+            st.write(f"**{L('console.source')}:** {src['text']}, {src['chapter']} — {verified}")
             if r["activation"]:
                 st.dataframe(
                     pd.DataFrame(
-                        [{"Level": w["level"], "Dasha": " > ".join(w["path"]), "Start": w["start"][:10], "End": w["end"][:10]}
-                         for w in r["activation"]]  # fmt: skip
+                        [
+                            {
+                                c("level"): L(f"dasha.{w['level']}"),
+                                c("dasha"): views.dasha_path(w["path"], t, lg),
+                                c("start"): w["start"][:10],
+                                c("end"): w["end"][:10],
+                            }
+                            for w in r["activation"]
+                        ]
                     ),
                     hide_index=True,
                 )
             verdict_box(cfg, "findings", r["rule_id"])
-    st.subheader("House lords and placements")
+    st.subheader(L("console.lords_and_placements"))
     st.dataframe(
-        pd.DataFrame(views.finding_rows(f, t, lang, {"lordship", "placement"})), hide_index=True
+        pd.DataFrame(views.finding_rows(f, t, lg, {"lordship", "placement"})), hide_index=True
     )
-    st.subheader("Remedies")
-    st.warning(t("disclaimer.guidance", lang))
+    st.subheader(L("console.remedies"))
+    st.warning(f["remedies_disclaimer"] + " " + f["disclaimer"])
     for rem in f["remedies"]:
-        st.write(f"- {t(rem['key'], lang)} _(for {rem['linked_to']})_")
+        st.write(f"- **{rem['kind_name']}** ({rem['for_text']}): {rem['text']}")
 
 
 def tab_matching(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
     role = st.radio(
-        "The chart in the sidebar is the", ["bride", "groom"], horizontal=True, key="m_role"
+        L("console.sidebar_chart_is"),
+        ["bride", "groom"],
+        format_func=lambda x: L(f"console.{x}"),
+        horizontal=True,
+        key="m_role",
     )
-    st.write("Second person:")
+    st.write(L("console.second_person"))
     other = birth_inputs(cfg, "p2")
     if other is None:
         return
-    if st.button("Compute match", key="m_go"):
+    if st.button(L("console.compute_match"), key="m_go"):
         first = st.session_state.body["birth"]
         bride, groom = (first, other) if role == "bride" else (other, first)
         try:
@@ -541,46 +681,52 @@ def tab_matching(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
                 {"bride": bride, "groom": groom, "settings": st.session_state.body["settings"]}
             )
         except ApiError as exc:
-            st.error(str(exc))
+            st.error(L("console.error.api", detail=str(exc)))
     m = st.session_state.get("match")
     if not m:
         return
     d = m["data"]
+    text = d["text"]
     c1, c2, c3 = st.columns(3)
-    c1.metric("Total (shown)", f"{d['total']} / 36")
-    c2.metric("Raw", d["total_raw"])
-    c3.metric("After cancellation", d["total_after_cancellation"])
-    st.write(f"**Verdict:** {d['verdict_key'].split('.')[-1].replace('_', ' ')}")
-    for flag in d["flags"]:
-        st.warning(t(flag, st.session_state.lang))
-    st.dataframe(pd.DataFrame(views.matching_rows(d)), hide_index=True)
-    st.write("**Manglik comparison**")
+    c1.metric(L("console.total_shown"), f"{d['total']} / 36")
+    c2.metric(L("console.col.raw"), d["total_raw"])
+    c3.metric(L("console.col.after_cancellation"), d["total_after_cancellation"])
+    st.write(f"**{L('console.verdict_label')}:** {text['verdict']}")
+    for flag in text["flags"]:
+        st.warning(flag)
+    st.dataframe(pd.DataFrame(views.matching_rows(d, t, lang())), hide_index=True)
+    st.write(f"**{L('console.manglik_comparison')}**")
     st.dataframe(
         pd.DataFrame(
             [
                 {
-                    "Person": who,
-                    "Severity": d[f"{who}_manglik"]["severity"],
-                    "Manglik": d[f"{who}_manglik"]["manglik"],
-                    "From": ", ".join(d[f"{who}_manglik"]["from_references"]),
-                    "Status": t(d[f"{who}_manglik"]["status_key"], st.session_state.lang),
+                    L("console.col.person"): L(f"console.{who}"),
+                    L("console.col.severity"): text[f"{who}_manglik"]["severity"],
+                    L("console.col.manglik"): views.yes_no(
+                        d[f"{who}_manglik"]["manglik"], t, lang()
+                    ),
+                    L("console.col.from"): text[f"{who}_manglik"]["references"],
+                    L("console.col.status"): text[f"{who}_manglik"]["status"],
                 }  # fmt: skip
                 for who in ("bride", "groom")
             ]
         ),
         hide_index=True,
     )
+    if text["manglik_both"]:
+        st.info(text["manglik_both"])
     st.caption(d["disclaimer"])
 
 
 def _diff_table(diffs: list[Diff]) -> None:
-    df = pd.DataFrame([{**d.__dict__, "ok": "PASS" if d.ok else "FAIL"} for d in diffs]).drop(
+    passed, failed = L("console.pass"), L("console.fail")
+    df = pd.DataFrame([{**d.__dict__, "ok": passed if d.ok else failed} for d in diffs]).drop(
         columns=["ratio"]
     )
     st.dataframe(
         df.style.apply(
             lambda r: [
-                "background-color:#d9f2d9" if r["ok"] == "PASS" else "background-color:#f8d0d0"
+                "background-color:#d9f2d9" if r["ok"] == passed else "background-color:#f8d0d0"
                 for _ in r
             ],
             axis=1,
@@ -597,19 +743,18 @@ def tab_compare(cfg: ConsoleConfig) -> None:
         read_panchang_csv,
     )
 
-    st.write(
-        "Paste or upload reference values in the formats of `tests/golden/reference_template.csv`, "
-        "`dasha_reference_template.csv` and `panchang_reference_template.csv`. The chart is "
-        "recomputed through the API with the reference's own inputs and compared with the "
-        "standard tolerances (planets 1 arcsec, Lagna 1 arcmin, dasha 1 min, panchang 2 min)."
-    )
+    st.write(L("console.compare_help"))
     kind = st.radio(
-        "Reference type", ["chart (+ optional dashas)", "panchang"], horizontal=True, key="cmp_kind"
+        L("console.reference_type"),
+        ["chart", "panchang"],
+        format_func=lambda k: L(f"console.reference.{k}"),
+        horizontal=True,
+        key="cmp_kind",
     )
 
     def to_path(label: str, key: str) -> Path | None:
-        up = st.file_uploader(f"{label} CSV", type=["csv"], key=f"{key}_file")
-        txt = st.text_area(f"…or paste {label} CSV (with header)", key=f"{key}_text")
+        up = st.file_uploader(L("console.csv_upload", label=label), type=["csv"], key=f"{key}_file")
+        txt = st.text_area(L("console.csv_paste", label=label), key=f"{key}_text")
         raw = up.getvalue().decode("utf-8-sig") if up else txt
         if not raw.strip():
             return None
@@ -618,9 +763,10 @@ def tab_compare(cfg: ConsoleConfig) -> None:
         return tmp
 
     try:
-        if kind.startswith("chart"):
-            chart_csv, dasha_csv = to_path("Chart", "cmp_chart"), to_path("Dasha", "cmp_dasha")
-            if chart_csv and st.button("Compare", key="cmp_go"):
+        if kind == "chart":
+            chart_csv = to_path(L("console.reference.chart_csv"), "cmp_chart")
+            dasha_csv = to_path(L("console.reference.dasha_csv"), "cmp_dasha")
+            if chart_csv and st.button(L("console.compare"), key="cmp_go"):
                 cases = {c.id: c for c in read_csv(chart_csv)}
                 if dasha_csv:
                     for cid, rows in read_dasha_csv(dasha_csv, cases).items():
@@ -639,16 +785,18 @@ def tab_compare(cfg: ConsoleConfig) -> None:
                 ]
             for case, diffs in st.session_state.get("cmp", []):
                 ok = all(d.ok for d in diffs)
-                st.subheader(f"{case.id}: {'all within tolerance' if ok else 'differences found'}")
+                st.subheader(
+                    f"{case.id}: {L('console.within_tolerance' if ok else 'console.differences')}"
+                )
                 _diff_table(diffs)
-                if ok and st.button(f"Add {case.id} to golden set", key=f"add_{case.id}"):
+                if ok and st.button(L("console.add_golden", id=case.id), key=f"add_{case.id}"):
                     path = cfg.golden_dir / "charts_d1.json"
                     merged = {c.id: c for c in load_cases(path)} | {case.id: case}
                     save_cases(list(merged.values()), path)
-                    st.success(f"Saved to {path}")
+                    st.success(L("console.saved_to", path=str(path)))
         else:
-            p_csv = to_path("Panchang", "cmp_pan")
-            if p_csv and st.button("Compare", key="cmp_pgo"):
+            p_csv = to_path(L("console.reference.panchang_csv"), "cmp_pan")
+            if p_csv and st.button(L("console.compare"), key="cmp_pgo"):
                 st.session_state.cmp_p = [
                     (
                         pc,
@@ -663,15 +811,17 @@ def tab_compare(cfg: ConsoleConfig) -> None:
                 ]
             for pc, diffs in st.session_state.get("cmp_p", []):
                 ok = all(d.ok for d in diffs)
-                st.subheader(f"{pc.id}: {'all within tolerance' if ok else 'differences found'}")
+                st.subheader(
+                    f"{pc.id}: {L('console.within_tolerance' if ok else 'console.differences')}"
+                )
                 _diff_table(diffs)
-                if ok and st.button(f"Add {pc.id} to golden set", key=f"addp_{pc.id}"):
+                if ok and st.button(L("console.add_golden", id=pc.id), key=f"addp_{pc.id}"):
                     path = cfg.golden_dir / "panchang.json"
                     merged = {c.id: c for c in load_panchang_cases(path)} | {pc.id: pc}
                     save_panchang_cases(list(merged.values()), path)
-                    st.success(f"Saved to {path}")
+                    st.success(L("console.saved_to", path=str(path)))
     except (SystemExit, ApiError, ValueError) as exc:
-        st.error(f"Could not compare: {exc}")
+        st.error(L("console.compare_failed", detail=str(exc)))
 
 
 def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per tab)
@@ -679,12 +829,12 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
     st.title(L("console.title"))
     resp = st.session_state.get("resp")
     if not resp:
-        st.info("Enter birth details in the sidebar and press **" + L("console.compute") + "**.")
+        st.info(L("console.start_hint", button=L("console.compute")))
         return
     names = ["summary", "charts", "planets", "houses", "dasha", "panchang", "transits",
              "ashtakavarga", "findings", "matching", "raw", "compare", "horoscope", "question"]  # fmt: skip
     tabs = dict(zip(names, st.tabs([L(f"console.tab.{n}") for n in names]), strict=True))
-    lang = st.session_state.lang
+    lg = lang()
     chart = resp["data"]["chart"]
     with tabs["summary"]:
         tab_summary(resp)
@@ -694,15 +844,17 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
         verdict_box(cfg, "charts")
     with tabs["planets"]:
         st.dataframe(
-            pd.DataFrame(views.planet_rows(chart, t, lang)),
+            pd.DataFrame(views.planet_rows(chart, t, lg)),
             hide_index=True,
             use_container_width=True,
         )
         verdict_box(cfg, "planets")
     with tabs["houses"]:
-        st.caption(f"House system: {chart['settings']['house_system']}")
+        st.caption(
+            f"{L('console.house_system')}: {L('house_system.' + chart['settings']['house_system'])}"
+        )
         st.dataframe(
-            pd.DataFrame(views.house_rows(chart, t, lang)),
+            pd.DataFrame(views.house_rows(chart, t, lg)),
             hide_index=True,
             use_container_width=True,
         )
@@ -729,28 +881,27 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
     with tabs["raw"]:
         raw = json.dumps(resp, ensure_ascii=False, indent=2)
         st.download_button(
-            "Download JSON", raw, file_name="kundali_preview.json", mime="application/json"
+            L("console.download_json"),
+            raw,
+            file_name="kundali_preview.json",
+            mime="application/json",
         )
         st.code(raw[:200_000], language="json")
     with tabs["compare"]:
         tab_compare(cfg)
     with tabs["horoscope"]:
-        st.info(L("console.coming").replace("{stage}", "6"))
+        st.info(L("console.coming", stage="6"))
     with tabs["question"]:
-        st.info(L("console.coming").replace("{stage}", "7A"))
+        st.info(L("console.coming", stage="7A"))
 
 
 # ---------------------------------------------------------------- accuracy pages
 
 
 def golden_page(cfg: ConsoleConfig) -> None:
-    st.title("Golden suite")
-    st.write(
-        f"Runs every case in `{cfg.golden_dir}` through the API. "
-        "**Self-generated** cases come from Swiss Ephemeris itself and are **not independent "
-        "verification**; only reference cases copied from JHora / Drik / AstroSage are."
-    )
-    if st.button("Run golden suite", type="primary", key="run_golden"):
+    st.title(L("console.page.golden"))
+    st.write(L("console.golden_help", dir=str(cfg.golden_dir)))
+    if st.button(L("console.run_golden"), type="primary", key="run_golden"):
         api = client(cfg)
         fresh = run_golden_suite(api, cfg.golden_dir)
         st.session_state.golden = fresh
@@ -762,26 +913,35 @@ def golden_page(cfg: ConsoleConfig) -> None:
                 run_by=st.session_state.user, details={r.id: r.passed for r in fresh}, **sm,
             )  # fmt: skip
         except (store.StoreError, ApiError) as exc:
-            st.warning(f"Run not recorded: {exc}")
+            st.warning(L("console.run_not_recorded", detail=str(exc)))
     results: list[Any] | None = st.session_state.get("golden")
     if not results:
         return
     sm = summarise(results)
     c = st.columns(4)
-    c[0].metric("Passed", f"{sm['passed']} / {sm['total']}")
-    c[1].metric("Independent", sm["independent"])
-    c[2].metric("Self-generated", sm["self_generated"])
-    c[3].metric("Failed", sm["total"] - sm["passed"])
+    c[0].metric(L("console.passed"), f"{sm['passed']} / {sm['total']}")
+    c[1].metric(L("console.independent"), sm["independent"])
+    c[2].metric(L("console.self_generated"), sm["self_generated"])
+    c[3].metric(L("console.failed"), sm["total"] - sm["passed"])
     st.dataframe(
         pd.DataFrame(
             [
                 {
-                    "Kind": r.kind,
-                    "Case": r.id,
-                    "Type": "SELF-GENERATED (not independent)" if r.self_generated else "reference",
-                    "Result": "PASS" if r.passed else "FAIL",
-                    "Worst": (
-                        f"{r.worst.item}: {r.worst.difference} (tol {r.worst.tolerance})"
+                    L("console.col.kind"): r.kind,
+                    L("console.col.case"): r.id,
+                    L("console.col.type"): L(
+                        "console.self_generated_case"
+                        if r.self_generated
+                        else "console.reference_case"
+                    ),
+                    L("console.col.result"): L("console.pass" if r.passed else "console.fail"),
+                    L("console.col.worst"): (
+                        L(
+                            "console.worst_value",
+                            item=r.worst.item,
+                            difference=str(r.worst.difference),
+                            tolerance=str(r.worst.tolerance),
+                        )
                         if r.worst
                         else (r.error or "")
                     ),
@@ -794,43 +954,43 @@ def golden_page(cfg: ConsoleConfig) -> None:
     )
     for r in results:
         if not r.passed:
-            with st.expander(f"FAIL {r.kind} {r.id}"):
+            with st.expander(f"{L('console.fail')} {r.kind} {r.id}"):
                 if r.error:
                     st.error(r.error)
                 _diff_table([d for d in r.diffs if not d.ok] or r.diffs)
 
 
 def dashboard_page(cfg: ConsoleConfig) -> None:
-    st.title("Accuracy dashboard")
+    st.title(L("console.page.dashboard"))
     golden: list[Any] = [
         *load_cases(cfg.golden_dir / "charts_d1.json"),
         *load_panchang_cases(cfg.golden_dir / "panchang.json"),
     ]
     c = st.columns(2)
-    c[0].metric("Independent reference cases", sum(not g.self_generated for g in golden))
-    c[1].metric("Self-generated cases", sum(g.self_generated for g in golden))
+    c[0].metric(L("console.independent_cases"), sum(not g.self_generated for g in golden))
+    c[1].metric(L("console.self_generated_cases"), sum(g.self_generated for g in golden))
     try:
         run_rows = store.runs(cfg.database_url)
         note_rows = store.notes(cfg.database_url)
     except store.StoreError as exc:
-        st.error(str(exc))
+        st.error(L("console.error.store", detail=str(exc)))
         return
-    st.subheader("Golden-suite pass rate by engine version")
+    st.subheader(L("console.pass_rate_by_version"))
     if run_rows:
         df = pd.DataFrame(run_rows)
         st.bar_chart(df.groupby("engine_version")["pass_rate"].last())
         st.dataframe(df, hide_index=True)
     else:
-        st.info("No golden runs recorded yet (Golden suite page).")
-    st.subheader("Reviewer verdicts")
+        st.info(L("console.no_runs"))
+    st.subheader(L("console.reviewer_verdicts"))
     if not note_rows:
-        st.info("No verdicts yet.")
+        st.info(L("console.no_verdicts"))
         return
     notes_df = pd.DataFrame(note_rows)
     notes_df["correct"] = notes_df["verdict"] == "correct"
     by_tab = notes_df.groupby("tab").agg(notes=("verdict", "size"), pct_correct=("correct", "mean"))
     by_tab["pct_correct"] = (100 * by_tab["pct_correct"]).round(1)
-    st.write("**By tab**")
+    st.write(f"**{L('console.by_tab')}**")
     st.dataframe(by_tab)
     rules = notes_df[notes_df["finding_id"] != ""]
     if not rules.empty:
@@ -838,39 +998,51 @@ def dashboard_page(cfg: ConsoleConfig) -> None:
             notes=("verdict", "size"), pct_correct=("correct", "mean")
         )
         by_rule["pct_correct"] = (100 * by_rule["pct_correct"]).round(1)
-        st.write("**By rule**")
+        st.write(f"**{L('console.by_rule')}**")
         st.dataframe(by_rule)
         wrong = sorted(set(rules.loc[rules["verdict"] == "incorrect", "finding_id"]))
-        st.write("**Rules marked incorrect:** " + (", ".join(f"`{w}`" for w in wrong) or "none"))
+        st.write(
+            f"**{L('console.rules_marked_incorrect')}:** "
+            + (", ".join(f"`{w}`" for w in wrong) or L("common.none"))
+        )
     st.download_button(
-        "Export all notes (CSV)",
+        L("console.export_notes"),
         store.notes_csv(note_rows),
         file_name="review_notes.csv",
         mime="text/csv",
     )
-    st.caption("The export contains chart inputs (birth details): store it securely.")
+    st.caption(L("console.export_warning"))
 
 
 # ---------------------------------------------------------------- main
 
 
 def main() -> None:
-    st.set_page_config(page_title="Kundali Console", layout="wide")
+    st.set_page_config(page_title=t("console.page_title", "en"), layout="wide")
     cfg = load_config()
     st.session_state.setdefault("lang", "en")
     if cfg.env not in ALLOWED_ENVS:
-        st.error(f"The console runs only in {', '.join(ALLOWED_ENVS)} (KUNDALI_ENV={cfg.env}).")
+        st.error(L("console.env_refused", envs=", ".join(ALLOWED_ENVS), env=cfg.env))
         st.stop()
     if not cfg.users:
-        st.error("No tester accounts configured (KUNDALI_CONSOLE_USERS).")
+        st.error(L("console.no_users"))
         st.stop()
     if not login(cfg):
         st.stop()
     page = st.navigation(
         [
-            st.Page(lambda: kundali_page(cfg), title="Kundali", url_path="kundali", default=True),
-            st.Page(lambda: golden_page(cfg), title="Golden suite", url_path="golden"),
-            st.Page(lambda: dashboard_page(cfg), title="Accuracy dashboard", url_path="dashboard"),
+            st.Page(
+                lambda: kundali_page(cfg),
+                title=L("console.page.kundali"),
+                url_path="kundali",
+                default=True,
+            ),
+            st.Page(lambda: golden_page(cfg), title=L("console.page.golden"), url_path="golden"),
+            st.Page(
+                lambda: dashboard_page(cfg),
+                title=L("console.page.dashboard"),
+                url_path="dashboard",
+            ),
         ]
     )
     page.run()

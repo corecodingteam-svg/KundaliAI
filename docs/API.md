@@ -29,9 +29,9 @@ curl -H 'Authorization: Bearer test' -H 'Prefer: example=hi' \
 | Base path | `/v1` |
 | Success body | `{"data": …, "meta": {engine_version, ruleset_version, template_version, model_version, language, generated_at}}` |
 | Errors | RFC 9457 `application/problem+json`: `{type, title, status, code, detail?, instance?, errors?}`. Branch on `code` (stable), show `title` (localised). |
-| Language | `Accept-Language: hi` or `en`; fallback `en`. `meta.language` says what you got. |
+| Language | `Accept-Language` picks any served language (`en`, `hi` at launch; exact tag, then base language, then `en`). `meta.language` says what you got; `meta.template_version` which interpretation templates produced the text. See `docs/LANGUAGES.md`. |
 | Auth | `Authorization: Bearer <Firebase ID token>`; only `/v1/health` and `/v1/version` are public. |
-| Engine keys | Planets (`sun` … `ketu`), signs `1-12` (Aries = 1), nakshatras `1-27` and dasha lords are language-neutral keys. Display names will come from i18n packs (Stage 5). |
+| Engine keys | Planets (`sun` … `ketu`), signs `1-12` (Aries = 1), nakshatras `1-27` and dasha lords are language-neutral keys. Responses keep these keys and add text next to them: findings carry `name`, `interpretation`, `timing`, `reason_texts`, `cancellation_texts`, `life_areas[].text`, remedy `text`; matching carries `text` (koota names and explanations, verdict, flags, Manglik). Reasons also stay as `{key, args}` messages for audit. |
 | Dates | ISO 8601. Datetimes are UTC (`Z`) unless the field is local, e.g. panchang times carry their offset. |
 | Regions | `PlaceResult.region` (e.g. `IN.36`) from place search should be sent back as `birth.place.region`; it selects the Purnimanta/Amanta month. Both month names are always returned. |
 | Durations | `utc_offset` in charts is an ISO 8601 duration (`PT5H30M`); in requests, send `"+05:30"`. |

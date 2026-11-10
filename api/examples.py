@@ -122,12 +122,33 @@ def _profile_in(lang: str) -> dict[str, Any]:
 
 # ---------------------------------------------------------------- computed examples
 
+EXAMPLE_ROUTINE_RULES = 3  # lordship / placement rules kept per family in examples
+
+
+def _trim_findings(f: dict[str, Any]) -> dict[str, Any]:
+    """Keep every yoga and dosha but only a few of the 252 routine lordship and
+    placement rules, so the committed spec stays small (examples only)."""
+    kept: list[dict[str, Any]] = []
+    seen: dict[str, int] = {}
+    for r in f["active"]:
+        fam = r["family"]
+        if fam in ("lordship", "placement"):
+            seen[fam] = seen.get(fam, 0) + 1
+            if seen[fam] > EXAMPLE_ROUTINE_RULES:
+                continue
+        kept.append({**r, "activation": r["activation"][:2]})
+    return {**f, "active": kept}
+
+
+def _trim_preview(p: dict[str, Any]) -> dict[str, Any]:
+    return {**p, "findings": _trim_findings(p["findings"])}
+
 
 @lru_cache(maxsize=1)
 def _computed() -> dict[str, Any]:
     preview = chart_preview(ChartPreviewIn(birth=SAMPLE_BIRTH, at=AT), AT)
     preview_hi = chart_preview(ChartPreviewIn(birth=SAMPLE_BIRTH_HI, at=AT), AT, "hi")
-    findings = preview.findings
+    findings = {"en": preview.findings, "hi": preview_hi.findings}
     chart = preview.chart
     timeline = vimshottari.dasha_timeline(
         chart, 2, datetime(2026, 1, 1, tzinfo=UTC), datetime(2028, 1, 1, tzinfo=UTC)
@@ -142,27 +163,24 @@ def _computed() -> dict[str, Any]:
     return {
         "chart": _json(chart),
         "d9": _json(varga_chart(chart, 9)),
-        "preview": {"en": _json(preview), "hi": _json(preview_hi)},
-        "findings": {
-            lang: {**_json(findings), "disclaimer": t("disclaimer.guidance", lang)}
-            for lang in ("en", "hi")
-        },
+        "preview": {"en": _trim_preview(_json(preview)), "hi": _trim_preview(_json(preview_hi))},
+        "findings": {lang: _trim_findings(_json(f)) for lang, f in findings.items()},
         "yogas": {
             lang: {
-                "items": [_json(r) for r in findings.yogas()],
-                "ruleset_version": findings.ruleset_version,
+                "items": [_json(r) for r in f.yogas()],
+                "ruleset_version": f.ruleset_version,
                 "disclaimer": t("disclaimer.guidance", lang),
             }
-            for lang in ("en", "hi")
+            for lang, f in findings.items()
         },
         "doshas": {
             lang: {
-                "items": [_json(d) for d in findings.doshas],
-                "remedies": [_json(r) for r in findings.remedies],
-                "ruleset_version": findings.ruleset_version,
+                "items": [_json(d) for d in f.doshas],
+                "remedies": [_json(r) for r in f.remedies],
+                "ruleset_version": f.ruleset_version,
                 "disclaimer": t("disclaimer.guidance", lang),
             }
-            for lang in ("en", "hi")
+            for lang, f in findings.items()
         },
         "timeline": [_json(p) for p in timeline],
         "current": [_json(p) for p in preview.dasha.vimshottari_current.periods],

@@ -10,12 +10,120 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 3 | 5–7: panchang, transits, Ashtakavarga, matching | 🟡 Built and tested; **independent golden references pending** (owner) | 2026-11-10 |
 | 3A | Console part 1: test and validation console | ✅ Done (accuracy tools await independent references) | 2026-11-10 |
 | 4 | 8 + database: rule engine, launch rules | 🟡 Built and tested; **astrologer review and references pending** | 2026-11-10 |
-| 5 | 9: content, en + hi, i18n framework | Not started | |
+| 5 | 9: content, en + hi, i18n framework | 🟡 Built and tested; **native-speaker and astrologer review pending** | 2026-11-10 |
 | 6 | 10–11: horoscopes, chart images | Not started | |
 | 7 | 12–13: feedback, life events, ML (shadow) | Not started | |
 | 7A | 13A + console part 2: questions, backtest | Not started | |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 5: Content and languages (2026-11-10)
+
+**Built and tested.** English and Hindi are complete; any other language is
+added with files only and runs with English fallback. Translator guide:
+`docs/LANGUAGES.md`. Choices: ADR 0006.
+
+### Built
+
+- **i18n framework** (`content/i18n.py`, `content/icu.py`, `content/text.py`):
+  - packs per language in `content/i18n/<code>/*.yaml` (1,158 keys each in
+    `en` and `hi`)
+  - fallback exact tag → base language → English; each miss logged once and
+    kept in a missing-translations report; never raises (broken ICU or an
+    unreadable pack file included)
+  - ICU MessageFormat (plural, selectordinal, select, number) on Babel's
+    CLDR rules; locale dates and lists; Hindu date ("कार्तिक शुक्ल प्रतिपदा")
+  - script safety: NFC everywhere, grapheme-safe truncation (Devanagari
+    conjuncts, emoji, Urdu), RTL flag, Latin or native digits
+  - metadata for all 22 scheduled languages + Nepali in
+    `content/i18n/languages.yaml` (native name, script, direction, Noto font,
+    numerals, status)
+- **Names translated**: 12 signs, 9 planets (+ outer), 27 nakshatras, 30
+  tithis, 27 yogas, 11 karanas, weekdays, lunar months, 12 houses (ordinals,
+  named lords लग्नेश … द्वादशेश, topics), life areas, every yoga and dosha
+  (321 rules, incl. 252 generated lordship/placement names), koota names and
+  values, Manglik severity, 23 life-event types, errors, disclaimers.
+- **No hard-coded text left.** Rule reasons are now messages
+  (`rules.models.Msg`: key + typed arguments), rendered per language by
+  `content/messages.py`. Remedies, dosha wording, matching explanations,
+  error titles, disclaimer and every console label go through i18n.
+  `scripts/check_hardcoded_text.py` (CI) fails on English prose in code.
+- **Templates** (`content/templates/<lang>/`, Jinja2 in YAML, version 1.0.0):
+  107 entries / 321 variants per language. Rule text = rule meaning wrapped
+  in a strength frame (strong / moderate / weak / cancelled). Also life-area
+  summaries (4 score bands) and period openings (daily … yearly, for Stage 6).
+  Deterministic variant from sha256(user id or Moon sign + date + key).
+  Sandbox rendering; variables checked statically.
+- **Safety**: banned phrases per language (`content/safety/banned_phrases.yaml`,
+  e.g. guaranteed, definitely will, death; निश्चित रूप से, मृत्यु; allows
+  महामृत्युंजय). Health summaries always add "please see a doctor". Remedies
+  carry their own disclaimer.
+- **Hindi quality**: glossary `content/i18n/glossary_hi.yaml` (42 terms +
+  words to avoid). Hindi place names: **59 overrides** (50 cities, incl. 3 from Stage 1; 9
+  states/UTs), reviewed against GeoNames for every state/UT capital and the
+  100 most populous Indian places. Overrides are now searchable (प्रयागराज
+  and इलाहाबाद both find Prayagraj). Index rebuilt.
+- **Tooling**: `scripts/i18n_check.py` (missing/extra keys, untranslated
+  strings, ICU arguments vs English, templates, banned phrases; CI gate),
+  `scripts/new_language.py <code>` (pack + template folder + metadata),
+  `scripts/generate_content_review.py`.
+- **API**: preview endpoints return all text in the `Accept-Language`
+  language (any served language). `meta.language` and
+  `meta.template_version` (1.0.0) are filled. Findings add `name`,
+  `interpretation`, `timing`, `reason_texts`, `cancellation_texts`,
+  `life_areas[]`, remedy text; matching adds `text`. Keys stay alongside.
+  Spec re-exported (858 KB; examples trimmed to stay under 1 MB).
+- **Console**: every label, header, finding, interpretation, remedy and
+  matching explanation switches to Hindi; language list shows native names;
+  sidebar choices survive a language switch.
+- **CI / pre-commit**: i18n check, hard-coded text check and review-file
+  freshness added.
+
+### Tests
+
+| Check | Mac | Linux (CI container) |
+| --- | --- | --- |
+| ruff, black, mypy --strict engine, mypy . | ✅ | ✅ |
+| Full suite (`-m "not network"`) | ✅ **948 passed**, 2 skipped (empty golden sets) | ✅ **860 passed**, 90 skipped (mock and browser tests are off in this command, as before) |
+| Every key and template exists in en and hi (CI fails otherwise) | ✅ 1,158/1,158 keys, 107/107 template entries, 0 untranslated | ✅ |
+| Fake language with 50% of keys and templates missing: every key, every template, every rule × level renders with English fallback, zero exceptions | ✅ | ✅ |
+| Scaffold `ta` and `ur`, render a sample; Urdu marked rtl | ✅ | ✅ |
+| Template variables only reference engine fields (static check; an injected `{{ user_name }}` fails) | ✅ | ✅ |
+| Banned phrases pass in en and hi (an injected phrase fails) | ✅ | ✅ |
+| Determinism: same input, date and versions → identical text; days differ | ✅ | ✅ |
+| No hard-coded user-facing text (and the check catches planted prose) | ✅ | ✅ |
+| API: Hindi text in every finding, reason, life area, remedy, matching koota; meta.language and template_version | ✅ | ✅ |
+| Console AppTest in Hindi: no missing keys | ✅ | ✅ |
+| Console Playwright, en + hi | ✅ | ✅ (after stopping this project's idle mlflow/mock/worker/beat: Chromium crashed for lack of Docker memory; restarted afterwards) |
+
+New tests: `tests/content/test_i18n.py`, `tests/content/test_content.py`,
+plus language tests in `tests/api/test_api_live.py` and the console tests.
+
+### Review file
+
+`docs/review/content_hi_review.md`: 40 samples side by side (10 yogas, 8
+doshas, 6 cancelled cases, 4 house lords, 4 planets in houses, 8 life areas),
+one Guna Milan pair, and every Hindi place-name override with its reason.
+
+### Open issues / owner actions
+
+1. **Native-speaker and astrologer review** of `docs/review/content_hi_review.md`
+   and the glossary. Content stays 1.0.0 until then.
+2. **Decisions needed** (ADR 0006): native Hindi digits (१२३) on or off
+   (off now); rename Aurangabad → Chhatrapati Sambhajinagar and Port Blair →
+   Sri Vijaya Puram in both languages?
+3. **Wording changes in Stage 4 text**: reasons now read "Lagna (house 8) and
+   Venus (house 12)" instead of "lagna (house 8), venus (house 12)";
+   `findings_review.md` regenerated (wording only).
+4. **Golden-diff item ids** in the console compare tables stay English
+   (they match reference CSV fields); marked in the hard-coded-text check.
+5. **Docker memory** is still tight for browser tests (other projects' stacks
+   use ~3 GB). Raising Docker Desktop to 12 GB avoids stopping services.
+6. GitHub push still waits for `gh` login and a remote.
+
+**Next:** Stage 6 (horoscopes, chart images).
 
 ---
 

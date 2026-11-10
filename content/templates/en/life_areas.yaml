@@ -1,0 +1,139 @@
+# Life-area summaries by score band: low (< 40), mixed (40-59), good (60-74),
+# strong (75+). Variables: area (lower-case area name), score. The health
+# summary always gets the non-diagnostic note appended (disclaimer.health).
+career:
+  low:
+    - "Your chart asks for patience in your {{ area }}; steady skill-building matters more than quick wins."
+    - "Progress in your {{ area }} may come through persistence. Keep learning and stay open to new roles."
+    - "In your {{ area }}, focus on fundamentals and reliable work; recognition tends to build slowly."
+  mixed:
+    - "Your {{ area }} shows a mix of support and effort; clear goals help you make the most of it."
+    - "Your {{ area }} has its ups and downs. Planning ahead and building good relationships at work help."
+    - "There is steady potential in your {{ area }}; consistent effort brings it out."
+  good:
+    - "Your chart is supportive of your {{ area }}; consistent effort is likely to be noticed."
+    - "Your {{ area }} has good backing in the chart. Opportunities tend to come when you are prepared."
+    - "Your {{ area }} looks promising, especially when you take initiative."
+  strong:
+    - "Your chart strongly supports your {{ area }}; leadership and recognition come readily with effort."
+    - "Your {{ area }} is one of the strongest areas of the chart. Aim high and stay principled."
+    - "Your chart gives your {{ area }} strong support for growth and responsibility."
+wealth:
+  low:
+    - "Your {{ area }} benefit from careful budgeting and saving; build security step by step."
+    - "Your chart suggests a cautious approach to {{ area }}. Avoid hasty decisions and keep a buffer."
+    - "Steady habits matter most for your {{ area }}; small, regular savings add up."
+  mixed:
+    - "Your {{ area }} show a balance of income and expenses; planning keeps things stable."
+    - "Your {{ area }} can grow with discipline. Review spending and invest thoughtfully."
+    - "There is moderate support for your {{ area }}; patience brings better results than shortcuts."
+  good:
+    - "Your chart supports your {{ area }}; steady effort tends to bring good returns."
+    - "Your {{ area }} look healthy in the chart, especially through your own skills."
+    - "Your {{ area }} have good support; sensible planning helps them grow."
+  strong:
+    - "Your chart strongly supports your {{ area }}; resources tend to grow with good judgement."
+    - "Your {{ area }} are among the chart's strengths. Use them generously and wisely."
+    - "Your chart shows strong backing for building and keeping wealth."
+love_marriage:
+  low:
+    - "In {{ area }}, patience, honesty and clear communication matter most."
+    - "Your chart asks for understanding and time in {{ area }}; relationships deepen with care."
+    - "{{ area | capitalize }} benefit from realistic expectations and open conversation."
+  mixed:
+    - "{{ area | capitalize }} show a mix of warmth and adjustment; listening well keeps harmony."
+    - "Your chart gives moderate support to {{ area }}; shared goals bring you closer."
+    - "There is steady potential in {{ area }}; mutual respect brings out the best."
+  good:
+    - "Your chart is supportive of {{ area }}; warmth and companionship come naturally."
+    - "{{ area | capitalize }} have good backing in your chart. Kindness keeps the bond strong."
+    - "Relationships tend to bring you happiness and support."
+  strong:
+    - "Your chart strongly supports {{ area }}; partnerships can be a great source of joy."
+    - "{{ area | capitalize }} are among the chart's strengths, with harmony and affection."
+    - "Your chart shows strong support for a loving, stable partnership."
+health:
+  low:
+    - "Give your {{ area }} steady attention: rest, regular routines and timely check-ups."
+    - "Your chart suggests looking after your {{ area }} with care, good sleep and balanced habits."
+    - "Simple, consistent habits help your {{ area }}; listen to your body and do not ignore concerns."
+  mixed:
+    - "Your {{ area }} benefit from a balanced routine of food, movement and rest."
+    - "Moderate care keeps your {{ area }} steady; regular check-ups are a good habit."
+    - "Pacing yourself and managing stress support your {{ area }}."
+  good:
+    - "Your chart is supportive of your {{ area }}; keep up healthy routines."
+    - "Your {{ area }} has good backing in the chart; regular activity keeps you energetic."
+    - "Your vitality looks steady; good habits help it stay that way."
+  strong:
+    - "Your chart shows strong vitality; healthy habits help you keep it."
+    - "Your {{ area }} is one of the chart's strengths; stay active and well rested."
+    - "Good energy and resilience show in your chart; balanced routines keep them up."
+family:
+  low:
+    - "Your {{ area }} benefit from patience and open conversation; small gestures of care matter."
+    - "Your chart asks for understanding at home; giving time and space helps."
+    - "Steady effort and kindness strengthen your {{ area }}."
+  mixed:
+    - "Your {{ area }} shows a mix of support and responsibility; sharing duties keeps balance."
+    - "Your {{ area }} has moderate support; regular time together brings warmth."
+    - "Home life is generally steady, with occasional adjustments."
+  good:
+    - "Your chart is supportive of your {{ area }}; family ties bring comfort."
+    - "Your {{ area }} has good backing; relatives tend to be a source of support."
+    - "Home and family tend to be a place of warmth for you."
+  strong:
+    - "Your chart strongly supports your {{ area }}; family is a real source of strength."
+    - "Your {{ area }} is among the chart's strengths, with close and caring bonds."
+    - "Your chart shows strong support from family and a happy home."
+education:
+  low:
+    - "In {{ area }}, steady study habits and good guidance make a real difference."
+    - "Your chart asks for patience in {{ area }}; regular revision helps you progress."
+    - "Focus and consistency carry your {{ area }} forward."
+  mixed:
+    - "Your {{ area }} shows moderate support; clear goals and good teachers help."
+    - "There is steady potential in your {{ area }}; practice brings confidence."
+    - "Your {{ area }} benefits from structure and regular effort."
+  good:
+    - "Your chart is supportive of {{ area }}; learning comes with interest and ease."
+    - "Your {{ area }} has good backing in the chart; curiosity serves you well."
+    - "Studies and new skills tend to go well for you."
+  strong:
+    - "Your chart strongly supports {{ area }}; knowledge can become a lasting strength."
+    - "Your {{ area }} is among the chart's strengths; higher learning is well supported."
+    - "Your chart shows strong support for study, research and teaching."
+travel:
+  low:
+    - "Plan journeys carefully and keep schedules flexible."
+    - "Your chart suggests preferring well-planned, purposeful travel."
+    - "Travel goes more smoothly with good preparation."
+  mixed:
+    - "Your chart gives moderate support to {{ area }}; plan ahead for the best experience."
+    - "Journeys can be useful when they have a clear purpose."
+    - "{{ area | capitalize }} shows a balance of opportunity and effort."
+  good:
+    - "Your chart is supportive of {{ area }}; journeys can bring new opportunities."
+    - "{{ area | capitalize }} has good backing; new places may broaden your outlook."
+    - "Travel tends to be rewarding for you."
+  strong:
+    - "Your chart strongly supports {{ area }}; distant places and new cultures can bring growth."
+    - "{{ area | capitalize }} is among the chart's strengths, including work or study away from home."
+    - "Your chart shows strong support for long journeys and life in new places."
+spirituality:
+  low:
+    - "A few quiet minutes of reflection each day can bring calm to your {{ area }}."
+    - "Your chart suggests simple practices, like gratitude and prayer, to steady the mind."
+    - "Inner peace grows gradually with patience and simple routines."
+  mixed:
+    - "Your {{ area }} shows steady potential; regular practice deepens it."
+    - "Your chart gives moderate support to reflection, faith and inner growth."
+    - "Balance between worldly duties and inner life serves you well."
+  good:
+    - "Your chart is supportive of your {{ area }}; meditation and learning come naturally."
+    - "Your {{ area }} has good backing; wisdom grows with experience."
+    - "Inner growth and good values are well supported in your chart."
+  strong:
+    - "Your chart strongly supports your {{ area }}; deep insight and devotion come readily."
+    - "Your {{ area }} is among the chart's strengths; you may guide others too."
+    - "Your chart shows strong support for spiritual practice and higher learning."

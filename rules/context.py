@@ -47,16 +47,6 @@ HOUSE_TYPES: dict[str, frozenset[int]] = {
     "upachaya": frozenset({3, 6, 10, 11}),
 }
 
-SIGN_NAMES = (
-    "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
-    "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
-)  # fmt: skip
-
-
-def planet_name(p: Planet) -> str:
-    """English name for explanations (internal/review text, not app UI)."""
-    return p.value.capitalize()
-
 
 @dataclass
 class Context:

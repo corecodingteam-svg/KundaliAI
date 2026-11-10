@@ -36,13 +36,13 @@ Conventions: sidereal Lahiri unless stated; houses are whole-sign from the Lagna
 | 6 | Harsha Viparita Raja Yoga (`viparita_raja_yoga.harsha`) | present | the 6th lord Jupiter is in the 12th house from the Lagna; strength reduced by 0.25: Jupiter is aspected by Moon | 0.30 | Phaladeepika, Yogas (Harsha) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 7 | Gaja Kesari Yoga (`yoga.gaja_kesari`) | present | Jupiter is in the 7th house from the Moon (Gemini) | 0.53 | Phaladeepika; BPHS, Lunar yogas (Gaja Kesari) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 8 | Amala Yoga (`yoga.amala`) | present | Mercury in the 10th (from the Lagna); it is not the case that the 10th house from the Lagna holds a malefic planet | 0.65 | Phaladeepika, Yogas (Amala) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
-| 9 | Sunapha Yoga (`yoga.sunapha`) | present | Saturn in the 2nd (from the Moon); the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun) | 0.95 | BPHS; Phaladeepika, Lunar yogas (Sunapha) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 9 | Sunapha Yoga (`yoga.sunapha`) | present | Saturn in the 2nd (from the Moon); the 12th house from the Moon is empty (ignoring Ketu, Rahu and Sun) | 0.95 | BPHS; Phaladeepika, Lunar yogas (Sunapha) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### Doshas found
 
 | # | Yoga / dosha | Status | Why it triggered | Strength | Source (unverified) | Source confirmed? | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Manglik (Mars placement) (`dosha.manglik`) | **cancelled** (leo or aquarius; jupiter conjunct or aspect) | Mars is in a Manglik house from: lagna (house 8), venus (house 12) | 0.65 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 1 | Manglik (Mars placement) (`dosha.manglik`) | **cancelled** (Mars is in Leo or Aquarius.; Jupiter is with Mars or aspects it.) | Mars is in a Manglik house from: Lagna (house 8) and Venus (house 12) | 0.65 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 2 | Shrapit Dosha (`dosha.shrapit`) | present | Saturn and Rahu are together in Capricorn | 0.72 | Popular tradition (Shrapit dosha), Saturn with Rahu | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### House lords (summary)
@@ -91,14 +91,14 @@ Conventions: sidereal Lahiri unless stated; houses are whole-sign from the Lagna
 | 5 | Neecha Bhanga Raja Yoga (`yoga.neecha_bhanga.sun`) | present | Sun is debilitated in Libra; the planet exalted in Libra, Saturn, is in a kendra from the Lagna | 0.15 | Phaladeepika; BPHS, Neecha Bhanga Raja yoga | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 6 | Neecha Bhanga Raja Yoga (`yoga.neecha_bhanga.venus`) | present | Venus is debilitated in Virgo; the lord of its debilitation sign, Mercury, is in a kendra from the Lagna; the planet exalted in Virgo, Mercury, is in a kendra from the Lagna; Venus exchanges signs with Mercury | 0.15 | Phaladeepika; BPHS, Neecha Bhanga Raja yoga | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 7 | Budha-Aditya Yoga (`yoga.budha_aditya`) | present | Sun and Mercury are together in Libra | 0.50 | B. V. Raman, Three Hundred Important Combinations, Budha-Aditya yoga | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
-| 8 | Anapha Yoga (`yoga.anapha`) | present | Venus in the 12th (from the Moon); the 2nd house from the Moon is empty (ignoring Ketu, Rahu, Sun) | 0.15 | BPHS; Phaladeepika, Lunar yogas (Anapha) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 8 | Anapha Yoga (`yoga.anapha`) | present | Venus in the 12th (from the Moon); the 2nd house from the Moon is empty (ignoring Ketu, Rahu and Sun) | 0.15 | BPHS; Phaladeepika, Lunar yogas (Anapha) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 9 | Shakata Yoga (`yoga.shakata`) | **cancelled** (Moon is in the 4th house from the Lagna (Libra)) | Moon is in the 8th house from Jupiter (Libra) | 0.62 | Phaladeepika, Yogas (Shakata and its cancellation) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### Doshas found
 
 | # | Yoga / dosha | Status | Why it triggered | Strength | Source (unverified) | Source confirmed? | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: lagna (house 12) | 0.30 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: Lagna (house 12) | 0.30 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 2 | Pitra Dosha (`dosha.pitra`) | present | Sun and Rahu are together in Libra | 0.33 | Popular tradition (Pitra dosha), Sun with a node, or Rahu in the 9th | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 3 | Grahan Dosha (`dosha.grahan`) | present | Sun and Rahu are together in Libra; Moon and Rahu are together in Libra | 0.35 | Popular tradition (Grahan dosha), Sun or Moon with Rahu or Ketu | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
@@ -144,13 +144,13 @@ Conventions: sidereal Lahiri unless stated; houses are whole-sign from the Lagna
 | 1 | Malavya Yoga (`yoga.malavya`) | present | Venus is in Pisces; Venus is in the 4th house from the Lagna (Pisces) | 1.00 | BPHS; Phaladeepika, Pancha Mahapurusha yogas | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 2 | Dhana Yoga (`dhana_yoga.lords_1_2`) | present | the 1st lord Jupiter and the 2nd lord Saturn are together in Taurus | 0.75 | BPHS, Dhana yogas | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 3 | Dhana Yoga (`dhana_yoga.lords_1_11`) | present | the 1st lord Jupiter and the 11th lord Venus exchange signs | 0.82 | BPHS, Dhana yogas | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
-| 4 | Sunapha Yoga (`yoga.sunapha`) | present | Mercury in the 2nd (from the Moon); the 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun) | 0.65 | BPHS; Phaladeepika, Lunar yogas (Sunapha) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 4 | Sunapha Yoga (`yoga.sunapha`) | present | Mercury in the 2nd (from the Moon); the 12th house from the Moon is empty (ignoring Ketu, Rahu and Sun) | 0.65 | BPHS; Phaladeepika, Lunar yogas (Sunapha) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### Doshas found
 
 | # | Yoga / dosha | Status | Why it triggered | Strength | Source (unverified) | Source confirmed? | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: venus (house 8) | 0.40 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: Venus (house 8) | 0.40 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### House lords (summary)
 
@@ -199,14 +199,14 @@ Conventions: sidereal Lahiri unless stated; houses are whole-sign from the Lagna
 | 6 | Dhana Yoga (`dhana_yoga.lords_1_9`) | present | the 1st lord Mercury and the 9th lord Venus are together in Virgo | 0.36 | BPHS, Dhana yogas | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 7 | Neecha Bhanga Raja Yoga (`yoga.neecha_bhanga.venus`) | present | Venus is debilitated in Virgo; the lord of its debilitation sign, Mercury, is in a kendra from the Lagna; the planet exalted in Virgo, Mercury, is in a kendra from the Lagna | 0.09 | Phaladeepika; BPHS, Neecha Bhanga Raja yoga | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 8 | Budha-Aditya Yoga (`yoga.budha_aditya`) | present | Sun and Mercury are together in Virgo; strength reduced by 0.20: Mercury is combust | 0.37 | B. V. Raman, Three Hundred Important Combinations, Budha-Aditya yoga | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
-| 9 | Kemadruma Yoga (`yoga.kemadruma`) | **cancelled** (Mars in the 10th; Mercury in the 10th; Venus in the 10th (from the Moon); Mars in the 1st; Mercury in the 1st; Venus in the 1st; Moon in the 4th (from the Lagna)) | the 2nd or 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun) | 0.50 | BPHS; Phaladeepika, Lunar yogas (Kemadruma and its cancellation) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 9 | Kemadruma Yoga (`yoga.kemadruma`) | **cancelled** (Mars in the 10th; Mercury in the 10th; Venus in the 10th (from the Moon); Mars in the 1st; Mercury in the 1st; Venus in the 1st; Moon in the 4th (from the Lagna)) | the 2nd or 12th house from the Moon is empty (ignoring Ketu, Rahu and Sun) | 0.50 | BPHS; Phaladeepika, Lunar yogas (Kemadruma and its cancellation) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 10 | Shakata Yoga (`yoga.shakata`) | **cancelled** (Moon is in the 4th house from the Lagna (Sagittarius)) | Moon is in the 6th house from Jupiter (Sagittarius) | 0.70 | Phaladeepika, Yogas (Shakata and its cancellation) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### Doshas found
 
 | # | Yoga / dosha | Status | Why it triggered | Strength | Source (unverified) | Source confirmed? | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: lagna (house 1), venus (house 1) | 0.18 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: Lagna (house 1) and Venus (house 1) | 0.18 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### House lords (summary)
 
@@ -255,13 +255,13 @@ Conventions: sidereal Lahiri unless stated; houses are whole-sign from the Lagna
 | 6 | Neecha Bhanga Raja Yoga (`yoga.neecha_bhanga.jupiter`) | present | Jupiter is debilitated in Capricorn; the lord of its debilitation sign, Saturn, is in a kendra from the Lagna; the lord of its exaltation sign, Moon, is in a kendra from the Lagna; Jupiter is exalted in the Navamsa | 0.25 | Phaladeepika; BPHS, Neecha Bhanga Raja yoga | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 7 | Gaja Kesari Yoga (`yoga.gaja_kesari`) | present | Jupiter is in the 1st house from the Moon (Capricorn); strength reduced by 0.30: Jupiter is debilitated | 0.15 | Phaladeepika; BPHS, Lunar yogas (Gaja Kesari) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 | 8 | Amala Yoga (`yoga.amala`) | present | Mercury in the 10th (from the Lagna); it is not the case that the 10th house from the Lagna holds a malefic planet | 0.30 | Phaladeepika, Yogas (Amala) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
-| 9 | Kemadruma Yoga (`yoga.kemadruma`) | **cancelled** (Jupiter in the 1st; Mercury in the 7th; Saturn in the 10th (from the Moon); Saturn in the 1st; Moon in the 4th; Jupiter in the 4th; Mercury in the 10th (from the Lagna)) | the 2nd or 12th house from the Moon is empty (ignoring Ketu, Rahu, Sun) | 0.50 | BPHS; Phaladeepika, Lunar yogas (Kemadruma and its cancellation) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 9 | Kemadruma Yoga (`yoga.kemadruma`) | **cancelled** (Jupiter in the 1st; Mercury in the 7th; Saturn in the 10th (from the Moon); Saturn in the 1st; Moon in the 4th; Jupiter in the 4th; Mercury in the 10th (from the Lagna)) | the 2nd or 12th house from the Moon is empty (ignoring Ketu, Rahu and Sun) | 0.50 | BPHS; Phaladeepika, Lunar yogas (Kemadruma and its cancellation) | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### Doshas found
 
 | # | Yoga / dosha | Status | Why it triggered | Strength | Source (unverified) | Source confirmed? | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: venus (house 2) | 0.43 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
+| 1 | Manglik (Mars placement) (`dosha.manglik`) | present | Mars is in a Manglik house from: Venus (house 2) | 0.43 | Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important Combinations, Kuja dosha | [ ] yes  [ ] no | [ ] correct  [ ] incorrect  [ ] unsure | |
 
 ### House lords (summary)
 

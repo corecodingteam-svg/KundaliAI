@@ -1,0 +1,253 @@
+# Test & Validation Console labels (internal tool, en + hi).
+console:
+  title: Kundali Test & Validation Console
+  page_title: Kundali Console
+  page: {kundali: Kundali, golden: Golden suite, dashboard: Accuracy dashboard}
+  login: Sign in
+  username: Username
+  password: Password
+  logout: Sign out
+  login_hint: Internal tool. Sign in with your tester account.
+  login_locked: Too many failed attempts. Restart the console session to try again.
+  login_failed: Wrong username or password.
+  signed_in_as: "Signed in as **{user}**"
+  env_refused: "The console runs only in {envs} (KUNDALI_ENV={env})."
+  no_users: No tester accounts configured (KUNDALI_CONSOLE_USERS).
+  language: Language / भाषा
+  compute: Compute chart
+  start_hint: "Enter birth details in the sidebar and press **{button}**."
+  # sidebar
+  name_optional: Name (optional)
+  place: Place of birth (English or Hindi)
+  search_place: Search place
+  matches: Matches
+  manual_override: Manual override (lat / lng / time zone / UTC offset)
+  latitude: Latitude
+  longitude: Longitude
+  timezone: IANA time zone
+  utc_offset_override: UTC offset override (e.g. +04:51), blank = time-zone rules
+  place_summary: "{name} · lat {lat}, lng {lng}, {tz}"
+  date_of_birth: Date of birth
+  date_typed: …or type DD-MM-YYYY
+  date_invalid: Date must be DD-MM-YYYY
+  time_of_birth: Time of birth (HH:MM or HH:MM:SS)
+  time_invalid: Time must be HH:MM or HH:MM:SS
+  time_accuracy: Birth-time accuracy
+  settings: Settings
+  ayanamsa: Ayanamsa
+  house_system: House system
+  node: Node
+  chart_style: Chart style
+  style: {north: North Indian, south: South Indian}
+  month_system: Month system
+  month_option: {auto: by region, amanta: Amanta, purnimanta: Purnimanta}
+  transit_date: Transit date
+  utc_offset_used: "UTC offset used: **{offset}** → {utc} UTC"
+  save_profile: Save test profile
+  saved: Saved
+  load_profile: Load test profile
+  profile_label: "{name} (by {tester})"
+  profiles_unavailable: "Saved profiles unavailable ({detail})"
+  error:
+    api: "API error: {detail}"
+    store: "Database error: {detail}"
+  flag:
+    dst_ambiguous: DST ambiguous
+    dst_nonexistent: DST non-existent time
+    historical_offset_used: historical offset used
+    manual_offset_used: manual offset used
+    india_local_time_warning: India local-time caution
+  # tabs
+  tab:
+    summary: Summary
+    charts: Charts
+    planets: Planets
+    houses: Houses
+    dasha: Dasha
+    panchang: Panchang at birth
+    transits: Transits
+    ashtakavarga: Ashtakavarga
+    findings: Yogas & Doshas
+    matching: Matching
+    raw: Raw JSON
+    compare: Compare with reference
+    horoscope: Horoscope
+    question: Ask a Question
+  coming: Coming in Stage {stage}
+  # summary
+  lagna: Lagna
+  moon_sign: Moon sign
+  sun_sign: Sun sign
+  nakshatra: Birth nakshatra
+  nakshatra_pada: "{nakshatra}, pada {pada}"
+  current_dasha: Current dasha
+  sade_sati: Sade Sati
+  sade_sati_active: "active, phase {phase}"
+  sade_sati_next: "not active (next from {date})"
+  utc_used: UTC used
+  utc_used_value: "{utc} (offset {offset})"
+  time_flags: Time flags
+  version:
+    engine_version: Engine version
+    ruleset_version: Ruleset version
+    template_version: Template version
+    model_version: Model version
+    findings_ruleset: Ruleset (findings)
+  # charts and tables
+  d1_title: D1 Rashi
+  d9_title: D9 Navamsa
+  any_varga: Any varga
+  renderer_note: Simple console renderer; the production SVG renderer arrives in Stage 6.
+  mark: {retro: R, combust: c}
+  house_in_sign: "house {house} ({sign})"
+  sav: SAV
+  sav_total: "SAV total = {total} (expected 337)"
+  current_dasha_value: "**Current:** {path}"
+  mahadasha_label: "{lord} Mahadasha  {start} → {end}"
+  yogini_dasha: Yogini dasha
+  yogini_label: "{name} ({lord})  {start} → {end}"
+  no_panchang: "No panchang: no sunrise at this place and date."
+  hindu_day: Date (Hindu day)
+  hindu_date: Hindu date
+  vara: Vara
+  paksha: Paksha
+  tithi: Tithi
+  nakshatra_col: Nakshatra
+  yoga_col: Yoga
+  karana: Karana
+  month_shown: Month (shown)
+  transits_at: "Transits at **{at} UTC**"
+  dhaiya: Dhaiya
+  period_dates: "{label} period: {start} → {end}"
+  # findings
+  life_area_scores: Life-area scores
+  doshas: Doshas
+  every_finding: "Yogas and doshas: every finding"
+  finding_label: "{name} · {status} · strength {strength}"
+  why: Why
+  cancelled_by: Cancelled by
+  source: Source
+  verified: verified
+  unverified: unverified
+  lords_and_placements: House lords and placements
+  remedies: Remedies
+  # matching
+  sidebar_chart_is: The chart in the sidebar is the
+  bride: bride
+  groom: groom
+  second_person: "Second person:"
+  compute_match: Compute match
+  total_shown: Total (shown)
+  verdict_label: Verdict
+  manglik_comparison: Manglik comparison
+  # verdicts
+  verdict: Your verdict
+  correct: Correct
+  incorrect: Incorrect
+  unsure: Unsure
+  comment: Comment
+  save_verdict: Save verdict
+  verdict_saved: Verdict saved
+  # raw / compare
+  download_json: Download JSON
+  compare_help: >-
+    Paste or upload reference values in the formats of `tests/golden/reference_template.csv`,
+    `dasha_reference_template.csv` and `panchang_reference_template.csv`. The chart is recomputed
+    through the API with the reference's own inputs and compared with the standard tolerances
+    (planets 1 arcsec, Lagna 1 arcmin, dasha 1 min, panchang 2 min).
+  reference_type: Reference type
+  reference: {chart: chart (+ optional dashas), panchang: panchang, chart_csv: Chart, dasha_csv: Dasha, panchang_csv: Panchang}
+  csv_upload: "{label} CSV"
+  csv_paste: "…or paste {label} CSV (with header)"
+  compare: Compare
+  within_tolerance: all within tolerance
+  differences: differences found
+  add_golden: "Add {id} to golden set"
+  saved_to: "Saved to {path}"
+  compare_failed: "Could not compare: {detail}"
+  pass: PASS
+  fail: FAIL
+  # golden suite and dashboard
+  golden_help: >-
+    Runs every case in `{dir}` through the API. **Self-generated** cases come from Swiss Ephemeris
+    itself and are **not independent verification**; only reference cases copied from JHora / Drik /
+    AstroSage are.
+  run_golden: Run golden suite
+  run_not_recorded: "Run not recorded: {detail}"
+  passed: Passed
+  independent: Independent
+  self_generated: Self-generated
+  failed: Failed
+  self_generated_case: SELF-GENERATED (not independent)
+  reference_case: reference
+  worst_value: "{item}: {difference} (tol {tolerance})"
+  independent_cases: Independent reference cases
+  self_generated_cases: Self-generated cases
+  pass_rate_by_version: Golden-suite pass rate by engine version
+  no_runs: No golden runs recorded yet (Golden suite page).
+  reviewer_verdicts: Reviewer verdicts
+  no_verdicts: No verdicts yet.
+  by_tab: By tab
+  by_rule: By rule
+  rules_marked_incorrect: Rules marked incorrect
+  export_notes: Export all notes (CSV)
+  export_warning: "The export contains chart inputs (birth details): store it securely."
+  col:
+    value: Value
+    body: Body
+    sign: Sign
+    degree: Degree
+    nakshatra: Nakshatra
+    pada: Pada
+    nak_lord: Nak. lord
+    house: House
+    dignity: Dignity
+    retro: Retro
+    combust: Combust
+    speed: Speed °/day
+    lord: Lord
+    lord_placed: Lord placed
+    occupants: Occupants
+    aspected_by: Aspected by
+    total: Total
+    level: Level
+    period: Period
+    start_utc: Start (UTC)
+    end_utc: End (UTC)
+    start: Start
+    end: End
+    dasha: Dasha
+    planet: Planet
+    from_lagna: From Lagna
+    from_moon: From Moon
+    inside: Inside
+    entered_retrograde: Entered retrograde
+    rule: Rule
+    id: id
+    family: Family
+    status: Status
+    strength: Strength
+    why: Why
+    cancelled_by: Cancelled by
+    interpretation: Interpretation
+    windows: Windows
+    source: Source
+    verified: Verified
+    dosha: Dosha
+    cancellations: Cancellations
+    koota: Koota
+    score: Score
+    raw: Raw
+    after_cancellation: After cancellation
+    max: Max
+    cancelled: Cancelled
+    explanation: Explanation
+    person: Person
+    severity: Severity
+    manglik: Manglik
+    from: From
+    kind: Kind
+    case: Case
+    type: Type
+    result: Result
+    worst: Worst

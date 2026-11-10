@@ -1,0 +1,195 @@
+# Rule names, reasons, cancellations, modifiers and remedies (English, source).
+# Lordship and placement names: rules_generated.yaml (scripts/generate_rule_library.py).
+rule:
+  yoga:
+    ruchaka: {name: Ruchaka Yoga}
+    bhadra: {name: Bhadra Yoga}
+    hamsa: {name: Hamsa Yoga}
+    malavya: {name: Malavya Yoga}
+    sasa: {name: Sasa Yoga}
+    neecha_bhanga: {name: Neecha Bhanga Raja Yoga}
+    gaja_kesari: {name: Gaja Kesari Yoga}
+    budha_aditya: {name: Budha-Aditya Yoga}
+    chandra_mangal: {name: Chandra-Mangal Yoga}
+    adhi: {name: Adhi Yoga}
+    amala: {name: Amala Yoga}
+    saraswati: {name: Saraswati Yoga}
+    lakshmi: {name: Lakshmi Yoga}
+    sunapha: {name: Sunapha Yoga}
+    anapha: {name: Anapha Yoga}
+    durudhara: {name: Durudhara Yoga}
+    kemadruma: {name: Kemadruma Yoga}
+    shakata: {name: Shakata Yoga}
+    ruchaka_from_moon: {name: Ruchaka Yoga (from Moon)}
+    bhadra_from_moon: {name: Bhadra Yoga (from Moon)}
+    hamsa_from_moon: {name: Hamsa Yoga (from Moon)}
+    malavya_from_moon: {name: Malavya Yoga (from Moon)}
+    sasa_from_moon: {name: Sasa Yoga (from Moon)}
+    adhi_partial: {name: Adhi Yoga (partial)}
+  raja_yoga:
+    kendra_trikona: {name: Raja Yoga (kendra and trikona lords)}
+    dharma_karmadhipati: {name: Dharma-Karmadhipati Raja Yoga}
+  dhana_yoga: {name: Dhana Yoga}
+  viparita_raja_yoga:
+    harsha: {name: Harsha Viparita Raja Yoga}
+    sarala: {name: Sarala Viparita Raja Yoga}
+    vimala: {name: Vimala Viparita Raja Yoga}
+  dosha:
+    manglik: {name: Manglik (Mars placement)}
+    pitra: {name: Pitra Dosha}
+    grahan: {name: Grahan Dosha}
+    shrapit: {name: Shrapit Dosha}
+    guru_chandal: {name: Guru Chandal Yoga}
+    kaal_amrit: {name: Kaal Amrit Yoga}
+    kaal_sarp:
+      anant: {name: Anant Kaal Sarp}
+      kulik: {name: Kulik Kaal Sarp}
+      vasuki: {name: Vasuki Kaal Sarp}
+      shankhpal: {name: Shankhpal Kaal Sarp}
+      padma: {name: Padma Kaal Sarp}
+      mahapadma: {name: Mahapadma Kaal Sarp}
+      takshak: {name: Takshak Kaal Sarp}
+      karkotak: {name: Karkotak Kaal Sarp}
+      shankhchud: {name: Shankhchud Kaal Sarp}
+      ghatak: {name: Ghatak Kaal Sarp}
+      vishdhar: {name: Vishdhar Kaal Sarp}
+      sheshnag: {name: Sheshnag Kaal Sarp}
+  lordship:
+    pattern: "{lord} in the {house} house"
+  placement:
+    pattern: "{planet} in the {house} house"
+  # Fallback wording when a cancellation/modifier has no detailed reason.
+  cancel:
+    manglik_cancelled: the Manglik placement is balanced by other factors
+    kendra_from_moon_occupied: a planet occupies a kendra from the Moon
+    kendra_from_lagna_occupied: a planet occupies a kendra from the Lagna
+    moon_aspected_by_jupiter: Jupiter aspects the Moon
+    moon_in_kendra_from_lagna: the Moon is in a kendra from the Lagna
+  modifier:
+    combust: the planet is combust
+    jupiter_debilitated: Jupiter is debilitated
+    jupiter_combust: Jupiter is combust
+    mercury_combust: Mercury is combust
+    associated_with_non_dusthana_lords: the planet is associated with lords of good houses
+reason:
+  not: it is not the case that {what}
+  all_of: "{all}"
+  either: either {any}
+  list: "{items}"
+  none_of: "none of: {items}"
+  planet_in_house: "{planet} is in the {house} house from {ref} ({sign})"
+  lord_planet_in_house: "{planet} ({ref_lord}) is in the {house} house from {ref} ({sign})"
+  planet_in_sign: "{planet} is in {sign}"
+  lord_in_house: the {house} lord {planet} is in the {house2} house from {ref}
+  lord_in_house_type: the {house} lord {planet} is in a {htype} (the {house2} house)
+  conjunct: "{planets} are together in {sign}"
+  aspects_house: "{planet} aspects the {house} house ({sign})"
+  aspects_planet: "{planet} aspects {planet2} ({sign})"
+  mutual_exchange: "{planet} and {planet2} exchange signs (parivartana)"
+  lords_conjunct: the {house} lord {planet} and the {house2} lord {planet2} are together in {sign}
+  lords_exchange: the {house} lord {planet} and the {house2} lord {planet2} exchange signs
+  lords_placement_aspect: the {house} lord {planet} sits in {sign}, a sign of the {house2} lord {planet2}, which aspects it
+  lords_aspect: the {house} lord {planet} and the {house2} lord {planet2} aspect each other
+  lords_same_planet: "{planet} rules both the {house} and {house2} houses"
+  dignity_is: "{planet} is {dignity}"
+  not_combust: "{planet} is not combust"
+  not_retrograde: "{planet} is not retrograde"
+  occupant: "{planet} in the {house}"
+  house_occupied: "{items} (from {ref})"
+  house_empty: the {houses} house from {ref} is empty
+  house_empty_ignoring: the {houses} house from {ref} is empty (ignoring {planets})
+  varga_sign: "{planet} is in {sign} in D{division}"
+  varga_sign_lagna: the Lagna is in {sign} in D{division}
+  bav_bindus: "{planet} has {n, plural, one {# bindu} other {# bindus}} in its own Ashtakavarga where it stands"
+  sav_bindus: the {house} house has {n, plural, one {# SAV bindu} other {# SAV bindus}}
+  nb:
+    debilitated: "{planet} is debilitated in {sign}"
+    deb_lord_kendra: the lord of its debilitation sign, {planet}, is in a kendra from {ref}
+    ex_lord_kendra: the lord of its exaltation sign, {planet}, is in a kendra from {ref}
+    exalted_here_kendra: the planet exalted in {sign}, {planet}, is in a kendra from {ref}
+    aspected_by_dispositor: "{planet} is aspected by {planet2}, its dispositor"
+    exchange: "{planet} exchanges signs with {planet2}"
+    navamsa_exalted: "{planet} is exalted in the Navamsa"
+  manglik_ref: "{mref} (house {n})"
+  manglik: "Mars is in a Manglik house from: {all}"
+  kaal_sarp:
+    full_rahu_to_ketu: all seven planets lie from Rahu to Ketu in zodiacal order; Rahu is in the {house} house
+    full_ketu_to_rahu: all seven planets lie from Ketu to Rahu in zodiacal order; Rahu is in the {house} house
+    partial_rahu_to_ketu: six of the seven planets lie (partial) from Rahu to Ketu in zodiacal order; Rahu is in the {house} house
+    partial_ketu_to_rahu: six of the seven planets lie (partial) from Ketu to Rahu in zodiacal order; Rahu is in the {house} house
+  with_planet: "{planet} is with {planet2}"
+  aspected_by: "{planet} is aspected by {planet2}"
+  strength_reduced: "strength reduced by {amount}: {items}"
+  strength_raised: "strength raised by {amount}: {items}"
+  reported_at: reported at {factor} of full strength
+  # Static descriptions (used inside negations).
+  d:
+    planet_in_house: "{ref_planet} is in the {houses} house from {ref}"
+    planet_in_sign: "{ref_planet} in {signs}"
+    lord_in_house: the {house} lord in the {houses} house
+    lord_in_house_type: the {house} lord in a {htype}
+    conjunct: "{refs} in the same sign"
+    aspects_house: "{ref_planet} aspects the {house} house"
+    aspects_planet: "{ref_planet} aspects {ref_target}"
+    mutual_exchange: "{ref_a} and {ref_b} exchange signs"
+    lords_related: the {house} and {house2} lords related ({relations})
+    dignity_is: "{ref_planet} is {dignities}"
+    not_combust: "{ref_planet} is not combust"
+    combust: "{ref_planet} is combust"
+    not_retrograde: "{ref_planet} is not retrograde"
+    retrograde: "{ref_planet} is retrograde"
+    house_occupied_kind: the {houses} house from {ref} holds {okind}
+    house_occupied_by: "the {houses} house from {ref} holds any of: {refs}"
+    varga_sign: "{ref_who} condition in D{division}"
+    strength_above: Ashtakavarga strength above threshold
+    neecha_bhanga: debilitation of {ref_planet} is cancelled
+    manglik: Manglik placement of Mars
+    kaal_sarp: planets hemmed between Rahu and Ketu
+    associated_with_lords: "{ref_planet} associated with non-dusthana lords"
+    setting_enabled: setting {setting} is on
+house_type_short: {kendra: kendra, trikona: trikona, dusthana: dusthana, upachaya: upachaya}
+occupant_kind: {any: a planet, benefic: a benefic planet, malefic: a malefic planet}
+relation: {conjunct: conjunction, exchange: exchange, aspect: mutual aspect, placement_aspect: placement and aspect}
+rule_setting:
+  kaal_sarp_partial: partial Kaal Sarp
+  guru_chandal_include_ketu: Guru Chandal with Ketu
+  mahapurusha_from_moon: Mahapurusha yogas from the Moon
+  moon_benefic: Moon as a benefic
+  pitra_wide: wide Pitra dosha
+# Remedies: traditional suggestions, always shown with the guidance disclaimer.
+remedy:
+  manglik:
+    mantra: Reciting the Hanuman Chalisa or the Mangal mantra on Tuesdays is traditionally suggested.
+    fasting: A simple Tuesday fast is a traditional practice for Mars.
+    charity: Donating red lentils (masoor dal) on Tuesdays is a traditional practice.
+    gemstone: Red coral is traditionally linked with Mars; consult a qualified astrologer before wearing any gemstone.
+  kaal_sarp:
+    mantra: Chanting the Maha Mrityunjaya mantra is traditionally suggested.
+    charity: Offering milk at a Shiva temple on Mondays is a traditional practice.
+  pitra:
+    charity: Feeding the needy and offering water to ancestors (tarpan) is a traditional practice.
+    mantra: Reciting prayers for ancestors during Pitru Paksha is traditionally suggested.
+  grahan:
+    mantra: Chanting the Surya or Chandra mantra, as relevant, is traditionally suggested.
+    charity: Charity during eclipses is a traditional practice.
+  shrapit:
+    mantra: Chanting the Shani mantra on Saturdays is traditionally suggested.
+    charity: Donating black sesame on Saturdays is a traditional practice.
+  guru_chandal:
+    mantra: Chanting the Guru (Brihaspati) mantra on Thursdays is traditionally suggested.
+    fasting: A simple Thursday fast is a traditional practice for Jupiter.
+  kemadruma:
+    mantra: Chanting the Chandra mantra on Mondays is traditionally suggested.
+  planet:
+    sun: {mantra: Reciting the Aditya Hridayam or Surya mantra at sunrise is traditionally suggested., charity: Donating wheat or jaggery on Sundays is a traditional practice., gemstone: Ruby is traditionally linked with the Sun; consult a qualified astrologer before wearing any gemstone.}
+    moon: {mantra: Chanting the Chandra mantra on Mondays is traditionally suggested., charity: Donating rice or milk on Mondays is a traditional practice., gemstone: Pearl is traditionally linked with the Moon; consult a qualified astrologer before wearing any gemstone.}
+    mars: {mantra: Reciting the Hanuman Chalisa on Tuesdays is traditionally suggested., fasting: A simple Tuesday fast is a traditional practice for Mars., gemstone: Red coral is traditionally linked with Mars; consult a qualified astrologer before wearing any gemstone.}
+    mercury: {mantra: Chanting the Budh mantra on Wednesdays is traditionally suggested., charity: Donating green moong on Wednesdays is a traditional practice., gemstone: Emerald is traditionally linked with Mercury; consult a qualified astrologer before wearing any gemstone.}
+    jupiter: {mantra: Chanting the Guru mantra on Thursdays is traditionally suggested., fasting: A simple Thursday fast is a traditional practice for Jupiter., gemstone: Yellow sapphire is traditionally linked with Jupiter; consult a qualified astrologer before wearing any gemstone.}
+    venus: {mantra: Chanting the Shukra mantra on Fridays is traditionally suggested., charity: Donating white rice or sugar on Fridays is a traditional practice., gemstone: Diamond is traditionally linked with Venus; consult a qualified astrologer before wearing any gemstone.}
+    saturn: {mantra: Chanting the Shani mantra on Saturdays is traditionally suggested., charity: Donating black sesame or mustard oil on Saturdays is a traditional practice., fasting: A simple Saturday fast is a traditional practice for Saturn.}
+remedy_link:
+  dosha: for {name}
+  planet: "for {planet} ({affliction})"
+affliction: {debilitated: debilitated, combust: combust}
+remedy_kind: {gemstone: Gemstone, mantra: Mantra, charity: Charity, fasting: Fasting}

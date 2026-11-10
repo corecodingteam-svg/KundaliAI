@@ -1,0 +1,3 @@
+# Interpretation template set. Bump `version` whenever any template text
+# changes; every response reports it as meta.template_version.
+version: "1.0.0"

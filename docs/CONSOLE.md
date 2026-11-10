@@ -72,8 +72,12 @@ attempts, a browser session is locked until it is reloaded.
 
 ## Enter a chart (sidebar)
 
-1. **Language**: `en` or `hi`. Labels, sign and planet names switch. Any
-   missing Hindi text falls back to English (rule names are translated in Stage 5).
+1. **Language**: every served language, shown by its native name (English,
+   हिन्दी). Every label, table header, name, finding, interpretation, reason,
+   remedy and matching explanation switches; findings text comes from the API
+   in that language. Your sidebar choices are kept when you switch. Golden-diff
+   item ids (e.g. `rahu kaal start`) stay in English because they match the
+   reference CSV columns.
 2. **Load test profile** (optional): pick a saved profile.
 3. **Name** (optional).
 4. **Date of birth**: use the picker (1800–2100), or type `DD-MM-YYYY` in the

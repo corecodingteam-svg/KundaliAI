@@ -57,4 +57,4 @@ class Problem(ApiModel):
     errors: list[FieldError] | None = None
 
 
-DISCLAIMER_DESCRIPTION = "Guidance-only disclaimer in the response language (always present)"
+DISCLAIMER_DESCRIPTION = "Guidance-only disclaimer in the response language (always present)"  # i18n: ignore (OpenAPI doc)

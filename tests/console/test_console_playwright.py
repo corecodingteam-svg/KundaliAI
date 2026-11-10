@@ -1,7 +1,7 @@
 """Browser smoke test of the running console (docker compose up -d console).
 
 Logs in, enters Lucknow 15-08-1990 10:30 and checks that the Lagna, charts,
-planets and yogas render with no errors, in English and Hindi. Skipped when
+planets and yogas render with no errors, in English and Hindi (every label switches language). Skipped when
 nothing listens on KUNDALI_CONSOLE_URL (default http://127.0.0.1:8501).
 """
 
@@ -78,36 +78,40 @@ def test_login_lucknow_chart_en_and_hi(browser: object) -> None:
     page = browser.new_page(viewport={"width": 1600, "height": 1000})  # type: ignore[attr-defined]
     page.set_default_timeout(90_000)
     page.goto(URL)
-    page.get_by_role("textbox", name="Username").fill(USER)
-    page.get_by_role("textbox", name="Password").fill(PASSWORD)
-    page.get_by_role("button", name="Sign in").click()
+    page.get_by_role("textbox", name=t("console.username", "en")).fill(USER)
+    page.get_by_role("textbox", name=t("console.password", "en")).fill(PASSWORD)
+    page.get_by_role("button", name=t("console.login", "en")).click()
     page.get_by_text(f"Signed in as {USER}").wait_for()
 
     sb = page.locator('[data-testid="stSidebar"]')
 
-    def enter(label: str, value: str) -> None:
-        box = sb.get_by_label(label)
+    def enter(key: str, value: str, lang: str = "en") -> None:
+        box = sb.get_by_label(t(key, lang))
         box.fill(value)
         box.press("Enter")  # commit the value, then let Streamlit finish the rerun
         _idle(page)
 
-    enter("Place of birth (English or Hindi)", "Lucknow")
-    sb.get_by_role("button", name="Search place").click()
+    enter("console.place", "Lucknow")
+    sb.get_by_role("button", name=t("console.search_place", "en")).click()
     sb.get_by_text("Lucknow, Uttar Pradesh").first.wait_for()
     _idle(page)
-    enter("…or type DD-MM-YYYY", "15-08-1990")
-    enter("Time of birth (HH:MM or HH:MM:SS)", "10:30")
+    enter("console.date_typed", "15-08-1990")
+    enter("console.time_of_birth", "10:30")
 
     for lang, lagna in (("en", "Libra"), ("hi", "तुला")):
         if lang == "hi":
-            sb.get_by_text("hi", exact=True).click()
+            sb.get_by_text("हिन्दी", exact=True).click()
             _idle(page)
+            # the whole sidebar switched language
+            sb.get_by_text(t("console.place", "hi")).wait_for()
+            assert t("console.time_of_birth", "hi") in sb.inner_text()
         sb.get_by_role("button", name=t("console.compute", lang)).click()
         _idle(page)
         summary = page.locator('[data-testid="stTable"]').first
         summary.get_by_text(t("console.lagna", lang)).wait_for()
         assert lagna in summary.inner_text()
-        assert "UTC offset used" in sb.inner_text()
+        offset_label = t("console.utc_offset_used", lang, offset="+05:30", utc="x").split(":")[0]
+        assert offset_label.replace("*", "") in sb.inner_text()
         _no_errors(page)
 
         _tab(page, "charts", lang)
@@ -119,7 +123,14 @@ def test_login_lucknow_chart_en_and_hi(browser: object) -> None:
         _tab(page, "planets", lang)
         page.locator('[data-testid="stDataFrame"]').first.wait_for()
         _tab(page, "findings", lang)
-        page.get_by_text("strength").locator("visible=true").first.wait_for()
+        page.get_by_text(t("console.life_area_scores", lang)).first.wait_for()
+        page.get_by_text(t("console.every_finding", lang)).first.wait_for()
+        if lang == "hi":
+            # findings, life areas and remedies are Hindi text from the API
+            body = page.locator('[data-testid="stMain"]').inner_text()
+            for word in (t("life_area.career", "hi"), t("console.remedies", "hi"), "योग"):
+                assert word in body, word
+            assert "Remedies" not in body and "Life-area scores" not in body
         _no_errors(page)
         _tab(page, "summary", lang)
     page.close()

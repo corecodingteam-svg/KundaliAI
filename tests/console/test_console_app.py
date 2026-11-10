@@ -22,6 +22,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 from streamlit.testing.v1 import AppTest
 
+from api.i18n import t
 from api.main import app as api_app
 from api.routers import places
 from api.settings import Settings, get_settings
@@ -143,8 +144,15 @@ def test_login_and_full_kundali(env: str, lang: str, lagna: str) -> None:
     summary = at.table[0].value
     assert summary.iloc[0, 0].startswith(lagna)
     assert len(at.tabs) == 14
-    assert any("Mahadasha" in e.label for e in at.expander)
+    assert any(t("dasha.maha", lang) in e.label for e in at.expander)
     assert len(at.dataframe) > 10
+    if lang == "hi":
+        # Every label and finding the console showed exists in the Hindi pack.
+        from content.i18n import catalog
+
+        assert catalog().missing.report().get("hi", []) == []
+        shown = " ".join(str(e.label) for e in at.expander)
+        assert t("rule.yoga.sasa.name", "hi").split()[0] in shown or "योग" in shown
 
 
 def test_place_search_fills_coordinates(env: str) -> None:

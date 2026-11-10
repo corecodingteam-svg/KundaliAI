@@ -1,0 +1,55 @@
+# Hindi Jyotish glossary: the one term to use for each concept, everywhere
+# (API text, templates, console, app). Translators and reviewers: use these
+# exact forms; propose changes in docs/review, not ad hoc in packs.
+#
+# term: English concept → standard Hindi → notes (usage, forms to avoid)
+version: 1
+terms:
+  - {en: Lagna / Ascendant, hi: लग्न, note: "Never 'उदय राशि' in UI. Lagna lord = लग्नेश."}
+  - {en: Sign (rashi), hi: राशि, note: "Moon sign = चंद्र राशि; Sun sign = सूर्य राशि."}
+  - {en: Nakshatra, hi: नक्षत्र, note: "Pada = चरण."}
+  - {en: House (bhava), hi: भाव, note: "Ordinals in Sanskrit form, uninflected: प्रथम, द्वितीय, तृतीय, चतुर्थ, पंचम, षष्ठ, सप्तम, अष्टम, नवम, दशम, एकादश, द्वादश + भाव."}
+  - {en: House lord, hi: भावेश / स्वामी, note: "Named lords: लग्नेश, द्वितीयेश, तृतीयेश, चतुर्थेश, पंचमेश, षष्ठेश, सप्तमेश, अष्टमेश, नवमेश, दशमेश, एकादशेश, द्वादशेश. Sign lord = राशि स्वामी."}
+  - {en: Planet (graha), hi: ग्रह, note: "सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु, केतु. Use गुरु (not बृहस्पति) in UI; बृहस्पति only in mantra names."}
+  - {en: Mahadasha, hi: महादशा}
+  - {en: Antardasha, hi: अंतर्दशा, note: "Not 'अन्तर्दशा' (keep anusvara spelling consistent)."}
+  - {en: Pratyantar dasha, hi: प्रत्यंतर दशा}
+  - {en: Vimshottari, hi: विंशोत्तरी}
+  - {en: Yogini dasha, hi: योगिनी दशा}
+  - {en: Yoga (combination), hi: योग, note: "Panchang yoga (nitya yoga) also योग; context makes it clear."}
+  - {en: Dosha, hi: दोष, note: "Cancelled = निरस्त; cancellation = निरस्तीकरण / भंग (Neecha Bhanga = नीचभंग)."}
+  - {en: Transit (gochar), hi: गोचर}
+  - {en: Sade Sati, hi: साढ़े साती, note: "Not 'साढ़ेसाती' (two words)."}
+  - {en: Dhaiya (Kantaka / Ashtama Shani), hi: ढैया, note: "कंटक शनि, अष्टम शनि."}
+  - {en: Aspect (drishti), hi: दृष्टि, note: "'X की दृष्टि Y पर है'."}
+  - {en: Conjunction (yuti), hi: युति, note: "In sentences prefer 'साथ हैं'."}
+  - {en: Sign exchange (parivartana), hi: राशि परिवर्तन}
+  - {en: Exalted, hi: उच्च का}
+  - {en: Debilitated, hi: नीच का}
+  - {en: Own sign, hi: स्वराशि}
+  - {en: Moolatrikona, hi: मूलत्रिकोण}
+  - {en: Combust, hi: अस्त}
+  - {en: Retrograde, hi: वक्री}
+  - {en: Kendra (angular house), hi: केंद्र}
+  - {en: Trikona (trinal house), hi: त्रिकोण}
+  - {en: Dusthana (6/8/12), hi: दुःस्थान, note: "त्रिक भाव as an explanation."}
+  - {en: Upachaya (3/6/10/11), hi: उपचय भाव}
+  - {en: Divisional chart (varga), hi: वर्ग कुंडली, note: "D9 = नवांश; D1 = राशि (लग्न) कुंडली."}
+  - {en: Ashtakavarga, hi: अष्टकवर्ग, note: "SAV = सर्वाष्टकवर्ग; bindu = बिंदु."}
+  - {en: Panchang, hi: पंचांग, note: "तिथि, वार, नक्षत्र, योग, करण; पक्ष: शुक्ल / कृष्ण."}
+  - {en: Lunar month, hi: मास, note: "अमांत / पूर्णिमांत; Adhika month = अधिक मास."}
+  - {en: Rahu Kaal, hi: राहु काल}
+  - {en: Muhurat, hi: मुहूर्त, note: "अभिजित मुहूर्त, ब्रह्म मुहूर्त."}
+  - {en: Guna Milan, hi: गुण मिलान, note: "Koota = कूट; bride = कन्या; groom = वर."}
+  - {en: Manglik, hi: मांगलिक, note: "Calm wording only (ADR 0004). Severity: हल्का / ध्यान देने योग्य."}
+  - {en: Remedy, hi: उपाय, note: "Always with the disclaimer. Gemstone = रत्न; mantra = मंत्र; charity = दान; fast = व्रत."}
+  - {en: Horoscope, hi: राशिफल}
+  - {en: Kundali / birth chart, hi: कुंडली}
+  - {en: Strength, hi: बल, note: "strong / moderate / mild = प्रबल / मध्यम / हल्का."}
+  - {en: Ayanamsa, hi: अयनांश}
+# Words never to use in predictions (also enforced: content/safety/banned_phrases.yaml).
+avoid:
+  - {hi: मृत्यु / मौत, why: "Never predict death or lifespan."}
+  - {hi: निश्चित रूप से / अवश्य होगा, why: "No certainty; guidance only."}
+  - {hi: लाइलाज / असाध्य, why: "Non-diagnostic health wording."}
+  - {hi: शापित, why: "Fatalistic; say 'परंपरा इसे ... के रूप में देखती है'."}

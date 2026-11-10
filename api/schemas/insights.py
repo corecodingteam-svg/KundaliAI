@@ -12,8 +12,14 @@ from pydantic import Field
 
 from api.schemas.common import DISCLAIMER_DESCRIPTION, ApiModel, Page
 from api.schemas.profiles import BirthDetails
+from content.localize import (
+    LocalizedDosha,
+    LocalizedFindings,
+    LocalizedRemedy,
+    LocalizedRule,
+    MatchingText,
+)
 from engine.models import ChartSettings, MatchingResult, MatchingSettings, Planet
-from rules.models import ActiveRule, ChartFindings, DoshaSummary, RemedyItem
 
 
 class LifeArea(StrEnum):
@@ -50,16 +56,15 @@ class SignKey(StrEnum):
 # The rule engine's models are used directly (rules.models).
 
 
-class FindingsOut(ChartFindings):
-    """All matched rules, life-area scores, doshas and remedies, plus disclaimer."""
-
-    disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
+class FindingsOut(LocalizedFindings):
+    """All matched rules, life-area scores, doshas and remedies, with text in the
+    response language and the disclaimer."""
 
 
 class YogaList(ApiModel):
     """Yogas present (uncancelled) in the chart."""
 
-    items: list[ActiveRule]
+    items: list[LocalizedRule]
     ruleset_version: str
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
 
@@ -67,8 +72,8 @@ class YogaList(ApiModel):
 class DoshaList(ApiModel):
     """Dosha checks with cancellations and remedies (remedies need the disclaimer)."""
 
-    items: list[DoshaSummary]
-    remedies: list[RemedyItem]
+    items: list[LocalizedDosha]
+    remedies: list[LocalizedRemedy]
     ruleset_version: str
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
 
@@ -240,6 +245,7 @@ class MatchingPreviewIn(ApiModel):
 
 
 class MatchingOut(MatchingResult):
-    """Engine result plus the guidance disclaimer."""
+    """Engine result (keys) plus text in the response language and the disclaimer."""
 
+    text: MatchingText = Field(description="Koota names and explanations, verdict, flags, Manglik")
     disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
