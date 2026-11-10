@@ -11,11 +11,128 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 3A | Console part 1: test and validation console | ✅ Done (accuracy tools await independent references) | 2026-11-10 |
 | 4 | 8 + database: rule engine, launch rules | 🟡 Built and tested; **astrologer review and references pending** | 2026-11-10 |
 | 5 | 9: content, en + hi, i18n framework | 🟡 Built and tested; **native-speaker and astrologer review pending** | 2026-11-10 |
-| 6 | 10–11: horoscopes, chart images | Not started | |
+| 6 | 10–11: horoscopes, chart images | 🟡 Built and tested; **astrologer review of horoscopes pending** | 2026-11-11 |
 | 7 | 12–13: feedback, life events, ML (shadow) | Not started | |
 | 7A | 13A + console part 2: questions, backtest | Not started | |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 6: Horoscopes and chart images (2026-11-11)
+
+**Built and tested.** Prompt saved in `docs/prompts/stage-6.md`. Choices:
+ADR 0007. Review file: `docs/review/horoscopes_review.md`.
+
+### Built
+
+- **Period scoring** (`horoscope/scoring.py`): 0–100 per life area for daily,
+  weekly (Sunday–Saturday), monthly, quarterly and yearly periods. Factors:
+  - gochar from the Moon (and Lagna), centred so a neutral sky scores 50
+  - Ashtakavarga bindus
+  - Maha/Antar/Pratyantar lords (strength, lordship, placement)
+  - yogas and doshas whose activation windows overlap the period
+  - Sade Sati / Dhaiya, retrogrades, eclipses, Chandrashtama
+
+  Each contribution keeps a factor id (e.g. `gochar.jupiter`,
+  `dasha.2.venus`, `rule.yoga.gaja_kesari`). Weights live in the versioned
+  `horoscope/config/scoring_v1.yaml` (`scoring-1`), ready for Stage 7 tuning.
+- **Key dates** (weekly and longer): best and most challenging day per area
+  (Moon house, tithi, tara), plus ingresses, stations and eclipses.
+- **Generic** = Moon sign as Lagna, transits only. **Personal yearly** =
+  Varshphal-lite: `engine/varshphal.py` (sidereal solar return, annual chart,
+  Muntha). Engine **0.4.0**.
+- **Builder** (`horoscope/builder.py`): every output field the prompt lists.
+  - Lucky colour, number and hora window follow documented rules (ADR 0007 §4).
+  - All text comes from templates (template set **1.1.0**, new
+    `horoscope.yaml`, en + hi, 3+ variants, deterministic).
+  - Predictions use deterministic uuid5 ids and carry the factor/rule ids
+    behind them.
+- **LLM rephrasing** (`horoscope/llm.py`): off by default. A guard rejects
+  added numbers, months, planets, signs and life-area terms, wrong script,
+  banned phrases and over-long replies, then falls back to the template.
+  Rejection rate is logged. Model `claude-opus-5-5` (optional extra `llm`).
+- **Persistence**:
+  - migration `b6c1d2e3f4a5` adds `scoring_version` and a unique horoscope
+    identity index
+  - `HoroscopeRepo` (idempotent)
+  - `PredictionRepo.save_from_horoscope` (idempotent)
+- **Workers**:
+  - Beat in IST: daily 21:00, Saturday 21:00, 25th, quarterly 7 days ahead,
+    15 Dec, watchdog 23:00
+  - generation is idempotent, retries 5 times, and caches in Redis until the
+    period ends plus a DB row
+  - watchdog logs an error and increments a Redis metric
+  - personal cache is encrypted, keyed by subject + period + language +
+    all versions
+- **API**:
+  - `GET /v1/horoscope/{moon_sign}` is now live (served from cache, CDN headers)
+  - internal endpoints: `GET /v1/horoscope/{moon_sign}/preview`,
+    `POST /v1/horoscope/preview`, `POST /v1/charts/preview/image`
+  - en + hi examples are computed by the engine; spec 959 KB
+- **Chart images** (`render/`):
+  - North Indian and South Indian, any varga, light/dark, optional degrees
+  - markers for retrograde, combust, exalted (+) and debilitated (−);
+    Lagna marked
+  - embedded Noto WOFF subsets chosen from the language metadata
+  - English SVG ~9 KB, Hindi ~27 KB
+  - PNG at 1×/2×/3× via CairoSVG, with labels shaped by HarfBuzz and drawn
+    as outlines (Cairo cannot shape Devanagari)
+- **Console**:
+  - Horoscope tab: generic and personal side by side, area chart, key dates,
+    lucky factors, do's/don'ts, remedies, predictions with verdicts,
+    versions, raw JSON
+  - Charts tab uses the production renderer via the API, with SVG/PNG
+    download
+- **Dependencies (owner-approved)**:
+  - `fonttools==4.58.4` (dev only, builds font subsets)
+  - `uharfbuzz==0.50.2` (extra `render`)
+  - API and console images: `libcairo2` and the `render` extra
+  - CI installs both
+
+### Tests
+
+| Check | Mac | Linux (CI container) |
+| --- | --- | --- |
+| ruff, black, mypy --strict engine, mypy . | ✅ | ✅ |
+| Full suite (`-m "not network"`) | ✅ **1060 passed**, 6 skipped (2 empty golden sets, 4 PNG tests: no Cairo on the Mac) | ✅ **970 passed**, 96 skipped (mock and browser tests are off in this command, as before; PNG tests ran) |
+| Determinism: byte-identical horoscope JSON (same process and a fresh process); review file identical on Mac and Linux | ✅ | ✅ |
+| All generic horoscopes for one day (120 = 12 signs × 5 periods × 2 languages) < 60 s | ✅ ~3–4 s | ✅ |
+| Personal daily, uncached < 500 ms | ✅ ~0.2 s | ✅ |
+| LLM guard rejects added date, number, month, planet, sign, area, wrong script, banned phrase, empty, too long, API error | ✅ | ✅ |
+| Banned phrases absent from all generated horoscopes (60 generic + 5 personal per language) | ✅ | ✅ |
+| Beat jobs at the right IST times; jobs-due calendar; generation idempotent (24 generated, then 24 skipped); watchdog alerts | ✅ | ✅ (real worker: 24 generated, rerun 0, DB 12 + 12 rows) |
+| SVG snapshots (North/South × en/hi × light/dark); every SVG < 30 KB; Hindi glyphs covered by the embedded fonts; outline shaping of conjuncts | ✅ | ✅ |
+| PNG 1×/2×/3×; Hindi PNG checked visually (conjuncts and vowel signs correct) | skipped | ✅ |
+| Console AppTest (Horoscope tab, en + hi, no missing keys) and Playwright (Horoscope tab, en + hi) | ✅ | ✅ |
+| DB: horoscope save idempotent, predictions stored once with versions | ✅ | ✅ |
+
+### Open issues / owner actions
+
+1. **Astrologer review** of `docs/review/horoscopes_review.md`, which shows
+   5 charts × 5 periods × en/hi plus the 12 generic daily horoscopes. The
+   weights are a first, classical-table calibration and will be tuned in
+   Stage 7.
+2. **Decisions needed**:
+   - **Lucky planet rule:** the Mahadasha lord can win for personal
+     horoscopes. Rahu/Ketu then give grey/brown and fall back to the day
+     lord's hora. Is that acceptable?
+   - **Prediction thresholds:** positive ≥ 65 and caution ≤ 38. A daily
+     horoscope often has 2–4 predictions. Fewer, stronger ones?
+   - **Personal lucky time** uses the birth place. Should it use the
+     current place once the app sends it?
+3. **Not yet modelled:** Vedha, Tajika aspects, Varshesha, Mudda dasha
+   (post-launch, ADR 0007).
+4. Personal `GET /v1/profiles/{id}/horoscope` and the profile chart image
+   endpoint need stored profiles (Stage 8). The builders and cache are
+   ready.
+5. **Monitoring:** the watchdog metric is a Redis counter for now.
+   Prometheus export comes in Stage 9.
+6. **Docker memory** is still tight for the Linux browser test. Raising
+   Docker Desktop to 12 GB would remove the need to stop services.
+7. **GitHub push** still waits for `gh` login and a remote.
+
+**Next:** Stage 7 (feedback, life events, ML learning layer in shadow mode).
 
 ---
 

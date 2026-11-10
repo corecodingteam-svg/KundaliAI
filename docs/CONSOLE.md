@@ -100,7 +100,7 @@ attempts, a browser session is locked until it is reloaded.
 | Tab | What to check |
 | --- | --- |
 | Summary | Lagna, Moon and Sun sign, nakshatra/pada, current dasha, Sade Sati, ayanamsa, UTC used, time flags, versions |
-| Charts | D1 and D9 side by side, plus any varga D1–D60 (simple console renderer; production SVG arrives in Stage 6) |
+| Charts | Production renderer (via `POST /v1/charts/preview/image`): D1 and D9 side by side plus any varga D1–D60; light/dark theme, degrees; download SVG or PNG (1x/2x/3x; PNG needs Cairo, present in the Docker image) |
 | Planets | Sign, degree, nakshatra, pada, nakshatra lord, house, dignity, retrograde, combust, speed |
 | Houses | Sign, lord, where the lord sits, occupants, aspects received |
 | Dasha | Vimshottari Maha › Antar › Pratyantar; the current period is opened and highlighted; Yogini below |
@@ -111,7 +111,8 @@ attempts, a browser session is locked until it is reloaded.
 | Matching | Enter the second person, choose bride/groom: total, raw and after-cancellation scores, Nadi/Bhakoot flags, Manglik comparison, verdict band |
 | Raw JSON | The full API response; **Download JSON** |
 | Compare with reference | See below |
-| Horoscope / Ask a Question | Placeholders (Stages 6 and 7A) |
+| Horoscope | Pick a period and date, press **Generate horoscopes**: generic (Moon sign) and personal side by side: overall score, life-area chart and texts, key dates, lucky factors, do's and don'ts, remedies, predictions (each with a verdict box), versions and raw JSON; a verdict box for each horoscope |
+| Ask a Question | Placeholder (Stage 7A) |
 
 ## Mark verdicts
 

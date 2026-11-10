@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 from enum import StrEnum
+from typing import Literal
 from uuid import UUID
 
 from pydantic import Field
@@ -183,6 +184,22 @@ class ChartPreviewIn(ApiModel):
         default=None,
         description="Instant for current dasha and transits (default: now, set by the server)",
     )
+
+
+class ChartImagePreviewIn(ApiModel):
+    """Birth details + drawing options for a chart image; nothing is stored."""
+
+    birth: BirthDetails
+    settings: ChartSettings = Field(default_factory=ChartSettings)
+    varga_methods: VargaMethods = Field(default_factory=VargaMethods)
+    division: int = Field(
+        default=1, description="1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45 or 60"
+    )
+    style: Literal["north", "south"] = "north"
+    theme: Literal["light", "dark"] = "light"
+    degrees: bool = False
+    format: Literal["svg", "png"] = "svg"
+    scale: int = Field(default=1, ge=1, le=3, description="PNG scale (1x, 2x, 3x)")
 
 
 class ChartPreview(ApiModel):

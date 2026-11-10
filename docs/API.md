@@ -46,6 +46,18 @@ curl -H 'Authorization: Bearer test' -H 'Prefer: example=hi' \
 | `GET /v1/places/search?q=&lang=&limit=` | English or Hindi query and display; old names (Bombay) work; `"Lucknow, Uttar"` narrows by state |
 | `POST /v1/charts/preview` | **Internal (tester role)**, not for the app. D1 + 16 vargas + current Vimshottari/Yogini dasha + panchang at birth + transits (Sade Sati/Dhaiya) at `at` + Ashtakavarga; nothing is stored. In local dev, send `X-Dev-Role: tester`. |
 | `POST /v1/matching/preview` | **Internal (tester role).** Guna Milan (8 kootas, explanation keys) + Manglik for two births; nothing is stored. |
+| `GET /v1/horoscope/{moon_sign}?period=&date=` | **Public.** Generic horoscope (Moon sign as Lagna, transits only), pre-generated nightly and served from the cache; `Cache-Control: public, max-age=` until the period ends. Text in the `Accept-Language` language. |
+| `GET /v1/horoscope/{moon_sign}/preview` | **Internal (tester role).** Same, computed fresh. |
+| `POST /v1/horoscope/preview` | **Internal (tester role).** Personal horoscope for unsaved birth details (dasha, transits from Moon and Lagna, Ashtakavarga, active yogas; yearly = Varshphal year). |
+| `POST /v1/charts/preview/image` | **Internal (tester role).** Production chart image: North/South Indian, any varga, light/dark, degrees, SVG or PNG (1x/2x/3x; 503 `png_unavailable` without Cairo). Version headers `X-Engine-Version` etc. |
+
+Horoscope fields: `overall_score`, `areas[]` (score, band, text, `drivers`),
+`summary`, `key_dates[]`, `events[]`, `lucky` (colour, number, hora window,
+rule), `dos`, `donts`, `remedies` + `remedies_disclaimer`, `predictions[]`
+(`prediction_id`, area, kind, window, `rule_ids`), `dasha`, `varshphal`,
+`versions` (incl. `scoring_version`) and `disclaimer`. Rules: ADR 0007.
+`GET /v1/profiles/{id}/horoscope` and `/charts/{varga}/image` use the same
+builders once profiles are stored (Stage 8).
 
 ## Questions or changes
 

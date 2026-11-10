@@ -40,7 +40,7 @@ from content.i18n import DEFAULT_LANGUAGE, Catalog, catalog
 from content.text import nfc
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
-KINDS = ("rules", "frames", "life_areas", "periods")
+KINDS = ("rules", "frames", "life_areas", "periods", "horoscope")
 MIN_VARIANTS = 3
 STRENGTH_LEVELS = ("strong", "moderate", "weak")
 LEVELS = (*STRENGTH_LEVELS, "cancelled")
@@ -67,6 +67,10 @@ RULE_VARS = frozenset(
 FRAME_VARS = RULE_VARS | {"meaning", "strength_word", "cancel_reasons"}
 AREA_VARS = frozenset({"area", "score"})
 PERIOD_VARS = frozenset({"period", "score", "date"})
+# Horoscope sentences (horoscope/builder.py): `when` is "today" / "this week" ...
+HOROSCOPE_VARS = frozenset(
+    {"when", "area", "planet", "sign", "date", "span", "phase", "lord", "house"}
+)
 # A rule entry's own per-level texts (strong/moderate/weak/cancelled) get the
 # frame context without `meaning`.
 RULE_LEVEL_VARS = FRAME_VARS - {"meaning"}
@@ -75,6 +79,7 @@ ALLOWED_VARS: dict[str, frozenset[str]] = {
     "frames": FRAME_VARS,
     "life_areas": AREA_VARS,
     "periods": PERIOD_VARS,
+    "horoscope": HOROSCOPE_VARS,
 }
 
 logger = logging.getLogger(__name__)

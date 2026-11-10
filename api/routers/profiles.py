@@ -126,10 +126,13 @@ def get_varga_chart_image(
     style: Annotated[Literal["north", "south"], Query()] = "north",
     theme: Annotated[Literal["light", "dark"], Query()] = "light",
     format: Annotated[Literal["svg", "png"], Query()] = "svg",
+    scale: Annotated[int, Query(ge=1, le=3, description="PNG scale (1x, 2x, 3x)")] = 1,
+    degrees: Annotated[bool, Query(description="Show degrees next to planets")] = False,
 ) -> Response:
-    """North or South Indian chart image (SVG, optional PNG), labels in the
-    request language. Versions are sent as X-Engine-Version etc. headers."""
-    raise not_implemented("Stage 6")
+    """North or South Indian chart image (SVG, optional PNG at 1x/2x/3x),
+    labels in the request language. Versions are sent as X-Engine-Version
+    etc. headers. Renderer ready (Stage 6); profiles are stored from Stage 8."""
+    raise not_implemented("Stage 8")
 
 
 # ---------------------------------------------------------------- dasha

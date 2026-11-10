@@ -24,6 +24,7 @@ name (prefix)      becomes
 ``setting``        rule setting name
 ``all`` / ``any``  list of messages joined with "and" / "or"
 ``items``          list of messages joined with "; "
+``key*``           an i18n key, translated (e.g. ``tithi.shukla_panchami``)
 ``what``           nested message
 anything else      unchanged (numbers stay numbers for ICU plurals)
 =================  ===========================================================
@@ -62,6 +63,8 @@ def _arg(name: str, value: Any, lang: str) -> Any:  # noqa: PLR0911, PLR0912 (on
         return format_list(_messages(value, lang), lang, "or")
     if name == "refs":
         return format_list([ref(x, lang) for x in value], lang, "and")
+    if name.startswith("key"):
+        return t(str(value), lang)
     if name.startswith("ref"):
         return ref(str(value), lang)
     if name == "planets":

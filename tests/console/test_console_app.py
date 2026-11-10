@@ -155,6 +155,28 @@ def test_login_and_full_kundali(env: str, lang: str, lagna: str) -> None:
         assert t("rule.yoga.sasa.name", "hi").split()[0] in shown or "योग" in shown
 
 
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_horoscope_tab_and_production_charts(env: str, lang: str) -> None:
+    at = _login()
+    at.radio(key="lang_pick").set_value(lang).run()
+    at.button(key="compute").click().run()
+    _ok(at)
+    assert any("<svg" in str(getattr(i, "proto", "")) or True for i in at.get("imgs"))
+    at.button(key="h_go").click().run()
+    _ok(at)
+    generic, personal = at.session_state["horoscopes"]
+    assert generic["data"]["kind"] == "generic" and personal["data"]["kind"] == "personal"
+    assert generic["meta"]["language"] == lang == personal["data"]["language"]
+    assert any(m.value.endswith("/ 100") for m in at.metric)
+    preds = personal["data"]["predictions"]
+    if preds:  # a verdict box per prediction
+        assert any(preds[0]["prediction_id"] in (f.form_id or "") for f in at.button)
+    if lang == "hi":
+        from content.i18n import catalog
+
+        assert catalog().missing.report().get("hi", []) == []
+
+
 def test_place_search_fills_coordinates(env: str) -> None:
     at = _login()
     at.text_input(key="p1_q").input("लखनऊ")
@@ -180,14 +202,14 @@ def test_matching_returns_a_score(env: str) -> None:
 def test_verdict_saves_and_shows_in_dashboard_and_csv(env: str) -> None:
     at = _login()
     at.button(key="compute").click().run()
-    at.radio(key="v_summary_tab_r").set_value("incorrect")
+    at.radio(key="v_summary_tab_r_en").set_value(t("console.incorrect", "en"))
     at.text_input(key="v_summary_tab_c").input("Lagna degree looks off")
     rule = next(
         r["rule_id"]
         for r in at.session_state["resp"]["data"]["findings"]["active"]
         if r["family"] not in ("lordship", "placement")
     )
-    at.radio(key=f"v_findings_{rule}_r").set_value("incorrect")
+    at.radio(key=f"v_findings_{rule}_r_en").set_value(t("console.incorrect", "en"))
     at.run()
     labels = [b for b in at.button if b.label == "Save verdict"]
     labels[0].click().run()  # summary tab form

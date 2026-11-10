@@ -61,6 +61,8 @@ services:
   api:
     build:
       context: .
+      args:
+        EXTRAS: "--extra render"
     image: kundali-api:dev
     environment: *app-env
     command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
@@ -82,6 +84,8 @@ services:
     image: kundali-api:dev
     build:
       context: .
+      args:
+        EXTRAS: "--extra render"
     environment: *app-env
     command: ["alembic", "upgrade", "head"]
     depends_on:
@@ -95,7 +99,7 @@ services:
     build:
       context: .
       args:
-        EXTRAS: "--extra console"
+        EXTRAS: "--extra console --extra render"
     image: kundali-console:dev
     environment:
       <<: *app-env

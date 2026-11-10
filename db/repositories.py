@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import select, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from db.models import (
@@ -20,6 +21,8 @@ from db.models import (
     BirthProfile,
     ComputedChart,
     GoldenRun,
+    Horoscope,
+    Prediction,
     ReviewNote,
     Rule,
     RulesetVersion,
@@ -366,3 +369,103 @@ class ConsoleRepo:
 
     def golden_runs(self) -> list[GoldenRun]:
         return list(self.s.scalars(select(GoldenRun).order_by(GoldenRun.created_at)))
+
+
+class HoroscopeRepo:
+    """Generated horoscopes. ``save`` is idempotent: one row per subject,
+    period, language and versions (unique index uq_horoscopes_identity)."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def save(self, payload: Any, *, profile_id: uuid.UUID | None = None) -> bool:
+        """Store a ``horoscope.models.Horoscope``; False if it already existed."""
+        v = payload.versions
+        stmt = (
+            pg_insert(Horoscope)
+            .values(
+                id=uuid.uuid4(),
+                scope="profile" if profile_id else "sign",
+                sign=None if profile_id else payload.moon_sign,
+                profile_id=profile_id,
+                period=payload.period,
+                start_date=payload.start,
+                end_date=payload.end,
+                language=payload.language,
+                payload=payload.model_dump(mode="json"),
+                engine_version=v.engine_version,
+                ruleset_version=v.ruleset_version,
+                template_version=v.template_version,
+                model_version=v.model_version,
+                scoring_version=v.scoring_version,
+            )
+            .on_conflict_do_nothing()
+            .returning(Horoscope.id)
+        )
+        return self.s.execute(stmt).scalar_one_or_none() is not None
+
+    def find(
+        self, *, sign: int, period: str, start: Any, language: str, versions: dict[str, str]
+    ) -> Horoscope | None:
+        q = select(Horoscope).where(
+            Horoscope.scope == "sign",
+            Horoscope.sign == sign,
+            Horoscope.period == period,
+            Horoscope.start_date == start,
+            Horoscope.language == language,
+            *(getattr(Horoscope, k) == val for k, val in versions.items()),
+        )
+        return self.s.scalars(q).first()
+
+    def count(self, *, period: str, start: Any, versions: dict[str, str]) -> int:
+        q = select(Horoscope).where(
+            Horoscope.scope == "sign",
+            Horoscope.period == period,
+            Horoscope.start_date == start,
+            *(getattr(Horoscope, k) == val for k, val in versions.items()),
+        )
+        return len(self.s.scalars(q).all())
+
+
+class PredictionRepo:
+    """Checkable predictions (feedback in Stage 7). Ids are deterministic
+    (uuid5), so saving the same horoscope twice stores nothing new."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def save_from_horoscope(self, profile_id: uuid.UUID, horoscope: Any) -> int:
+        """Store a horoscope's predictions; returns how many were new."""
+        v = horoscope.versions
+        new = 0
+        for p in horoscope.predictions:
+            stmt = (
+                pg_insert(Prediction)
+                .values(
+                    id=p.prediction_id,
+                    profile_id=profile_id,
+                    source="horoscope",
+                    rule_ids=list(p.rule_ids),
+                    life_area=p.area,
+                    window_start=p.window_start,
+                    window_end=p.window_end,
+                    text_key=p.text_key,
+                    engine_version=v.engine_version,
+                    ruleset_version=v.ruleset_version,
+                    template_version=v.template_version,
+                    model_version=v.model_version,
+                    scoring_version=v.scoring_version,
+                )
+                .on_conflict_do_nothing()
+                .returning(Prediction.id)
+            )
+            new += self.s.execute(stmt).scalar_one_or_none() is not None
+        return new
+
+    def for_profile(self, profile_id: uuid.UUID) -> list[Prediction]:
+        q = (
+            select(Prediction)
+            .where(Prediction.profile_id == profile_id)
+            .order_by(Prediction.window_end)
+        )
+        return list(self.s.scalars(q))

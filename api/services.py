@@ -6,16 +6,19 @@ The API layer supplies "now"; ``engine/`` never reads a clock.
 from __future__ import annotations
 
 import datetime as dt
+import logging
 from collections.abc import Callable
 from datetime import datetime, timedelta
+from typing import Any
 
 from api.i18n import t
 from api.problems import ApiError
 from api.schemas.common import FieldError
-from api.schemas.insights import MatchingOut, MatchingPreviewIn
+from api.schemas.insights import HoroscopePreviewIn, MatchingOut, MatchingPreviewIn
 from api.schemas.profiles import (
     BirthDetails,
     BirthPlace,
+    ChartImagePreviewIn,
     ChartPreview,
     ChartPreviewIn,
     CurrentDasha,
@@ -42,8 +45,14 @@ from engine.panchang import PanchangError, panchang
 from engine.strength.ashtakavarga import ashtakavarga
 from engine.transits import transits_on_natal
 from engine.vargas import all_vargas, vargottama_bodies
+from horoscope.models import Horoscope
+from horoscope.periods import PeriodKind
+from horoscope.service import birth_subject, generic_horoscope, personal_horoscope
 from rules.findings import build_findings
 
+logger = logging.getLogger(__name__)
+
+VARGA_DIVISIONS = (1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60)
 MIN_DATE, MAX_DATE = dt.date(1800, 1, 2), dt.date(2399, 12, 30)
 
 
@@ -181,3 +190,103 @@ def matching_preview(body: MatchingPreviewIn, lang: str) -> MatchingOut:
         text=localize_matching(result, lang),
         disclaimer=t("disclaimer.guidance", lang),
     )
+
+
+# ---------------------------------------------------------------- horoscopes
+
+
+def _redis() -> Any:
+    """Redis client, or None when unavailable (callers then compute)."""
+    import redis
+
+    from api.settings import get_settings
+
+    try:
+        client = redis.Redis.from_url(get_settings().redis_url, socket_timeout=0.5)
+        client.ping()
+        return client
+    except redis.exceptions.RedisError:
+        return None
+
+
+def _rephraser() -> Any:
+    from api.settings import get_settings
+    from horoscope.llm import default_rephraser
+
+    s = get_settings()
+    return default_rephraser(s.llm_rephrase, s.llm_model)
+
+
+def generic_horoscope_served(
+    sign: int, kind: PeriodKind, on: dt.date, lang: str, now: datetime
+) -> Horoscope:
+    """Pre-generated generic horoscope from the cache; computed (and cached)
+    when missing, e.g. for a past date or before the nightly job."""
+    from api.deps import horoscope_versions
+    from horoscope.periods import period_for
+    from horoscope.service import HoroscopeCache
+    from workers.generation import generic_key
+
+    v = horoscope_versions()
+    store = _redis()
+    key = generic_key(sign, period_for(kind, on), lang, v)
+    if store is not None:
+        try:
+            hit = HoroscopeCache(store).get(key, encrypted=False)
+            if hit is not None:
+                return hit
+        except Exception:
+            logger.warning("generic horoscope cache read failed")
+    h = generic_horoscope(sign, kind, on, lang, v, _rephraser())
+    if store is not None:
+        try:
+            HoroscopeCache(store).put(key, h, now, encrypted=False)
+        except Exception:
+            logger.warning("generic horoscope cache write failed")
+    return h
+
+
+def generic_horoscope_preview(sign: int, kind: PeriodKind, on: dt.date, lang: str) -> Horoscope:
+    """Freshly computed generic horoscope (console; nothing is stored)."""
+    from api.deps import horoscope_versions
+
+    return generic_horoscope(sign, kind, on, lang, horoscope_versions(), _rephraser())
+
+
+def personal_horoscope_preview(body: HoroscopePreviewIn, lang: str) -> Horoscope:
+    """Personal horoscope for unsaved birth details (console; nothing stored)."""
+    from api.deps import horoscope_versions
+
+    chart = chart_or_error(body.birth, body.settings, "body.birth")
+    return personal_horoscope(
+        chart,
+        body.period.value,
+        body.date,
+        lang,
+        horoscope_versions(),
+        birth_subject(chart),
+        rephraser=_rephraser(),
+    )
+
+
+def chart_image_preview(body: ChartImagePreviewIn, lang: str) -> tuple[bytes, str]:
+    """(image bytes, media type) for unsaved birth details."""
+    from engine.vargas import varga_chart
+    from render.chart_svg import render_chart
+    from render.png import PngUnavailableError, chart_png
+
+    if body.division not in VARGA_DIVISIONS:
+        raise ApiError(
+            422,
+            "validation_error",
+            errors=[FieldError(loc="body.division", msg="unsupported varga")],
+        )
+    chart = chart_or_error(body.birth, body.settings, "body.birth")
+    varga = None if body.division == 1 else varga_chart(chart, body.division, body.varga_methods)
+    opts = {"style": body.style, "lang": lang, "theme": body.theme, "degrees": body.degrees}
+    if body.format == "svg":
+        return render_chart(chart, varga, **opts).encode("utf-8"), "image/svg+xml"
+    try:
+        return chart_png(chart, varga, body.scale, **opts), "image/png"
+    except PngUnavailableError as exc:
+        raise ApiError(503, "png_unavailable") from exc

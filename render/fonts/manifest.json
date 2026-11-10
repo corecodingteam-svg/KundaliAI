@@ -1,0 +1,26 @@
+{
+  "Noto Sans": {
+    "file": "NotoSans.woff",
+    "ttf": "NotoSans.ttf",
+    "characters": "\"'()+,-./0123456789:ABCDGHJKLMNPRSTUVabcdeghiklmnopqrstuvwx°·–−",
+    "sha256": "14cb1f15d89086c640285430b31be3a6a539c6a1e3306bd26e7f6a22202e00c5",
+    "bytes": 4504,
+    "licence": "SIL Open Font License 1.1 (Noto fonts)"
+  },
+  "Noto Sans Devanagari": {
+    "file": "NotoSansDevanagari.woff",
+    "ttf": "NotoSansDevanagari.ttf",
+    "characters": "ंअउकखगचटडणतथदधनपबभमयरलवशषसहािीुूृेो्",
+    "sha256": "884a37c3c9ce58ffb0ff13d4c88ea8046c7a49f79aec67ab1c4eb7cd0f70bc36",
+    "bytes": 16580,
+    "licence": "SIL Open Font License 1.1 (Noto fonts)"
+  },
+  "Noto Sans (symbols)": {
+    "file": "NotoSans-Symbols.woff",
+    "ttf": "NotoSans-Symbols.ttf",
+    "characters": "\"'()+,-./0123456789:D°·–−",
+    "sha256": "3082d6121434e0f6da9fea3f1596a59a0d64f525b0006802fc42fe5ce90f1eb7",
+    "bytes": 2116,
+    "licence": "SIL Open Font License 1.1 (Noto fonts)"
+  }
+}

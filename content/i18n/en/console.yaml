@@ -92,12 +92,13 @@ console:
     ruleset_version: Ruleset version
     template_version: Template version
     model_version: Model version
+    scoring_version: Scoring version
     findings_ruleset: Ruleset (findings)
   # charts and tables
   d1_title: D1 Rashi
   d9_title: D9 Navamsa
   any_varga: Any varga
-  renderer_note: Simple console renderer; the production SVG renderer arrives in Stage 6.
+  renderer_note: Production renderer (render/chart_svg.py), drawn by the API.
   mark: {retro: R, combust: c}
   house_in_sign: "house {house} ({sign})"
   sav: SAV
@@ -192,6 +193,20 @@ console:
   rules_marked_incorrect: Rules marked incorrect
   export_notes: Export all notes (CSV)
   export_warning: "The export contains chart inputs (birth details): store it securely."
+  chart_theme: Theme
+  theme: {light: Light, dark: Dark}
+  chart_degrees: Show degrees
+  download_svg: Download SVG
+  download_png: Download PNG
+  png_scale: PNG size
+  png_unavailable: "PNG unavailable here ({detail})"
+  horoscope_header: "{sign} · {start} → {end}"
+  horoscope_period: Period
+  horoscope_date: Date
+  horoscope_go: Generate horoscopes
+  horoscope_hint: "Pick a period and date, then press **{button}**. Generic (Moon sign) and personal horoscopes appear side by side."
+  prediction_rules: "Based on: {rules}"
+  keydate: {best: best day, challenging: challenging day, event: event}
   col:
     value: Value
     body: Body
@@ -250,4 +265,7 @@ console:
     case: Case
     type: Type
     result: Result
+    area: Area
+    text: Text
+    date: Date
     worst: Worst

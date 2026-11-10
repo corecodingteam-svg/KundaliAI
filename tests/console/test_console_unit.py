@@ -14,7 +14,6 @@ from tools.console import views
 from tools.console.api_client import ApiClient, ApiError
 from tools.console.auth import authenticate, hash_password, verify_password
 from tools.console.config import load_config, parse_users
-from tools.console.render import chart_svg
 
 BODY: dict[str, Any] = {
     "birth": {
@@ -163,27 +162,3 @@ def test_dasha_tree_marks_exactly_one_current_path(resp: dict[str, Any]) -> None
 )
 def test_offset_text(iso: str, text: str) -> None:
     assert views.offset_text(iso) == text
-
-
-@pytest.mark.parametrize("style", ["north", "south"])
-def test_chart_svg_contains_every_planet(resp: dict[str, Any], style: str) -> None:
-    chart = resp["data"]["chart"]
-    abbr = {
-        k: t(f"planet_abbr.{k}", "hi")
-        for k in (
-            "sun",
-            "moon",
-            "mars",
-            "mercury",
-            "jupiter",
-            "venus",
-            "saturn",
-            "rahu",
-            "ketu",
-            "lagna",
-        )
-    }
-    svg = chart_svg(style, chart["lagna"]["sign"], chart["planets"], abbr, "D1")
-    assert svg.startswith("<svg") and svg.rstrip().endswith("</svg>")
-    for p in chart["planets"]:
-        assert abbr[p["planet"]] in svg

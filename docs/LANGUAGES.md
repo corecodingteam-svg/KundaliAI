@@ -155,7 +155,16 @@ everywhere:
 
 Avoid: मृत्यु/मौत, निश्चित रूप से, अवश्य होगा, लाइलाज/असाध्य, शापित.
 
-## 6. Place names
+## 6. Chart images and fonts
+
+Chart images draw a few labels per language: `planet_abbr.*`, `sign_abbr.*`,
+`chart.*` (varga names, markers, legend). Keep them short. The font is the
+language's `font` in `languages.yaml`; its glyphs are embedded as a subset
+built from these labels. After translating them (or adding a script), add
+the Noto font URL to `FONTS` in `scripts/build_font_subsets.py` if needed
+and run it; CI fails if a subset misses a character (`--check`).
+
+## 7. Place names
 
 Place search uses GeoNames names in each language (`scripts/build_place_index.py
 --langs en,hi,ta`). Where GeoNames is missing or outdated, add a row to
@@ -163,7 +172,7 @@ Place search uses GeoNames names in each language (`scripts/build_place_index.py
 reason; states as `admin1:IN.21`). Override names are also searchable. Then
 rebuild the index.
 
-## 7. For developers
+## 8. For developers
 
 - Code never contains user-facing text. Use `t("key", lang, **args)` from
   `content.i18n` (or `api.i18n`). `scripts/check_hardcoded_text.py` fails CI

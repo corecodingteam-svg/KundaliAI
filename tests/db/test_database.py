@@ -198,3 +198,51 @@ def test_redis_chart_cache_live() -> None:
     cache.put(BASE)
     assert cache.get(BASE.birth, BASE.settings) == BASE
     client.flushdb()
+
+
+# ---------------------------------------------------------------- Stage 6: horoscopes and predictions
+
+
+def test_generic_horoscope_save_is_idempotent(session: Session) -> None:
+    from datetime import date as d
+
+    from db.repositories import HoroscopeRepo
+    from horoscope.service import generic_horoscope, versions
+
+    v = versions()
+    h = generic_horoscope(5, "daily", d(2026, 11, 21), "hi", v)
+    repo = HoroscopeRepo(session)
+    assert repo.save(h) is True
+    assert repo.save(h) is False  # same sign, period, language and versions
+    session.flush()
+    row = repo.find(
+        sign=5, period="daily", start=h.start, language="hi",
+        versions={"engine_version": v.engine_version, "scoring_version": v.scoring_version},
+    )  # fmt: skip
+    assert row is not None and row.payload["summary"] == h.summary
+    other = h.model_copy(update={"versions": v.model_copy(update={"template_version": "x"})})
+    assert repo.save(other) is True  # new versions → new row
+
+
+def test_personal_predictions_saved_once(session: Session) -> None:
+    from datetime import date as d
+
+    from db.repositories import PredictionRepo
+    from horoscope.service import personal_horoscope, versions
+
+    user = UserRepo(session).get_or_create(f"uid-{uuid.uuid4()}")
+    profile = ProfileRepo(session).create(
+        user, relation="self", name="P", birth_date="1990-05-15", birth_time="10:30:00",
+        place_name="Lucknow", latitude=26.8467, longitude=80.9462, tz_name="Asia/Kolkata",
+    )  # fmt: skip
+    session.flush()
+    h = personal_horoscope(BASE, "monthly", d(2026, 11, 21), "en", versions(), str(profile.id))
+    assert h.predictions
+    repo = PredictionRepo(session)
+    assert repo.save_from_horoscope(profile.id, h) == len(h.predictions)
+    assert repo.save_from_horoscope(profile.id, h) == 0
+    rows = repo.for_profile(profile.id)
+    assert {r.id for r in rows} == {p.prediction_id for p in h.predictions}
+    r0 = rows[0]
+    assert r0.source == "horoscope" and r0.scoring_version == h.versions.scoring_version
+    assert r0.rule_ids and r0.text_key.startswith("horoscope:prediction.")

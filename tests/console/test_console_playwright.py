@@ -74,7 +74,7 @@ def _tab(page: object, key: str, lang: str) -> None:
     )
 
 
-def test_login_lucknow_chart_en_and_hi(browser: object) -> None:
+def test_login_lucknow_chart_en_and_hi(browser: object) -> None:  # noqa: PLR0915 (one flow)
     page = browser.new_page(viewport={"width": 1600, "height": 1000})  # type: ignore[attr-defined]
     page.set_default_timeout(90_000)
     page.goto(URL)
@@ -131,6 +131,17 @@ def test_login_lucknow_chart_en_and_hi(browser: object) -> None:
             for word in (t("life_area.career", "hi"), t("console.remedies", "hi"), "योग"):
                 assert word in body, word
             assert "Remedies" not in body and "Life-area scores" not in body
+        _no_errors(page)
+        _tab(page, "horoscope", lang)
+        page.get_by_role("button", name=t("console.horoscope_go", lang)).click()
+        _idle(page)
+        page.get_by_text(t("horoscope.kind.generic", lang)).first.wait_for()
+        page.get_by_text(t("horoscope.kind.personal", lang)).first.wait_for()
+        page.get_by_text(t("horoscope.label.predictions", lang)).first.wait_for()
+        body = page.locator('[data-testid="stMain"]').inner_text()
+        assert "/ 100" in body
+        if lang == "hi":
+            assert t("horoscope.label.lucky", "hi") in body and "Lucky" not in body
         _no_errors(page)
         _tab(page, "summary", lang)
     page.close()

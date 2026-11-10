@@ -46,7 +46,6 @@ from tools.console.accuracy import (  # noqa: E402
 from tools.console.api_client import ApiClient, ApiError  # noqa: E402
 from tools.console.auth import authenticate  # noqa: E402
 from tools.console.config import ALLOWED_ENVS, ConsoleConfig, load_config  # noqa: E402
-from tools.console.render import chart_svg  # noqa: E402
 
 DIVISIONS = (1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60)
 ACCURACY = ("exact", "approx_15min", "approx_1hr", "unknown")
@@ -61,21 +60,29 @@ def lang() -> str:
     return str(st.session_state.get("lang", "en"))
 
 
-def choose(label: str, options: Sequence[str], key: str, prefix: str) -> str:
-    """Selectbox whose option labels are translated (``<prefix>.<option>``).
+def choose(
+    label: str,
+    options: Sequence[str],
+    key: str,
+    prefix: str,
+    *,
+    radio: bool = False,
+    container: Any = None,
+    **kwargs: Any,
+) -> str:
+    """Selectbox (or radio) whose option labels are translated (``<prefix>.<option>``).
 
-    The widget key includes the language so a language switch re-renders it
-    with new labels; the chosen value is kept across the switch.
+    The widget shows the translated labels themselves (no format_func) and
+    its key includes the language, so a language switch re-renders it with
+    new labels; the chosen value is kept across the switch.
     """
     keep = f"{key}__value"
     current = st.session_state.get(keep, options[0])
     labels = [L(f"{prefix}.{o}") for o in options]
-    shown = st.selectbox(
-        label,
-        labels,
-        index=list(options).index(current) if current in options else 0,
-        key=f"{key}_{lang()}",
-    )
+    index = list(options).index(current) if current in options else 0
+    host = container if container is not None else st
+    widget = host.radio if radio else host.selectbox
+    shown = widget(label, labels, index=index, key=f"{key}_{lang()}", **kwargs)
     value = options[labels.index(shown)] if shown in labels else options[0]
     st.session_state[keep] = value
     return str(value)
@@ -83,11 +90,6 @@ def choose(label: str, options: Sequence[str], key: str, prefix: str) -> str:
 
 def client(cfg: ConsoleConfig) -> ApiClient:
     return ApiClient(cfg.api_url, cfg.api_token, st.session_state.get("lang", "en"))
-
-
-def abbr() -> dict[str, str]:
-    keys = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu", "lagna")
-    return {k: L(f"planet_abbr.{k}") for k in keys}
 
 
 # ---------------------------------------------------------------- login
@@ -374,14 +376,16 @@ def verdict_box(cfg: ConsoleConfig, tab: str, finding_id: str | None = None) -> 
             L("console.verdict")
             + (f" — `{finding_id}`" if finding_id else f" — {L(f'console.tab.{tab}')}")
         )
-        choice = st.radio(
+        verdicts = ["correct", "incorrect", "unsure"]
+        labels = [L(f"console.{v}") for v in verdicts]
+        shown = st.radio(
             L("console.verdict"),
-            ["correct", "incorrect", "unsure"],
-            format_func=lambda v: L(f"console.{v}"),
+            labels,
             horizontal=True,
             label_visibility="collapsed",
-            key=f"{key}_r",
+            key=f"{key}_r_{lang()}",  # per language: labels change with it
         )
+        choice = verdicts[labels.index(shown)] if shown in labels else verdicts[0]
         comment = st.text_input(L("console.comment"), key=f"{key}_c")
         if st.form_submit_button(L("console.save_verdict")):
             try:
@@ -408,24 +412,194 @@ def tab_summary(resp: dict[str, Any]) -> None:
     st.table(pd.DataFrame(rows, columns=["", L("console.col.value")]).set_index(""))
 
 
-def tab_charts(resp: dict[str, Any]) -> None:
-    data, style, a = resp["data"], st.session_state.style, abbr()
-    chart = data["chart"]
-    vargas = {v["division"]: v for v in data["vargas"]}
-    c1, c2 = st.columns(2)
-    c1.image(chart_svg(style, chart["lagna"]["sign"], chart["planets"], a, L("console.d1_title")))
-    d9 = vargas[9]
-    c2.image(chart_svg(style, d9["lagna"]["sign"], d9["planets"], a, L("console.d9_title")))
-    div = st.selectbox(
-        L("console.any_varga"),
-        DIVISIONS,
-        index=DIVISIONS.index(10),
-        format_func=lambda d: f"D{d}",
-        key="varga_pick",
+def _image_body(division: int, fmt: str = "svg", scale: int = 1) -> dict[str, Any]:
+    body = st.session_state.body
+    return {
+        "birth": body["birth"],
+        "settings": body["settings"],
+        "division": division,
+        "style": st.session_state.style,
+        "theme": st.session_state.get("chart_theme_value", "light"),
+        "degrees": bool(st.session_state.get("chart_degrees", False)),
+        "format": fmt,
+        "scale": scale,
+    }
+
+
+def tab_charts(cfg: ConsoleConfig) -> None:
+    c0, c00 = st.columns(2)
+    st.session_state.chart_theme_value = choose(
+        L("console.chart_theme"),
+        ["light", "dark"],
+        "chart_theme",
+        "console.theme",
+        radio=True,
+        container=c0,
+        horizontal=True,
     )
-    v = vargas[div]
-    st.image(chart_svg(style, v["lagna"]["sign"], v["planets"], a, f"D{div}"))
+    c00.checkbox(L("console.chart_degrees"), key="chart_degrees")
+    api = client(cfg)
+    try:
+        c1, c2 = st.columns(2)
+        c1.image(api.chart_image(_image_body(1)).decode("utf-8"))
+        c2.image(api.chart_image(_image_body(9)).decode("utf-8"))
+        div = st.selectbox(
+            L("console.any_varga"),
+            DIVISIONS,
+            index=DIVISIONS.index(10),
+            format_func=lambda d: f"D{d}",
+            key="varga_pick",
+        )
+        svg = api.chart_image(_image_body(div))
+        st.image(svg.decode("utf-8"))
+    except ApiError as exc:
+        st.error(L("console.error.api", detail=str(exc)))
+        return
+    d1, d2, d3 = st.columns(3)
+    d1.download_button(
+        L("console.download_svg"),
+        svg,
+        file_name=f"chart_D{div}.svg",
+        mime="image/svg+xml",
+        key="dl_svg",
+    )
+    scale = d2.selectbox(
+        L("console.png_scale"), [1, 2, 3], format_func=lambda k: f"{k}x", key="png_scale"
+    )
+    try:
+        png = api.chart_image(_image_body(div, "png", scale))
+        d3.download_button(
+            L("console.download_png"),
+            png,
+            file_name=f"chart_D{div}@{scale}x.png",
+            mime="image/png",
+            key="dl_png",
+        )
+    except ApiError as exc:
+        d3.caption(L("console.png_unavailable", detail=exc.title))
     st.caption(L("console.renderer_note"))
+
+
+# ---------------------------------------------------------------- horoscope
+
+
+PERIODS = ("daily", "weekly", "monthly", "quarterly", "yearly")
+SIGN_KEYS = (
+    "aries", "taurus", "gemini", "cancer", "leo", "virgo",
+    "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
+)  # fmt: skip
+
+
+def _horoscope_view(cfg: ConsoleConfig, resp: dict[str, Any], col: Any) -> None:
+    h = resp["data"]
+
+    def c(key: str) -> str:
+        return L(f"console.col.{key}")
+
+    with col:
+        st.subheader(L(f"horoscope.kind.{h['kind']}"))
+        st.caption(
+            L("console.horoscope_header", sign=h["moon_sign_name"], start=h["start"], end=h["end"])
+        )
+        st.metric(L("horoscope.label.overall"), f"{h['overall_score']} / 100")
+        st.write(h["summary"])
+        st.bar_chart(pd.Series({a["name"]: a["score"] for a in h["areas"]}), horizontal=True)
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {c("area"): a["name"], c("score"): a["score"], c("text"): a["text"]}
+                    for a in h["areas"]
+                ]
+            ),
+            hide_index=True,
+        )
+        if h["key_dates"]:
+            st.write(f"**{L('horoscope.label.key_dates')}**")
+            st.dataframe(
+                pd.DataFrame(
+                    [
+                        {
+                            c("date"): k["date"],
+                            c("kind"): L(f"console.keydate.{k['kind']}"),
+                            c("text"): k["text"],
+                            c("why"): "; ".join(k["reasons"]),
+                        }
+                        for k in h["key_dates"]
+                    ]
+                ),
+                hide_index=True,
+            )
+        lk = h["lucky"]
+        window = (
+            L(
+                "common.from_to",
+                start=lk["time_window"]["start"][:5],
+                end=lk["time_window"]["end"][:5],
+            )
+            if lk["time_window"]
+            else L("common.none")
+        )
+        st.write(
+            f"**{L('horoscope.label.lucky')}:** {lk['colour']} · {lk['number']} · {window} "
+            f"({lk['date']}; {lk['rule']})"
+        )
+        st.write(f"**{L('horoscope.label.dos')}:** " + " ".join(h["dos"]))
+        st.write(f"**{L('horoscope.label.donts')}:** " + " ".join(h["donts"]))
+        if h["remedies"]:
+            st.write(f"**{L('horoscope.label.remedies')}:**")
+            for r in h["remedies"]:
+                st.write(f"- **{r['kind_name']}**: {r['text']}")
+            st.caption(h["remedies_disclaimer"])
+        st.write(f"**{L('horoscope.label.predictions')}**")
+        for p in h["predictions"]:
+            with st.expander(f"{p['text']} ({p['window_start']} → {p['window_end']})"):
+                st.caption(L("console.prediction_rules", rules=", ".join(p["rule_ids"])))
+                st.code(p["prediction_id"])
+                verdict_box(cfg, "horoscope", p["prediction_id"])
+        st.caption(h["disclaimer"])
+        st.dataframe(
+            pd.DataFrame(
+                [(L(f"console.version.{k}"), v) for k, v in h["versions"].items()],
+                columns=["", c("value")],
+            ),
+            hide_index=True,
+        )
+        verdict_box(cfg, "horoscope", f"{h['kind']}:{h['period']}:{h['start']}")
+        with st.expander(L("console.tab.raw")):
+            st.code(json.dumps(resp, ensure_ascii=False, indent=2)[:100_000], language="json")
+
+
+def tab_horoscope(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
+    body = st.session_state.body
+    default_day = date.fromisoformat(body["at"][:10])
+    c1, c2 = st.columns(2)
+    period = choose(L("console.horoscope_period"), PERIODS, "h_period", "period", container=c1)
+    on = c2.date_input(L("console.horoscope_date"), default_day, key="h_date")
+    if st.button(L("console.horoscope_go"), type="primary", key="h_go"):
+        moon = next(p for p in resp["data"]["chart"]["planets"] if p["planet"] == "moon")
+        api = client(cfg)
+        try:
+            st.session_state.horoscopes = (
+                api.horoscope_generic(SIGN_KEYS[moon["sign"] - 1], period, on.isoformat()),
+                api.horoscope_personal(
+                    {
+                        "birth": body["birth"],
+                        "settings": body["settings"],
+                        "period": period,
+                        "date": on.isoformat(),
+                    }
+                ),
+            )
+        except ApiError as exc:
+            st.error(L("console.error.api", detail=str(exc)))
+            return
+    pair = st.session_state.get("horoscopes")
+    if not pair:
+        st.info(L("console.horoscope_hint", button=L("console.horoscope_go")))
+        return
+    left, right = st.columns(2)
+    _horoscope_view(cfg, pair[0], left)
+    _horoscope_view(cfg, pair[1], right)
 
 
 def tab_dasha(resp: dict[str, Any]) -> None:
@@ -662,12 +836,13 @@ def tab_findings(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
 
 
 def tab_matching(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
-    role = st.radio(
+    role = choose(
         L("console.sidebar_chart_is"),
         ["bride", "groom"],
-        format_func=lambda x: L(f"console.{x}"),
+        "m_role",
+        "console",
+        radio=True,
         horizontal=True,
-        key="m_role",
     )
     st.write(L("console.second_person"))
     other = birth_inputs(cfg, "p2")
@@ -744,12 +919,13 @@ def tab_compare(cfg: ConsoleConfig) -> None:
     )
 
     st.write(L("console.compare_help"))
-    kind = st.radio(
+    kind = choose(
         L("console.reference_type"),
         ["chart", "panchang"],
-        format_func=lambda k: L(f"console.reference.{k}"),
+        "cmp_kind",
+        "console.reference",
+        radio=True,
         horizontal=True,
-        key="cmp_kind",
     )
 
     def to_path(label: str, key: str) -> Path | None:
@@ -840,7 +1016,7 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
         tab_summary(resp)
         verdict_box(cfg, "summary")
     with tabs["charts"]:
-        tab_charts(resp)
+        tab_charts(cfg)
         verdict_box(cfg, "charts")
     with tabs["planets"]:
         st.dataframe(
@@ -890,7 +1066,7 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
     with tabs["compare"]:
         tab_compare(cfg)
     with tabs["horoscope"]:
-        st.info(L("console.coming", stage="6"))
+        tab_horoscope(cfg, resp)
     with tabs["question"]:
         st.info(L("console.coming", stage="7A"))
 

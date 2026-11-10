@@ -1,0 +1,135 @@
+# Horoscope period scoring weights (Stage 6). Versioned data, not code: the
+# ML layer (Stage 7) proposes a new file (scoring_v2.yaml) with tuned values;
+# horoscope/scoring.py loads the file named by KUNDALI_SCORING_CONFIG
+# (default this one) and every horoscope reports `scoring_version`.
+# Sources and choices: docs/adr/0007-horoscopes.md.
+version: scoring-1
+
+# Raw factor sums are squashed to 0-100: 50 + 50 * tanh(raw / scale).
+scale: 1.0
+
+# Houses that carry each life area (owner's house topics, ADR 0005), with
+# relevance 0-1. Used to route a planet's transit house, a dasha lord's
+# houses and Ashtakavarga bindus to life areas.
+area_houses:
+  career: {10: 1.0, 6: 0.5, 11: 0.5, 7: 0.3, 2: 0.3}
+  wealth: {2: 1.0, 11: 1.0, 5: 0.4, 9: 0.4, 8: 0.3}
+  love_marriage: {7: 1.0, 5: 0.7, 2: 0.3, 11: 0.3}
+  health: {1: 1.0, 6: 0.6, 8: 0.4, 12: 0.3}
+  family: {4: 1.0, 2: 0.6, 3: 0.3, 9: 0.3}
+  education: {5: 1.0, 4: 0.6, 9: 0.6, 2: 0.3}
+  travel: {12: 0.8, 9: 0.8, 3: 0.6}
+  spirituality: {9: 1.0, 12: 0.8, 5: 0.4, 8: 0.3}
+
+# Natural significations (karaka) of each planet, added at 0.5 relevance.
+karaka_areas:
+  sun: [career, health]
+  moon: [family, health]
+  mars: [career, health]
+  mercury: [education, career]
+  jupiter: [wealth, education, spirituality, love_marriage]
+  venus: [love_marriage, wealth]
+  saturn: [career]
+  rahu: [travel]
+  ketu: [spirituality]
+
+# Gochar: houses counted from the reference (natal Moon; also the Lagna for
+# personal horoscopes) in which each planet's transit is favourable
+# (Phaladeepika ch. 26; Brihat Samhita). Other houses count as unfavourable.
+gochar_good_houses:
+  sun: [3, 6, 10, 11]
+  moon: [1, 3, 6, 7, 10, 11]
+  mars: [3, 6, 11]
+  mercury: [2, 4, 6, 8, 10, 11]
+  jupiter: [2, 5, 7, 9, 11]
+  venus: [1, 2, 3, 4, 5, 8, 9, 11, 12]
+  saturn: [3, 6, 11]
+  rahu: [3, 6, 11]
+  ketu: [3, 6, 11]
+
+# How much each transiting planet matters for each period length.
+transit_planet_weight:
+  daily: {moon: 1.0, sun: 0.4, mercury: 0.4, venus: 0.4, mars: 0.4, jupiter: 0.3, saturn: 0.3, rahu: 0.15, ketu: 0.15}
+  weekly: {moon: 0.5, sun: 0.5, mercury: 0.5, venus: 0.5, mars: 0.5, jupiter: 0.4, saturn: 0.4, rahu: 0.2, ketu: 0.2}
+  monthly: {moon: 0.15, sun: 0.6, mercury: 0.4, venus: 0.4, mars: 0.6, jupiter: 0.6, saturn: 0.5, rahu: 0.3, ketu: 0.3}
+  quarterly: {moon: 0.05, sun: 0.4, mercury: 0.3, venus: 0.3, mars: 0.5, jupiter: 0.8, saturn: 0.7, rahu: 0.4, ketu: 0.4}
+  yearly: {moon: 0.0, sun: 0.2, mercury: 0.1, venus: 0.1, mars: 0.3, jupiter: 1.0, saturn: 1.0, rahu: 0.6, ketu: 0.6}
+
+# Factor weights per period. transit_lagna, bindus, dasha, rules and
+# varshphal apply to personal horoscopes only (generic = Chandra Lagna,
+# transits only).
+factor_weight:
+  daily: {transit_moon: 1.0, transit_lagna: 0.5, bindus: 0.4, dasha: 0.4, rules: 0.2, events: 0.6, varshphal: 0.0}
+  weekly: {transit_moon: 1.0, transit_lagna: 0.5, bindus: 0.4, dasha: 0.5, rules: 0.3, events: 0.6, varshphal: 0.0}
+  monthly: {transit_moon: 0.9, transit_lagna: 0.6, bindus: 0.5, dasha: 0.7, rules: 0.4, events: 0.6, varshphal: 0.0}
+  quarterly: {transit_moon: 0.8, transit_lagna: 0.6, bindus: 0.5, dasha: 0.8, rules: 0.5, events: 0.6, varshphal: 0.0}
+  yearly: {transit_moon: 0.7, transit_lagna: 0.5, bindus: 0.5, dasha: 1.0, rules: 0.5, events: 0.5, varshphal: 0.6}
+
+# Vimshottari levels used, and their share of the dasha factor.
+dasha_level_weight: {1: 0.5, 2: 0.3, 3: 0.2}
+# A lord that rules only dusthanas (6/8/12) leans negative; a yogakaraka
+# (rules a kendra and a trikona, other than the Lagna) leans positive.
+dasha_dusthana_lord: -0.3
+dasha_yogakaraka: 0.3
+
+# Every factor also touches all areas a little (the general mood).
+base_relevance: 0.15
+karaka_relevance: 0.5
+
+# Special events: effect per life area while the event is in force.
+events:
+  sade_sati:
+    1: {health: -0.2, family: -0.2, wealth: -0.1}
+    2: {health: -0.3, career: -0.3, family: -0.2, wealth: -0.2}
+    3: {career: -0.2, wealth: -0.2, health: -0.1}
+  dhaiya:
+    kantaka: {family: -0.3, health: -0.1}
+    ashtama: {health: -0.3, career: -0.1}
+  retrograde:
+    mercury: {education: -0.3, career: -0.2, travel: -0.2}
+    venus: {love_marriage: -0.3, wealth: -0.2}
+    mars: {career: -0.2, health: -0.2}
+    jupiter: {education: -0.1, spirituality: 0.1}
+    saturn: {career: -0.1, spirituality: 0.1}
+  # Eclipse in the period; doubled when it falls in the reference sign.
+  eclipse: {health: -0.15, spirituality: 0.15}
+  eclipse_own_sign_factor: 2.0
+  # Moon in the 8th from the natal Moon (Chandrashtama), per day.
+  chandrashtama: {health: -0.4, career: -0.3, wealth: -0.3, love_marriage: -0.3, family: -0.2, travel: -0.3, education: -0.2, spirituality: 0.0}
+
+# Varshphal-lite (personal yearly): Muntha house from the annual Lagna.
+varshphal:
+  muntha_good_houses: [1, 9, 10, 11]
+  muntha_bad_houses: [6, 8, 12]
+  muntha_effect: 0.4
+
+# Overall score: weighted mean of area scores.
+overall_area_weight: {career: 1.0, wealth: 1.0, love_marriage: 1.0, health: 1.0, family: 0.8, education: 0.7, travel: 0.5, spirituality: 0.5}
+
+# Key dates (weekly and longer): per-day signals.
+key_dates:
+  moon_house_weight: 1.0
+  # Tithi quality (tithi number 1-30 at 06:00 IST). Rikta tithis (4, 9, 14)
+  # and Amavasya are avoided; Nanda/Bhadra/Jaya tithis of the waxing half
+  # are favoured.
+  tithi_good: [2, 3, 5, 7, 10, 11, 13, 15]
+  tithi_bad: [4, 9, 14, 19, 24, 29, 30]
+  tithi_weight: 0.4
+  # Tara bala from the birth nakshatra (personal): taras 1-9; 3, 5, 7 are
+  # inauspicious.
+  tara_bad: [3, 5, 7]
+  tara_weight: 0.4
+  # Slow-planet sign changes listed as key events.
+  ingress_planets: [jupiter, saturn, rahu, mars, sun, venus, mercury]
+  ingress_planets_by_period:
+    weekly: [sun, mars, venus, mercury, jupiter, saturn, rahu]
+    monthly: [sun, mars, venus, jupiter, saturn, rahu]
+    quarterly: [mars, jupiter, saturn, rahu]
+    yearly: [jupiter, saturn, rahu]
+
+# Area used to pick a remedy planet when that area scores lowest.
+area_remedy_planet: {career: saturn, wealth: jupiter, love_marriage: venus, health: sun, family: moon, education: mercury, travel: jupiter, spirituality: jupiter}
+
+# Predictions: areas scoring at least `positive` or at most `caution`
+# become checkable predictions.
+prediction_thresholds: {positive: 65, caution: 38}

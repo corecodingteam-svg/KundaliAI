@@ -12,21 +12,26 @@ tests/api/test_openapi.py.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from api.deps import horoscope_versions
 from api.i18n import t
 from api.schemas.insights import MatchingPreviewIn
 from api.schemas.profiles import BirthDetails, BirthPlace, ChartPreviewIn
 from api.services import chart_preview, matching_preview
+from content.templates import template_version
 from engine.dasha import vimshottari
 from engine.geo import PlaceIndex
 from engine.models import ChartSettings
 from engine.panchang import panchang
 from engine.vargas import varga_chart
+from horoscope.service import birth_subject, generic_horoscope, personal_horoscope
+from render.chart_svg import render_chart
 
 FIXTURE_INDEX = (
     Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "places_sample.jsonl.gz"
@@ -140,6 +145,11 @@ def _trim_findings(f: dict[str, Any]) -> dict[str, Any]:
     return {**f, "active": kept}
 
 
+def _trim_horoscope(h: dict[str, Any]) -> dict[str, Any]:
+    """Examples keep a few key dates and events (the full lists are long)."""
+    return {**h, "key_dates": h["key_dates"][:4], "events": h["events"][:3]}
+
+
 def _trim_preview(p: dict[str, Any]) -> dict[str, Any]:
     return {**p, "findings": _trim_findings(p["findings"])}
 
@@ -167,7 +177,7 @@ def _computed() -> dict[str, Any]:
         "findings": {lang: _trim_findings(_json(f)) for lang, f in findings.items()},
         "yogas": {
             lang: {
-                "items": [_json(r) for r in f.yogas()],
+                "items": [_json(r) for r in f.yogas()][:6],
                 "ruleset_version": f.ruleset_version,
                 "disclaimer": t("disclaimer.guidance", lang),
             }
@@ -188,6 +198,34 @@ def _computed() -> dict[str, Any]:
         "ashtakavarga": _json(preview.ashtakavarga),
         "panchang": _json(today),
         "matching": match,
+        "horoscope_generic": {
+            lang: _json(
+                generic_horoscope(9, "weekly", date(2026, 11, 10), lang, horoscope_versions())
+            )
+            for lang in ("en", "hi")
+        },
+        "horoscope_personal": {
+            lang: _json(
+                personal_horoscope(
+                    chart,
+                    "weekly",
+                    date(2026, 11, 10),
+                    lang,
+                    horoscope_versions(),
+                    birth_subject(chart),
+                )
+            )
+            for lang in ("en", "hi")
+        },
+        # Fonts are embedded in real responses; omitted here to keep the spec small.
+        "svg": {
+            lang: re.sub(
+                r"@font-face\{[^}]*\}",
+                "",
+                render_chart(chart, varga_chart(chart, 9), style="north", lang=lang),
+            )
+            for lang in ("en", "hi")
+        },
     }
 
 
@@ -200,62 +238,6 @@ def _places() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- hand-written examples
-
-
-def _horoscope(lang: str, moon_sign: str | None) -> dict[str, Any]:
-    en = lang == "en"
-    return {
-        "period": "daily",
-        "start": "2026-11-10",
-        "end": "2026-11-10",
-        "moon_sign": moon_sign,
-        "overall_score": 68,
-        "areas": [
-            {
-                "area": "career",
-                "score": 74,
-                "summary": (
-                    "A good day to finish pending work and talk to seniors."
-                    if en
-                    else "रुके हुए काम पूरे करने और वरिष्ठों से बात करने के लिए अच्छा दिन।"
-                ),
-            },
-            {
-                "area": "health",
-                "score": 61,
-                "summary": (
-                    "Keep a regular routine and rest well."
-                    if en
-                    else "दिनचर्या नियमित रखें और पर्याप्त आराम करें।"
-                ),
-            },
-        ],
-        "summary": (
-            "Steady progress; avoid hasty money decisions."
-            if en
-            else "स्थिर प्रगति; धन से जुड़े जल्दबाज़ी के फ़ैसलों से बचें।"
-        ),
-        "key_dates": [
-            {"date": "2026-11-10", "note": "Moon in your 11th house" if en else "चंद्रमा एकादश भाव में"}
-        ],
-        "lucky": {
-            "colour": "Yellow" if en else "पीला",
-            "number": 3,
-            "time_window": {"start": "10:15:00", "end": "11:45:00"},
-        },
-        "dos": ["Plan the week" if en else "सप्ताह की योजना बनाएँ"],
-        "donts": ["Lend money" if en else "उधार न दें"],
-        "predictions": [
-            {
-                "prediction_id": PREDICTION_ID,
-                "area": "career",
-                "text": "Recognition for recent work" if en else "हाल के काम की सराहना",
-                "window_start": "2026-11-10",
-                "window_end": "2026-11-16",
-            }
-        ],
-        "disclaimer": t("disclaimer.guidance", lang),
-    }
 
 
 def _answer(lang: str) -> dict[str, Any]:
@@ -305,19 +287,6 @@ def _event_in(lang: str) -> dict[str, Any]:
     return {k: e[k] for k in ("type", "date", "date_precision", "note")}
 
 
-def _svg(label: str) -> str:
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">'
-        '<rect width="400" height="400" fill="#fffaf0" stroke="#7a4b00"/>'
-        '<path d="M0 0L400 400M400 0L0 400M200 0L400 200L200 400L0 200Z" fill="none" stroke="#7a4b00"/>'
-        f'<text x="200" y="110" text-anchor="middle" font-size="14">{label}</text>'
-        "</svg>"
-    )
-
-
-SVG_EXAMPLES = {"en": _svg("Asc Ke"), "hi": _svg("लग्न के")}
-
-
 # ---------------------------------------------------------------- registry
 
 
@@ -340,7 +309,7 @@ def operation_examples() -> dict[str, OpExamples]:
                 {
                     "engine_version": c["chart"]["engine_version"],
                     "ruleset_version": c["findings"]["en"]["ruleset_version"],
-                    "template_version": "0.0.0",
+                    "template_version": template_version(),
                     "model_version": "none",
                 }
             ),
@@ -399,7 +368,22 @@ def operation_examples() -> dict[str, OpExamples]:
         "delete_profile": OpExamples(204, None),
         "get_kundali": OpExamples(200, _same(c["chart"])),
         "get_varga_chart": OpExamples(200, _same(c["d9"])),
-        "get_varga_chart_image": OpExamples(200, None, media={"image/svg+xml": SVG_EXAMPLES}),
+        "get_varga_chart_image": OpExamples(200, None, media={"image/svg+xml": c["svg"]}),
+        "preview_chart_image": OpExamples(
+            200,
+            None,
+            request={
+                lang: {
+                    "birth": _json(SAMPLE_BIRTH if lang == "en" else SAMPLE_BIRTH_HI),
+                    "division": 9,
+                    "style": "north",
+                    "theme": "light",
+                    "format": "svg",
+                }
+                for lang in ("en", "hi")
+            },
+            media={"image/svg+xml": c["svg"]},
+        ),
         "get_dasha_timeline": OpExamples(
             200, _same({"system": "vimshottari", "levels": 2, "items": c["timeline"], **page})
         ),
@@ -411,11 +395,21 @@ def operation_examples() -> dict[str, OpExamples]:
         "get_doshas": OpExamples(200, c["doshas"]),
         "get_ashtakavarga": OpExamples(200, _same(c["ashtakavarga"])),
         "get_transits": OpExamples(200, _same(c["transits"])),
-        "get_personal_horoscope": OpExamples(
-            200, {lang: _horoscope(lang, None) for lang in ("en", "hi")}
-        ),
-        "get_generic_horoscope": OpExamples(
-            200, {lang: _horoscope(lang, "sagittarius") for lang in ("en", "hi")}
+        "get_personal_horoscope": OpExamples(200, c["horoscope_personal"]),
+        "get_generic_horoscope": OpExamples(200, c["horoscope_generic"]),
+        "preview_generic_horoscope": OpExamples(200, c["horoscope_generic"]),
+        "preview_personal_horoscope": OpExamples(
+            200,
+            c["horoscope_personal"],
+            request={
+                lang: {
+                    "birth": _json(SAMPLE_BIRTH if lang == "en" else SAMPLE_BIRTH_HI),
+                    "settings": _json(ChartSettings()),
+                    "period": "weekly",
+                    "date": "2026-11-10",
+                }
+                for lang in ("en", "hi")
+            },
         ),
         "ask_question": OpExamples(
             201,

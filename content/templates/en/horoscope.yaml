@@ -1,0 +1,356 @@
+# Horoscope sentences (Stage 6). Variables: when ("today", "this week" ...),
+# area (lower-case life area), planet, sign, date, start, end, phase, lord,
+# house. Bands: low < 40, mixed < 60, good < 75, strong 75+.
+# Tone: warm, practical, never certain or fatalistic; health is non-diagnostic.
+
+area.career:
+  low:
+    - "Work may ask for extra patience {{ when }}; focus on steady, careful progress."
+    - "Career matters move slowly {{ when }}. Finish pending tasks before starting new ones."
+    - "Keep a low profile at work {{ when }} and let consistent effort speak for you."
+  mixed:
+    - "Work brings a mix of progress and small hurdles {{ when }}; clear priorities help."
+    - "Career matters are steady {{ when }}, with some need for adjustment."
+    - "A balanced time at work {{ when }}: plan well and keep communication clear."
+  good:
+    - "Work goes well {{ when }}; your efforts are likely to be noticed."
+    - "A supportive time for your career {{ when }}. Take the initiative on useful ideas."
+    - "Career matters look positive {{ when }}, especially when you work with others."
+  strong:
+    - "Career matters look especially bright {{ when }}; a good time to aim higher."
+    - "A strong time for work {{ when }}: leadership and recognition come more easily."
+    - "Your work shines {{ when }}. Use the momentum for an important step."
+area.wealth:
+  low:
+    - "Be careful with money {{ when }}; postpone big purchases if you can."
+    - "Finances need attention {{ when }}. Stick to your budget and avoid lending."
+    - "Spend thoughtfully {{ when }} and keep savings aside for the unexpected."
+  mixed:
+    - "Finances are steady {{ when }}, with some expenses to manage."
+    - "Money matters are balanced {{ when }}; review spending before committing."
+    - "A moderate time for finances {{ when }}: plan purchases and avoid impulse buys."
+  good:
+    - "Finances look supportive {{ when }}; sensible plans can bring good returns."
+    - "A good time for money matters {{ when }}, especially income through your own skills."
+    - "Financial matters improve {{ when }}. Keep track and save part of any gains."
+  strong:
+    - "Finances look especially favourable {{ when }}; a good time to plan for growth."
+    - "Strong support for money matters {{ when }}. Invest time in long-term plans."
+    - "Gains are well supported {{ when }}; share some of your good fortune."
+area.love_marriage:
+  low:
+    - "Relationships need patience {{ when }}; listen more and avoid arguments."
+    - "Give your partner and loved ones extra understanding {{ when }}."
+    - "Emotions may run high {{ when }}; choose calm words with those close to you."
+  mixed:
+    - "Relationships are steady {{ when }}, with small adjustments needed."
+    - "A mixed time in love {{ when }}: honest conversation keeps things smooth."
+    - "Relationships ask for give and take {{ when }}; small gestures help."
+  good:
+    - "Relationships feel warm {{ when }}; a good time for shared plans."
+    - "Love and companionship are supported {{ when }}. Spend quality time together."
+    - "Harmony with your partner grows {{ when }}; express your appreciation."
+  strong:
+    - "Relationships look especially happy {{ when }}; a lovely time for togetherness."
+    - "Love is strongly supported {{ when }}. Good for meaningful conversations and plans."
+    - "Warmth and understanding flow easily {{ when }} in your close relationships."
+area.health:
+  low:
+    - "Look after your energy {{ when }}: rest well and keep a simple routine."
+    - "Pace yourself {{ when }}; good sleep and regular meals help a lot."
+    - "Take it easy {{ when }} and do not ignore any discomfort."
+  mixed:
+    - "Energy is moderate {{ when }}; balance activity with rest."
+    - "Keep a steady routine {{ when }} to stay at your best."
+    - "Health stays steady {{ when }} with sensible habits."
+  good:
+    - "Energy looks good {{ when }}; keep up your healthy routine."
+    - "You are likely to feel active {{ when }}. Light exercise keeps you fresh."
+    - "A good time to build healthy habits {{ when }}."
+  strong:
+    - "Vitality is strong {{ when }}; enjoy being active."
+    - "You are likely to feel energetic {{ when }}; use it for a healthy new habit."
+    - "Energy is high {{ when }}; balance it with good rest."
+area.family:
+  low:
+    - "Family matters need patience {{ when }}; avoid hasty words at home."
+    - "Give extra care to home life {{ when }}; small kindnesses help."
+    - "Home may feel busy {{ when }}; share responsibilities calmly."
+  mixed:
+    - "Home life is steady {{ when }}, with a few things to sort out."
+    - "Family matters are balanced {{ when }}; spend some relaxed time together."
+    - "A mixed time at home {{ when }}: listen first, then decide."
+  good:
+    - "Home life feels warm {{ when }}; a good time for family plans."
+    - "Family support is strong {{ when }}. Reach out to elders and relatives."
+    - "A pleasant time with family {{ when }}; enjoy shared moments."
+  strong:
+    - "Family life looks especially happy {{ when }}; celebrate together."
+    - "Strong support at home {{ when }}; a good time for family decisions."
+    - "Home and family bring real comfort {{ when }}."
+area.education:
+  low:
+    - "Studies need extra focus {{ when }}; revise rather than rush ahead."
+    - "Learning may feel slow {{ when }}. Break tasks into small steps."
+    - "Keep distractions low {{ when }} and review the basics."
+  mixed:
+    - "Studies are steady {{ when }}; regular practice pays off."
+    - "A balanced time for learning {{ when }}: plan your study hours."
+    - "Learning moves at a moderate pace {{ when }}; ask for help where needed."
+  good:
+    - "A good time for learning {{ when }}; ideas come more easily."
+    - "Studies are supported {{ when }}. A good time to start a new course or skill."
+    - "Your focus is good {{ when }}; make the most of it."
+  strong:
+    - "Learning is especially well supported {{ when }}; aim for excellence."
+    - "A strong time for studies and new skills {{ when }}."
+    - "Your mind is sharp {{ when }}; tackle the hardest topics first."
+area.travel:
+  low:
+    - "Keep travel plans flexible {{ when }} and double-check details."
+    - "Avoid unnecessary journeys {{ when }} if you can."
+    - "Travel may bring small delays {{ when }}; leave extra time."
+  mixed:
+    - "Travel is possible {{ when }} with good planning."
+    - "Journeys are steady {{ when }}; prepare well in advance."
+    - "A mixed time for travel {{ when }}: keep plans simple."
+  good:
+    - "Travel looks favourable {{ when }}; journeys can be useful."
+    - "A good time for short trips or planning a longer one {{ when }}."
+    - "Journeys are supported {{ when }} and may open new doors."
+  strong:
+    - "Travel is especially favourable {{ when }}; a good time to plan a journey."
+    - "A strong time for journeys and new places {{ when }}."
+    - "Travel brings good experiences {{ when }}."
+area.spirituality:
+  low:
+    - "Take a few quiet minutes for yourself {{ when }}; it brings calm."
+    - "Simple prayer or reflection can steady the mind {{ when }}."
+    - "Slow down {{ when }} and make room for inner peace."
+  mixed:
+    - "A steady time for reflection {{ when }}; keep your daily practice."
+    - "Inner life is balanced {{ when }}; a short meditation helps."
+    - "Reflection brings clarity {{ when }}."
+  good:
+    - "A good time for prayer, meditation or study of wisdom texts {{ when }}."
+    - "Inner growth is supported {{ when }}; follow your spiritual routine."
+    - "You may feel calm and centred {{ when }}."
+  strong:
+    - "Spiritual practice is especially rewarding {{ when }}."
+    - "A strong time for reflection, devotion and learning {{ when }}."
+    - "Inner peace comes easily {{ when }}; share it with others."
+
+summary:
+  best:
+    - "The strongest area {{ when }} is {{ area }}."
+    - "Your best-supported area {{ when }} is {{ area }}."
+    - "Look to {{ area }} for the best results {{ when }}."
+  watch:
+    - "Give {{ area }} a little extra care {{ when }}."
+    - "Allow some patience in {{ area }} {{ when }}."
+    - "Go gently in {{ area }} {{ when }}."
+  balanced:
+    - "No area looks difficult {{ when }}; keep a steady pace."
+    - "Even the quieter areas look manageable {{ when }}."
+    - "Things are fairly balanced across your life areas {{ when }}."
+  dasha:
+    - "Your running dasha ({{ lord }}) colours this period."
+    - "The {{ lord }} dasha period sets the background for this time."
+    - "This time unfolds within your {{ lord }} dasha."
+  varshphal:
+    - "In your solar-return year, the Muntha is in the {{ house }} house of the annual chart (annual Lagna {{ sign }})."
+    - "Your annual chart rises in {{ sign }}, with the Muntha in its {{ house }} house."
+    - "This birthday year's chart has {{ sign }} rising and the Muntha in the {{ house }} house."
+
+event:
+  sade_sati:
+    - "Saturn's Sade Sati (phase {{ phase }}) asks for patience and steady effort."
+    - "You are in phase {{ phase }} of Sade Sati; slow and steady works best."
+    - "Sade Sati phase {{ phase }} is running: keep plans realistic and stay disciplined."
+  dhaiya:
+    - "Saturn's Dhaiya asks for patience at home and with health routines."
+    - "Saturn's Dhaiya is running; steady habits help."
+    - "With Saturn's Dhaiya in force, keep commitments realistic."
+  eclipse_solar:
+    - "A solar eclipse on {{ date }} (in {{ sign }}) is a time to slow down and reflect."
+    - "Around the solar eclipse on {{ date }}, avoid rushing important decisions."
+    - "The solar eclipse on {{ date }} in {{ sign }} favours quiet reflection."
+  eclipse_lunar:
+    - "A lunar eclipse on {{ date }} (in {{ sign }}) is a time for rest and reflection."
+    - "Around the lunar eclipse on {{ date }}, keep emotions calm."
+    - "The lunar eclipse on {{ date }} in {{ sign }} favours quiet time."
+  ingress:
+    - "{{ planet }} moves into {{ sign }} on {{ date }}, shifting the tone of the period."
+    - "On {{ date }}, {{ planet }} enters {{ sign }}."
+    - "{{ planet }} changes sign to {{ sign }} on {{ date }}."
+  retrograde:
+    - "{{ planet }} turns retrograde on {{ date }}; review before you commit."
+    - "From {{ date }}, {{ planet }} is retrograde: a good time to revisit plans."
+    - "{{ planet }} goes retrograde on {{ date }}; double-check details."
+  direct:
+    - "{{ planet }} turns direct on {{ date }}, and stalled matters can move again."
+    - "From {{ date }}, {{ planet }} moves direct; pending plans can progress."
+    - "{{ planet }} resumes direct motion on {{ date }}."
+
+advice.career:
+  do:
+    - "Take on a task that shows your strengths."
+    - "Share a good idea at work."
+    - "Plan your work priorities clearly."
+  dont:
+    - "Avoid clashes with colleagues or seniors."
+    - "Don't leave important work to the last minute."
+    - "Avoid big career decisions in a hurry."
+advice.wealth:
+  do:
+    - "Review your budget and savings."
+    - "Follow up on money that is due to you."
+    - "Plan a purchase carefully before you make it."
+  dont:
+    - "Avoid lending money or impulse spending."
+    - "Don't take financial risks in a hurry."
+    - "Avoid signing money matters without reading them fully."
+advice.love_marriage:
+  do:
+    - "Spend quality time with your partner or loved ones."
+    - "Say something kind to someone close to you."
+    - "Plan something together that you both enjoy."
+  dont:
+    - "Avoid arguments over small things."
+    - "Don't take a loved one's support for granted."
+    - "Avoid making assumptions; ask instead."
+advice.health:
+  do:
+    - "Keep regular meals and good sleep."
+    - "Take a short walk or do light exercise."
+    - "Drink enough water and rest when tired."
+  dont:
+    - "Don't skip rest or meals."
+    - "Avoid overexertion and late nights."
+    - "Don't ignore any discomfort; see a doctor if concerned."
+advice.family:
+  do:
+    - "Spend relaxed time with family."
+    - "Call or visit an elder in the family."
+    - "Share household tasks."
+  dont:
+    - "Avoid harsh words at home."
+    - "Don't bring work stress home."
+    - "Avoid family disputes over small matters."
+advice.education:
+  do:
+    - "Set aside focused time for study or a new skill."
+    - "Revise what you learned recently."
+    - "Ask a teacher or mentor for guidance."
+  dont:
+    - "Avoid distractions during study time."
+    - "Don't rush through difficult topics."
+    - "Avoid postponing assignments."
+advice.travel:
+  do:
+    - "Plan journeys in advance."
+    - "Keep travel documents in order."
+    - "Choose purposeful trips."
+  dont:
+    - "Avoid last-minute travel changes."
+    - "Don't travel in a hurry; leave extra time."
+    - "Avoid unnecessary journeys."
+advice.spirituality:
+  do:
+    - "Take a few minutes for prayer or meditation."
+    - "Read something uplifting."
+    - "Practise gratitude."
+  dont:
+    - "Don't skip your quiet time."
+    - "Avoid getting lost in worries."
+    - "Don't let a busy schedule crowd out reflection."
+advice.event:
+  saturn_do:
+    - "Be patient and disciplined; steady effort is rewarded."
+    - "Keep routines simple and commitments realistic."
+    - "Serve others in small ways; it brings calm."
+  mercury_dont:
+    - "Avoid signing agreements without checking the details."
+    - "Don't rush messages or paperwork."
+    - "Avoid hasty decisions on contracts and gadgets."
+  eclipse_dont:
+    - "Avoid starting major ventures around the eclipse."
+    - "Don't make big decisions around the eclipse day."
+    - "Avoid hurried commitments near the eclipse."
+  chandrashtama_dont:
+    - "Avoid important new starts today."
+    - "Don't take big decisions in a hurry today."
+    - "Avoid arguments today; keep things simple."
+
+prediction.career:
+  positive:
+    - "Work brings visible progress or appreciation {{ span }}."
+    - "Expect a helpful opportunity or recognition at work {{ when }}."
+    - "A career step forward is likely to come up {{ span }}."
+  caution:
+    - "Work may bring delays or pressure {{ span }}."
+    - "Expect some hurdles at work {{ when }}; patience helps."
+    - "Career matters may need extra effort {{ span }}."
+prediction.wealth:
+  positive:
+    - "A financial gain or helpful money opportunity is likely {{ span }}."
+    - "Expect money matters to move in your favour {{ when }}."
+    - "Income or savings are likely to improve {{ span }}."
+  caution:
+    - "Unplanned expenses may come up {{ span }}."
+    - "Expect money to need careful handling {{ when }}."
+    - "Finances may feel tight {{ span }}."
+prediction.love_marriage:
+  positive:
+    - "A warm or meaningful moment in a close relationship is likely {{ span }}."
+    - "Expect harmony and good understanding in relationships {{ when }}."
+    - "Relationships are likely to bring happiness {{ span }}."
+  caution:
+    - "A misunderstanding in a close relationship may arise {{ span }}."
+    - "Expect relationships to need extra patience {{ when }}."
+    - "Some friction with a loved one may come up {{ span }}."
+prediction.health:
+  positive:
+    - "You are likely to feel energetic {{ span }}."
+    - "Expect good energy and motivation {{ when }}."
+    - "Your vitality is likely to feel strong {{ span }}."
+  caution:
+    - "You may feel more tired than usual {{ span }}."
+    - "Expect to need extra rest {{ when }}."
+    - "Energy may dip {{ span }}; rest and see a doctor for any concern."
+prediction.family:
+  positive:
+    - "A happy family moment or good news at home is likely {{ span }}."
+    - "Expect support and warmth from family {{ when }}."
+    - "Home life is likely to feel pleasant {{ span }}."
+  caution:
+    - "Family matters may need extra attention {{ span }}."
+    - "Expect some tension at home {{ when }}; calm talks help."
+    - "A family responsibility may weigh on you {{ span }}."
+prediction.education:
+  positive:
+    - "Progress in study or a new skill is likely {{ span }}."
+    - "Expect good focus and learning results {{ when }}."
+    - "A study goal is likely to move forward {{ span }}."
+  caution:
+    - "Studies may feel harder than usual {{ span }}."
+    - "Expect learning to need extra effort {{ when }}."
+    - "Concentration may waver {{ span }}."
+prediction.travel:
+  positive:
+    - "A useful or pleasant journey is likely {{ span }}."
+    - "Expect travel plans to work out well {{ when }}."
+    - "Travel is likely to bring something good {{ span }}."
+  caution:
+    - "Travel plans may face delays {{ span }}."
+    - "Expect journeys to need extra planning {{ when }}."
+    - "A trip may not go fully to plan {{ span }}."
+prediction.spirituality:
+  positive:
+    - "Inner calm or a meaningful insight is likely {{ span }}."
+    - "Expect spiritual practice to feel rewarding {{ when }}."
+    - "A peaceful, reflective time is likely {{ span }}."
+  caution:
+    - "Your mind may feel restless {{ span }}."
+    - "Expect to need more effort to stay calm {{ when }}."
+    - "Inner peace may take more effort {{ span }}."

@@ -1,0 +1,25 @@
+# Chart image labels (render/chart_svg.py). Short: they sit inside chart cells.
+chart:
+  title: "{division} · {name}"
+  varga:
+    1: Rashi
+    2: Hora
+    3: Drekkana
+    4: Chaturthamsa
+    7: Saptamsa
+    9: Navamsa
+    10: Dasamsa
+    12: Dwadasamsa
+    16: Shodasamsa
+    20: Vimsamsa
+    24: Chaturvimsamsa
+    27: Bhamsa
+    30: Trimsamsa
+    40: Khavedamsa
+    45: Akshavedamsa
+    60: Shashtiamsa
+  marker: {retrograde: R, combust: c, exalted: "+", debilitated: "−"}
+  legend: "R retrograde · c combust · + exalted · − debilitated"
+  aria: "{name} chart, {style} style, Lagna in {lagna}"
+  style: {north: North Indian, south: South Indian}
+sign_abbr: {1: Ari, 2: Tau, 3: Gem, 4: Can, 5: Leo, 6: Vir, 7: Lib, 8: Sco, 9: Sag, 10: Cap, 11: Aqu, 12: Pis}

@@ -91,5 +91,31 @@ class ApiClient:
     def matching_preview(self, body: dict[str, Any]) -> dict[str, Any]:
         return self._send("POST", "/v1/matching/preview", json=body)
 
+    def chart_image(self, body: dict[str, Any]) -> bytes:
+        """Production chart image (SVG or PNG bytes) from POST /v1/charts/preview/image."""
+        try:
+            r = self.http.request(
+                "POST",
+                f"{self.base_url}/v1/charts/preview/image",
+                headers=self._headers(),
+                json=body,
+            )
+        except httpx.HTTPError as exc:
+            raise ApiError(
+                0, "api_unreachable", "Could not reach the API", type(exc).__name__
+            ) from exc
+        if r.status_code >= 400:
+            self._check(r)
+        return r.content
+
+    def horoscope_generic(self, sign_key: str, period: str, on: str) -> dict[str, Any]:
+        """Freshly computed generic horoscope {data, meta}."""
+        params = {"period": period, "date": on}
+        return self._send("GET", f"/v1/horoscope/{sign_key}/preview", params=params)
+
+    def horoscope_personal(self, body: dict[str, Any]) -> dict[str, Any]:
+        """Personal horoscope for unsaved birth details {data, meta}."""
+        return self._send("POST", "/v1/horoscope/preview", json=body)
+
     def version(self) -> dict[str, Any]:
         return dict(self._send("GET", "/v1/version")["data"])

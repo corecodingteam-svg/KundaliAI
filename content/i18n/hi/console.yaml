@@ -89,11 +89,12 @@ console:
     ruleset_version: नियम-संग्रह संस्करण
     template_version: टेम्पलेट संस्करण
     model_version: मॉडल संस्करण
+    scoring_version: स्कोरिंग संस्करण
     findings_ruleset: नियम-संग्रह (योग-दोष)
   d1_title: D1 राशि
   d9_title: D9 नवांश
   any_varga: कोई भी वर्ग
-  renderer_note: कंसोल का सरल चार्ट; उत्पादन SVG रेंडरर चरण 6 में आएगा।
+  renderer_note: उत्पादन रेंडरर (render/chart_svg.py), API द्वारा बनाया गया।
   mark: {retro: व, combust: अ}
   house_in_sign: "भाव {house} ({sign})"
   sav: सर्वाष्टकवर्ग
@@ -182,6 +183,20 @@ console:
   rules_marked_incorrect: ग़लत चिह्नित नियम
   export_notes: सभी टिप्पणियाँ निर्यात करें (CSV)
   export_warning: "निर्यात में कुंडली के इनपुट (जन्म विवरण) हैं: इसे सुरक्षित रखें।"
+  chart_theme: थीम
+  theme: {light: हल्की, dark: गहरी}
+  chart_degrees: अंश दिखाएँ
+  download_svg: SVG डाउनलोड करें
+  download_png: PNG डाउनलोड करें
+  png_scale: PNG आकार
+  png_unavailable: "यहाँ PNG उपलब्ध नहीं ({detail})"
+  horoscope_header: "{sign} · {start} → {end}"
+  horoscope_period: अवधि
+  horoscope_date: तिथि
+  horoscope_go: राशिफल बनाएँ
+  horoscope_hint: "अवधि और तिथि चुनें, फिर **{button}** दबाएँ। सामान्य (चंद्र राशि) और व्यक्तिगत राशिफल साथ-साथ दिखेंगे।"
+  prediction_rules: "आधार: {rules}"
+  keydate: {best: अच्छा दिन, challenging: सावधानी का दिन, event: घटना}
   col:
     value: मान
     body: ग्रह/लग्न
@@ -240,4 +255,7 @@ console:
     case: केस
     type: प्रकार
     result: परिणाम
+    area: क्षेत्र
+    text: विवरण
+    date: तिथि
     worst: सबसे बड़ा अंतर

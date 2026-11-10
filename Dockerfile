@@ -27,8 +27,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # ---------------------------------------------------------------- runtime
 FROM ${PYTHON_IMAGE} AS runtime
+# libcairo2: PNG chart images (CairoSVG, extra "render"). Labels are drawn as
+# HarfBuzz-shaped outlines from render/fonts, so no system fonts are needed.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libgomp1 \
+ && apt-get install -y --no-install-recommends libgomp1 libcairo2 \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --uid 10001 --create-home --shell /usr/sbin/nologin app
 COPY --from=builder /opt/venv /opt/venv

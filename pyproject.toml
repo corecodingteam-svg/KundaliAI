@@ -40,7 +40,10 @@ ml = [
     "mlflow-skinny==2.22.0",
 ]
 # Optional PNG export of SVG charts (needs system libcairo).
-render = ["cairosvg==2.8.2"]
+render = [
+    "cairosvg==2.8.2",
+    "uharfbuzz==0.50.2",
+]
 # Optional LLM rephraser / topic classifier (off by default).
 llm = ["anthropic==0.52.2"]
 # Internal Test & Validation Console.
@@ -59,6 +62,7 @@ dev = [
     # Test & Validation Console (tools/console): dev/tool only, never in the API image.
     "streamlit==1.45.1",
     "playwright==1.52.0",
+    "fonttools==4.58.4",
 ]
 
 [build-system]
@@ -101,8 +105,12 @@ ignore = [
     "PLR2004", # magic numbers are everywhere in astronomy (360, 30, 27...)
 ]
 
+# Typographic characters used on purpose (dasha "Rahu–Sun", minus marker,
+# "12 × 5", breadcrumbs, Devanagari digits in the LLM fact guard).
+allowed-confusables = ["–", "−", "×", "›", "०"]
+
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106", "PLR2004", "S310", "S311", "S603"]  # localhost calls, seeded test data, fake test secrets, own scripts
+"tests/**" = ["S101", "S105", "S106", "PLR2004", "S310", "S311", "S314", "S603"]  # localhost calls, seeded test data, fake test secrets, own scripts
 "scripts/**" = ["S310"] # urllib on fixed https URLs is the point of fetch_data
 
 [tool.ruff.lint.isort]
@@ -125,7 +133,10 @@ exclude = ["^data/", "^db/migrations/versions/"]
 # `engine/` is additionally checked with `mypy --strict engine` (CI + pre-commit).
 
 [[tool.mypy.overrides]]
-module = ["swisseph", "celery", "celery.*", "kombu.*", "timezonefinder", "pytest_benchmark.*"]
+module = [
+    "swisseph", "celery", "celery.*", "kombu.*", "timezonefinder", "pytest_benchmark.*",
+    "uharfbuzz", "fontTools", "fontTools.*", "cairosvg", "anthropic",
+]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- tests

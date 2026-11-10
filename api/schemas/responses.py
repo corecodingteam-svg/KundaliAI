@@ -24,7 +24,6 @@ from api.schemas.common import ApiModel, Envelope
 from api.schemas.insights import (
     DoshaList,
     FindingsOut,
-    Horoscope,
     MatchingOut,
     QuestionAnswer,
     QuestionPage,
@@ -33,6 +32,7 @@ from api.schemas.insights import (
 )
 from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
 from engine.models import Ashtakavarga, Chart, Panchang, PlaceResult, TransitReport, VargaChart
+from horoscope.models import Horoscope
 
 
 class Health(ApiModel):

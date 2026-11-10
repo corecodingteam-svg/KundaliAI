@@ -13,6 +13,7 @@ errors:
   place_index_unavailable: स्थान खोज अभी उपलब्ध नहीं है
   ephemeris_unavailable: कुंडली गणना अभी उपलब्ध नहीं है
   birth_outside_range: जन्म तिथि 1800 और 2399 के बीच होनी चाहिए
+  png_unavailable: PNG प्रारूप में कुंडली चित्र अभी उपलब्ध नहीं हैं
   internal_error: हमारी ओर से कुछ गड़बड़ हो गई
 disclaimer:
   guidance: >-

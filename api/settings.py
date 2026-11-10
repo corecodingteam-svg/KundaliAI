@@ -40,6 +40,11 @@ class Settings(BaseSettings):
     template_version: str | None = None
     model_version: str = "none"
 
+    # Optional LLM rephrasing of horoscope summaries (llm.rephrase; off by
+    # default). Facts are checked; failures fall back to the template text.
+    llm_rephrase: bool = False
+    llm_model: str = "claude-opus-5-5"
+
 
 @lru_cache
 def get_settings() -> Settings:

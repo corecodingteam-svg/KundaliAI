@@ -1,0 +1,63 @@
+# Horoscope labels and short notes (Stage 6). Sentences are templates:
+# content/templates/en/horoscope.yaml.
+period_word: {daily: today, weekly: this week, monthly: this month, quarterly: this quarter, yearly: this year}
+colour: {red: Red, white: White, coral_red: Coral red, green: Green, yellow: Yellow, pink: Pink, dark_blue: Dark blue, grey: Grey, brown: Brown}
+place: {new_delhi: New Delhi, birth_place: Birth place}
+horoscope:
+  kind: {generic: Moon-sign horoscope, personal: Personal horoscope}
+  keydate:
+    best: Good day for {area}
+    challenging: Go gently with {area}
+  note:
+    ingress: "{planet} enters {sign}"
+    retrograde: "{planet} turns retrograde"
+    direct: "{planet} turns direct"
+    eclipse_solar: Solar eclipse in {sign}
+    eclipse_lunar: Lunar eclipse in {sign}
+    sade_sati: Sade Sati, phase {phase}
+    dhaiya: Saturn's Dhaiya
+  reason:
+    moon_house: Moon in your {house} house ({sign})
+    tithi: "{key}"
+    chandrashtama: Chandrashtama (Moon in the 8th from your Moon sign)
+    tara:
+      1: Janma tara
+      2: Sampat tara (supportive)
+      3: Vipat tara (needs care)
+      4: Kshema tara (supportive)
+      5: Pratyak tara (needs care)
+      6: Sadhana tara (supportive)
+      7: 7th tara (needs care)
+      8: Mitra tara (supportive)
+      9: Parama Mitra tara (supportive)
+  lucky_rule:
+    day_lord: "{planet} rules the day and is well placed for you"
+    sign_lord: "{planet} rules your sign and is well placed for you"
+    dasha_lord: "{planet} runs your current Mahadasha"
+  span:
+    day: on {date}
+    range: between {start} and {end}
+  label:
+    overall: Overall
+    summary: Summary
+    areas: Life areas
+    key_dates: Key dates
+    lucky: Lucky colour, number and time
+    dos: Do
+    donts: Avoid
+    remedies: Remedies
+    predictions: Checkable predictions
+    window: Window
+    varshphal: Varshphal (solar return year)
+# Words the LLM guard treats as naming a life area (comma-separated). A
+# rephrasing may not introduce any area term absent from the original.
+llm_terms:
+  area:
+    career: career, job, work, office, promotion, business, profession
+    wealth: wealth, money, finance, finances, income, savings, investment, gains
+    love_marriage: love, marriage, married, partner, spouse, relationship, relationships, romance
+    health: health, illness, energy, body, doctor, fitness
+    family: family, home, parents, mother, father, children, siblings
+    education: education, study, studies, exam, exams, learning, course
+    travel: travel, journey, journeys, trip, abroad, foreign
+    spirituality: spiritual, spirituality, prayer, meditation, devotion

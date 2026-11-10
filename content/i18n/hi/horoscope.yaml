@@ -1,0 +1,61 @@
+# राशिफल के लेबल और छोटे नोट (चरण 6)। वाक्य: content/templates/hi/horoscope.yaml
+period_word: {daily: आज, weekly: इस सप्ताह, monthly: इस महीने, quarterly: इस तिमाही, yearly: इस वर्ष}
+colour: {red: लाल, white: सफ़ेद, coral_red: मूंगिया लाल, green: हरा, yellow: पीला, pink: गुलाबी, dark_blue: गहरा नीला, grey: स्लेटी, brown: भूरा}
+place: {new_delhi: नई दिल्ली, birth_place: जन्म स्थान}
+horoscope:
+  kind: {generic: चंद्र राशि का राशिफल, personal: व्यक्तिगत राशिफल}
+  keydate:
+    best: "{area} के लिए अच्छा दिन"
+    challenging: "{area} में सँभलकर चलें"
+  note:
+    ingress: "{planet} का {sign} राशि में प्रवेश"
+    retrograde: "{planet} वक्री"
+    direct: "{planet} मार्गी"
+    eclipse_solar: "{sign} राशि में सूर्य ग्रहण"
+    eclipse_lunar: "{sign} राशि में चंद्र ग्रहण"
+    sade_sati: "साढ़े साती, चरण {phase}"
+    dhaiya: शनि की ढैया
+  reason:
+    moon_house: "चंद्र आपके {house} भाव में ({sign})"
+    tithi: "{key}"
+    chandrashtama: चंद्राष्टम (आपकी चंद्र राशि से अष्टम भाव में चंद्र)
+    tara:
+      1: जन्म तारा
+      2: संपत तारा (सहायक)
+      3: विपत तारा (सावधानी)
+      4: क्षेम तारा (सहायक)
+      5: प्रत्यक तारा (सावधानी)
+      6: साधना तारा (सहायक)
+      7: सप्तम तारा (सावधानी)
+      8: मित्र तारा (सहायक)
+      9: परम मित्र तारा (सहायक)
+  lucky_rule:
+    day_lord: "{planet} दिन का स्वामी है और आपके लिए अनुकूल स्थिति में है"
+    sign_lord: "{planet} आपकी राशि का स्वामी है और अनुकूल स्थिति में है"
+    dasha_lord: "{planet} की महादशा चल रही है"
+  span:
+    day: "{date} को"
+    range: "{start} से {end} के बीच"
+  label:
+    overall: कुल
+    summary: सारांश
+    areas: जीवन क्षेत्र
+    key_dates: मुख्य तिथियाँ
+    lucky: शुभ रंग, अंक और समय
+    dos: करें
+    donts: बचें
+    remedies: उपाय
+    predictions: जाँचने योग्य भविष्यवाणियाँ
+    window: अवधि
+    varshphal: वर्षफल (सौर वापसी वर्ष)
+# LLM जाँच के लिए जीवन-क्षेत्र के शब्द (अल्पविराम से अलग)।
+llm_terms:
+  area:
+    career: करियर, नौकरी, काम, पदोन्नति, व्यवसाय, पेशा
+    wealth: धन, पैसा, पैसों, आर्थिक, आय, बचत, निवेश, लाभ
+    love_marriage: प्रेम, विवाह, शादी, जीवनसाथी, संबंध, दांपत्य
+    health: स्वास्थ्य, बीमारी, ऊर्जा, शरीर, डॉक्टर
+    family: परिवार, पारिवारिक, घर, माता, पिता, संतान, भाई-बहन
+    education: शिक्षा, पढ़ाई, परीक्षा, सीखना, कोर्स
+    travel: यात्रा, विदेश, सफ़र
+    spirituality: आध्यात्मिक, आध्यात्मिकता, प्रार्थना, ध्यान, भक्ति

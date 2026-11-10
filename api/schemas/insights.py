@@ -91,62 +91,13 @@ class HoroscopePeriod(StrEnum):
     YEARLY = "yearly"
 
 
-class AreaScore(ApiModel):
-    """Score and text for one life area."""
+class HoroscopePreviewIn(ApiModel):
+    """Birth details + period for an unsaved personal horoscope (console)."""
 
-    area: LifeArea
-    score: int = Field(ge=0, le=100)
-    summary: str
-
-
-class KeyDate(ApiModel):
-    """A notable date in the period."""
-
-    date: dt.date
-    note: str
-
-
-class TimeWindow(ApiModel):
-    """Local time window."""
-
-    start: dt.time
-    end: dt.time
-
-
-class Lucky(ApiModel):
-    """Rule-based lucky colour, number and time window."""
-
-    colour: str
-    number: int
-    time_window: TimeWindow
-
-
-class CheckablePrediction(ApiModel):
-    """A prediction the user can confirm later (feedback loop)."""
-
-    prediction_id: UUID
-    area: LifeArea
-    text: str
-    window_start: dt.date
-    window_end: dt.date
-
-
-class Horoscope(ApiModel):
-    """Generic (by Moon sign) or personal horoscope."""
-
-    period: HoroscopePeriod
-    start: dt.date
-    end: dt.date
-    moon_sign: SignKey | None = Field(description="Set for generic horoscopes")
-    overall_score: int = Field(ge=0, le=100)
-    areas: list[AreaScore]
-    summary: str
-    key_dates: list[KeyDate]
-    lucky: Lucky
-    dos: list[str]
-    donts: list[str]
-    predictions: list[CheckablePrediction]
-    disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
+    birth: BirthDetails
+    settings: ChartSettings = Field(default_factory=ChartSettings)
+    period: HoroscopePeriod = HoroscopePeriod.DAILY
+    date: dt.date = Field(description="Any date in the period (Asia/Kolkata)")
 
 
 # ---------------------------------------------------------------- questions (Stage 7A)

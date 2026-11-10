@@ -320,10 +320,10 @@ def test_preview_text_follows_accept_language() -> None:
         headers={**TESTER, "Accept-Language": "hi-IN,hi;q=0.9,en;q=0.5"},
     ).json()
     assert en["meta"]["language"] == "en" and hi["meta"]["language"] == "hi"
-    assert hi["meta"]["template_version"] == template_version() == "1.0.0"
-    assert en["meta"]["template_version"] == "1.0.0"
+    assert hi["meta"]["template_version"] == template_version() == "1.1.0"
+    assert en["meta"]["template_version"] == "1.1.0"
     f_en, f_hi = en["data"]["findings"], hi["data"]["findings"]
-    assert f_hi["language"] == "hi" and f_hi["template_version"] == "1.0.0"
+    assert f_hi["language"] == "hi" and f_hi["template_version"] == "1.1.0"
     assert [r["rule_id"] for r in f_en["active"]] == [r["rule_id"] for r in f_hi["active"]]
     for r in f_hi["active"]:
         assert _deva(r["name"]) and _deva(r["interpretation"]), r["rule_id"]
@@ -358,3 +358,75 @@ def test_problem_title_in_hindi() -> None:
     r = client.post("/v1/charts/preview", json={}, headers={**TESTER, "Accept-Language": "hi"})
     assert r.status_code == 422 and _deva(r.json()["title"])
     assert r.headers["content-language"] == "hi"
+
+
+# ---------------------------------------------------------------- Stage 6: horoscopes and images
+
+HORO_BODY: dict[str, Any] = {
+    **{k: LUCKNOW_BODY[k] for k in ("birth",)},
+    "period": "weekly",
+    "date": "2026-11-21",
+}
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_personal_horoscope_preview(lang: str) -> None:
+    r = client.post(
+        "/v1/horoscope/preview", json=HORO_BODY, headers={**TESTER, "Accept-Language": lang}
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    h, meta = body["data"], body["meta"]
+    assert (
+        meta["language"] == lang and meta["template_version"] == h["versions"]["template_version"]
+    )
+    assert h["kind"] == "personal" and h["period"] == "weekly"
+    assert (h["start"], h["end"]) == ("2026-11-15", "2026-11-21")
+    assert len(h["areas"]) == 8 and h["key_dates"] and h["dasha"] and h["disclaimer"]
+    assert h["versions"]["scoring_version"] == "scoring-1"
+    if lang == "hi":
+        assert _deva(h["summary"]) and _deva(h["areas"][0]["text"])
+    assert client.post("/v1/horoscope/preview", json=HORO_BODY).status_code == 401
+
+
+def test_generic_horoscope_preview_and_public() -> None:
+    r = client.get(
+        "/v1/horoscope/leo/preview",
+        params={"period": "monthly", "date": "2026-11-21"},
+        headers={**TESTER, "Accept-Language": "hi"},
+    )
+    assert r.status_code == 200 and r.json()["data"]["moon_sign"] == 5
+    assert r.json()["data"]["kind"] == "generic" and _deva(r.json()["data"]["summary"])
+    assert client.get("/v1/horoscope/leo/preview").status_code == 401
+    pub = client.get("/v1/horoscope/leo", params={"period": "daily", "date": "2026-11-21"})
+    assert pub.status_code == 200 and pub.headers["cache-control"].startswith("public, max-age=")
+    assert pub.json()["data"]["summary"]
+
+
+def test_personal_yearly_is_varshphal() -> None:
+    r = client.post("/v1/horoscope/preview", json={**HORO_BODY, "period": "yearly"}, headers=TESTER)
+    h = r.json()["data"]
+    assert h["varshphal"]["completed_years"] == 36
+    assert h["start"] == h["varshphal"]["solar_return"][:10]
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_chart_image_preview(lang: str) -> None:
+    body = {"birth": LUCKNOW_BODY["birth"], "division": 9, "style": "south", "theme": "dark"}
+    r = client.post(
+        "/v1/charts/preview/image", json=body, headers={**TESTER, "Accept-Language": lang}
+    )
+    assert r.status_code == 200 and r.headers["content-type"].startswith("image/svg+xml")
+    assert r.headers["x-engine-version"] and r.headers["content-language"] == lang
+    assert len(r.content) < 30 * 1024 and b"<svg" in r.content
+    bad = client.post("/v1/charts/preview/image", json={**body, "division": 5}, headers=TESTER)
+    assert bad.status_code == 422
+    png = client.post(
+        "/v1/charts/preview/image", json={**body, "format": "png", "scale": 2}, headers=TESTER
+    )
+    from render.png import available
+
+    if available():
+        assert png.status_code == 200 and png.content[:4] == b"\x89PNG"
+    else:
+        assert png.status_code == 503 and png.json()["code"] == "png_unavailable"

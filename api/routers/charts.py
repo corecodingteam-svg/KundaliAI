@@ -1,18 +1,33 @@
 """Internal preview endpoints for the Test & Validation Console (tester role)."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
+from typing import Annotated
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Path, Query, Response
 
-from api.deps import Lang, Role, build_meta, not_implemented, require_role
-from api.schemas.insights import MatchingPreviewIn, QuestionPreviewIn
-from api.schemas.profiles import ChartPreviewIn
+from api.deps import Lang, Role, build_meta, not_implemented, require_role, version_headers
+from api.schemas.insights import (
+    HoroscopePeriod,
+    HoroscopePreviewIn,
+    MatchingPreviewIn,
+    QuestionPreviewIn,
+    SignKey,
+)
+from api.schemas.profiles import ChartImagePreviewIn, ChartPreviewIn
 from api.schemas.responses import (
     ChartPreviewResponse,
+    HoroscopeResponse,
     MatchingResponse,
     QuestionPreviewResponse,
 )
-from api.services import chart_preview, matching_preview
+from api.services import (
+    chart_image_preview,
+    chart_preview,
+    generic_horoscope_preview,
+    matching_preview,
+    personal_horoscope_preview,
+)
+from horoscope.periods import IST
 
 router = APIRouter(tags=["internal"])
 
@@ -50,3 +65,59 @@ def preview_question(body: QuestionPreviewIn, lang: Lang) -> QuestionPreviewResp
     """Ask a timing question about an unsaved chart, with 'show working'.
     Tester/admin role only. **Draft** (Stage 7A)."""
     raise not_implemented("Stage 7A")
+
+
+@router.get(
+    "/v1/horoscope/{moon_sign}/preview",
+    response_model=HoroscopeResponse,
+    dependencies=[require_role(Role.TESTER)],
+)
+def preview_generic_horoscope(
+    moon_sign: Annotated[SignKey, Path(description="Moon sign (rashi)")],
+    lang: Lang,
+    period: Annotated[HoroscopePeriod, Query()] = HoroscopePeriod.DAILY,
+    date: Annotated[
+        date | None, Query(description="Any date in the period; default today (IST)")
+    ] = None,
+) -> HoroscopeResponse:
+    """Generic horoscope computed fresh (not from the cache), for review in
+    the Test Console. **Nothing is stored.** Tester/admin role only."""
+    on = date or datetime.now(UTC).astimezone(IST).date()
+    sign = list(SignKey).index(moon_sign) + 1
+    h = generic_horoscope_preview(sign, period.value, on, lang)
+    return HoroscopeResponse(data=h, meta=build_meta(lang))
+
+
+@router.post(
+    "/v1/horoscope/preview",
+    response_model=HoroscopeResponse,
+    dependencies=[require_role(Role.TESTER)],
+)
+def preview_personal_horoscope(body: HoroscopePreviewIn, lang: Lang) -> HoroscopeResponse:
+    """Personal horoscope for unsaved birth details (dasha, transits from
+    Moon and Lagna, Ashtakavarga, active yogas; yearly = Varshphal-lite).
+    **Nothing is stored.** Tester/admin role only."""
+    return HoroscopeResponse(data=personal_horoscope_preview(body, lang), meta=build_meta(lang))
+
+
+@router.post(
+    "/v1/charts/preview/image",
+    response_class=Response,
+    dependencies=[require_role(Role.TESTER)],
+    responses={
+        200: {
+            "description": "Chart image",  # i18n: ignore (OpenAPI doc)
+            "content": {
+                "image/svg+xml": {"schema": {"type": "string"}},
+                "image/png": {"schema": {"type": "string", "format": "binary"}},
+            },
+        }
+    },
+)
+def preview_chart_image(body: ChartImagePreviewIn, lang: Lang) -> Response:
+    """Production chart image (North/South Indian, any varga, light/dark,
+    labels in the request language) for unsaved birth details. PNG needs
+    the Cairo library (503 ``png_unavailable`` without it). **Nothing is
+    stored.** Tester/admin role only."""
+    content, media = chart_image_preview(body, lang)
+    return Response(content=content, media_type=media, headers=version_headers(lang))

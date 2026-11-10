@@ -13,6 +13,7 @@ errors:
   place_index_unavailable: Place search is temporarily unavailable
   ephemeris_unavailable: Chart calculation is temporarily unavailable
   birth_outside_range: Birth date must be between 1800 and 2399
+  png_unavailable: Chart images in PNG format are temporarily unavailable
   internal_error: Something went wrong on our side
 disclaimer:
   guidance: >-

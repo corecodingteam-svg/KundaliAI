@@ -41,6 +41,27 @@ def active_template_version() -> str:
     return get_settings().template_version or template_version()
 
 
+def horoscope_versions() -> Any:
+    """All version fields for horoscopes (horoscope.models.Versions)."""
+    from horoscope.service import versions
+
+    return versions(
+        active_ruleset_version(), active_template_version(), get_settings().model_version
+    )
+
+
+def version_headers(lang: str) -> dict[str, str]:
+    """Version and language headers for non-JSON responses (images)."""
+    m = build_meta(lang)
+    return {
+        "X-Engine-Version": m.engine_version,
+        "X-Ruleset-Version": m.ruleset_version,
+        "X-Template-Version": m.template_version,
+        "X-Model-Version": m.model_version,
+        "Content-Language": lang,
+    }
+
+
 def build_meta(lang: str) -> Meta:
     """Meta block for a response generated now."""
     s = get_settings()

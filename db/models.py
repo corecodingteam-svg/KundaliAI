@@ -207,6 +207,24 @@ class Horoscope(TimestampMixin, Base):
             "start_date",
             "language",
         ),
+        # One row per subject, period, language and versions: generation is
+        # idempotent (NULL profile_id / sign compare equal).
+        Index(
+            "uq_horoscopes_identity",
+            "scope",
+            "sign",
+            "profile_id",
+            "period",
+            "start_date",
+            "language",
+            "engine_version",
+            "ruleset_version",
+            "template_version",
+            "model_version",
+            "scoring_version",
+            unique=True,
+            postgresql_nulls_not_distinct=True,
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
@@ -224,6 +242,7 @@ class Horoscope(TimestampMixin, Base):
     ruleset_version: Mapped[str] = mapped_column(String(32))
     template_version: Mapped[str] = mapped_column(String(32))
     model_version: Mapped[str] = mapped_column(String(32))
+    scoring_version: Mapped[str] = mapped_column(String(32), server_default="")
 
 
 class Prediction(TimestampMixin, Base):
@@ -245,6 +264,7 @@ class Prediction(TimestampMixin, Base):
     ruleset_version: Mapped[str] = mapped_column(String(32))
     template_version: Mapped[str] = mapped_column(String(32))
     model_version: Mapped[str] = mapped_column(String(32))
+    scoring_version: Mapped[str] = mapped_column(String(32), server_default="")
 
 
 class LifeEvent(TimestampMixin, Base):
