@@ -112,7 +112,77 @@ attempts, a browser session is locked until it is reloaded.
 | Raw JSON | The full API response; **Download JSON** |
 | Compare with reference | See below |
 | Horoscope | Pick a period and date, press **Generate horoscopes**: generic (Moon sign) and personal side by side: overall score, life-area chart and texts, key dates, lucky factors, do's and don'ts, remedies, predictions (each with a verdict box), versions and raw JSON; a verdict box for each horoscope |
-| Ask a Question | Placeholder (Stage 7A) |
+| Ask a Question | See below (Stage 7A) |
+
+## Ask a Question tab (Stage 7A)
+
+1. Compute a chart (or load a saved profile), open **Ask a Question**.
+2. Type the question in English or Hindi ("When will I get married?",
+   "मेरी शादी कब होगी?"). Optionally:
+   - pick the **Topic** and **Question type** (they override what the text
+     says)
+   - set the **Range** (1-15 years, default 5) and the **As of** date
+     (pretend "today" is that date)
+   - set the **Karakas**: gender-neutral (default) or traditional by gender
+3. **Ask** shows:
+   - the detected topic, type, range and confidence (`keywords` / `llm` /
+     `user`)
+   - refused questions show the polite refusal; unclear ones ask you to pick
+     a topic
+   - the summary and likelihood
+   - the **top windows as cards** (period, relative score, strong /
+     moderate / weak indicators, reasons)
+   - the **timeline** of monthly scores, coloured by window
+   - **delaying factors**, versions, raw JSON and the disclaimer
+4. **Show working** adds:
+   - the significators table (score, strength, roles)
+   - afflicting planets
+   - the Maha–Antar periods in the range
+   - double-transit months
+   - each factor's contribution to each window (dasha, double transit,
+     bindus, yogas/doshas, age prior)
+5. **Save as a prediction for this console subject** (when the loaded
+   profile has events enabled on the Events & feedback page) stores the
+   answer and one prediction per window. Check-ins appear on that page once
+   a window has passed.
+6. **Verdict**: Agree / Disagree / Unsure + comment, saved to
+   `review_notes` (tab `question`, finding `question.<topic>`). Agree counts
+   as correct on the accuracy dashboard.
+
+## Backtest page (Stage 7A)
+
+Measures timing accuracy on **verified past events of consented people**
+(console subjects and imported people):
+
+1. Choose **years before the event** (5 or 2), a topic (or all), and
+   whether to include birth times that are not documented. The default is
+   training-eligible times only: Rodden AA/A, birth certificate or hospital
+   record.
+2. **Run backtest**. For each event the engine runs as of that many years
+   before it, and records:
+   - the rank of the real month
+   - whether it fell in the top-1 / top-3 windows
+   - the distance to the nearest window
+3. **Accuracy dashboard** for the chosen run:
+   - top-3 hit rate with its 95% interval and top-1 hit rate
+   - median distance in months
+   - the same for **random windows** of the same length and for
+     **age-based windows**
+   - the improvement over each, with intervals
+   - by topic (with a chart) and by engine/timing/topics/model version
+   - skipped events and per-event rows
+4. **Reading it.**
+   - Fewer than **30** events shows **"not yet reliable"**.
+   - "Better than both baselines" needs both improvement intervals above
+     zero.
+
+Same run from the command line (HTML report, also stored as a run):
+
+```bash
+uv run python scripts/run_backtest.py --years-before 5
+uv run python scripts/run_backtest.py --topic marriage --years-before 2 --out data/reports/marriage.html
+uv run python scripts/run_backtest.py --synthetic planted   # self-check, nothing stored
+```
 
 ## Events & feedback page (Stage 7)
 
@@ -228,8 +298,8 @@ saved in `golden_runs` with the engine and ruleset versions.
 | --- | --- |
 | Unit + API auth + views | `uv run pytest tests/console/test_console_unit.py` |
 | Golden runner equals pytest golden | `uv run pytest tests/console/test_console_golden.py` |
-| Full app (AppTest + live API thread + throwaway DB) | `uv run pytest tests/console/test_console_app.py` |
-| Browser smoke (login, Lucknow 15-08-1990 10:30, en + hi) | `docker compose up -d console && uv run playwright install chromium && uv run pytest -m console` |
+| Full app (AppTest + live API thread + throwaway DB; includes Ask a Question and Backtest, en + hi) | `uv run pytest tests/console/test_console_app.py` |
+| Browser smoke (login, Lucknow 15-08-1990 10:30, en + hi; Ask a Question for a saved profile, en + hi) | `docker compose up -d console && uv run playwright install chromium && uv run pytest -m console` |
 
 The browser smoke test skips itself when nothing listens on
 `KUNDALI_CONSOLE_URL` (default `http://127.0.0.1:8501`). Set

@@ -1,0 +1,109 @@
+# Question answering and backtesting (Stage 7A). Answer sentences are in
+# content/templates/<lang>/questions.yaml; these are labels and messages.
+question:
+  topic:
+    marriage: Marriage
+    career_job: Job and career
+    business: Business
+    finance_wealth: Money and wealth
+    property_vehicle: Property and vehicles
+    foreign_travel_settlement: Foreign travel and settling abroad
+    education: Education
+    childbirth: Children
+    relationship: Love and relationships
+    legal_matters: Legal matters
+    general_period_outlook: General outlook
+  topic_lower:
+    marriage: marriage
+    career_job: a job or career step
+    business: business
+    finance_wealth: money matters
+    property_vehicle: property or a vehicle
+    foreign_travel_settlement: foreign travel or settling abroad
+    education: studies
+    childbirth: children
+    relationship: love and relationships
+    legal_matters: legal matters
+    general_period_outlook: the time ahead
+  type: {when: "When will it happen?", will: "Will it happen in this period?", period_outlook: "How will this period be?"}
+  confidence: {strong: Strong indicators, moderate: Moderate indicators, weak: Weak indicators}
+  likelihood: {strong: Strong supporting indicators, moderate: Moderate supporting indicators, weak: Weak supporting indicators}
+  needs_topic: We could not tell what your question is about. Please choose a topic.
+  refusal:
+    death: We do not answer questions about the end of life. Please ask about another area of life, such as career, marriage or education.
+    lifespan: We do not answer questions about the length of life. Please ask about another area of life, such as career, marriage or education.
+    medical: We cannot answer health or medical questions. Please consult a qualified doctor. You can ask us about career, marriage, education and more.
+    gambling: We do not answer questions about lottery, betting or gambling.
+    harm: We cannot help with questions about harming or influencing other people.
+    other_person: This question seems to be about another person. Please ask it from their own profile, with their birth details.
+  ref: {lagna: Lagna, moon: Moon sign}
+  role:
+    occupant: "placed in your {house} house"
+    lord: "lord of your {house} house"
+    aspect: "aspects your {house} house"
+    star_lord: "nakshatra lord of {planet}, linked to your {house} house"
+    karaka: natural significator (karaka) of this topic
+    varga: "linked to the {house} house in the divisional chart"
+    node_agent: "acts for {planet}"
+  affliction: {occupies_primary: occupies the main house, aspects_primary: aspects the main house, conjunct_lord: is with the house lord, aspects_lord: aspects the house lord}
+  month_range: "{start} – {end}"
+  months: "{n, plural, one {# month} other {# months}}"
+console:
+  ask:
+    header: Ask a question
+    text: Question (English or Hindi)
+    placeholder: When will I get married?
+    topic: Topic
+    topic_auto: Detect from the question
+    type: Question type
+    type_auto: Detect from the question
+    range: Range (years)
+    as_of: As of date
+    karaka_mode: Karakas
+    karaka_neutral: Gender-neutral (default)
+    karaka_traditional: Traditional, by gender
+    gender: Gender (for traditional karakas)
+    submit: Ask
+    store: Save as a prediction for this console subject
+    store_unavailable: Saving needs a saved profile that is a console subject (Events & feedback page).
+    detected: "Detected: **{topic}** · {type} · {months} months · confidence {confidence} ({source})"
+    choose_topic: Choose the topic and ask again.
+    refused: Refused
+    windows: Top windows
+    window_card: "#{rank} · {period}"
+    score: Score
+    timeline: Monthly scores (windows highlighted)
+    reasons: Reasons
+    delays: Delaying factors
+    no_delays: No delaying factors found.
+    likelihood: Likelihood
+    show_working: Show working
+    significators: Significators
+    afflictions: Afflicting planets
+    dasha_used: Dasha periods in the range (Maha – Antar)
+    double_transit: Double-transit months
+    contributions: Factor contributions per window
+    versions: Versions
+    stored: "Saved as question {id} with {count} predictions."
+    verdict: {agree: Agree, disagree: Disagree, unsure: Unsure}
+    col: {planet: Planet, score: Score, strength: Strength, roles: Roles, maha: Maha, antar: Antar, start: Start, end: End, month: Month, ref: From, house: House, window: Window, factor: Factor, reasons: Reasons}
+    factor: {dasha: Dasha, double_transit: Double transit, bindus: Ashtakavarga bindus, rules: Yogas and doshas, prior: Age prior}
+  backtest:
+    title: Backtest
+    help: "Runs the timing engine as of a date before each verified past event of a consented console or imported person, and checks where the real event month fell. Compared with random windows of the same total length and with age-based windows."
+    years_before: Years before the event
+    topic: Topic
+    all_topics: All topics
+    run: Run backtest
+    include_undocumented: Include birth times that are not documented
+    running: Running…
+    no_cases: No verified, consented past events with month or day precision yet.
+    runs: Recent runs
+    dashboard: Accuracy dashboard
+    by_topic: By topic
+    by_version: By version
+    cases: Cases
+    not_reliable: "Not yet reliable: fewer than {min} events."
+    better: Better than both baselines (95% interval above zero)
+    not_better: No improvement over the baselines shown
+    col: {topic: Topic, n: Events, hit3: Top-3 hit rate, hit3_ci: 95% interval, hit1: Top-1 hit rate, median_distance: Median distance (months), median_ci: 95% interval, random: Random windows, age: Age-based windows, lift_random: vs random, lift_age: vs age, reliable: Reliable, version: Version, rank: Rank of event month, in_top1: Top 1, in_top3: Top 3, distance: Distance (months), event_month: Event month, as_of: As of}

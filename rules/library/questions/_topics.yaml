@@ -1,0 +1,19 @@
+# Question topics manifest (Stage 7A, ADR 0009). One file per topic in this
+# folder. Bump `version` whenever a topic definition changes meaning; every
+# answer reports it as versions.topics_version.
+#
+# These files are NOT loaded by the rule engine (rules/dsl.py reads only
+# rules/library/*.yaml); horoscope/questions/topics.py loads them.
+version: "1.0.0"
+topics:
+  - marriage
+  - career_job
+  - business
+  - finance_wealth
+  - property_vehicle
+  - foreign_travel_settlement
+  - education
+  - childbirth
+  - relationship
+  - legal_matters
+  - general_period_outlook

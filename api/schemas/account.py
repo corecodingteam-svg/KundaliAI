@@ -10,7 +10,7 @@ from uuid import UUID
 from pydantic import Field
 
 from api.schemas.common import ApiModel, Page
-from api.schemas.insights import QuestionAnswer
+from api.schemas.insights import StoredQuestion
 from api.schemas.profiles import Profile
 
 
@@ -161,7 +161,7 @@ class DataExport(ApiModel):
     profiles: list[Profile]
     events: list[LifeEvent]
     feedback: list[Feedback]
-    questions: list[QuestionAnswer]
+    questions: list[StoredQuestion]
     consent: Consent
 
 

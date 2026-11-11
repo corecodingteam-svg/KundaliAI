@@ -8,7 +8,7 @@ from fastapi.routing import APIRoute
 
 from api.openapi import API_VERSION, install_openapi
 from api.problems import install_handlers
-from api.routers import account, charts, learning, meta, places, profiles, public
+from api.routers import account, charts, learning, meta, places, profiles, public, questions
 
 
 def _operation_id(route: APIRoute) -> str:
@@ -37,6 +37,7 @@ def create_app() -> FastAPI:
         account.admin,
         learning.console,
         learning.admin,
+        questions.router,
     ):
         app.include_router(router)
     install_openapi(app)

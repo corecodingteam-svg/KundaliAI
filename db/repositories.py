@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import uuid
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from typing import Any
 
@@ -20,6 +20,8 @@ from sqlalchemy.orm import Session
 from db.models import (
     AppFlag,
     AuditLog,
+    BacktestResult,
+    BacktestRun,
     BirthProfile,
     ComputedChart,
     GoldenRun,
@@ -29,6 +31,7 @@ from db.models import (
     ModelVersion,
     Prediction,
     PredictionFeedback,
+    Question,
     ReviewItem,
     ReviewNote,
     Rule,
@@ -347,8 +350,10 @@ class ConsoleRepo:
         versions: dict[str, Any],
         finding_id: str | None = None,
     ) -> ReviewNote:
-        if verdict not in ("correct", "incorrect", "unsure"):
-            raise ValueError("verdict must be correct, incorrect or unsure")
+        # correct/incorrect/unsure (Stage 3A tabs); agree/disagree/unsure for
+        # question answers (Stage 7A "Ask a Question" tab).
+        if verdict not in ("correct", "incorrect", "unsure", "agree", "disagree"):
+            raise ValueError("verdict must be correct, incorrect, agree, disagree or unsure")
         note = ReviewNote(
             subject_type="finding" if finding_id else "tab",
             subject_id=finding_id or tab,
@@ -952,6 +957,7 @@ class ExportPerson:
     user: User
     events: list[LifeEvent]
     feedback: list[tuple[Prediction, PredictionFeedback]]
+    backtests: list[BacktestResult] = field(default_factory=list)
 
 
 class TrainingRepo:
@@ -983,6 +989,7 @@ class TrainingRepo:
                         user=u,
                         events=EventRepo(self.s).list(p.id),
                         feedback=FeedbackRepo(self.s).for_profile(p.id),
+                        backtests=BacktestRepo(self.s).latest_for_profile(p.id),
                     )
                 )
         return out
@@ -999,3 +1006,178 @@ class TrainingRepo:
             "feedback": n(PredictionFeedback),
             "reactions": n(HoroscopeReaction),
         }
+
+
+# ---------------------------------------------------------------- Stage 7A
+
+
+class QuestionRepo:
+    """Questions, their answers and their window predictions."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def save(
+        self,
+        profile_id: uuid.UUID,
+        answer: Any,
+        *,
+        topic_area: str | None,
+        windows: list[Mapping[str, Any]],
+    ) -> tuple[Question, bool]:
+        """Store a ``horoscope.questions.models.Answer`` and one prediction
+        per window (``windows``: score, contributions, factor ids). Idempotent
+        on the deterministic question id; returns (row, created)."""
+        existing = self.s.get(Question, answer.question_id)
+        if existing is not None:
+            return existing, False
+        v = answer.versions
+        q = Question(
+            id=answer.question_id,
+            profile_id=profile_id,
+            language=answer.language,
+            text=answer.text,
+            topic=answer.intake.topic,
+            question_type=answer.intake.question_type,
+            refused=answer.refused,
+            as_of=answer.as_of,
+            range_months=answer.intake.time_range_months,
+            payload=answer.model_dump_json(exclude={"text", "working"}),
+            engine_version=v.engine_version,
+            ruleset_version=v.ruleset_version,
+            template_version=v.template_version,
+            model_version=v.model_version,
+            timing_version=v.timing_version,
+            topics_version=v.topics_version,
+        )
+        self.s.add(q)
+        self.s.flush()
+        for w, extra in zip(answer.windows, windows, strict=True):
+            self.s.execute(
+                pg_insert(Prediction)
+                .values(
+                    id=w.prediction_id,
+                    profile_id=profile_id,
+                    source="question",
+                    rule_ids=list(extra.get("factor_ids", [])),
+                    life_area=topic_area or "overall",
+                    window_start=w.start,
+                    window_end=w.end,
+                    text_key=f"questions:window.{w.confidence}",  # i18n: ignore (stored key)
+                    engine_version=v.engine_version,
+                    ruleset_version=v.ruleset_version,
+                    template_version=v.template_version,
+                    model_version=v.model_version,
+                    scoring_version=v.timing_version,
+                    kind="positive",
+                    period=None,
+                    score=w.score,
+                    contributions=dict(extra.get("contributions", {})),
+                    shadow={},
+                    question_id=q.id,
+                    topic=answer.intake.topic,
+                )
+                .on_conflict_do_nothing()
+            )
+        self.s.flush()
+        return q, True
+
+    def list(self, profile_id: uuid.UUID, limit: int = 50) -> list[Question]:
+        return list(
+            self.s.scalars(
+                select(Question)
+                .where(Question.profile_id == profile_id)
+                .order_by(Question.created_at.desc(), Question.id)
+                .limit(limit)
+            )
+        )
+
+
+@dataclass(frozen=True)
+class BacktestCase:
+    """A verified past event of a consented person (decrypted)."""
+
+    profile: BirthProfile
+    event: LifeEvent
+
+
+class BacktestRepo:
+    """Backtest cases, runs and results."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def cases(self, event_types: Iterable[str], today: date) -> list[BacktestCase]:
+        """Verified events (day or month precision, in the past) of profiles
+        whose user has training consent now and has not asked for deletion."""
+        types = list(event_types)
+        q = (
+            select(BirthProfile, LifeEvent)
+            .join(LifeEvent, LifeEvent.profile_id == BirthProfile.id)
+            .join(User, User.id == BirthProfile.user_id)
+            .where(
+                User.training_consent.is_(True),
+                User.deletion_requested_at.is_(None),
+                LifeEvent.verified.is_(True),
+                LifeEvent.date_precision.in_(["day", "month"]),
+                LifeEvent.type.in_(types),
+                LifeEvent.event_date < today,
+            )
+            .order_by(BirthProfile.id, LifeEvent.event_date, LifeEvent.id)
+        )
+        return [BacktestCase(p, e) for p, e in self.s.execute(q).all()]
+
+    def save_run(
+        self,
+        *,
+        run_by: str,
+        params: Mapping[str, Any],
+        summary: Mapping[str, Any],
+        versions: Mapping[str, Any],
+        results: Iterable[Mapping[str, Any]],
+    ) -> BacktestRun:
+        run = BacktestRun(run_by=run_by, params=dict(params), summary=dict(summary),
+                          versions=dict(versions))  # fmt: skip
+        self.s.add(run)
+        self.s.flush()
+        for r in results:
+            self.s.add(BacktestResult(run_id=run.id, **r))
+        self.s.flush()
+        return run
+
+    def runs(self, limit: int = 20) -> list[BacktestRun]:
+        return list(
+            self.s.scalars(
+                select(BacktestRun)
+                .order_by(BacktestRun.created_at.desc(), BacktestRun.id)
+                .limit(limit)
+            )
+        )
+
+    def results(self, run_id: uuid.UUID) -> list[BacktestResult]:
+        return list(
+            self.s.scalars(
+                select(BacktestResult)
+                .where(BacktestResult.run_id == run_id)
+                .order_by(BacktestResult.id)
+            )
+        )
+
+    def latest_for_profile(self, profile_id: uuid.UUID) -> list[BacktestResult]:
+        """Results of the newest run that included this profile."""
+        run_id = self.s.scalar(
+            select(BacktestResult.run_id)
+            .join(BacktestRun, BacktestRun.id == BacktestResult.run_id)
+            .where(BacktestResult.profile_id == profile_id)
+            .order_by(BacktestRun.created_at.desc())
+            .limit(1)
+        )
+        if run_id is None:
+            return []
+        return list(
+            self.s.scalars(
+                select(BacktestResult)
+                .where(BacktestResult.run_id == run_id, BacktestResult.profile_id == profile_id)
+                .order_by(BacktestResult.id)
+            )
+        )

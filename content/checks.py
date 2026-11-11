@@ -34,7 +34,7 @@ SAFETY_FILE = Path(__file__).resolve().parent / "safety" / "banned_phrases.yaml"
 # Keys whose value is legitimately the same in every language (codes, symbols,
 # proper nouns written in Latin script in the source).
 SAME_OK = re.compile(
-    r"^(horoscope\.reason\.tithi|chart\.title|console\.horoscope_header|console\.(language|col\.id|csv_upload|d1_title|d9_title|mark\..*|"
+    r"^(horoscope\.reason\.tithi|question\.month_range|console\.ask\.window_card|chart\.title|console\.horoscope_header|console\.(language|col\.id|csv_upload|d1_title|d9_title|mark\..*|"
     r"version\..*_raw)|list\..*|reason\.(all_of|list)|panchang\.hindu_date|"
     r"console\.(place_summary|yogini_label|utc_used_value|worst_value))$"
 )

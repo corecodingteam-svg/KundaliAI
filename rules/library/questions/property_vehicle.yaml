@@ -1,0 +1,29 @@
+# House, land and vehicles. Sources: BPHS ch. 15 (4th house: home, land,
+# vehicles); Phaladeepika ch. 8; Mars as karaka of land and Venus of
+# vehicles and comforts (BPHS ch. 32); D4 Chaturthamsha for property and
+# fortune (BPHS ch. 6). See ADR 0009.
+id: property_vehicle
+life_area: family
+houses: {4: 1.0, 11: 0.5, 2: 0.4, 12: 0.3}
+primary_house: 4
+karakas: [mars, venus]
+karakas_traditional: {}
+varga: 4
+supporting_rules:
+  - yoga.ruchaka
+  - yoga.malavya
+  - raja_yoga.lords_4_5
+  - raja_yoga.lords_4_9
+  - lordship.l4_h1
+  - lordship.l4_h4
+  - lordship.l4_h11
+  - lordship.l11_h4
+obstructing_rules:
+  - dosha.kaal_sarp.shankhpal
+  - lordship.l4_h6
+  - lordship.l4_h8
+  - lordship.l4_h12
+  - placement.saturn_h4
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house, karaka_weak, obstructing_rule]
+age_prior: {min: 21, peak_start: 28, peak_end: 55, max: 85}
+event_types: [property_purchase, vehicle_purchase]

@@ -282,6 +282,88 @@ class Prediction(TimestampMixin, Base):
         server_default="{}",
         comment="{model_version, score, kind, weights_hash} from the shadow model",
     )
+    # Stage 7A: question answers (one prediction per window).
+    question_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("questions.id", ondelete="CASCADE"), index=True
+    )
+    topic: Mapped[str | None] = mapped_column(String(32), comment="Question topic")
+
+
+class Question(TimestampMixin, Base):
+    """A question and its answer (Stage 7A). The question text and the answer
+    payload are personal data: encrypted. The id is deterministic (subject,
+    question, as-of date, versions), so asking again is idempotent."""
+
+    __tablename__ = "questions"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    profile_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("birth_profiles.id", ondelete="CASCADE"), index=True
+    )
+    language: Mapped[str] = mapped_column(String(8))
+    text: Mapped[str | None] = mapped_column(EncryptedText("questions.text"))
+    topic: Mapped[str | None] = mapped_column(String(32))
+    question_type: Mapped[str] = mapped_column(String(16))
+    refused: Mapped[bool] = mapped_column(Boolean, default=False)
+    as_of: Mapped[date] = mapped_column(Date)
+    range_months: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[str] = mapped_column(EncryptedText("questions.payload"), comment="Answer JSON")
+    engine_version: Mapped[str] = mapped_column(String(32))
+    ruleset_version: Mapped[str] = mapped_column(String(32))
+    template_version: Mapped[str] = mapped_column(String(32))
+    model_version: Mapped[str] = mapped_column(String(32))
+    timing_version: Mapped[str] = mapped_column(String(32))
+    topics_version: Mapped[str] = mapped_column(String(32))
+
+
+class BacktestRun(TimestampMixin, Base):
+    """One backtest run (scripts/run_backtest.py or the console)."""
+
+    __tablename__ = "backtest_runs"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    run_by: Mapped[str] = mapped_column(String(64))
+    params: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    summary: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    versions: Mapped[dict[str, Any]] = mapped_column(default=dict)
+
+
+class BacktestResult(Base):
+    """One event's backtest: where the real event month fell. No dates of
+    birth or names; the profile link is kept for consent filtering and is
+    removed with the profile."""
+
+    __tablename__ = "backtest_results"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    run_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("backtest_runs.id", ondelete="CASCADE"), index=True
+    )
+    profile_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("birth_profiles.id", ondelete="CASCADE"), index=True
+    )
+    event_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("life_events.id", ondelete="CASCADE")
+    )
+    topic: Mapped[str] = mapped_column(String(32), index=True)
+    event_type: Mapped[str] = mapped_column(String(32))
+    event_month: Mapped[date] = mapped_column(Date)
+    as_of: Mapped[date] = mapped_column(Date)
+    years_before: Mapped[int] = mapped_column(Integer)
+    range_months: Mapped[int] = mapped_column(Integer)
+    rank: Mapped[int] = mapped_column(Integer, comment="Rank of the event month (1 = best)")
+    in_top1: Mapped[bool] = mapped_column(Boolean)
+    in_top3: Mapped[bool] = mapped_column(Boolean)
+    distance: Mapped[int] = mapped_column(Integer, comment="Months to the nearest window")
+    window_months: Mapped[int] = mapped_column(Integer)
+    random_hit: Mapped[float] = mapped_column(Float, comment="Expected hit rate of random windows")
+    random_distance: Mapped[float] = mapped_column(Float)
+    age_hit: Mapped[bool] = mapped_column(Boolean)
+    age_distance: Mapped[int] = mapped_column(Integer)
+    engine_version: Mapped[str] = mapped_column(String(32))
+    timing_version: Mapped[str] = mapped_column(String(32))
+    topics_version: Mapped[str] = mapped_column(String(32))
+    model_version: Mapped[str] = mapped_column(String(32))
 
 
 class LifeEvent(TimestampMixin, Base):

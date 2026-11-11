@@ -5,7 +5,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Path, Query, Response
 
-from api.deps import Lang, Role, build_meta, not_implemented, require_role, version_headers
+from api import question_services
+from api.deps import Lang, Role, build_meta, require_role, version_headers
 from api.schemas.insights import (
     HoroscopePeriod,
     HoroscopePreviewIn,
@@ -62,9 +63,16 @@ def preview_matching(body: MatchingPreviewIn, lang: Lang) -> MatchingResponse:
     dependencies=[require_role(Role.TESTER)],
 )
 def preview_question(body: QuestionPreviewIn, lang: Lang) -> QuestionPreviewResponse:
-    """Ask a timing question about an unsaved chart, with 'show working'.
-    Tester/admin role only. **Draft** (Stage 7A)."""
-    raise not_implemented("Stage 7A")
+    """Ask a question about unsaved birth details (free text in English or
+    Hindi, or a chosen topic): detected topic and type, top 3 windows with
+    confidence labels and reasons, delaying factors, the monthly score
+    series and, with ``working``, the significators, dasha periods,
+    double-transit months and factor contributions. Sensitive questions are
+    refused. Timings come only from engine calculations. **Nothing is
+    stored.** Tester/admin role only."""
+    return QuestionPreviewResponse(
+        data=question_services.preview(body, lang), meta=build_meta(lang)
+    )
 
 
 @router.get(

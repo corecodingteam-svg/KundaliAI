@@ -376,7 +376,8 @@ def rescore_predictions(session: Any, weights: Weights, since: date) -> int:
     q = select(Prediction).where(Prediction.window_end >= since, Prediction.model_version == "none")
     for p in session.scalars(q):
         if (
-            p.contributions
+            p.source == "horoscope"
+            and p.contributions
             and p.period
             and (p.shadow or {}).get("model_version") != weights.model_version
         ):

@@ -33,7 +33,7 @@ from tests.golden.schema import (  # noqa: E402
     save_cases,
     save_panchang_cases,
 )
-from tools.console import learning_pages, store, views  # noqa: E402
+from tools.console import learning_pages, question_pages, store, views  # noqa: E402
 from tools.console.accuracy import (  # noqa: E402
     Diff,
     compare_chart,
@@ -1068,7 +1068,7 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
     with tabs["horoscope"]:
         tab_horoscope(cfg, resp)
     with tabs["question"]:
-        st.info(L("console.coming", stage="7A"))
+        question_pages.ask_tab(cfg, client(cfg))
 
 
 # ---------------------------------------------------------------- accuracy pages
@@ -1163,7 +1163,7 @@ def dashboard_page(cfg: ConsoleConfig) -> None:
         st.info(L("console.no_verdicts"))
         return
     notes_df = pd.DataFrame(note_rows)
-    notes_df["correct"] = notes_df["verdict"] == "correct"
+    notes_df["correct"] = notes_df["verdict"].isin(["correct", "agree"])  # agree: question tab
     by_tab = notes_df.groupby("tab").agg(notes=("verdict", "size"), pct_correct=("correct", "mean"))
     by_tab["pct_correct"] = (100 * by_tab["pct_correct"]).round(1)
     st.write(f"**{L('console.by_tab')}**")
@@ -1228,6 +1228,11 @@ def main() -> None:
                 lambda: learning_pages.learning_page(client(cfg)),
                 title=L("console.page.learning"),
                 url_path="learning",
+            ),
+            st.Page(
+                lambda: question_pages.backtest_page(client(cfg)),
+                title=L("console.page.backtest"),
+                url_path="backtest",
             ),
         ]
     )

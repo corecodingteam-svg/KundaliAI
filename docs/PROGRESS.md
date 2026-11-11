@@ -13,9 +13,176 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 5 | 9: content, en + hi, i18n framework | 🟡 Built and tested; **native-speaker and astrologer review pending** | 2026-11-10 |
 | 6 | 10–11: horoscopes, chart images | 🟡 Built and tested; **astrologer review of horoscopes pending** | 2026-11-11 |
 | 7 | 12–13: feedback, life events, ML (shadow) | 🟡 Built and tested; **owner decisions + real data pending** | 2026-11-11 |
-| 7A | 13A + console part 2: questions, backtest | Not started | |
+| 7A | 13A + console part 2: questions, backtest | 🟡 Built and tested; **astrologer check of topics + real events pending** | 2026-11-11 |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 7A: Questions and backtesting (2026-11-11)
+
+**Built and tested.** Prompt saved in `docs/prompts/stage-7a.md`. Choices
+and sources: ADR 0009 (for the astrologer).
+
+Stage 7's work was still uncommitted at the start of this stage. It was
+committed on its own first ("Stage 7 complete: …"), so this stage's commit
+holds only Stage 7A.
+
+**Guarantee.** Timings come only from engine calculations: dasha,
+transits, Ashtakavarga and rule findings. The optional LLM (off by default)
+may only classify the question into `{topic, question_type, time_range}`
+from fixed lists. A test checks that anything else it returns is discarded.
+
+### Built
+
+- **Intake (Task 1)**, `horoscope/questions/intake.py`, config
+  `intake_v1.yaml`.
+  - 11 topics; types when / will / period_outlook; ranges such as "next 2
+    years", "इस साल", "by 2029" (native digits too).
+  - Keyword and phrase rules in en, hi and romanised Hindi. The general
+    outlook topic is a fallback.
+  - Low confidence → `needs_topic` with the topic list.
+  - Polite refusals (en + hi) for death, lifespan, health/medical,
+    lottery/betting, harming others and questions about another person.
+- **Topics (Task 2)**, `rules/library/questions/*.yaml` (`topics 1.0.0`).
+  Each topic has houses with relevance, karakas (neutral, plus traditional
+  gender-specific as a setting), a varga, supporting/obstructing rule ids,
+  delay checks, an age prior and the life-event types for backtests.
+  Sources per topic: ADR 0009 §3.
+- **Timing engine**, `horoscope/questions/timing.py`, config
+  `timing_v1.yaml` (`timing-1`).
+  - Significators ranked by role × relevance × strength.
+  - Month-by-month scores over 1-180 months (default 60): dasha
+    (Maha/Antar/Pratyantar significators, affliction), Jupiter–Saturn
+    double transit from Lagna and Moon, Ashtakavarga bindus, rule
+    activation windows, and an age prior that is never decisive on its own.
+  - Factors are centred, so 50 is a typical month for that chart.
+  - Top 3 windows (max 6 months each) with strong / moderate / weak
+    indicators, template reasons and delaying factors.
+  - About 30 ms for 5 years and 40 ms for 15 years.
+- **Answers**, `horoscope/questions/answer.py`.
+  - All text from templates (`content/templates/{en,hi}/questions.yaml`, 3
+    variants each; template set **1.2.0**) and i18n
+    (`content/i18n/{en,hi}/questions.yaml`).
+  - Deterministic ids. Likelihood labels, never percentages. Disclaimer
+    always. Optional "working" block.
+- **Storage.**
+  - Migration `d8e9f0a1b2c3`: `questions` (text and payload encrypted),
+    `predictions.question_id` + `topic`, `backtest_runs`,
+    `backtest_results`.
+  - Every stored answer adds one prediction per window. Check-ins ask "Did
+    anything happen about {topic} between … and …?".
+- **API (Task 3).**
+  - Live, tester role:
+    - `POST /v1/questions/preview`
+    - `POST/GET /v1/console/profiles/{id}/questions`
+    - `POST/GET /v1/console/backtests`, `GET /v1/console/backtests/{id}`
+  - `POST/GET /v1/profiles/{id}/questions` have their final contract, with
+    examples, and return 501 until Firebase auth (Stage 8), like the other
+    user endpoints.
+  - OpenAPI re-exported with engine-computed en + hi examples (1247 KB);
+    `docs/API.md` updated.
+- **Console (Task 4).** Ask a Question tab:
+  - question box, topic/type/range/as-of/karaka settings
+  - detected topic, window cards, Altair timeline with windows coloured,
+    reasons, delaying factors, versions and raw JSON
+  - **Show working**: significators, afflictions, dasha periods,
+    double-transit months, factor contributions per window
+  - optional "save as prediction" for console subjects
+  - Agree/Disagree/Unsure verdicts saved to `review_notes` (agree counts as
+    correct on the dashboard)
+- **Backtest (Task 5).**
+  - `horoscope/questions/backtest.py` (pure Python): rank, top-1/top-3,
+    distance, random and age-based baselines, Wilson and bootstrap
+    intervals, "not yet reliable" under 30 events.
+  - Console **Backtest** page.
+  - `scripts/run_backtest.py` writes an HTML report and stores the run.
+    `--synthetic planted|null` is a self-check.
+  - Results and question check-ins flow into the training export as
+    separate tables (`backtests.parquet`, `question_feedback.parquet`),
+    consented people only. The shadow re-scorer skips question predictions.
+
+### Tests
+
+| Check | Mac | Linux (CI-like container) |
+| --- | --- | --- |
+| ruff, black, mypy --strict engine, mypy . | ✅ | ✅ |
+| i18n (1,523 keys en + hi, 0 missing), hard-coded text, OpenAPI current | ✅ | ✅ |
+| Full suite (`-m "not network"`) | **1259 passed**, 8 skipped (as Stage 7: empty golden sets, no Cairo, no libomp), **1 failed**: the new browser test (see note) | ✅ **1118 passed**, 3 skipped (mock/browser tests deselected as before; run in 7 chunks because of Docker memory) |
+| Classifier: 50 en + 50 hi questions → right topic and type; 10 + 10 sensitive refused; unclear ones ask for a topic; LLM output strictly validated | ✅ | ✅ |
+| Determinism: same chart, question, versions → byte-identical answer (same process and a fresh process) | ✅ | ✅ |
+| Answer text: no banned phrases, no percentages, disclaimer always (11 topics × 3 types × en/hi) | ✅ | ✅ |
+| Synthetic backtest, planted pattern: better than random and age baselines (both 95% intervals > 0) | ✅ | ✅ |
+| Synthetic backtest, random events: no improvement (interval includes 0) | ✅ | ✅ |
+| DB: stored questions idempotent, window predictions, check-ins, backtest runs, consent withdrawal excludes from the next backtest and export, models match migrations | ✅ | ✅ |
+| Console AppTest: Ask a Question (en + hi, show working, verdict saved) and Backtest page (en + hi) | ✅ | ✅ |
+| Playwright: saved profile → "When will I get married?" and "मेरी शादी कब होगी?" → windows, reasons, timeline chart | ✅ (see note) | ✅ 2 passed |
+
+**Note on the 1 Mac failure.** The new browser test timed out once at the
+very end of the 5-minute full run. That was right after I restarted the
+Docker services, so the console was under load. Run on its own it then
+passed 5 times in a row, and it passed in the Linux container. I am
+reporting it rather than hiding it: if it recurs in a full run, the timeouts
+need raising.
+
+### Backtest on real data
+
+Ran `scripts/run_backtest.py` (5 and 2 years before) against the local
+database on 2026-11-11.
+
+- **Result: 0 events.** The database has no imported people, life events
+  or consent yet: 0 users, 0 events.
+- **Not yet reliable** (fewer than 30 events): no accuracy can be stated.
+- Reports: `data/reports/backtest-real-2026-11-11.html` and
+  `backtest-real-2y-2026-11-11.html` (git-ignored).
+- For comparison, the synthetic self-check
+  (`--synthetic planted --synthetic-people 60`) gives:
+  - 55 events, top-3 hit rate 34.5% (95% CI 23.4–47.8%)
+  - random windows 11.1%, age-based 9.1%: "better than both baselines"
+  - this only shows the measurement works; it says nothing about real
+    accuracy
+
+### Open issues / owner actions
+
+1. **Astrologer check (ADR 0009):**
+   - topic houses and weights, and karakas (Rahu/Moon for foreign travel,
+     Mars/Venus for property)
+   - D4 for foreign settlement; D1 for legal matters (D6 is not computed)
+   - supporting/obstructing rules and age priors
+   - the confidence thresholds (calibrated so about 20% of windows are
+     "strong")
+2. **Decisions needed:**
+   - **Health questions** are refused as medical. The topic list has no
+     health topic. Should "How will my health be next year?" get a
+     general, non-diagnostic outlook instead?
+   - **Questions about another person** are refused, and the user is asked
+     to use that person's profile. Should the app instead let them pick a
+     family profile, which the API already supports (max 20 profiles)?
+   - **Backtest birth times:** the default is training-eligible times only
+     (Rodden AA/A or documented). Keep it?
+   - **Timing-weight learning:** train once there are 50+ check-ins or
+     backtest events per topic?
+   - **Classifier examples:** the 50 + 50 test questions were written by
+     me. Please send real user questions (en + hi) so we can measure the
+     classifier on an independent set.
+3. **Real data:** see "Backtest on real data". Nothing can be said about
+   accuracy until 30+ verified events per topic exist.
+4. User-facing question endpoints go live with Firebase auth (Stage 8).
+5. Docker memory (see the Tests note). Raising Docker Desktop to 12 GB would
+   let the Linux suite run in one go.
+6. GitHub push still waits for `gh` login and a remote.
+
+**Run the backtest yourself:**
+
+```bash
+uv run python scripts/run_backtest.py --years-before 5
+uv run python scripts/run_backtest.py --topic marriage --years-before 2
+```
+
+The HTML report goes to `data/reports/backtest-<time>.html` (or `--out`).
+The run also shows on the console Backtest page.
+
+**Next:** Stage 8 (API v1, security, privacy).
 
 ---
 

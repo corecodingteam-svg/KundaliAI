@@ -1,0 +1,34 @@
+# Job, job change and promotion. Sources: BPHS ch. 21 (10th house: karma,
+# profession), ch. 17 (6th: service), ch. 13 and 22 (2nd and 11th: income,
+# gains); Phaladeepika ch. 5 (profession from the 10th lord); Sun, Saturn
+# and Mercury as karakas of authority, service and trade (BPHS ch. 32);
+# D10 Dashamsha for career (BPHS ch. 6). See ADR 0009.
+id: career_job
+life_area: career
+houses: {10: 1.0, 6: 0.6, 2: 0.5, 11: 0.5}
+primary_house: 10
+karakas: [sun, saturn, mercury]
+karakas_traditional: {}
+varga: 10
+supporting_rules:
+  - yoga.sasa
+  - yoga.sasa_from_moon
+  - yoga.ruchaka
+  - yoga.bhadra
+  - yoga.budha_aditya
+  - raja_yoga.lords_10_5
+  - raja_yoga.lords_10_9
+  - yoga.amala
+  - lordship.l10_h1
+  - lordship.l10_h10
+  - lordship.l10_h11
+  - lordship.l6_h10
+obstructing_rules:
+  - dosha.kaal_sarp.ghatak
+  - dosha.pitra
+  - lordship.l10_h8
+  - lordship.l10_h12
+  - placement.ketu_h10
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house, karaka_weak, obstructing_rule]
+age_prior: {min: 17, peak_start: 21, peak_end: 40, max: 65}
+event_types: [first_job, job_change, promotion]

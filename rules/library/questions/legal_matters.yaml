@@ -1,0 +1,29 @@
+# Court cases and disputes (outcome periods, not verdicts). Sources: BPHS
+# ch. 17 (6th: enemies, litigation, victory over opponents), ch. 18 (7th:
+# open opponents), ch. 22 and 23 (11th gains, 12th losses); Phaladeepika
+# ch. 8; Mars (contest), Saturn (delay, law) and Jupiter (justice) as
+# karakas. No divisional chart: D6 is not computed by the engine; D1 only.
+# See ADR 0009.
+id: legal_matters
+life_area: career
+houses: {6: 1.0, 11: 0.6, 7: 0.4, 12: 0.3}
+primary_house: 6
+karakas: [mars, saturn, jupiter]
+karakas_traditional: {}
+varga: 1
+supporting_rules:
+  - viparita_raja_yoga.harsha
+  - viparita_raja_yoga.sarala
+  - viparita_raja_yoga.vimala
+  - yoga.ruchaka
+  - lordship.l6_h6
+  - lordship.l6_h8
+  - lordship.l6_h12
+obstructing_rules:
+  - lordship.l6_h1
+  - lordship.l6_h10
+  - lordship.l1_h6
+  - dosha.kaal_sarp.mahapadma
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house, obstructing_rule]
+age_prior: {min: 18, peak_start: 25, peak_end: 70, max: 90}
+event_types: [legal_case]

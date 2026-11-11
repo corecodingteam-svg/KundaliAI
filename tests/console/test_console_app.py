@@ -338,3 +338,60 @@ learning_pages.events_page(cfg, app.client(cfg))
     ).run()  # fmt: skip
     _ok(page)
     assert page.metric[1].value == "none"  # shadow mode: classical weights in force
+
+
+@pytest.mark.parametrize(
+    ("lang", "question"), [("en", "When will I get married?"), ("hi", "मेरी शादी कब होगी?")]
+)
+def test_ask_question_tab(env: str, lang: str, question: str) -> None:
+    """Stage 7A: ask in the Ask a Question tab; windows, reasons, timeline,
+    show working and a reviewer verdict saved to review_notes."""
+    at = _login()
+    at.radio(key="lang_pick").set_value(lang).run()
+    at.button(key="compute").click().run()
+    _ok(at)
+    at.text_input(key="ask_text").input(question)
+    submit = next(b for b in at.button if b.form_id == "ask_form")
+    submit.click().run()
+    _ok(at)
+    d = at.session_state["qa"]["data"]
+    assert d["intake"]["topic"] == "marriage" and d["windows"] and d["language"] == lang
+    shown = " ".join(m.value for m in at.markdown)
+    assert d["windows"][0]["reasons"][0]["text"] in shown
+    assert at.get("arrow_vega_lite_chart"), "timeline chart"
+    at.toggle(key="ask_working").set_value(True).run()
+    _ok(at)
+    assert len(at.dataframe) >= 3  # significators, dasha periods, contributions
+    radio = at.radio(key=f"ask_v_{lang}")
+    radio.set_value(t("console.ask.verdict.disagree", lang))
+    at.text_input(key="ask_v_comment").input("window too early")
+    next(b for b in at.button if b.form_id == "ask_verdict").click().run()
+    _ok(at)
+    notes = [n for n in store.notes(env) if n["tab"] == "question"]
+    assert any(n["verdict"] == "disagree" and n["finding_id"] == "question.marriage" for n in notes)
+    if lang == "hi":
+        from content.i18n import catalog
+
+        assert catalog().missing.report().get("hi", []) == []
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_backtest_page(env: str, lang: str) -> None:
+    script = f"""
+import sys
+sys.path.insert(0, {str(ROOT)!r})
+import streamlit as st
+from tools.console import app, question_pages
+from tools.console.config import load_config
+st.session_state.user = "tester"
+st.session_state.lang = {lang!r}
+cfg = load_config()
+question_pages.backtest_page(app.client(cfg))
+"""
+    at = AppTest.from_string(script, default_timeout=300).run()
+    _ok(at)
+    at.button(key="bt_run").click().run()
+    _ok(at)
+    run = at.session_state["bt"]
+    assert run["summary"]["overall"]["n"] == 0 and not run["summary"]["overall"]["reliable"]
+    assert any(t("console.backtest.not_reliable", lang, min=30) in w.value for w in at.warning)

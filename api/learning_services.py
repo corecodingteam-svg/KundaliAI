@@ -134,14 +134,14 @@ def prediction_out(p: m.Prediction, outcome: str | None, today: dt.date) -> Stor
 
 
 def pending_out(p: m.Prediction, lang: str) -> PendingFeedback:
-    area = t(f"life_area_lower.{p.life_area}", lang)
-    text = t(
-        f"feedback.question.{p.kind or 'neutral'}",
-        lang,
-        area=area,
-        start=format_date(p.window_start, lang, "long"),
-        end=format_date(p.window_end, lang, "long"),
-    )
+    start = format_date(p.window_start, lang, "long")
+    end = format_date(p.window_end, lang, "long")
+    if p.source == "question":  # a question window (Stage 7A)
+        topic = t(f"question.topic_lower.{p.topic}", lang)
+        text = t("feedback.question.topic", lang, topic=topic, start=start, end=end)
+    else:
+        area = t(f"life_area_lower.{p.life_area}", lang)
+        text = t(f"feedback.question.{p.kind or 'neutral'}", lang, area=area, start=start, end=end)
     return PendingFeedback(
         prediction_id=p.id,
         profile_id=p.profile_id,

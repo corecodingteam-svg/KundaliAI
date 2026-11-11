@@ -6,6 +6,7 @@ feedback:
     positive: "Did your {area} go well between {start} and {end}?"
     caution: "Was your {area} difficult between {start} and {end}?"
     neutral: "How was your {area} between {start} and {end}?"
+    topic: "Did anything happen about {topic} between {start} and {end}?"
   status: {upcoming: Not due yet, pending: Awaiting your answer, answered: Answered}
 reaction: {up: Helpful, down: Not helpful}
 consent:

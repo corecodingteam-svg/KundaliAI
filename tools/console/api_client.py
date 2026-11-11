@@ -187,3 +187,24 @@ class ApiClient:
 
     def learning(self) -> dict[str, Any]:
         return dict(self._send("GET", "/v1/console/learning")["data"])
+
+    # -- Stage 7A: questions and backtests -----------------------------------------
+
+    def question_preview(self, body: dict[str, Any]) -> dict[str, Any]:
+        return self._send("POST", "/v1/questions/preview", json=body)
+
+    def ask_subject(self, profile_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        return self._send("POST", f"/v1/console/profiles/{profile_id}/questions", json=body)
+
+    def subject_questions(self, profile_id: str) -> list[dict[str, Any]]:
+        path = f"/v1/console/profiles/{profile_id}/questions"
+        return list(self._send("GET", path)["data"]["items"])
+
+    def run_backtest(self, body: dict[str, Any]) -> dict[str, Any]:
+        return dict(self._send("POST", "/v1/console/backtests", json=body, timeout=600)["data"])
+
+    def backtests(self) -> list[dict[str, Any]]:
+        return list(self._send("GET", "/v1/console/backtests")["data"]["items"])
+
+    def backtest(self, run_id: str) -> dict[str, Any]:
+        return dict(self._send("GET", f"/v1/console/backtests/{run_id}")["data"])

@@ -30,9 +30,7 @@ from api.schemas.insights import (
     DoshaList,
     FindingsOut,
     MatchingOut,
-    QuestionAnswer,
     QuestionPage,
-    QuestionPreview,
     YogaList,
 )
 from api.schemas.learning import (
@@ -43,8 +41,10 @@ from api.schemas.learning import (
     SubjectPage,
 )
 from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
+from api.schemas.questions import BacktestRunOut, BacktestRunPage
 from engine.models import Ashtakavarga, Chart, Panchang, PlaceResult, TransitReport, VargaChart
 from horoscope.models import Horoscope
+from horoscope.questions.models import Answer
 
 
 class Health(ApiModel):
@@ -85,9 +85,11 @@ class DoshaListResponse(Envelope): data: DoshaList  # noqa: E701
 class AshtakavargaResponse(Envelope): data: Ashtakavarga  # noqa: E701
 class TransitsResponse(Envelope): data: TransitReport  # noqa: E701
 class HoroscopeResponse(Envelope): data: Horoscope  # noqa: E701
-class QuestionAnswerResponse(Envelope): data: QuestionAnswer  # noqa: E701
+class QuestionAnswerResponse(Envelope): data: Answer  # noqa: E701
 class QuestionPageResponse(Envelope): data: QuestionPage  # noqa: E701
-class QuestionPreviewResponse(Envelope): data: QuestionPreview  # noqa: E701
+class QuestionPreviewResponse(Envelope): data: Answer  # noqa: E701
+class BacktestRunResponse(Envelope): data: BacktestRunOut  # noqa: E701
+class BacktestRunPageResponse(Envelope): data: BacktestRunPage  # noqa: E701
 class PanchangResponse(Envelope): data: Panchang  # noqa: E701
 class MatchingResponse(Envelope): data: MatchingOut  # noqa: E701
 class LifeEventResponse(Envelope): data: LifeEvent  # noqa: E701

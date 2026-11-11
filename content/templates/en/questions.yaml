@@ -1,0 +1,132 @@
+# Question answers (Stage 7A). Variables: topic (lower-case topic phrase),
+# period (month range), months ("13 months"), planet, maha, antar, role, house (ordinal),
+# ref (Lagna / Moon sign), sign, count, rule, start (month).
+# Tone: guidance, never certainty; windows are periods of support, not
+# promises. Health, lifespan and similar questions are refused before this.
+
+summary.when:
+  strong:
+    - "The strongest indications for {{ topic }} fall in {{ period }}. This is a period of support, not a promise; effort and circumstances still matter."
+    - "Your chart shows the clearest support for {{ topic }} during {{ period }}, with other windows listed below."
+    - "{{ period }} stands out as the most supportive time for {{ topic }}; the reasons are shown with each window."
+  moderate:
+    - "The most supportive time for {{ topic }} appears to be {{ period }}, with moderate indications."
+    - "Moderate indications point to {{ period }} as a good window for {{ topic }}; other windows are listed below."
+    - "For {{ topic }}, {{ period }} shows the best support in the range, though the indications are moderate."
+  weak:
+    - "The range shows only weak indications for {{ topic }}; the best of them fall in {{ period }}."
+    - "Support for {{ topic }} is mild in this range. {{ period }} is the relatively better window."
+    - "No strong window appears for {{ topic }} in this range; {{ period }} is the most supportive of the weaker ones."
+summary.will:
+  strong:
+    - "Within the next {{ months }} the chart shows strong supporting indications for {{ topic }}, especially in {{ period }}."
+    - "There are strong indications supporting {{ topic }} in the coming {{ months }}, most of all in {{ period }}."
+    - "The coming {{ months }} carry strong support for {{ topic }}; {{ period }} is the best window."
+  moderate:
+    - "Within the next {{ months }} the chart shows moderate support for {{ topic }}, best in {{ period }}."
+    - "There are moderate indications for {{ topic }} in the coming {{ months }}, especially in {{ period }}."
+    - "Support for {{ topic }} in the next {{ months }} is moderate; {{ period }} looks most favourable."
+  weak:
+    - "Within the next {{ months }} the indications for {{ topic }} are weak; {{ period }} is relatively better."
+    - "The coming {{ months }} show only mild support for {{ topic }}. Patience may help; {{ period }} is the better window."
+    - "Indications for {{ topic }} are weak in the next {{ months }}, with {{ period }} the most supportive part."
+summary.period_outlook:
+  strong:
+    - "The next {{ months }} look supportive for {{ topic }}, with the best phase in {{ period }}."
+    - "A promising period of {{ months }} for {{ topic }}; {{ period }} stands out as the strongest phase."
+    - "The coming {{ months }} carry good support for {{ topic }}, especially {{ period }}."
+  moderate:
+    - "The next {{ months }} look balanced for {{ topic }}, with the best phase in {{ period }}."
+    - "A steady period of {{ months }} for {{ topic }}; {{ period }} is the most supportive phase."
+    - "Expect a mix of ease and effort for {{ topic }} over the next {{ months }}; {{ period }} looks best."
+  weak:
+    - "The next {{ months }} call for patience in {{ topic }}; {{ period }} is the easier phase."
+    - "A slower period of {{ months }} for {{ topic }}; steady effort helps, and {{ period }} is relatively better."
+    - "Support for {{ topic }} is mild over the next {{ months }}; {{ period }} offers the best opening."
+
+reason.dasha:
+  text:
+    - "The {{ maha }}–{{ antar }} dasha runs; {{ planet }} is {{ role }}."
+    - "You will be in the {{ maha }}–{{ antar }} dasha, and {{ planet }} is {{ role }}."
+    - "{{ maha }}–{{ antar }} dasha period: {{ planet }} is {{ role }}."
+reason.pratyantar:
+  text:
+    - "The Pratyantar dasha of {{ planet }} runs; {{ planet }} is {{ role }}."
+    - "{{ planet }} rules the sub-period (Pratyantar) and is {{ role }}."
+    - "A {{ planet }} Pratyantar dasha supports this window; {{ planet }} is {{ role }}."
+reason.double_transit:
+  text:
+    - "Jupiter and Saturn both influence your {{ house }} house, counted from your {{ ref }} (double transit)."
+    - "Double transit: Jupiter and Saturn together activate your {{ house }} house from your {{ ref }}."
+    - "Both Jupiter and Saturn touch your {{ house }} house from your {{ ref }}, a classical timing signal."
+reason.jupiter_transit:
+  text:
+    - "Jupiter, transiting {{ sign }}, supports the houses of this topic."
+    - "Jupiter's transit through {{ sign }} supports this area."
+    - "Jupiter in {{ sign }} lends support to this topic."
+reason.bindus_high:
+  text:
+    - "{{ planet }} transits {{ sign }}, a sign with {{ count }} Ashtakavarga bindus in its chart, which adds support."
+    - "The transit of {{ planet }} through {{ sign }} is well supported ({{ count }} Ashtakavarga bindus)."
+    - "{{ planet }} moves through {{ sign }}, where it has {{ count }} bindus: a supportive transit."
+reason.rule:
+  text:
+    - "{{ rule }} in your chart is active in this period."
+    - "This period activates {{ rule }} in your chart."
+    - "{{ rule }} gives its results in this period."
+reason.age:
+  text:
+    - "This is a common age for {{ topic }}."
+    - "Your age in this period is typical for {{ topic }}."
+    - "The timing fits the usual age for {{ topic }}."
+
+delay.lord_afflicted:
+  debilitated:
+    - "The lord of your {{ house }} house, {{ planet }}, is debilitated, which can bring delays."
+    - "{{ planet }}, lord of your {{ house }} house, is weak by sign (debilitated); results may take longer."
+    - "Your {{ house }} lord {{ planet }} is debilitated, so progress may be slower."
+  combust:
+    - "The lord of your {{ house }} house, {{ planet }}, is close to the Sun (combust), which can bring delays."
+    - "{{ planet }}, lord of your {{ house }} house, is combust; results may take longer."
+    - "Your {{ house }} lord {{ planet }} is combust, so progress may be slower."
+  dusthana:
+    - "The lord of your {{ house }} house, {{ planet }}, sits in a difficult house (6th, 8th or 12th), which can bring delays."
+    - "{{ planet }}, lord of your {{ house }} house, is placed in a dusthana; results may need more effort."
+    - "Your {{ house }} lord {{ planet }} is in a challenging house, so progress may be slower."
+  malefic_conjunct:
+    - "The lord of your {{ house }} house, {{ planet }}, is joined by a natural malefic, which can bring delays."
+    - "{{ planet }}, lord of your {{ house }} house, is with a malefic planet; results may take longer."
+    - "Your {{ house }} lord {{ planet }} shares its sign with a malefic, so progress may be slower."
+  malefic_aspect:
+    - "The lord of your {{ house }} house, {{ planet }}, is aspected by Saturn or Rahu, which can bring delays."
+    - "{{ planet }}, lord of your {{ house }} house, receives a malefic aspect; results may take longer."
+    - "Your {{ house }} lord {{ planet }} is under a malefic aspect, so progress may be slower."
+delay.saturn_on_house:
+  text:
+    - "Saturn influences your {{ house }} house, which often brings delays but lasting results."
+    - "Saturn's influence on your {{ house }} house can slow matters down."
+    - "With Saturn linked to your {{ house }} house, patience is often needed."
+delay.node_on_house:
+  text:
+    - "{{ planet }} sits in your {{ house }} house, which can bring unexpected turns or delays."
+    - "{{ planet }} in your {{ house }} house may make the path less direct."
+    - "The placement of {{ planet }} in your {{ house }} house can bring delays."
+delay.karaka_weak:
+  debilitated:
+    - "{{ planet }}, the natural significator of this topic, is debilitated."
+    - "The karaka {{ planet }} is weak by sign (debilitated), which can slow results."
+    - "{{ planet }}, the karaka here, is debilitated, so results may take longer."
+  combust:
+    - "{{ planet }}, the natural significator of this topic, is combust."
+    - "The karaka {{ planet }} is close to the Sun (combust), which can slow results."
+    - "{{ planet }}, the karaka here, is combust, so results may take longer."
+delay.obstructing_rule:
+  text:
+    - "{{ rule }} in your chart can bring delays in this area."
+    - "Your chart has {{ rule }}, which tends to slow this area."
+    - "{{ rule }} is present and may delay results here."
+delay.dasha_later:
+  text:
+    - "The supporting dasha periods arrive later; the first strong window starts in {{ start }}."
+    - "The running dasha does not yet support this area; support builds from {{ start }}."
+    - "Dasha support for this topic comes later, from {{ start }}."

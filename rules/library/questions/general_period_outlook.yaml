@@ -1,0 +1,26 @@
+# General outlook for a period. Sources: BPHS ch. 11 (Lagna: self, overall
+# well-being), ch. 21 (10th), ch. 20 (9th: fortune), ch. 22 (11th: gains);
+# Jupiter as the general benefic (BPHS ch. 3). No age prior. See ADR 0009.
+id: general_period_outlook
+life_area: overall
+houses: {1: 1.0, 9: 0.6, 10: 0.6, 11: 0.6, 5: 0.4, 4: 0.4}
+primary_house: 1
+karakas: [jupiter]
+karakas_traditional: {}
+varga: 9
+supporting_rules:
+  - yoga.gaja_kesari
+  - yoga.hamsa
+  - yoga.lakshmi
+  - yoga.adhi
+  - raja_yoga.lords_1_5
+  - raja_yoga.lords_1_9
+  - raja_yoga.lords_10_9
+obstructing_rules:
+  - yoga.kemadruma
+  - yoga.shakata
+  - dosha.guru_chandal
+  - dosha.kaal_sarp
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house]
+age_prior: null
+event_types: []

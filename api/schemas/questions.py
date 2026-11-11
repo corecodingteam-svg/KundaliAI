@@ -1,0 +1,90 @@
+"""Stage 7A schemas: console question history and backtests."""
+
+from __future__ import annotations
+
+import datetime as dt
+from typing import Literal
+from uuid import UUID
+
+from pydantic import Field
+
+from api.schemas.common import ApiModel
+from horoscope.questions.models import TopicKey
+
+
+class BacktestRunIn(ApiModel):
+    """Run a backtest over verified, consented past events."""
+
+    years_before: Literal[2, 5] = Field(
+        default=5, description="Run the engine this many years before each event"
+    )
+    topic: TopicKey | None = Field(default=None, description="One topic, or all topics")
+    include_undocumented_times: bool = Field(
+        default=False,
+        description="Also use people whose birth time is not documented (default: training-eligible times only)",
+    )
+
+
+class BacktestGroup(ApiModel):
+    """Accuracy of one group of events."""
+
+    n: int
+    hit3: float | None = Field(description="Share of events inside one of the top-3 windows")
+    hit3_ci: list[float] = Field(description="Wilson 95% interval")
+    hit1: float | None
+    median_distance: float | None = Field(description="Months from the event to the nearest window")
+    median_distance_ci: list[float]
+    median_rank: float | None
+    random_hit3: float | None = Field(
+        description="Expected hit rate of random windows of the same length"
+    )
+    random_median_distance: float | None
+    age_hit3: float | None = Field(description="Hit rate of age-based windows of the same length")
+    age_median_distance: float | None
+    lift_random: float | None
+    lift_random_ci: list[float]
+    lift_age: float | None
+    lift_age_ci: list[float]
+    better_than_baselines: bool = Field(description="Both 95% intervals above zero")
+    reliable: bool = Field(description="At least min_reliable (30) events")
+
+
+class BacktestSummary(ApiModel):
+    overall: BacktestGroup
+    by_topic: dict[str, BacktestGroup]
+    by_version: dict[str, BacktestGroup]
+    min_reliable: int
+
+
+class BacktestCase(ApiModel):
+    """One event's result (internal console only)."""
+
+    profile_id: UUID
+    topic: str
+    event_type: str
+    event_month: dt.date
+    as_of: dt.date
+    years_before: int
+    rank: int
+    range_months: int
+    in_top1: bool
+    in_top3: bool
+    distance: int
+    window_months: int
+    random_hit: float
+    age_hit: bool
+
+
+class BacktestRunOut(ApiModel):
+    id: UUID
+    created_at: dt.datetime
+    run_by: str
+    params: dict[str, object]
+    skipped: dict[str, int]
+    versions: dict[str, str]
+    summary: BacktestSummary
+    cases: list[BacktestCase] = Field(default_factory=list, description="Only on the run detail")
+
+
+class BacktestRunPage(ApiModel):
+    items: list[BacktestRunOut]

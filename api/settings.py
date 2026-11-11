@@ -44,6 +44,10 @@ class Settings(BaseSettings):
     # default). Facts are checked; failures fall back to the template text.
     llm_rephrase: bool = False
     llm_model: str = "claude-opus-5-5"
+    # Optional LLM question classifier (Stage 7A; off by default). Used only
+    # when the keyword rules are unsure; returns {topic, question_type,
+    # time_range} only. Timings always come from the engine.
+    question_llm: bool = False
 
 
 @lru_cache

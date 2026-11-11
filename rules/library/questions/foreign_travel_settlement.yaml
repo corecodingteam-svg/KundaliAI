@@ -1,0 +1,27 @@
+# Foreign travel and settling abroad. Sources: BPHS ch. 23 (12th: residence
+# away from home), ch. 20 (9th: long journeys); Saravali and Jataka Parijata
+# on Rahu with the 12th/9th for foreign lands (popular modern reading, B. V.
+# Raman); the 4th house (home) as obstruction to leaving; D4 for place of
+# residence. Moon as karaka of travel. See ADR 0009.
+id: foreign_travel_settlement
+life_area: travel
+houses: {12: 1.0, 9: 0.8, 3: 0.5, 7: 0.4}
+primary_house: 12
+karakas: [rahu, moon]
+karakas_traditional: {}
+varga: 4
+supporting_rules:
+  - lordship.l12_h9
+  - lordship.l9_h12
+  - lordship.l4_h12
+  - lordship.l1_h12
+  - placement.rahu_h12
+  - placement.rahu_h9
+  - placement.moon_h12
+obstructing_rules:
+  - lordship.l12_h4
+  - placement.saturn_h12
+  - dosha.kaal_sarp.sheshnag
+delay_checks: [lord_afflicted, saturn_on_house, karaka_weak, obstructing_rule]
+age_prior: {min: 16, peak_start: 22, peak_end: 40, max: 75}
+event_types: [foreign_travel, relocation]

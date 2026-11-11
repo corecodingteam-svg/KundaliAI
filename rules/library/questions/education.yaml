@@ -1,0 +1,29 @@
+# Studies, exams and degrees. Sources: BPHS ch. 15 (4th: schooling), ch. 16
+# (5th: intelligence, learning), ch. 20 (9th: higher learning); Phaladeepika
+# ch. 6; Mercury and Jupiter as karakas of learning (BPHS ch. 32); D24
+# Chaturvimshamsha for education (BPHS ch. 6). See ADR 0009.
+id: education
+life_area: education
+houses: {4: 1.0, 5: 0.8, 9: 0.8, 2: 0.4}
+primary_house: 4
+karakas: [mercury, jupiter]
+karakas_traditional: {}
+varga: 24
+supporting_rules:
+  - yoga.saraswati
+  - yoga.budha_aditya
+  - yoga.bhadra
+  - yoga.hamsa
+  - yoga.gaja_kesari
+  - lordship.l5_h4
+  - lordship.l4_h5
+  - lordship.l9_h4
+obstructing_rules:
+  - dosha.kaal_sarp.padma
+  - dosha.kaal_sarp.shankhpal
+  - dosha.guru_chandal
+  - lordship.l4_h8
+  - lordship.l5_h8
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house, karaka_weak, obstructing_rule]
+age_prior: {min: 5, peak_start: 16, peak_end: 25, max: 40}
+event_types: [education_milestone]

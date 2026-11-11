@@ -60,6 +60,7 @@ PARAM_EXAMPLES: dict[str, Any] = {
     "test_profile_id": TEST_PROFILE_ID,
     "model_id": MODEL_ID,
     "item_id": REVIEW_ID,
+    "run_id": "5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f70819",  # api.examples_questions.RUN_ID
 }
 
 SAMPLE_BIRTH = BirthDetails(
@@ -254,35 +255,6 @@ def _places() -> dict[str, Any]:
 # ---------------------------------------------------------------- hand-written examples
 
 
-def _answer(lang: str) -> dict[str, Any]:
-    en = lang == "en"
-    return {
-        "id": QUESTION_ID,
-        "text": "When will I get married?" if en else "मेरी शादी कब होगी?",
-        "topic": "marriage",
-        "question_type": "when",
-        "refused": False,
-        "refusal_reason": None,
-        "windows": [
-            {
-                "start": "2027-03-01",
-                "end": "2027-10-31",
-                "confidence": "moderate",
-                "score": 71,
-                "reasons": [
-                    "Venus antardasha (7th lord)" if en else "शुक्र की अंतर्दशा (सप्तमेश)",
-                    "Jupiter transits your 7th house" if en else "गुरु का सप्तम भाव में गोचर",
-                ],
-            }
-        ],
-        "delaying_factors": ["Saturn aspects the 7th house" if en else "शनि की सप्तम भाव पर दृष्टि"],
-        "monthly_scores": [{"month": "2027-03", "score": 64}, {"month": "2027-04", "score": 71}],
-        "prediction_ids": [PREDICTION_2_ID],
-        "disclaimer": t("disclaimer.guidance", lang),
-        "created_at": GENERATED_AT,
-    }
-
-
 def _event(lang: str) -> dict[str, Any]:
     return {
         "id": EVENT_ID,
@@ -307,6 +279,8 @@ def _event_in(lang: str) -> dict[str, Any]:
 
 def operation_examples() -> dict[str, OpExamples]:
     """operationId -> examples."""
+    from api.examples_questions import stored_item
+
     c = _computed()
     page = {"next_cursor": None}
     preview_req = ChartPreviewIn(birth=SAMPLE_BIRTH, at=AT)
@@ -336,35 +310,6 @@ def operation_examples() -> dict[str, OpExamples]:
             200,
             c["preview"],
             request={"en": _json(preview_req), "hi": _json(preview_req_hi)},
-        ),
-        "preview_question": OpExamples(
-            200,
-            {
-                lang: {
-                    **_answer(lang),
-                    "significators": [
-                        {
-                            "planet": "venus",
-                            "roles": ["karaka", "7th lord"] if lang == "en" else ["कारक", "सप्तमेश"],
-                        },
-                        {
-                            "planet": "jupiter",
-                            "roles": (
-                                ["aspects 7th house"] if lang == "en" else ["सप्तम भाव पर दृष्टि"]
-                            ),
-                        },
-                    ],
-                }
-                for lang in ("en", "hi")
-            },
-            request={
-                lang: {
-                    "birth": _json(SAMPLE_BIRTH if lang == "en" else SAMPLE_BIRTH_HI),
-                    "question": {"text": _answer(lang)["text"], "time_range_months": 24},
-                    "as_of": "2026-11-10",
-                }
-                for lang in ("en", "hi")
-            },
         ),
         "create_profile": OpExamples(
             201,
@@ -425,17 +370,6 @@ def operation_examples() -> dict[str, OpExamples]:
                 }
                 for lang in ("en", "hi")
             },
-        ),
-        "ask_question": OpExamples(
-            201,
-            {lang: _answer(lang) for lang in ("en", "hi")},
-            request={
-                lang: {"text": _answer(lang)["text"], "time_range_months": 24}
-                for lang in ("en", "hi")
-            },
-        ),
-        "list_questions": OpExamples(
-            200, {lang: {"items": [_answer(lang)], **page} for lang in ("en", "hi")}
         ),
         "create_life_event": OpExamples(
             201,
@@ -523,7 +457,7 @@ def operation_examples() -> dict[str, OpExamples]:
                     "profiles": [_profile(lang)],
                     "events": [_event(lang)],
                     "feedback": [],
-                    "questions": [_answer(lang)],
+                    "questions": [stored_item(lang)],
                     "consent": {
                         "training_consent": True,
                         "consent_text_version": "2026-11-v1",
@@ -612,6 +546,8 @@ def operation_examples() -> dict[str, OpExamples]:
         ),
     }
     from api.examples_learning import learning_examples
+    from api.examples_questions import question_examples
 
     ex.update(learning_examples(c))
+    ex.update(question_examples())
     return ex

@@ -6,6 +6,7 @@ feedback:
     positive: "क्या {start} से {end} के बीच {area} के मामले में समय अच्छा रहा?"
     caution: "क्या {start} से {end} के बीच {area} के मामले में कठिनाई रही?"
     neutral: "{start} से {end} के बीच {area} के मामले में समय कैसा रहा?"
+    topic: "क्या {start} से {end} के बीच {topic} से जुड़ा कुछ हुआ?"
   status: {upcoming: अभी समय नहीं आया, pending: आपके उत्तर की प्रतीक्षा, answered: उत्तर दिया गया}
 reaction: {up: उपयोगी, down: उपयोगी नहीं}
 consent:

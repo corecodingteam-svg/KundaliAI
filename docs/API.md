@@ -106,6 +106,51 @@ These endpoints refuse app users' profiles (404).
 the promoted model's id only after an admin switches `learning.live` on.
 See `docs/LEARNING.md`.
 
+## Stage 7A: questions ("When will I get married?") and backtests
+
+**For the app (contract final, live with Firebase auth in Stage 8).**
+- `POST /v1/profiles/{id}/questions` with `{"text": "मेरी शादी कब होगी?"}`
+  (English or Hindi), or `{"topic": "marriage", "question_type": "when",
+  "range_months": 60}` after the user picked a topic.
+- `GET /v1/profiles/{id}/questions`: history, newest first
+  (`{question_id, created_at, answer}`).
+- Until Stage 8 the real server returns 501; the mock server returns the en
+  and hi examples.
+
+The answer object (`data`):
+
+| Field | Meaning |
+| --- | --- |
+| `intake` | `topic`, `topic_name`, `question_type` (`when` / `will` / `period_outlook`), `time_range_months`, `confidence` (`high` / `low`), `source` (`keywords` / `llm` / `user`), `needs_topic` |
+| `topic_choices` | When `intake.needs_topic` is true: show this list and ask again with `topic` |
+| `refused`, `refusal_key`, `refusal` | Sensitive or out-of-scope questions are refused with a polite message: death, lifespan, health/medical, lottery/betting, harming others, another person's life. No windows. |
+| `summary` | One templated sentence |
+| `likelihood` | `label` strong / moderate / weak and its text. **Never a percentage.** |
+| `windows[]` (max 3) | `rank`, `start`/`end` (first/last day), `start_month`/`end_month`, `period` (localised), `score` (relative, 50 = typical month), `confidence` + `confidence_label` ("Strong indicators"), `reasons[]` (`key`, `text`), `prediction_id` |
+| `delaying_factors[]` | `key`, `text` |
+| `monthly_scores[]` | `month` (`YYYY-MM`), `score`, `window` (rank or null): draw the timeline |
+| `prediction_ids` | One per window; check-ins appear in `GET /v1/feedback/pending` after the window ends |
+| `versions` | engine, ruleset, template, model, `timing_version`, `topics_version`, `intake_version` |
+| `disclaimer` | Always present |
+
+Timings come only from engine calculations (ADR 0009). An optional LLM may
+only classify the text, and is off by default.
+
+**Live now, internal only (tester role).**
+- `POST /v1/questions/preview`: birth details + `question`, with optional
+  `as_of`, `karaka_mode` (`neutral` / `traditional`), `gender` and
+  `working`. Adds `working`: significators with roles, afflicting planets,
+  dasha periods in the range, double-transit months, and factor
+  contributions per window.
+- `POST/GET /v1/console/profiles/{id}/questions`: ask for a console subject
+  and store the answer and window predictions (idempotent); history.
+- `POST /v1/console/backtests` (`years_before` 2 or 5, `topic`,
+  `include_undocumented_times`), `GET /v1/console/backtests` and
+  `GET /v1/console/backtests/{run_id}`. Each run gives a summary (overall,
+  by topic, by version: top-3 hit rate with 95% interval, top-1, median
+  distance, random and age baselines, improvement intervals, `reliable` at
+  30+ events) and per-event rows.
+
 ## Questions or changes
 
 Propose contract changes before building against a new shape. Draft

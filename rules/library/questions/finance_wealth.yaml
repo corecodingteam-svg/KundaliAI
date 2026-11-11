@@ -1,0 +1,32 @@
+# Money and wealth. Sources: BPHS ch. 13 (2nd: accumulated wealth), ch. 22
+# (11th: gains), ch. 41 (Dhana yogas); Phaladeepika ch. 6; Jupiter and Venus
+# as karakas of wealth (BPHS ch. 32); D2 Hora for wealth (BPHS ch. 6).
+# See ADR 0009.
+id: finance_wealth
+life_area: wealth
+houses: {2: 1.0, 11: 1.0, 9: 0.5, 5: 0.4}
+primary_house: 11
+karakas: [jupiter, venus]
+karakas_traditional: {}
+varga: 2
+supporting_rules:
+  - dhana_yoga.lords_2_11
+  - dhana_yoga.lords_2_5
+  - dhana_yoga.lords_2_9
+  - dhana_yoga.lords_5_11
+  - dhana_yoga.lords_9_11
+  - dhana_yoga.lords_1_2
+  - dhana_yoga.lords_1_11
+  - yoga.lakshmi
+  - yoga.gaja_kesari
+  - yoga.hamsa
+obstructing_rules:
+  - dosha.kaal_sarp.kulik
+  - dosha.kaal_sarp.vishdhar
+  - lordship.l2_h12
+  - lordship.l11_h12
+  - lordship.l2_h8
+  - yoga.kemadruma
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house, karaka_weak, obstructing_rule]
+age_prior: {min: 18, peak_start: 25, peak_end: 60, max: 85}
+event_types: [financial_gain]

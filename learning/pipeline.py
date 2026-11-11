@@ -70,6 +70,39 @@ FEEDBACK_SCHEMA: dict[str, Any] = {
     "model_version": pl.Utf8,
     "scoring_version": pl.Utf8,
 }
+# Stage 7A: check-ins on question windows (timing factors, not horoscope
+# factors: kept apart so horoscope factor tuning never sees them) and
+# backtest results (labelled: where the real event month fell).
+QUESTION_FEEDBACK_SCHEMA: dict[str, Any] = {
+    "training_id": pl.Utf8,
+    "topic": pl.Utf8,
+    "window_start": pl.Date,
+    "window_end": pl.Date,
+    "score": pl.Int64,
+    "contributions": pl.Utf8,  # JSON: timing.<factor> -> contribution
+    "outcome": pl.Utf8,
+    "timing_version": pl.Utf8,
+    "model_version": pl.Utf8,
+}
+BACKTEST_SCHEMA: dict[str, Any] = {
+    "training_id": pl.Utf8,
+    "topic": pl.Utf8,
+    "event_type": pl.Utf8,
+    "event_month": pl.Date,
+    "as_of": pl.Date,
+    "years_before": pl.Int64,
+    "range_months": pl.Int64,
+    "rank": pl.Int64,
+    "in_top1": pl.Boolean,
+    "in_top3": pl.Boolean,
+    "distance": pl.Int64,
+    "window_months": pl.Int64,
+    "random_hit": pl.Float64,
+    "age_hit": pl.Boolean,
+    "engine_version": pl.Utf8,
+    "timing_version": pl.Utf8,
+    "model_version": pl.Utf8,
+}
 
 
 @dataclass
@@ -80,6 +113,10 @@ class Snapshot:
     events: pl.DataFrame
     feedback: pl.DataFrame
     as_of: date
+    question_feedback: pl.DataFrame = field(
+        default_factory=lambda: pl.DataFrame(schema=QUESTION_FEEDBACK_SCHEMA)
+    )
+    backtests: pl.DataFrame = field(default_factory=lambda: pl.DataFrame(schema=BACKTEST_SCHEMA))
     content_hash: str = ""
     path: Path | None = None
     report: dict[str, Any] = field(default_factory=dict)
@@ -107,6 +144,13 @@ def _key(d: date, precision: str) -> tuple[int, ...]:
     return {"day": (d.year, d.month, d.day), "month": (d.year, d.month)}.get(precision, (d.year,))
 
 
+def snapshot_hash(snap: Snapshot) -> str:
+    """Content hash of a snapshot. The Stage 7A tables join the hash only
+    when they have rows, so older snapshots keep their hashes."""
+    extra = [f for f in (snap.question_feedback, snap.backtests) if f.height]
+    return content_hash(snap.persons, snap.events, snap.feedback, *extra)
+
+
 def content_hash(*frames: pl.DataFrame) -> str:
     h = hashlib.sha256()
     for df in frames:
@@ -119,7 +163,7 @@ def content_hash(*frames: pl.DataFrame) -> str:
     return h.hexdigest()
 
 
-def build_snapshot(  # noqa: PLR0915 (one validation step per block)
+def build_snapshot(  # noqa: PLR0912, PLR0915 (one validation step per block)
     people: list[Any],
     as_of: date,
     *,
@@ -135,6 +179,8 @@ def build_snapshot(  # noqa: PLR0915 (one validation step per block)
     persons: list[dict[str, Any]] = []
     events: list[dict[str, Any]] = []
     feedback: list[dict[str, Any]] = []
+    qfeedback: list[dict[str, Any]] = []
+    backtests: list[dict[str, Any]] = []
     methods: Counter[str] = Counter()
     for person in people:
         p = person.profile
@@ -207,10 +253,48 @@ def build_snapshot(  # noqa: PLR0915 (one validation step per block)
                     "monthly_ok": monthly_ok,
                 }
             )
+        for b in getattr(person, "backtests", []):
+            backtests.append(
+                {
+                    "training_id": tid,
+                    "topic": b.topic,
+                    "event_type": b.event_type,
+                    "event_month": b.event_month,
+                    "as_of": b.as_of,
+                    "years_before": b.years_before,
+                    "range_months": b.range_months,
+                    "rank": b.rank,
+                    "in_top1": b.in_top1,
+                    "in_top3": b.in_top3,
+                    "distance": b.distance,
+                    "window_months": b.window_months,
+                    "random_hit": b.random_hit,
+                    "age_hit": b.age_hit,
+                    "engine_version": b.engine_version,
+                    "timing_version": b.timing_version,
+                    "model_version": b.model_version,
+                }
+            )
         for pred, fb in person.feedback:
             fb_stats["total"] += 1
             if fb.outcome == "not_sure":
                 fb_stats["not_sure"] += 1
+                continue
+            if getattr(pred, "source", "horoscope") == "question":
+                fb_stats["question"] += 1
+                qfeedback.append(
+                    {
+                        "training_id": tid,
+                        "topic": pred.topic,
+                        "window_start": pred.window_start,
+                        "window_end": pred.window_end,
+                        "score": pred.score,
+                        "contributions": json.dumps(pred.contributions or {}, sort_keys=True),
+                        "outcome": fb.outcome,
+                        "timing_version": pred.scoring_version,
+                        "model_version": pred.model_version,
+                    }
+                )
                 continue
             if not pred.contributions:
                 fb_stats["no_contributions"] += 1
@@ -236,8 +320,10 @@ def build_snapshot(  # noqa: PLR0915 (one validation step per block)
         events=pl.DataFrame(events, schema=EVENT_SCHEMA),
         feedback=pl.DataFrame(feedback, schema=FEEDBACK_SCHEMA),
         as_of=as_of,
+        question_feedback=pl.DataFrame(qfeedback, schema=QUESTION_FEEDBACK_SCHEMA),
+        backtests=pl.DataFrame(backtests, schema=BACKTEST_SCHEMA),
     )
-    snap.content_hash = content_hash(snap.persons, snap.events, snap.feedback)
+    snap.content_hash = snapshot_hash(snap)
     snap.report = {
         "as_of": as_of.isoformat(),
         "config_version": cfg.version,
@@ -257,7 +343,9 @@ def build_snapshot(  # noqa: PLR0915 (one validation step per block)
             "exported": fb_stats["exported"],
             "not_sure_excluded": fb_stats["not_sure"],
             "without_contributions": fb_stats["no_contributions"],
+            "question_checkins": fb_stats["question"],
         },
+        "backtests": len(backtests),
         "place_rounding": dict(sorted(methods.items())),
         "content_hash": snap.content_hash,
         "note": "thumbs up/down reactions are engagement only and never exported",
@@ -271,6 +359,10 @@ def write_snapshot(snap: Snapshot, root: Path) -> Path:
     snap.persons.write_parquet(out / "persons.parquet")
     snap.events.write_parquet(out / "events.parquet")
     snap.feedback.write_parquet(out / "feedback.parquet")
+    if snap.question_feedback.height:
+        snap.question_feedback.write_parquet(out / "question_feedback.parquet")
+    if snap.backtests.height:
+        snap.backtests.write_parquet(out / "backtests.parquet")
     manifest = {
         "snapshot_id": snap.snapshot_id,
         "content_hash": snap.content_hash,
@@ -279,6 +371,8 @@ def write_snapshot(snap: Snapshot, root: Path) -> Path:
             "persons": snap.persons.height,
             "events": snap.events.height,
             "feedback": snap.feedback.height,
+            "question_feedback": snap.question_feedback.height,
+            "backtests": snap.backtests.height,
         },
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -298,7 +392,11 @@ def load_snapshot(path: Path) -> Snapshot:
         path=path,
         report=json.loads((path / "validation_report.json").read_text(encoding="utf-8")),
     )
-    if content_hash(snap.persons, snap.events, snap.feedback) != snap.content_hash:
+    if (path / "question_feedback.parquet").is_file():
+        snap.question_feedback = pl.read_parquet(path / "question_feedback.parquet")
+    if (path / "backtests.parquet").is_file():
+        snap.backtests = pl.read_parquet(path / "backtests.parquet")
+    if snapshot_hash(snap) != snap.content_hash:
         raise ValueError(f"snapshot {path.name} does not match its content hash")
     return snap
 

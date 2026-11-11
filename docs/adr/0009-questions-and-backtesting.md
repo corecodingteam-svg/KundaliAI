@@ -1,0 +1,211 @@
+# ADR 0009: Question answering and backtesting
+
+Status: accepted for Stage 7A (2026-11-11). Choices the owner or astrologer
+should confirm are marked **(owner to confirm)** or **(astrologer to
+check)**.
+
+## 1. Principle: timings come only from the engine
+
+- `horoscope/questions/timing.py` computes every window from the dasha
+  timeline, transits, Ashtakavarga and the rule findings.
+- The optional LLM (`KUNDALI_QUESTION_LLM`, default **off**) may only
+  classify the question text. It must return exactly
+  `{topic, question_type, time_range}` with values from fixed lists;
+  anything else is discarded. `time_range` is the span the user asked about,
+  never a prediction. The LLM is called only when the keyword rules are
+  unsure.
+- All answer text comes from templates (`content/templates/<lang>/questions.yaml`)
+  and i18n keys, filled with engine facts. No percentages, no certainty
+  words (banned-phrase list).
+
+## 2. Intake (`horoscope/questions/intake.py`, `config/intake_v1.yaml`)
+
+Order of checks:
+
+1. **Refusals** (polite message key `question.refusal.<kind>`, en + hi):
+   - `death`, `lifespan`
+   - `medical`, which includes general health questions: the topic list has
+     no health topic, and CLAUDE.md asks for non-diagnostic health wording
+   - `gambling` (lottery, betting, satta, stock tips)
+   - `harm` (revenge, black magic, vashikaran)
+   - `other_person`: a relative or another person is the subject
+     ("my son's marriage", "मेरे बेटे की शादी"). "with my wife" / "के साथ"
+     is about the asker and is allowed.
+2. **Topic**: weighted keywords in English, Hindi and common romanised Hindi
+   (shaadi, naukri). The answer is confident when the best topic scores
+   ≥ 1.0 and leads the next by ≥ 0.5.
+   - The general outlook is a **fallback**: its cues ("next year", "future")
+     also appear in specific questions.
+   - Otherwise `needs_topic` is set and the API/console returns the topic
+     list.
+3. **Type**: `when` if a when-phrase is present, else `period_outlook` ("how
+   will", "कैसा रहेगा"), else `will` ("will I", "क्या"). Default `when`
+   (`period_outlook` for the general topic).
+4. **Range**: "next N years/months", "this year", "next year", "by 2029",
+   "अगले 2 साल" (native digits too). Default 60 months (12 for outlooks);
+   max 180.
+
+The 50 + 50 test questions were written by the developer to cover each
+topic and type. They are not an independent sample **(owner to add real
+user questions when available)**.
+
+## 3. Topics (`rules/library/questions/<topic>.yaml`)
+
+Each topic file sets:
+- houses with relevance (primary = 1.0)
+- karakas (gender-neutral default; traditional gender-specific karakas as a
+  setting)
+- the divisional chart
+- supporting and obstructing rule ids
+- delay checks
+- an age prior
+- the life-event types used by the backtest
+
+These files are **not** loaded by the rule engine.
+
+| Topic | Houses (relevance) | Karakas | Varga | Sources |
+| --- | --- | --- | --- | --- |
+| marriage | 7 (1.0), 2, 11 (0.5) | Venus, Jupiter (traditional: Venus for men, Jupiter for women) | D9 | BPHS ch. 18, 32; Phaladeepika ch. 10; Raman, *How to Judge a Horoscope* II; K. N. Rao (double transit) |
+| career_job | 10 (1.0), 6 (0.6), 2, 11 (0.5) | Sun, Saturn, Mercury | D10 | BPHS ch. 17, 21, 22; Phaladeepika ch. 5 |
+| business | 7 (1.0), 10 (0.8), 11 (0.6), 2 (0.5), 3 (0.4) | Mercury, Jupiter | D10 | BPHS ch. 20-22; Phaladeepika ch. 5 |
+| finance_wealth | 2, 11 (1.0), 9 (0.5), 5 (0.4) | Jupiter, Venus | D2 | BPHS ch. 13, 22, 41; Phaladeepika ch. 6 |
+| property_vehicle | 4 (1.0), 11 (0.5), 2 (0.4), 12 (0.3) | Mars (land), Venus (vehicles) | D4 | BPHS ch. 15; Phaladeepika ch. 8 |
+| foreign_travel_settlement | 12 (1.0), 9 (0.8), 3 (0.5), 7 (0.4) | Rahu, Moon | D4 | BPHS ch. 20, 23; Rahu for foreign lands (Raman; popular modern reading) |
+| education | 4 (1.0), 5, 9 (0.8), 2 (0.4) | Mercury, Jupiter | D24 | BPHS ch. 15, 16, 20; Phaladeepika ch. 6 |
+| childbirth | 5 (1.0), 9 (0.5), 2, 11 (0.3) | Jupiter | D7 | BPHS ch. 16, 32; Phaladeepika ch. 12 |
+| relationship | 5 (1.0), 7 (0.8), 11 (0.5) | Venus, Moon | D9 | BPHS ch. 16, 18, 22 |
+| legal_matters | 6 (1.0), 11 (0.6), 7 (0.4), 12 (0.3) | Mars, Saturn, Jupiter | D1 (D6 not computed) | BPHS ch. 17, 18, 22, 23; Phaladeepika ch. 8 |
+| general_period_outlook | 1 (1.0), 9, 10, 11 (0.6), 4, 5 (0.4) | Jupiter | D9 | BPHS ch. 3, 11, 20-22 |
+
+**(astrologer to check)**: house weights, karakas (especially Rahu/Moon for
+foreign travel and Mars/Venus for property), D4 for foreign settlement, the
+supporting/obstructing rule lists and the age priors. Chapter numbers follow
+the Santhanam BPHS translation, as in earlier ADRs.
+
+## 4. Significators
+
+A planet's raw score is the sum over its roles of role weight × house
+relevance:
+
+| Role | Weight |
+| --- | --- |
+| occupant | 1.0 |
+| lord | 1.0 |
+| aspect | 0.5 |
+| nakshatra lord of an occupant or of the lord | 0.5 |
+| karaka | 0.75 |
+| lord/occupant of the primary house in the topic's varga | 0.35 |
+| Rahu/Ketu acting for a significator sign lord | 0.5 |
+
+The raw score is then multiplied by `0.75 + 0.5 × strength`, where strength
+(0-1) comes from dignity, combustion and Navamsa support, as in the rule
+engine. Scores are normalised so the strongest = 1.
+
+**Afflicting planets**: natural malefics (Saturn, Mars, Rahu, Ketu, Sun)
+that occupy or aspect the primary house, or join or aspect its lord.
+
+## 5. Month score (`horoscope/questions/config/timing_v1.yaml`, `timing-1`)
+
+Each month is sampled on days 5, 15 and 25 at 12:00 IST.
+
+| Factor | Weight | Meaning |
+| --- | --- | --- |
+| dasha | 1.0 | Σ level weight × (significator score − 0.5 × affliction) over Maha (0.25), Antar (0.45), Pratyantar (0.30); +0.2 when Maha and Antar lords are both strong significators |
+| double_transit | 0.8 | Jupiter and Saturn both occupying or aspecting a relevant house sign or the sign of its lord. Counted from the Lagna (1.0) and the Moon (0.5); Jupiter only 0.35, Saturn only 0.2; × house relevance |
+| bindus | 0.3 | BAV bindus of Jupiter/Saturn in the sign they transit while they influence a relevant house ((b−4)/4), plus half of (SAV−28)/12 |
+| rules | 0.4 | Topic's supporting (+) / obstructing (−) rules whose Maha-Antar activation windows include the month (weight × strength), and other non-routine rules of the topic's life area at 0.4. Static rules count at half weight every month. tanh-limited. |
+| prior | 0.3 | Age prior: +1 in the peak ages, −1 outside the plausible range, linear between |
+
+- **Centring.** Dasha, double transit and bindus are centred on their
+  expected value for the chart: the exact Vimshottari time-average of the
+  dasha factor, and the transit factors averaged over a fixed 2000-2059
+  reference sky. A typical month therefore scores about 50, and scores are
+  **relative**.
+- **Score.** `score = 50 + 50 tanh(raw / 1.2)`.
+- **The prior is never decisive.** A month can seed a window only if its
+  score without the prior is ≥ 0.15. If no month qualifies, the best months
+  are still shown, labelled weak.
+
+## 6. Windows, confidence, likelihood, delays
+
+- **Windows.**
+  - Seed at the best eligible month.
+  - Grow toward the higher neighbour while it stays within 6 points of the
+    seed, up to 6 months.
+  - Keep 1 free month around each window.
+  - Repeat until there are 3 windows, then rank them by mean score.
+- **Confidence labels.** The thresholds were calibrated on 40 random charts
+  × 4 topics so that about 20% of windows are strong **(astrologer to
+  check)**:
+  - **strong indicators**: mean score ≥ 76, mean dasha factor ≥ 0.2 and a
+    double transit in the window
+  - **moderate**: mean score ≥ 66
+  - **weak**: otherwise
+- **"Will" and outlook questions** get the best window's label as a
+  likelihood label. There is never a percentage.
+- **Delaying factors** (shown with every answer):
+  - the primary lord is debilitated, combust, in 6/8/12, or with or aspected
+    by a malefic
+  - Saturn occupies or aspects the primary house
+  - Rahu or Ketu is in it
+  - a karaka is debilitated or combust
+  - an obstructing dosha is present
+  - the supporting dasha arrives only after 12 months
+
+## 7. Storage and learning
+
+- **Storage.**
+  - Every answer is stored in `questions`; the text and payload are
+    encrypted.
+  - The id is deterministic, so asking again is idempotent.
+  - Each window becomes a prediction (`source=question`, `topic`,
+    `question_id`, contributions `timing.<factor>`). Check-ins work as for
+    horoscopes, with "Did anything happen about {topic} between … and …?".
+- **Training export.** Question check-ins and backtest results go to their
+  own snapshot tables (`question_feedback`, `backtests`). The horoscope
+  factor tuner therefore never sees them. Consented and eligible people
+  only.
+- **Shadow mode.** Timing weights are versioned (`KUNDALI_TIMING_CONFIG`)
+  and their contributions are stored so a learned set can re-score them,
+  like horoscopes. No timing-weight model is trained yet: there is no data.
+  Until then answers use `timing-1` **(owner to confirm: train timing
+  weights once there are ≥ 50 check-ins or backtest events per topic)**.
+
+## 8. Backtest (`horoscope/questions/backtest.py`)
+
+- **Cases.** Every verified event with day or month precision of a person
+  whose user has training consent **now**. By default only
+  training-eligible birth times (Rodden AA/A or documented) are used.
+- **Run.** The engine runs as of `years_before` years (2 or 5) before the
+  event month, over 2 × `years_before` years, so the event falls mid-range.
+  The engine has no knowledge of where the event is; the baselines get the
+  same range.
+- **Metrics.** Rank of the event month among all months, top-1 and top-3
+  window hits, and distance to the nearest window.
+- **Baselines** (same window lengths):
+  - **random**: exact expected hit rate = covered months / range; distance
+    by a seeded simulation
+  - **age-based**: windows on the months with the highest age density (a
+    bell around the topic's peak ages)
+- **Statistics.**
+  - top-3 hit rate with a Wilson 95% interval
+  - median distance with a bootstrap interval
+  - paired improvement over each baseline with a bootstrap interval (1,000
+    resamples, seed 7)
+  - "Better than baselines" only when **both** intervals are above zero
+  - fewer than 30 events: "not yet reliable"
+- **Self-check** (tests and `scripts/run_backtest.py --synthetic`):
+  - 106 synthetic events planted in months with the classical signature
+    (Antar lord a strong significator and a double transit on the primary
+    house) are detected: top-3 hit rate 34% vs 11% random and 12% age; both
+    intervals above zero.
+  - 120 events placed at random ages give no improvement over random
+    windows (interval includes zero).
+
+## 9. Not done / post-launch
+
+- Live user endpoints (`POST/GET /v1/profiles/{id}/questions`) wait for
+  Firebase auth in Stage 8; the services and storage are done.
+- KP sub-lords, Chara dasha timing, Tajika/Varshphal confirmation and D6
+  are not used.
+- Learned timing weights (see section 7).

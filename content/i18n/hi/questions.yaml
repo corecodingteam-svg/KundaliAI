@@ -1,0 +1,108 @@
+# प्रश्नोत्तर और बैकटेस्ट (चरण 7A)।
+question:
+  topic:
+    marriage: विवाह
+    career_job: नौकरी और करियर
+    business: व्यापार
+    finance_wealth: धन और आर्थिक स्थिति
+    property_vehicle: संपत्ति और वाहन
+    foreign_travel_settlement: विदेश यात्रा और विदेश में बसना
+    education: शिक्षा
+    childbirth: संतान
+    relationship: प्रेम और संबंध
+    legal_matters: कानूनी मामले
+    general_period_outlook: सामान्य समय
+  topic_lower:
+    marriage: विवाह
+    career_job: नौकरी या करियर में कदम
+    business: व्यापार
+    finance_wealth: धन संबंधी मामलों
+    property_vehicle: संपत्ति या वाहन
+    foreign_travel_settlement: विदेश यात्रा या विदेश में बसने
+    education: पढ़ाई
+    childbirth: संतान
+    relationship: प्रेम और संबंधों
+    legal_matters: कानूनी मामलों
+    general_period_outlook: आने वाले समय
+  type: {when: "यह कब होगा?", will: "क्या यह इस अवधि में होगा?", period_outlook: "यह अवधि कैसी रहेगी?"}
+  confidence: {strong: मज़बूत संकेत, moderate: मध्यम संकेत, weak: कमज़ोर संकेत}
+  likelihood: {strong: मज़बूत सहायक संकेत, moderate: मध्यम सहायक संकेत, weak: कमज़ोर सहायक संकेत}
+  needs_topic: हम समझ नहीं पाए कि आपका प्रश्न किस विषय पर है। कृपया एक विषय चुनें।
+  refusal:
+    death: हम जीवन के अंत से जुड़े प्रश्नों के उत्तर नहीं देते। कृपया करियर, विवाह या शिक्षा जैसे किसी अन्य विषय पर पूछें।
+    lifespan: हम जीवन की अवधि से जुड़े प्रश्नों के उत्तर नहीं देते। कृपया करियर, विवाह या शिक्षा जैसे किसी अन्य विषय पर पूछें।
+    medical: हम स्वास्थ्य या चिकित्सा संबंधी प्रश्नों के उत्तर नहीं दे सकते। कृपया किसी योग्य डॉक्टर से सलाह लें। आप करियर, विवाह, शिक्षा आदि के बारे में पूछ सकते हैं।
+    gambling: हम लॉटरी, सट्टे या जुए से जुड़े प्रश्नों के उत्तर नहीं देते।
+    harm: हम दूसरों को नुकसान पहुँचाने या प्रभावित करने से जुड़े प्रश्नों में मदद नहीं कर सकते।
+    other_person: यह प्रश्न किसी अन्य व्यक्ति के बारे में लगता है। कृपया उनकी अपनी प्रोफ़ाइल से, उनके जन्म विवरण के साथ पूछें।
+  ref: {lagna: लग्न, moon: चंद्र राशि}
+  role:
+    occupant: "आपके {house} भाव में स्थित"
+    lord: "आपके {house} भाव का स्वामी"
+    aspect: "आपके {house} भाव पर दृष्टि"
+    star_lord: "{planet} का नक्षत्र स्वामी, आपके {house} भाव से जुड़ा"
+    karaka: इस विषय का नैसर्गिक कारक
+    varga: "वर्ग कुंडली में {house} भाव से जुड़ा"
+    node_agent: "{planet} का प्रतिनिधि"
+  affliction: {occupies_primary: मुख्य भाव में स्थित, aspects_primary: मुख्य भाव पर दृष्टि, conjunct_lord: भाव स्वामी के साथ, aspects_lord: भाव स्वामी पर दृष्टि}
+  month_range: "{start} – {end}"
+  months: "{n, plural, one {# महीने} other {# महीनों}}"
+console:
+  ask:
+    header: प्रश्न पूछें
+    text: प्रश्न (हिंदी या अंग्रेज़ी)
+    placeholder: मेरी शादी कब होगी?
+    topic: विषय
+    topic_auto: प्रश्न से पहचानें
+    type: प्रश्न का प्रकार
+    type_auto: प्रश्न से पहचानें
+    range: अवधि (वर्ष)
+    as_of: इस तिथि के अनुसार
+    karaka_mode: कारक
+    karaka_neutral: लिंग-निरपेक्ष (डिफ़ॉल्ट)
+    karaka_traditional: पारंपरिक, लिंग के अनुसार
+    gender: लिंग (पारंपरिक कारकों के लिए)
+    submit: पूछें
+    store: इस कंसोल विषय-व्यक्ति के लिए भविष्यवाणी के रूप में सहेजें
+    store_unavailable: सहेजने के लिए ऐसी सहेजी गई प्रोफ़ाइल चाहिए जो कंसोल विषय-व्यक्ति हो (घटनाएँ और प्रतिक्रिया पेज)।
+    detected: "पहचाना गया: **{topic}** · {type} · {months} महीने · विश्वास {confidence} ({source})"
+    choose_topic: विषय चुनें और फिर से पूछें।
+    refused: अस्वीकृत
+    windows: सर्वोत्तम अवधियाँ
+    window_card: "#{rank} · {period}"
+    score: अंक
+    timeline: मासिक अंक (अवधियाँ हाइलाइट)
+    reasons: कारण
+    delays: विलंब के कारक
+    no_delays: विलंब का कोई कारक नहीं मिला।
+    likelihood: संभावना
+    show_working: गणना दिखाएँ
+    significators: कारक ग्रह (सिग्निफिकेटर)
+    afflictions: पीड़ा देने वाले ग्रह
+    dasha_used: अवधि में दशाएँ (महा – अंतर)
+    double_transit: दोहरे गोचर वाले महीने
+    contributions: हर अवधि में कारकों का योगदान
+    versions: संस्करण
+    stored: "प्रश्न {id} के रूप में {count} भविष्यवाणियों के साथ सहेजा गया।"
+    verdict: {agree: सहमत, disagree: असहमत, unsure: अनिश्चित}
+    col: {planet: ग्रह, score: अंक, strength: बल, roles: भूमिकाएँ, maha: महा, antar: अंतर, start: आरंभ, end: अंत, month: महीना, ref: से, house: भाव, window: अवधि, factor: कारक, reasons: कारण}
+    factor: {dasha: दशा, double_transit: दोहरा गोचर, bindus: अष्टकवर्ग बिंदु, rules: योग और दोष, prior: आयु का पूर्वानुमान}
+  backtest:
+    title: बैकटेस्ट
+    help: "सहमति देने वाले कंसोल या आयात किए गए व्यक्ति की हर सत्यापित पिछली घटना से पहले की तिथि के अनुसार टाइमिंग इंजन चलाता है, और देखता है कि वास्तविक घटना का महीना कहाँ आया। समान कुल लंबाई की यादृच्छिक अवधियों और आयु-आधारित अवधियों से तुलना की जाती है।"
+    years_before: घटना से कितने वर्ष पहले
+    topic: विषय
+    all_topics: सभी विषय
+    run: बैकटेस्ट चलाएँ
+    include_undocumented: बिना दस्तावेज़ वाले जन्म समय भी शामिल करें
+    running: चल रहा है…
+    no_cases: अभी तक महीने या दिन की सटीकता वाली कोई सत्यापित, सहमति-प्राप्त पिछली घटना नहीं है।
+    runs: हाल के रन
+    dashboard: सटीकता डैशबोर्ड
+    by_topic: विषय के अनुसार
+    by_version: संस्करण के अनुसार
+    cases: मामले
+    not_reliable: "अभी विश्वसनीय नहीं: {min} से कम घटनाएँ।"
+    better: दोनों आधार-रेखाओं से बेहतर (95% अंतराल शून्य से ऊपर)
+    not_better: आधार-रेखाओं से कोई सुधार नहीं दिखा
+    col: {topic: विषय, n: घटनाएँ, hit3: शीर्ष-3 सफलता दर, hit3_ci: 95% अंतराल, hit1: शीर्ष-1 सफलता दर, median_distance: औसत (माध्यिका) दूरी (महीने), median_ci: 95% अंतराल, random: यादृच्छिक अवधियाँ, age: आयु-आधारित अवधियाँ, lift_random: यादृच्छिक की तुलना में, lift_age: आयु की तुलना में, reliable: विश्वसनीय, version: संस्करण, rank: घटना के महीने का क्रम, in_top1: शीर्ष 1, in_top3: शीर्ष 3, distance: दूरी (महीने), event_month: घटना का महीना, as_of: इस तिथि के अनुसार}

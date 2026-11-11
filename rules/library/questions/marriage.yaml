@@ -1,0 +1,37 @@
+# Marriage timing. Sources: BPHS ch. 18 (7th house: spouse, marriage) and
+# ch. 32 (karakas); Phaladeepika ch. 10 (marriage); B. V. Raman, How to Judge
+# a Horoscope vol. 2 (7th house); K. N. Rao, Timing Events through Vimshottari
+# Dasha (double transit of Jupiter and Saturn); D9 Navamsa for marriage
+# confirmation (BPHS ch. 6-7). See ADR 0009.
+id: marriage
+life_area: love_marriage
+houses: {7: 1.0, 2: 0.5, 11: 0.5}       # primary first: 7th; 2nd (family), 11th (fulfilment)
+primary_house: 7
+karakas: [venus, jupiter]               # gender-neutral default
+karakas_traditional: {male: [venus], female: [jupiter]}
+varga: 9
+supporting_rules:
+  - yoga.gaja_kesari
+  - yoga.malavya
+  - yoga.malavya_from_moon
+  - yoga.lakshmi
+  - raja_yoga.lords_7_5
+  - raja_yoga.lords_7_9
+  - lordship.l7_h1
+  - lordship.l7_h7
+  - lordship.l7_h11
+  - lordship.l1_h7
+obstructing_rules:
+  - dosha.manglik
+  - dosha.kaal_sarp.takshak
+  - dosha.kaal_sarp
+  - dosha.shrapit
+  - placement.saturn_h7
+  - placement.rahu_h7
+  - placement.ketu_h7
+  - lordship.l7_h6
+  - lordship.l7_h8
+  - lordship.l7_h12
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house, karaka_weak, obstructing_rule]
+age_prior: {min: 20, peak_start: 24, peak_end: 32, max: 45}
+event_types: [marriage, engagement]

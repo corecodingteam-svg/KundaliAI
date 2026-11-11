@@ -27,6 +27,18 @@ switches `learning.live` on. Design choices: `docs/adr/0008-learning-layer.md`.
   revised.
 - Thumbs up/down are stored separately and never used as accuracy labels.
 
+**Questions and backtests (Stage 7A).**
+- Each question window is a prediction (`source=question`). Its check-ins
+  are exported to `question_feedback.parquet`, separate from horoscope
+  check-ins, so horoscope factor tuning never sees them.
+- The newest backtest result per consented person is exported to
+  `backtests.parquet` (topic, event month, rank, top-1/top-3, distance,
+  baselines, versions; no names).
+- Both tables are labelled data for tuning the question timing weights
+  (`horoscope/questions/config/timing_v1.yaml`) once there is enough data
+  (ADR 0009 §7).
+- Run backtests with `scripts/run_backtest.py` or the console Backtest page.
+
 ## Jobs (Celery Beat, Asia/Kolkata)
 
 | Job | When | What |

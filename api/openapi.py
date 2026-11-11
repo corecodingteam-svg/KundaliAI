@@ -60,6 +60,13 @@ LIVE_OPERATIONS = frozenset(
         "admin_get_learning_report",
         "admin_list_review_queue",
         "admin_decide_review_item",
+        # Stage 7A
+        "preview_question",
+        "ask_console_question",
+        "list_console_questions",
+        "run_console_backtest",
+        "list_console_backtests",
+        "get_console_backtest",
     }
 )
 PUBLIC_OPERATIONS = frozenset({"health", "version"})

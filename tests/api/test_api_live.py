@@ -320,10 +320,10 @@ def test_preview_text_follows_accept_language() -> None:
         headers={**TESTER, "Accept-Language": "hi-IN,hi;q=0.9,en;q=0.5"},
     ).json()
     assert en["meta"]["language"] == "en" and hi["meta"]["language"] == "hi"
-    assert hi["meta"]["template_version"] == template_version() == "1.1.0"
-    assert en["meta"]["template_version"] == "1.1.0"
+    assert hi["meta"]["template_version"] == template_version() == "1.2.0"
+    assert en["meta"]["template_version"] == "1.2.0"
     f_en, f_hi = en["data"]["findings"], hi["data"]["findings"]
-    assert f_hi["language"] == "hi" and f_hi["template_version"] == "1.1.0"
+    assert f_hi["language"] == "hi" and f_hi["template_version"] == "1.2.0"
     assert [r["rule_id"] for r in f_en["active"]] == [r["rule_id"] for r in f_hi["active"]]
     for r in f_hi["active"]:
         assert _deva(r["name"]) and _deva(r["interpretation"]), r["rule_id"]

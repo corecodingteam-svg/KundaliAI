@@ -1,0 +1,27 @@
+# Love and relationships (before or outside marriage). Sources: BPHS ch. 16
+# (5th: romance, affection), ch. 18 (7th: partner), ch. 22 (11th: wishes
+# fulfilled); Venus and Moon as karakas of love and emotion (BPHS ch. 32);
+# D9 for the partner. See ADR 0009.
+id: relationship
+life_area: love_marriage
+houses: {5: 1.0, 7: 0.8, 11: 0.5}
+primary_house: 5
+karakas: [venus, moon]
+karakas_traditional: {}
+varga: 9
+supporting_rules:
+  - yoga.malavya
+  - yoga.malavya_from_moon
+  - yoga.gaja_kesari
+  - lordship.l5_h7
+  - lordship.l7_h5
+  - lordship.l5_h11
+obstructing_rules:
+  - dosha.manglik
+  - dosha.kaal_sarp.padma
+  - placement.saturn_h5
+  - placement.ketu_h5
+  - lordship.l5_h12
+delay_checks: [lord_afflicted, saturn_on_house, node_on_house, karaka_weak, obstructing_rule]
+age_prior: {min: 16, peak_start: 18, peak_end: 35, max: 60}
+event_types: []

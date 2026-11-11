@@ -8,7 +8,7 @@ from enum import StrEnum
 from typing import Literal
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from api.schemas.common import DISCLAIMER_DESCRIPTION, ApiModel, Page
 from api.schemas.profiles import BirthDetails
@@ -19,7 +19,8 @@ from content.localize import (
     LocalizedRule,
     MatchingText,
 )
-from engine.models import ChartSettings, MatchingResult, MatchingSettings, Planet
+from engine.models import ChartSettings, MatchingResult, MatchingSettings
+from horoscope.questions.models import Answer, QuestionType, TopicKey
 
 
 class LifeArea(StrEnum):
@@ -104,50 +105,39 @@ class HoroscopePreviewIn(ApiModel):
 
 
 class QuestionIn(ApiModel):
-    """A free-text question (English or Hindi)."""
+    """A question: free text (English or Hindi), or a topic chosen from the
+    list (when the text was unclear), optionally with a type and range."""
 
-    text: str = Field(min_length=3, max_length=500)
-    time_range_months: int = Field(default=24, ge=1, le=120)
+    text: str | None = Field(default=None, min_length=3, max_length=500)
+    topic: TopicKey | None = Field(
+        default=None, description="Chosen topic; overrides the text classifier"
+    )
+    question_type: QuestionType | None = Field(
+        default=None, description="when / will / period_outlook; default: from the text"
+    )
+    range_months: int | None = Field(
+        default=None, ge=1, le=180, description="Months to search (default 60, outlook 12)"
+    )
 
-
-class TimingWindow(ApiModel):
-    """A favourable window; never a certainty."""
-
-    start: dt.date
-    end: dt.date
-    confidence: Literal["strong", "moderate", "weak"]
-    score: int = Field(ge=0, le=100)
-    reasons: list[str]
-
-
-class MonthlyScore(ApiModel):
-    """Score for one month."""
-
-    month: str = Field(pattern=r"^\d{4}-\d{2}$")
-    score: int = Field(ge=0, le=100)
+    @model_validator(mode="after")
+    def _text_or_topic(self) -> QuestionIn:
+        if self.text is None and self.topic is None:
+            raise ValueError("give the question text or a topic")
+        return self
 
 
-class QuestionAnswer(ApiModel):
-    """Answer computed only from engine timings (never an LLM)."""
+class StoredQuestion(ApiModel):
+    """A past question and its answer."""
 
-    id: UUID
-    text: str
-    topic: str
-    question_type: Literal["when", "will", "period_outlook"]
-    refused: bool = Field(description="True for sensitive topics (health diagnosis, lifespan, ...)")
-    refusal_reason: str | None
-    windows: list[TimingWindow]
-    delaying_factors: list[str]
-    monthly_scores: list[MonthlyScore]
-    prediction_ids: list[UUID]
-    disclaimer: str = Field(description=DISCLAIMER_DESCRIPTION)
+    question_id: UUID
     created_at: dt.datetime
+    answer: Answer
 
 
 class QuestionPage(Page):
-    """A page of past questions."""
+    """A page of past questions, newest first."""
 
-    items: list[QuestionAnswer]
+    items: list[StoredQuestion]
 
 
 class QuestionPreviewIn(ApiModel):
@@ -157,21 +147,22 @@ class QuestionPreviewIn(ApiModel):
     settings: ChartSettings = Field(default_factory=ChartSettings)
     question: QuestionIn
     as_of: dt.date | None = Field(
-        default=None, description="Pretend 'today' is this date (backtests)"
+        default=None, description="Pretend 'today' is this date (default today, IST)"
     )
+    gender: Literal["male", "female", "other", "undisclosed"] | None = Field(
+        default=None, description="Only used with traditional (gender-specific) karakas"
+    )
+    karaka_mode: Literal["neutral", "traditional"] | None = Field(
+        default=None, description="Default from the timing config (neutral)"
+    )
+    working: bool = Field(default=True, description="Include 'show working'")
 
 
-class Significator(ApiModel):
-    """'Show working': why a planet is relevant."""
+class ConsoleQuestionIn(QuestionIn):
+    """Tester endpoint: ask for a console subject and store the answer."""
 
-    planet: Planet
-    roles: list[str]
-
-
-class QuestionPreview(QuestionAnswer):
-    """Answer plus the working."""
-
-    significators: list[Significator]
+    as_of: dt.date | None = None
+    karaka_mode: Literal["neutral", "traditional"] | None = None
 
 
 # ---------------------------------------------------------------- matching (Stage 3)

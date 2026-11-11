@@ -240,9 +240,17 @@ def get_personal_horoscope(
     tags=["questions"],
 )
 def ask_question(profile_id: ProfileId, body: QuestionIn, lang: Lang) -> QuestionAnswerResponse:
-    """Ask a timing question ("When will I get married?"). Answers come only
-    from engine calculations and are stored as predictions for later feedback."""
-    raise not_implemented("Stage 7A")
+    """Ask a question ("When will I get married?") in English or Hindi, or
+    pick a topic from the list when ``intake.needs_topic`` was true. Returns
+    the top 3 windows (relative score, strong / moderate / weak indicators,
+    reasons), delaying factors, the monthly score series and a likelihood
+    label; never a certainty or a percentage. Sensitive questions (death,
+    lifespan, medical, gambling, harming others, another person) are
+    refused. Timings come only from engine calculations. Every answer is
+    stored with one prediction per window for later check-ins. Live with
+    Firebase auth in Stage 8 (the engine and storage are done: see the
+    console endpoints)."""
+    raise not_implemented("Stage 8")
 
 
 @router.get(
@@ -251,8 +259,8 @@ def ask_question(profile_id: ProfileId, body: QuestionIn, lang: Lang) -> Questio
 def list_questions(
     profile_id: ProfileId, lang: Lang, cursor: Cursor = None, limit: Limit = 20
 ) -> QuestionPageResponse:
-    """Question history, newest first."""
-    raise not_implemented("Stage 7A")
+    """Question history, newest first. Live with Firebase auth in Stage 8."""
+    raise not_implemented("Stage 8")
 
 
 # ---------------------------------------------------------------- life events
