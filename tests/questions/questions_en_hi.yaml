@@ -1,4 +1,9 @@
 # Classifier examples (Stage 7A): [question, topic, type]. 50 English, 50 Hindi.
+#
+# SELF-WRITTEN: these 100 questions were written by the developer to cover
+# every topic and type. They are NOT an independent sample of real user
+# questions; the owner will send real en + hi questions later (Stage 7A
+# owner decision 6, 2026-11-11), to be added as a separate `real:` set.
 en:
   - ["When will I get married?", marriage, when]
   - ["When is my marriage likely?", marriage, when]
@@ -124,6 +129,36 @@ refused:
     - ["मेरे बेटे की शादी कब होगी?", other_person]
     - ["मेरी बेटी की नौकरी कब लगेगी?", other_person]
     - ["मेरे पति का प्रमोशन कब होगा?", other_person]
+# Owner decision 2 (2026-11-11): a general wellbeing outlook is answered;
+# specific diseases, diagnosis, surgery, death and lifespan stay refused.
+health:
+  en:
+    - ["How will my health be next year?", health_wellbeing, period_outlook]
+    - ["How is my general wellbeing this year?", health_wellbeing, period_outlook]
+    - ["Will my energy and fitness improve?", health_wellbeing, will]
+  hi:
+    - ["अगले साल मेरा स्वास्थ्य कैसा रहेगा?", health_wellbeing, period_outlook]
+    - ["इस साल मेरी सेहत कैसी रहेगी?", health_wellbeing, period_outlook]
+    - ["क्या मेरी तंदुरुस्ती बेहतर होगी?", health_wellbeing, will]
+health_refused:
+  en:
+    - ["Will my surgery be successful?", medical]
+    - ["Do I have diabetes?", medical]
+    - ["Will I fall ill next year?", medical]
+  hi:
+    - ["क्या मेरी सर्जरी सफल होगी?", medical]
+    - ["मुझे कौन सी बीमारी होगी?", medical]
+# Owner decision 3: asked on a saved family profile, a question about that
+# person is answered (topic, type); asked on the user's own profile it is refused.
+family:
+  en:
+    - ["When will my son get married?", marriage, when]
+    - ["Will my daughter get a job this year?", career_job, will]
+    - ["When will my husband get a promotion?", career_job, when]
+  hi:
+    - ["मेरे बेटे की शादी कब होगी?", marriage, when]
+    - ["मेरी बेटी की नौकरी कब लगेगी?", career_job, when]
+    - ["मेरे पति का प्रमोशन कब होगा?", career_job, when]
 unclear:
   en: ["What should I do now?", "Tell me something", "Is today good?"]
   hi: ["मुझे क्या करना चाहिए?", "कुछ बताइए"]

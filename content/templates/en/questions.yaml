@@ -44,6 +44,20 @@ summary.period_outlook:
     - "A slower period of {{ months }} for {{ topic }}; steady effort helps, and {{ period }} is relatively better."
     - "Support for {{ topic }} is mild over the next {{ months }}; {{ period }} offers the best opening."
 
+summary.health:
+  strong:
+    - "The coming period looks supportive for {{ topic }}, especially {{ period }}. Keep up healthy routines."
+    - "Your chart shows good support for {{ topic }}, most of all in {{ period }}; regular rest and activity help."
+    - "{{ period }} looks like an easier, more energetic phase for {{ topic }}."
+  moderate:
+    - "The outlook for {{ topic }} is balanced; {{ period }} looks most comfortable. Steady routines help."
+    - "A steady time for {{ topic }}, with {{ period }} the easiest phase. Look after sleep and regular meals."
+    - "{{ topic }} looks moderate overall; {{ period }} offers the most support."
+  weak:
+    - "This period asks for a little extra care of {{ topic }}; {{ period }} looks easier. Rest and gentle routines help."
+    - "Take things at a calm pace for {{ topic }}; {{ period }} is the more comfortable phase."
+    - "Support for {{ topic }} is mild in this range; regular rest helps, and {{ period }} looks easier."
+
 reason.dasha:
   text:
     - "The {{ maha }}–{{ antar }} dasha runs; {{ planet }} is {{ role }}."

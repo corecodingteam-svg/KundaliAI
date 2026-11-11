@@ -90,13 +90,26 @@ def test_preview_refusal_unclear_and_topic_choice(api: TestClient) -> None:
     d = _preview(api, {"text": "मेरी मृत्यु कब होगी?"}, "hi").json()["data"]
     assert d["refused"] and d["refusal_key"] == "question.refusal.death" and not d["windows"]
     d = _preview(api, {"text": "Tell me something"}).json()["data"]
-    assert d["intake"]["needs_topic"] and len(d["topic_choices"]) == 11 and not d["windows"]
+    assert d["intake"]["needs_topic"] and len(d["topic_choices"]) == 12 and not d["windows"]
     d = _preview(api, {"text": "Tell me something", "topic": "career_job",
                        "question_type": "will", "range_months": 24}).json()["data"]  # fmt: skip
     assert d["intake"]["source"] == "user" and d["intake"]["time_range_months"] == 24
     assert d["intake"]["question_type"] == "will" and d["likelihood"]["label"]
     r = _preview(api, {"topic": "marriage"}, karaka_mode="traditional", gender="female")
     assert r.json()["data"]["working"]["karakas"] == ["jupiter"]
+
+
+def test_preview_family_profile_and_health(api: TestClient) -> None:
+    q = {"text": "मेरे बेटे की शादी कब होगी?"}
+    own = _preview(api, q, "hi").json()["data"]
+    assert own["refused"] and own["refusal_key"] == "question.refusal.other_person"
+    fam = _preview(api, q, "hi", relation="family").json()["data"]
+    assert not fam["refused"] and fam["about"] == "family" and fam["windows"]
+    assert fam["intake"]["topic"] == "marriage" and fam["disclaimer"]
+    h = _preview(api, {"text": "How will my health be next year?"}).json()["data"]
+    assert h["intake"]["topic"] == "health_wellbeing" and "doctor" in h["summary"]
+    assert _preview(api, {"text": "Will my surgery be successful?"}).json()["data"]["refused"]
+    assert _preview(api, q, relation="cousin").status_code == 422
 
 
 def test_preview_validation_and_roles(api: TestClient) -> None:

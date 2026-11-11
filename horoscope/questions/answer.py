@@ -51,6 +51,7 @@ from rules.models import ChartFindings
 
 # Stable namespaces (uuid5): same subject, question, as-of date and versions
 # → same ids, so asking again is idempotent.
+HEALTH = "health_wellbeing"
 QUESTION_NS = uuid.UUID("2b8f7c64-1d0e-5a3b-8c5e-7f1a9d3e6b20")
 PREDICTION_NS = uuid.UUID("9c1e5a2f-4b7d-5e8a-a3c6-0d2f8e7b1c54")
 
@@ -171,6 +172,7 @@ def answer(
     gender: str | None = None,
     karaka_mode: KarakaMode | None = None,
     working: bool = False,
+    family: bool = False,
     cfg: TimingConfig | None = None,
     tpl: TemplateStore | None = None,
 ) -> Result:
@@ -201,6 +203,7 @@ def answer(
         "intake": intake_out,
         "versions": qv,
         "disclaimer": t("disclaimer.guidance", lang),
+        "about": "family" if family else "self",
     }
     empty: dict[str, Any] = {
         "range_start": None, "range_end": None, "likelihood": None, "windows": [],
@@ -243,8 +246,11 @@ def answer(
         )
     best = windows[0] if windows else None
     period = best.period if best else ""
-    summary = tx.q(f"summary.{intake.question_type}", res.likelihood, topic=t(
+    key = "summary.health" if topic == HEALTH else f"summary.{intake.question_type}"
+    summary = tx.q(key, res.likelihood, topic=t(
         f"question.topic_lower.{topic}", lang), period=period, months=t("question.months", lang, n=months))  # fmt: skip
+    if topic == HEALTH:  # gentle, non-diagnostic; always point to a doctor
+        summary = f"{summary} {t('question.health_note', lang)}"
     likelihood = LikelihoodOut(
         label=res.likelihood,
         text=t(f"question.likelihood.{res.likelihood}", lang),

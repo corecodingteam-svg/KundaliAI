@@ -1,6 +1,7 @@
 # ADR 0009: Question answering and backtesting
 
-Status: accepted for Stage 7A (2026-11-11). Choices the owner or astrologer
+Status: accepted for Stage 7A (2026-11-11); owner decisions applied the same
+day (§10). Choices the owner or astrologer
 should confirm are marked **(owner to confirm)** or **(astrologer to
 check)**.
 
@@ -24,13 +25,15 @@ Order of checks:
 
 1. **Refusals** (polite message key `question.refusal.<kind>`, en + hi):
    - `death`, `lifespan`
-   - `medical`, which includes general health questions: the topic list has
-     no health topic, and CLAUDE.md asks for non-diagnostic health wording
+   - `medical`: specific diseases, diagnosis, treatment, surgery, "will I
+     fall ill". A **general wellbeing outlook** ("How will my health be next
+     year?") is answered by the `health_wellbeing` topic (§10).
    - `gambling` (lottery, betting, satta, stock tips)
    - `harm` (revenge, black magic, vashikaran)
    - `other_person`: a relative or another person is the subject
-     ("my son's marriage", "मेरे बेटे की शादी"). "with my wife" / "के साथ"
-     is about the asker and is allowed.
+     ("my son's marriage", "मेरे बेटे की शादी"), **unless** the question is
+     asked on one of the user's own saved family profiles (§10). "with my
+     wife" / "के साथ" is about the asker and is allowed.
 2. **Topic**: weighted keywords in English, Hindi and common romanised Hindi
    (shaadi, naukri). The answer is confident when the best topic scores
    ≥ 1.0 and leads the next by ≥ 0.5.
@@ -46,8 +49,8 @@ Order of checks:
    max 180.
 
 The 50 + 50 test questions were written by the developer to cover each
-topic and type. They are not an independent sample **(owner to add real
-user questions when available)**.
+topic and type, and are marked **SELF-WRITTEN** in the test file. They are
+not an independent sample; the owner will send real user questions.
 
 ## 3. Topics (`rules/library/questions/<topic>.yaml`)
 
@@ -75,6 +78,7 @@ These files are **not** loaded by the rule engine.
 | childbirth | 5 (1.0), 9 (0.5), 2, 11 (0.3) | Jupiter | D7 | BPHS ch. 16, 32; Phaladeepika ch. 12 |
 | relationship | 5 (1.0), 7 (0.8), 11 (0.5) | Venus, Moon | D9 | BPHS ch. 16, 18, 22 |
 | legal_matters | 6 (1.0), 11 (0.6), 7 (0.4), 12 (0.3) | Mars, Saturn, Jupiter | D1 (D6 not computed) | BPHS ch. 17, 18, 22, 23; Phaladeepika ch. 8 |
+| health_wellbeing | 1 (1.0), 6 (0.8) and their lords | none | D1 | BPHS ch. 11, 17, 24 (general vitality only; no delay checks, no backtest events) |
 | general_period_outlook | 1 (1.0), 9, 10, 11 (0.6), 4, 5 (0.4) | Jupiter | D9 | BPHS ch. 3, 11, 20-22 |
 
 **(astrologer to check)**: house weights, karakas (especially Rahu/Moon for
@@ -168,8 +172,8 @@ Each month is sampled on days 5, 15 and 25 at 12:00 IST.
 - **Shadow mode.** Timing weights are versioned (`KUNDALI_TIMING_CONFIG`)
   and their contributions are stored so a learned set can re-score them,
   like horoscopes. No timing-weight model is trained yet: there is no data.
-  Until then answers use `timing-1` **(owner to confirm: train timing
-  weights once there are ≥ 50 check-ins or backtest events per topic)**.
+  Until then answers use `timing-1`. Owner decision: start learning (shadow
+  mode) once a topic has 50+ check-ins or backtest events.
 
 ## 8. Backtest (`horoscope/questions/backtest.py`)
 
@@ -209,3 +213,38 @@ Each month is sampled on days 5, 15 and 25 at 12:00 IST.
 - KP sub-lords, Chara dasha timing, Tajika/Varshphal confirmation and D6
   are not used.
 - Learned timing weights (see section 7).
+
+## 10. Owner decisions (2026-11-11)
+
+1. **Topic definitions, karakas, vargas, age ranges, confidence
+   cut-offs**: keep the defaults; the astrologer reviews this ADR and sends
+   changes later.
+2. **Health**:
+   - A general, **non-diagnostic** wellbeing outlook is answered.
+     - Topic `health_wellbeing`: 1st house (1.0) and 6th house (0.8) and
+       their lords, through the significators.
+     - No karaka, divisional chart, age prior or delay checks; never
+       backtested.
+   - Its own gentle templates (`summary.health`), and every answer ends with
+     `question.health_note` ("…not medical advice. For any health concern,
+     please see a doctor.").
+   - Specific diseases, diagnosis, treatment, surgery outcomes, "will I fall
+     ill", death and lifespan stay refused.
+3. **Other people**:
+   - A question about a person is answered only when it is asked on one of
+     the user's own saved **family profiles**:
+     - `relation != self` on the profile
+     - `relation: family` on the tester preview
+   - On the user's own profile it is refused, asking them to select the
+     family profile.
+   - Family answers follow the same rules (all other refusals still apply)
+     and carry the same disclaimer; the answer says `about: family`.
+   - "son"/"daughter" are no longer childbirth keywords: they name the
+     subject, not the topic.
+4. **Backtests** use documented birth times only by default: approved.
+5. **Timing weights** start learning, in shadow mode, once a topic has 50+
+   check-ins or backtest events: approved (§7).
+6. **Real user questions** come later; the current 100 are marked
+   self-written.
+
+Versions: topics **1.1.0**, template set **1.3.0**.

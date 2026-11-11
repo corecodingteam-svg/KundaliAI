@@ -156,6 +156,13 @@ class QuestionPreviewIn(ApiModel):
         default=None, description="Default from the timing config (neutral)"
     )
     working: bool = Field(default=True, description="Include 'show working'")
+    relation: Literal["self", "family"] = Field(
+        default="self",
+        description=(
+            "family = these are one of the user's saved family profiles, so the question may be "
+            "about that person; with self, questions about another person are refused"
+        ),
+    )
 
 
 class ConsoleQuestionIn(QuestionIn):

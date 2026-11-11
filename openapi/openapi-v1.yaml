@@ -53,7 +53,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -65,7 +65,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -98,12 +98,12 @@ paths:
                     data:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -113,12 +113,12 @@ paths:
                     data:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -221,7 +221,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -266,7 +266,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -3580,13 +3580,13 @@ paths:
                         remedies_disclaimer: Remedies are traditional suggestions for reflection and are
                           optional. They are not a substitute for professional advice.
                         language: en
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -6778,13 +6778,13 @@ paths:
                         remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ
                           की सलाह का विकल्प नहीं हैं।
                         language: hi
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -7199,7 +7199,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -7445,7 +7445,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -7538,7 +7538,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: ac619902-70b8-5d95-9bfe-f0072b683fda
+                      question_id: d066ccfd-a50c-58db-b854-12a8444d4213
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -7584,7 +7584,7 @@ paths:
                         - key: reason.double_transit
                           text: Both Jupiter and Saturn touch your 2nd house from your Lagna, a classical
                             timing signal.
-                        prediction_id: c41fc48c-0af3-5244-84b9-9d1d6abb746a
+                        prediction_id: cc1b4196-d7af-58f6-92e9-6a03a479d0b6
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -7604,7 +7604,7 @@ paths:
                         - key: reason.double_transit
                           text: Both Jupiter and Saturn touch your 11th house from your Lagna, a classical
                             timing signal.
-                        prediction_id: ab2c8c90-5e4f-58eb-87b7-da3e35a05364
+                        prediction_id: 2be17cd6-1060-511f-adfa-f1414207f0b2
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -7626,7 +7626,7 @@ paths:
                         - key: reason.dasha
                           text: You will be in the Jupiter–Jupiter dasha, and Jupiter is natural significator
                             (karaka) of this topic.
-                        prediction_id: a74f8c3b-8a3e-5813-bd66-0cc31a9962e8
+                        prediction_id: b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Your 7th lord Saturn shares its sign with a malefic, so progress may be
@@ -7673,9 +7673,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - c41fc48c-0af3-5244-84b9-9d1d6abb746a
-                      - ab2c8c90-5e4f-58eb-87b7-da3e35a05364
-                      - a74f8c3b-8a3e-5813-bd66-0cc31a9962e8
+                      - cc1b4196-d7af-58f6-92e9-6a03a479d0b6
+                      - 2be17cd6-1060-511f-adfa-f1414207f0b2
+                      - b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
                       working:
                         karakas:
                         - venus
@@ -7939,17 +7939,18 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         timing_version: timing-1
-                        topics_version: 1.0.0
+                        topics_version: 1.1.0
                         intake_version: intake-1
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
+                      about: self
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -7957,7 +7958,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: dbd7f741-b8c4-559c-aad7-320cf5e3007a
+                      question_id: 270b85c3-19eb-5d7a-99fb-4bfd599e7969
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -8003,7 +8004,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को छूते हैं, जो समय निर्धारण
                             का शास्त्रीय संकेत है।
-                        prediction_id: c41fc48c-0af3-5244-84b9-9d1d6abb746a
+                        prediction_id: cc1b4196-d7af-58f6-92e9-6a03a479d0b6
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -8023,7 +8024,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को छूते हैं, जो समय निर्धारण
                             का शास्त्रीय संकेत है।
-                        prediction_id: ab2c8c90-5e4f-58eb-87b7-da3e35a05364
+                        prediction_id: 2be17cd6-1060-511f-adfa-f1414207f0b2
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -8043,7 +8044,7 @@ paths:
                             का शास्त्रीय संकेत है।
                         - key: reason.dasha
                           text: आप गुरु–गुरु दशा में होंगे, और गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: a74f8c3b-8a3e-5813-bd66-0cc31a9962e8
+                        prediction_id: b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -8090,9 +8091,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - c41fc48c-0af3-5244-84b9-9d1d6abb746a
-                      - ab2c8c90-5e4f-58eb-87b7-da3e35a05364
-                      - a74f8c3b-8a3e-5813-bd66-0cc31a9962e8
+                      - cc1b4196-d7af-58f6-92e9-6a03a479d0b6
+                      - 2be17cd6-1060-511f-adfa-f1414207f0b2
+                      - b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
                       working:
                         karakas:
                         - venus
@@ -8356,17 +8357,18 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         timing_version: timing-1
-                        topics_version: 1.0.0
+                        topics_version: 1.1.0
                         intake_version: intake-1
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
+                      about: self
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -8714,7 +8716,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
@@ -8722,7 +8724,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -9010,7 +9012,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
@@ -9018,7 +9020,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -9413,7 +9415,7 @@ paths:
                       remedies_disclaimer: Remedies are traditional suggestions for reflection and are
                         optional. They are not a substitute for professional advice.
                       predictions:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         text: Expect money matters to move in your favour this week.
@@ -9441,7 +9443,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
@@ -9449,7 +9451,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -9748,7 +9750,7 @@ paths:
                       remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ की
                         सलाह का विकल्प नहीं हैं।
                       predictions:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         text: इस सप्ताह पैसों के मामले आपके पक्ष में जा सकते हैं।
@@ -9776,7 +9778,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
@@ -9784,7 +9786,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10067,7 +10069,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10106,7 +10108,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10197,7 +10199,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10238,7 +10240,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10317,7 +10319,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10356,7 +10358,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10499,7 +10501,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -10538,7 +10540,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -11171,7 +11173,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -11706,7 +11708,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -11822,7 +11824,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -11886,7 +11888,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -12209,7 +12211,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -12259,7 +12261,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -12391,7 +12393,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -12455,7 +12457,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -13532,11 +13534,11 @@ paths:
                       remedies_disclaimer: Remedies are traditional suggestions for reflection and are
                         optional. They are not a substitute for professional advice.
                       language: en
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -14561,11 +14563,11 @@ paths:
                       remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ की
                         सलाह का विकल्प नहीं हैं।
                       language: hi
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -15367,7 +15369,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -16122,7 +16124,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -16220,7 +16222,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -16276,7 +16278,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -16435,7 +16437,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -16552,7 +16554,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -16821,7 +16823,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -17037,7 +17039,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -17396,7 +17398,7 @@ paths:
                       remedies_disclaimer: Remedies are traditional suggestions for reflection and are
                         optional. They are not a substitute for professional advice.
                       predictions:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         text: Expect money matters to move in your favour this week.
@@ -17424,7 +17426,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
@@ -17432,7 +17434,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -17731,7 +17733,7 @@ paths:
                       remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ की
                         सलाह का विकल्प नहीं हैं।
                       predictions:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         text: इस सप्ताह पैसों के मामले आपके पक्ष में जा सकते हैं।
@@ -17759,7 +17761,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
@@ -17767,7 +17769,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -17842,7 +17844,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                      question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -17889,7 +17891,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 2nd house, counted from your Lagna
                             (double transit).
-                        prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -17909,7 +17911,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 11th house, counted from your Lagna
                             (double transit).
-                        prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -17931,7 +17933,7 @@ paths:
                         - key: reason.dasha
                           text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                             of this topic.'
-                        prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Saturn, lord of your 7th house, is with a malefic planet; results may take
@@ -17978,24 +17980,25 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                      - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                      - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                      - fd1039ce-e48a-5114-b877-a744d684f8d3
                       working: null
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         timing_version: timing-1
-                        topics_version: 1.0.0
+                        topics_version: 1.1.0
                         intake_version: intake-1
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
+                      about: self
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18003,7 +18006,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                      question_id: 6d986614-349f-5afe-9537-44cdc004de98
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -18050,7 +18053,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                             गोचर)।
-                        prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -18069,7 +18072,7 @@ paths:
                           text: आपकी कुंडली का मालव्य योग (चंद्र से) इस अवधि में सक्रिय है।
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा गोचर)।
-                        prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -18090,7 +18093,7 @@ paths:
                             गोचर)।
                         - key: reason.dasha
                           text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -18137,24 +18140,25 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                      - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                      - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                      - fd1039ce-e48a-5114-b877-a744d684f8d3
                       working: null
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         timing_version: timing-1
-                        topics_version: 1.0.0
+                        topics_version: 1.1.0
                         intake_version: intake-1
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
+                      about: self
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18223,10 +18227,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                      - question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                          question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -18273,7 +18277,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -18293,7 +18297,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -18315,7 +18319,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -18362,25 +18366,26 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                          - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                          - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                          - fd1039ce-e48a-5114-b877-a744d684f8d3
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
-                            template_version: 1.2.0
+                            template_version: 1.3.0
                             model_version: none
                             timing_version: timing-1
-                            topics_version: 1.0.0
+                            topics_version: 1.1.0
                             intake_version: intake-1
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
                             advice.
+                          about: self
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18389,10 +18394,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                      - question_id: 6d986614-349f-5afe-9537-44cdc004de98
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                          question_id: 6d986614-349f-5afe-9537-44cdc004de98
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -18439,7 +18444,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -18459,7 +18464,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -18480,7 +18485,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -18527,25 +18532,26 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                          - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                          - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                          - fd1039ce-e48a-5114-b877-a744d684f8d3
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
-                            template_version: 1.2.0
+                            template_version: 1.3.0
                             model_version: none
                             timing_version: timing-1
-                            topics_version: 1.0.0
+                            topics_version: 1.1.0
                             intake_version: intake-1
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                             है।
+                          about: self
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18630,7 +18636,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18650,7 +18656,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18734,7 +18740,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18756,7 +18762,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18876,7 +18882,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -18915,7 +18921,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -19312,7 +19318,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
@@ -19320,7 +19326,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -19608,7 +19614,7 @@ paths:
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
@@ -19616,7 +19622,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -19788,7 +19794,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -19889,7 +19895,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20181,7 +20187,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20427,7 +20433,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20501,7 +20507,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20516,7 +20522,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20589,7 +20595,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20609,7 +20615,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20682,7 +20688,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20700,7 +20706,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20763,7 +20769,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20777,7 +20783,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -20857,10 +20863,10 @@ paths:
                         created_at: '2026-11-01T09:20:00Z'
                       feedback: []
                       questions:
-                      - question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                      - question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                          question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -20907,7 +20913,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -20927,7 +20933,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -20949,7 +20955,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -20996,20 +21002,21 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                          - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                          - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                          - fd1039ce-e48a-5114-b877-a744d684f8d3
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
-                            template_version: 1.2.0
+                            template_version: 1.3.0
                             model_version: none
                             timing_version: timing-1
-                            topics_version: 1.0.0
+                            topics_version: 1.1.0
                             intake_version: intake-1
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
                             advice.
+                          about: self
                       consent:
                         training_consent: true
                         consent_text_version: 2026-11-v1
@@ -21017,7 +21024,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21067,10 +21074,10 @@ paths:
                         created_at: '2026-11-01T09:20:00Z'
                       feedback: []
                       questions:
-                      - question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                      - question_id: 6d986614-349f-5afe-9537-44cdc004de98
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                          question_id: 6d986614-349f-5afe-9537-44cdc004de98
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -21117,7 +21124,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -21137,7 +21144,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -21158,7 +21165,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -21205,20 +21212,21 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                          - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                          - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                          - fd1039ce-e48a-5114-b877-a744d684f8d3
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
-                            template_version: 1.2.0
+                            template_version: 1.3.0
                             model_version: none
                             timing_version: timing-1
-                            topics_version: 1.0.0
+                            topics_version: 1.1.0
                             intake_version: intake-1
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                             है।
+                          about: self
                       consent:
                         training_consent: true
                         consent_text_version: 2026-11-v1
@@ -21226,7 +21234,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21266,7 +21274,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21278,7 +21286,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21343,7 +21351,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21359,7 +21367,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21439,7 +21447,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21460,7 +21468,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21534,7 +21542,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21552,7 +21560,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21633,7 +21641,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21651,7 +21659,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21714,7 +21722,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21744,7 +21752,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21833,7 +21841,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21861,7 +21869,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21944,7 +21952,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -21984,7 +21992,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22073,7 +22081,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22093,7 +22101,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22228,7 +22236,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22267,7 +22275,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22357,7 +22365,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22377,7 +22385,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22481,7 +22489,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22495,7 +22503,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22571,7 +22579,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22585,7 +22593,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -22804,7 +22812,7 @@ paths:
                         remedies_disclaimer: Remedies are traditional suggestions for reflection and are
                           optional. They are not a substitute for professional advice.
                         predictions:
-                        - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                        - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                           area: wealth
                           kind: positive
                           text: Expect money matters to move in your favour this week.
@@ -22832,14 +22840,14 @@ paths:
                         versions:
                           engine_version: 0.4.0
                           ruleset_version: 1.1.0
-                          template_version: 1.2.0
+                          template_version: 1.3.0
                           model_version: none
                           scoring_version: scoring-1
                         disclaimer: Astrological guidance only. This is not medical, legal or financial
                           advice.
                       stored: 1
                       predictions:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         period: weekly
@@ -22857,7 +22865,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23013,7 +23021,7 @@ paths:
                         remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ
                           की सलाह का विकल्प नहीं हैं।
                         predictions:
-                        - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                        - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                           area: wealth
                           kind: positive
                           text: इस सप्ताह पैसों के मामले आपके पक्ष में जा सकते हैं।
@@ -23041,14 +23049,14 @@ paths:
                         versions:
                           engine_version: 0.4.0
                           ruleset_version: 1.1.0
-                          template_version: 1.2.0
+                          template_version: 1.3.0
                           model_version: none
                           scoring_version: scoring-1
                         disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                           है।
                       stored: 1
                       predictions:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         period: weekly
@@ -23066,7 +23074,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23120,7 +23128,7 @@ paths:
                   value:
                     data:
                       items:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         period: weekly
@@ -23139,7 +23147,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23148,7 +23156,7 @@ paths:
                   value:
                     data:
                       items:
-                      - prediction_id: e478e766-1d35-51f3-8380-6024789c5eb5
+                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
                         area: wealth
                         kind: positive
                         period: weekly
@@ -23167,7 +23175,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23230,7 +23238,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23250,7 +23258,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23328,7 +23336,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23343,7 +23351,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23434,7 +23442,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23452,7 +23460,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23531,7 +23539,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23577,7 +23585,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23620,7 +23628,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23634,7 +23642,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23694,7 +23702,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23708,7 +23716,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23787,7 +23795,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23822,7 +23830,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23887,7 +23895,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23909,7 +23917,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23976,7 +23984,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -23998,7 +24006,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24058,7 +24066,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24087,7 +24095,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24161,7 +24169,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24183,7 +24191,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24263,7 +24271,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24283,7 +24291,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24354,7 +24362,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                      question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -24401,7 +24409,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 2nd house, counted from your Lagna
                             (double transit).
-                        prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -24421,7 +24429,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 11th house, counted from your Lagna
                             (double transit).
-                        prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -24443,7 +24451,7 @@ paths:
                         - key: reason.dasha
                           text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                             of this topic.'
-                        prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Saturn, lord of your 7th house, is with a malefic planet; results may take
@@ -24490,24 +24498,25 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                      - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                      - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                      - fd1039ce-e48a-5114-b877-a744d684f8d3
                       working: null
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         timing_version: timing-1
-                        topics_version: 1.0.0
+                        topics_version: 1.1.0
                         intake_version: intake-1
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
+                      about: self
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24515,7 +24524,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                      question_id: 6d986614-349f-5afe-9537-44cdc004de98
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -24562,7 +24571,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                             गोचर)।
-                        prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -24581,7 +24590,7 @@ paths:
                           text: आपकी कुंडली का मालव्य योग (चंद्र से) इस अवधि में सक्रिय है।
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा गोचर)।
-                        prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -24602,7 +24611,7 @@ paths:
                             गोचर)।
                         - key: reason.dasha
                           text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -24649,24 +24658,25 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                      - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                      - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                      - fd1039ce-e48a-5114-b877-a744d684f8d3
                       working: null
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
-                        template_version: 1.2.0
+                        template_version: 1.3.0
                         model_version: none
                         timing_version: timing-1
-                        topics_version: 1.0.0
+                        topics_version: 1.1.0
                         intake_version: intake-1
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
+                      about: self
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24717,10 +24727,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                      - question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 165eb1b3-7be4-51d5-a608-22afee004bdb
+                          question_id: e1f84848-5a14-5178-92d2-579213db7cf0
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -24767,7 +24777,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -24787,7 +24797,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -24809,7 +24819,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -24856,25 +24866,26 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                          - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                          - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                          - fd1039ce-e48a-5114-b877-a744d684f8d3
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
-                            template_version: 1.2.0
+                            template_version: 1.3.0
                             model_version: none
                             timing_version: timing-1
-                            topics_version: 1.0.0
+                            topics_version: 1.1.0
                             intake_version: intake-1
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
                             advice.
+                          about: self
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -24883,10 +24894,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                      - question_id: 6d986614-349f-5afe-9537-44cdc004de98
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 072532ac-6c6f-5d52-aa99-4b275e21be26
+                          question_id: 6d986614-349f-5afe-9537-44cdc004de98
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -24933,7 +24944,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 0c9cc309-e227-51e9-8af8-24bc96de3dc9
+                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -24953,7 +24964,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
+                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -24974,7 +24985,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -25021,25 +25032,26 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 0c9cc309-e227-51e9-8af8-24bc96de3dc9
-                          - 9779b6eb-ce20-5cdb-b9fc-1a8ffeff7c74
-                          - c1f9c4a7-419c-587c-8c9b-2e6653d512fd
+                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                          - fd1039ce-e48a-5114-b877-a744d684f8d3
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
-                            template_version: 1.2.0
+                            template_version: 1.3.0
                             model_version: none
                             timing_version: timing-1
-                            topics_version: 1.0.0
+                            topics_version: 1.1.0
                             intake_version: intake-1
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                             है।
+                          about: self
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -25241,7 +25253,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -25391,7 +25403,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -25569,7 +25581,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -25706,7 +25718,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -25897,7 +25909,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: en
                       generated_at: '2026-11-10T06:00:00Z'
@@ -26047,7 +26059,7 @@ paths:
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
-                      template_version: 1.2.0
+                      template_version: 1.3.0
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
@@ -26215,6 +26227,14 @@ components:
         disclaimer:
           type: string
           title: Disclaimer
+        about:
+          type: string
+          enum:
+          - self
+          - family
+          title: About
+          description: family = asked on one of the user's saved family profiles; same rules and disclaimer
+          default: self
       additionalProperties: false
       type: object
       required:
@@ -26524,6 +26544,7 @@ components:
             - childbirth
             - relationship
             - legal_matters
+            - health_wellbeing
             - general_period_outlook
           - type: 'null'
           title: Topic
@@ -27254,6 +27275,7 @@ components:
             - childbirth
             - relationship
             - legal_matters
+            - health_wellbeing
             - general_period_outlook
           - type: 'null'
           title: Topic
@@ -28319,6 +28341,7 @@ components:
             - childbirth
             - relationship
             - legal_matters
+            - health_wellbeing
             - general_period_outlook
           - type: 'null'
           title: Topic
@@ -30577,6 +30600,7 @@ components:
             - childbirth
             - relationship
             - legal_matters
+            - health_wellbeing
             - general_period_outlook
           - type: 'null'
           title: Topic
@@ -30676,6 +30700,15 @@ components:
           title: Working
           description: Include 'show working'
           default: true
+        relation:
+          type: string
+          enum:
+          - self
+          - family
+          title: Relation
+          description: family = these are one of the user's saved family profiles, so the question may
+            be about that person; with self, questions about another person are refused
+          default: self
       additionalProperties: false
       type: object
       required:
@@ -31893,6 +31926,7 @@ components:
           - childbirth
           - relationship
           - legal_matters
+          - health_wellbeing
           - general_period_outlook
           title: Topic
         name:

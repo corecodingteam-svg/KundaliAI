@@ -20,6 +20,7 @@ TopicKey = Literal[
     "childbirth",
     "relationship",
     "legal_matters",
+    "health_wellbeing",
     "general_period_outlook",
 ]
 QuestionType = Literal["when", "will", "period_outlook"]
@@ -197,3 +198,7 @@ class Answer(_Out):
     working: Working | None = None
     versions: QuestionVersions
     disclaimer: str
+    about: Literal["self", "family"] = Field(
+        default="self",
+        description="family = asked on one of the user's saved family profiles; same rules and disclaimer",
+    )

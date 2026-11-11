@@ -139,13 +139,17 @@ def _has(text: str, phrase: str) -> bool:
 # ---------------------------------------------------------------- pieces
 
 
-def refusal_kind(text: str, rules: _Rules | None = None) -> str | None:
-    """The sensitive category a question falls in, if any."""
+def refusal_kind(text: str, rules: _Rules | None = None, *, family: bool = False) -> str | None:
+    """The sensitive category a question falls in, if any. ``family``: the
+    question is asked on one of the user's own saved family profiles, so
+    asking about that person ("my son's marriage") is allowed."""
     r = rules or load_rules()
     norm = normalise(text)
     for kind, langs in r.sensitive.items():
         if any(_has(norm, p) for ps in langs.values() for p in ps):
             return kind
+    if family:
+        return None
     spaced = f" {norm} "
     for lang, pat in r.other_person.items():
         if pat.search(spaced):
@@ -219,10 +223,12 @@ def classify(
     *,
     llm: Complete | None = None,
     rules: _Rules | None = None,
+    family: bool = False,
 ) -> Intake:
-    """Classify a free-text question (any of en/hi; mixed is fine)."""
+    """Classify a free-text question (any of en/hi; mixed is fine).
+    ``family``: asked on a saved family profile (see refusal_kind)."""
     r = rules or load_rules()
-    kind = refusal_kind(text, r)
+    kind = refusal_kind(text, r, family=family)
     if kind is not None:
         return Intake(None, "when", None, "high", "keywords", refused=True, refusal=kind)
     scores, matched = topic_scores(text, r)
@@ -261,12 +267,18 @@ def classify(
 
 
 def from_user(
-    topic: str, qtype: str | None, months: int | None, text: str | None, as_of: date
+    topic: str,
+    qtype: str | None,
+    months: int | None,
+    text: str | None,
+    as_of: date,
+    *,
+    family: bool = False,
 ) -> Intake:
     """The user picked the topic (and maybe the type/range) from the list.
     Free text, if any, still goes through the refusal check."""
     if text:
-        kind = refusal_kind(text)
+        kind = refusal_kind(text, family=family)
         if kind is not None:
             return Intake(None, "when", None, "high", "user", refused=True, refusal=kind)
     qt = qtype or (question_type(text, topic) if text else None)

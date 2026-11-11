@@ -1,0 +1,22 @@
+# General wellbeing outlook (owner decision 2026-11-11): a gentle,
+# non-diagnostic view of vitality from the 1st house (body, vitality) and
+# the 6th house (resistance, daily routine), and their lords. Never names a
+# disease and always suggests a doctor for any concern. Questions about
+# specific diseases, diagnosis, surgery, death or lifespan are refused at
+# intake. Sources: BPHS ch. 11 (Lagna: body and vitality), ch. 17 (6th
+# house); the Lagna lord's strength as general wellbeing (BPHS ch. 24).
+# No karaka, no age prior, no divisional chart, no backtest event types
+# (health events are never predicted). No delay checks: wording stays
+# gentle. See ADR 0009.
+id: health_wellbeing
+life_area: health
+houses: {1: 1.0, 6: 0.8}
+primary_house: 1
+karakas: []
+karakas_traditional: {}
+varga: 1
+supporting_rules: []
+obstructing_rules: []
+delay_checks: []
+age_prior: null
+event_types: []

@@ -13,9 +13,63 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 5 | 9: content, en + hi, i18n framework | 🟡 Built and tested; **native-speaker and astrologer review pending** | 2026-11-10 |
 | 6 | 10–11: horoscopes, chart images | 🟡 Built and tested; **astrologer review of horoscopes pending** | 2026-11-11 |
 | 7 | 12–13: feedback, life events, ML (shadow) | 🟡 Built and tested; **owner decisions + real data pending** | 2026-11-11 |
-| 7A | 13A + console part 2: questions, backtest | 🟡 Built and tested; **astrologer check of topics + real events pending** | 2026-11-11 |
+| 7A | 13A + console part 2: questions, backtest | 🟡 Built and tested, owner decisions applied; **astrologer check of topics + real events pending** | 2026-11-11 |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 7A owner decisions (2026-11-11)
+
+Applied in "Stage 7A: apply owner decisions". Details: ADR 0009 §10.
+
+1. **Topic definitions, karakas, vargas, age ranges, cut-offs:** defaults
+   kept. The astrologer reviews ADR 0009 and sends changes later.
+2. **Health outlook:**
+   - New topic `health_wellbeing`: 1st and 6th houses and their lords.
+     No karaka, varga, age prior or delay checks; never backtested.
+   - Gentle templates (`summary.health`, en + hi). Every health answer
+     ends with "…not medical advice. For any health concern, please see a
+     doctor."
+   - Still refused: specific diseases, diagnosis, treatment, surgery
+     outcomes, "will I fall ill", death and lifespan.
+3. **Family profiles:**
+   - A question about another person is answered only when asked on one of
+     the user's saved family profiles (`relation != self`; tester preview
+     `relation: family`). On the user's own profile it is refused, asking
+     them to select the family profile.
+   - Same refusals and disclaimer apply; answers carry `about: family`.
+   - The console Ask tab has a "whose chart" choice.
+   - "son"/"daughter" are no longer childbirth keywords.
+4. **Backtests** keep documented birth times only: approved.
+5. **Timing-weight learning** in shadow mode from 50+ check-ins or backtest
+   events per topic: approved.
+6. **Classifier examples** are marked SELF-WRITTEN in
+   `tests/questions/questions_en_hi.yaml`; real questions to follow.
+
+Also:
+- The "ask a question for a saved profile" browser test now uses
+  240-second timeouts.
+- Tag `stage-7` added on `a014c6e`.
+- Versions: topics **1.1.0**, template set **1.3.0**.
+
+New tests:
+- health questions answered (3 en + 3 hi) and specific medical ones refused
+  (3 en + 2 hi)
+- every health answer carries the doctor note and has no disease wording or
+  banned phrases
+- family questions (3 en + 3 hi): refused on the user's own profile,
+  answered on a family profile with `about: family`; sensitive questions
+  stay refused on family profiles
+- API preview with `relation`
+
+Results:
+
+| Check | Mac | Linux (CI-like container) |
+| --- | --- | --- |
+| ruff, black, mypy --strict engine, mypy ., i18n (1,529 keys, 0 missing), hard-coded text, OpenAPI current | ✅ | ✅ |
+| Full suite (`-m "not network"`) | ✅ **1271 passed**, 8 skipped (as before), **0 failed**, including both browser tests in the full run | ✅ **1129 passed**, 3 skipped (7 chunks, as before) |
+| Playwright (incl. ask a question for a saved profile, en + hi) | ✅ | ✅ 2 passed |
 
 ---
 
@@ -151,7 +205,8 @@ database on 2026-11-11.
    - supporting/obstructing rules and age priors
    - the confidence thresholds (calibrated so about 20% of windows are
      "strong")
-2. **Decisions needed:**
+2. **Decisions (answered 2026-11-11, see "Stage 7A owner decisions"
+   above):**
    - **Health questions** are refused as medical. The topic list has no
      health topic. Should "How will my health be next year?" get a
      general, non-diagnostic outlook instead?

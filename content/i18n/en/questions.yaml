@@ -12,6 +12,7 @@ question:
     childbirth: Children
     relationship: Love and relationships
     legal_matters: Legal matters
+    health_wellbeing: Health and wellbeing (general outlook)
     general_period_outlook: General outlook
   topic_lower:
     marriage: marriage
@@ -24,6 +25,7 @@ question:
     childbirth: children
     relationship: love and relationships
     legal_matters: legal matters
+    health_wellbeing: your general wellbeing
     general_period_outlook: the time ahead
   type: {when: "When will it happen?", will: "Will it happen in this period?", period_outlook: "How will this period be?"}
   confidence: {strong: Strong indicators, moderate: Moderate indicators, weak: Weak indicators}
@@ -32,10 +34,10 @@ question:
   refusal:
     death: We do not answer questions about the end of life. Please ask about another area of life, such as career, marriage or education.
     lifespan: We do not answer questions about the length of life. Please ask about another area of life, such as career, marriage or education.
-    medical: We cannot answer health or medical questions. Please consult a qualified doctor. You can ask us about career, marriage, education and more.
+    medical: We cannot answer questions about specific illnesses, diagnosis, treatment or surgery. Please consult a qualified doctor. You can ask for a general wellbeing outlook, or about career, marriage, education and more.
     gambling: We do not answer questions about lottery, betting or gambling.
     harm: We cannot help with questions about harming or influencing other people.
-    other_person: This question seems to be about another person. Please ask it from their own profile, with their birth details.
+    other_person: This question seems to be about another person. Please select their saved family profile and ask there.
   ref: {lagna: Lagna, moon: Moon sign}
   role:
     occupant: "placed in your {house} house"
@@ -46,6 +48,7 @@ question:
     varga: "linked to the {house} house in the divisional chart"
     node_agent: "acts for {planet}"
   affliction: {occupies_primary: occupies the main house, aspects_primary: aspects the main house, conjunct_lord: is with the house lord, aspects_lord: aspects the house lord}
+  health_note: This is a general wellbeing outlook, not medical advice. For any health concern, please see a doctor.
   month_range: "{start} – {end}"
   months: "{n, plural, one {# month} other {# months}}"
 console:
@@ -63,6 +66,9 @@ console:
     karaka_neutral: Gender-neutral (default)
     karaka_traditional: Traditional, by gender
     gender: Gender (for traditional karakas)
+    relation: Whose chart is this?
+    relation_self: The user's own
+    relation_family: A saved family profile
     submit: Ask
     store: Save as a prediction for this console subject
     store_unavailable: Saving needs a saved profile that is a console subject (Events & feedback page).

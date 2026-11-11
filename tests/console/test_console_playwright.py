@@ -51,12 +51,12 @@ def _no_errors(page: object) -> None:
     assert errors.count() == 0, errors.all_inner_texts()
 
 
-def _idle(page: object) -> None:
+def _idle(page: object, timeout: int = 60_000) -> None:
     """Wait until Streamlit has finished the current script run."""
     page.wait_for_timeout(300)  # type: ignore[attr-defined]
     status = page.locator('[data-testid="stStatusWidget"]')  # type: ignore[attr-defined]
     try:
-        status.wait_for(state="hidden", timeout=60_000)
+        status.wait_for(state="hidden", timeout=timeout)
     except playwright.TimeoutError:
         shots = os.environ.get("KUNDALI_CONSOLE_SHOTS")
         if shots:
@@ -155,7 +155,10 @@ def test_ask_question_for_saved_profile_en_and_hi(  # noqa: PLR0915 (one flow)
     import time as _time
 
     page = browser.new_page(viewport={"width": 1600, "height": 1100})  # type: ignore[attr-defined]
-    page.set_default_timeout(90_000)
+    # Generous timeouts: in a full run the console container is busy
+    # (owner request 2026-11-11); a slow step must not fail the test.
+    slow = 240_000
+    page.set_default_timeout(slow)
     page.goto(URL)
     page.get_by_role("textbox", name=t("console.username", "en")).fill(USER)
     page.get_by_role("textbox", name=t("console.password", "en")).fill(PASSWORD)
@@ -167,48 +170,48 @@ def test_ask_question_for_saved_profile_en_and_hi(  # noqa: PLR0915 (one flow)
         box = sb.get_by_label(label)
         box.fill(value)
         box.press("Enter")
-        _idle(page)
+        _idle(page, slow)
 
     enter(t("console.place", "en"), "Lucknow")
     sb.get_by_role("button", name=t("console.search_place", "en")).click()
     sb.get_by_text("Lucknow, Uttar Pradesh").first.wait_for()
-    _idle(page)
+    _idle(page, slow)
     enter(t("console.date_typed", "en"), "15-06-1995")
     enter(t("console.time_of_birth", "en"), "10:30")
     name = f"Playwright Q {int(_time.time())}"
     enter(t("console.name_optional", "en"), name)
     sb.get_by_role("button", name=t("console.save_profile", "en")).click()
-    _idle(page)
+    _idle(page, slow)
     sb.get_by_role("button", name=t("console.compute", "en")).click()  # rerun: list refreshes
-    _idle(page)
+    _idle(page, slow)
     # load it back from the saved-profile list
     picker = sb.locator('[data-testid="stSelectbox"]').filter(
         has_text=t("console.load_profile", "en")
     )
     picker.click()
     try:
-        page.get_by_role("option", name=name).first.click(timeout=30_000)
+        page.get_by_role("option", name=name).first.click(timeout=slow)
     except playwright.TimeoutError:
         shots = os.environ.get("KUNDALI_CONSOLE_SHOTS")
         if shots:
             page.screenshot(path=os.path.join(shots, "ask_profile_pick.png"))
         raise
-    _idle(page)
+    _idle(page, slow)
     assert name in picker.inner_text()
 
     for lang, question in (("en", "When will I get married?"), ("hi", "मेरी शादी कब होगी?")):
         if lang == "hi":
             sb.get_by_text("हिन्दी", exact=True).click()
-            _idle(page)
+            _idle(page, slow)
         sb.get_by_role("button", name=t("console.compute", lang)).click()
-        _idle(page)
+        _idle(page, slow)
         _tab(page, "question", lang)
         main = page.locator('[data-testid="stMain"]')
         box = main.get_by_label(t("console.ask.text", lang))
         box.fill(question)
         box.press("Tab")
         main.get_by_role("button", name=t("console.ask.submit", lang)).click()
-        _idle(page)
+        _idle(page, slow)
         main.get_by_text(t("console.ask.windows", lang)).first.wait_for()
         panel = main.locator('[role="tabpanel"]').filter(has_text=t("console.ask.windows", lang))
         panel.locator('[data-testid="stVegaLiteChart"], .vega-embed').first.wait_for()

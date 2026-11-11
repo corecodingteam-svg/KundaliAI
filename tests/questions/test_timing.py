@@ -187,3 +187,54 @@ def test_answer_fields(chart: Chart, findings: ChartFindings) -> None:
                text="When will I get married?").answer  # fmt: skip
     assert a.question_id != b.question_id and set(a.prediction_ids).isdisjoint(b.prediction_ids)
     assert month_add(date(2026, 12, 1), 13) == date(2028, 1, 1)
+
+
+# ---------------------------------------------------------------- owner decisions (2026-11-11)
+
+
+def test_health_topic_uses_1st_and_6th_houses_only() -> None:
+    tp = load_topics().get("health_wellbeing")
+    assert tp.houses == {1: 1.0, 6: 0.8} and tp.primary_house == 1
+    assert tp.event_types == [] and tp.delay_checks == [] and tp.karakas == []
+
+
+@pytest.mark.parametrize(
+    ("lang", "text"),
+    [("en", "How will my health be next year?"), ("hi", "अगले साल मेरा स्वास्थ्य कैसा रहेगा?")],
+)
+def test_health_outlook_is_gentle_and_points_to_a_doctor(
+    chart: Chart, findings: ChartFindings, lang: str, text: str
+) -> None:
+    from content.i18n import t
+
+    lists, _ = load_banned()
+    a = answer(classify(text, AS_OF), chart=chart, findings=findings, as_of=AS_OF, lang=lang,
+               subject="s", versions=versions(), text=text).answer  # fmt: skip
+    assert a.intake.topic == "health_wellbeing" and not a.refused and a.windows
+    assert a.summary.endswith(t("question.health_note", lang)) and a.disclaimer
+    assert a.delaying_factors == []
+    words = ("disease", "illness", "diagnos", "surgery", "बीमारी", "रोग", "निदान")
+    texts = [a.summary] + [r.text for w in a.windows for r in w.reasons]
+    for x in texts:
+        assert banned_hits(x, lang, lists) == [] and not any(w in x.lower() for w in words), x
+    # the doctor note comes with every health answer, whatever its label
+    for qtype in ("when", "will", "period_outlook"):
+        b = answer(Intake("health_wellbeing", qtype, None, "high", "user"), chart=chart,
+                   findings=findings, as_of=AS_OF, lang=lang, subject="s",
+                   versions=versions()).answer  # fmt: skip
+        assert t("question.health_note", lang) in b.summary
+
+
+def test_family_answers_are_marked_and_keep_the_disclaimer(
+    chart: Chart, findings: ChartFindings
+) -> None:
+    text = "When will my son get married?"
+    a = answer(classify(text, AS_OF, family=True), chart=chart, findings=findings, as_of=AS_OF,
+               lang="en", subject="family-1", versions=versions(), text=text,
+               family=True).answer  # fmt: skip
+    assert a.about == "family" and a.intake.topic == "marriage" and a.windows and a.disclaimer
+    own = answer(classify(text, AS_OF), chart=chart, findings=findings, as_of=AS_OF, lang="en",
+                 subject="self-1", versions=versions(), text=text).answer  # fmt: skip
+    assert (
+        own.refused and own.refusal_key == "question.refusal.other_person" and own.about == "self"
+    )

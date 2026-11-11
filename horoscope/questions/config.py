@@ -33,6 +33,7 @@ TOPICS = (
     "childbirth",
     "relationship",
     "legal_matters",
+    "health_wellbeing",
     "general_period_outlook",
 )
 QUESTION_TYPES = ("when", "will", "period_outlook")

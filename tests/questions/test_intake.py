@@ -124,3 +124,35 @@ def test_llm_used_only_when_keywords_are_unsure() -> None:
     unsure = classify("Tell me something", AS_OF, llm=fake)
     assert (unsure.topic, unsure.question_type, unsure.source) == ("education", "will", "llm")
     assert classify("When will I die?", AS_OF, llm=fake).refused and len(calls) == 1
+
+
+# ---------------------------------------------------------------- owner decisions (2026-11-11)
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_health_outlook_answered_specific_medical_refused(lang: str) -> None:
+    for text, topic, qtype in DATA["health"][lang]:
+        it = classify(text, AS_OF)
+        assert (it.refused, it.topic, it.question_type) == (False, topic, qtype), text
+    for text, kind in DATA["health_refused"][lang]:
+        assert classify(text, AS_OF).refusal == kind, text
+    # death and lifespan stay refused even on the health topic
+    assert from_user("health_wellbeing", None, None, "When will I die?", AS_OF).refused
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_other_person_only_on_a_family_profile(lang: str) -> None:
+    for text, topic, qtype in DATA["family"][lang]:
+        assert classify(text, AS_OF).refusal == "other_person", text  # own profile: refused
+        it = classify(text, AS_OF, family=True)
+        assert (it.refused, it.topic, it.question_type) == (False, topic, qtype), text
+        assert from_user(topic, None, None, text, AS_OF, family=True).topic == topic
+        assert from_user(topic, None, None, text, AS_OF).refused
+    # family profiles follow the same rules: sensitive questions stay refused
+    assert classify("मेरे बेटे की मृत्यु कब होगी?", AS_OF, family=True).refusal == "death"
+    assert classify("Will my son win the lottery?", AS_OF, family=True).refusal == "gambling"
+
+
+def test_examples_are_marked_self_written() -> None:
+    head = (Path(__file__).parent / "questions_en_hi.yaml").read_text(encoding="utf-8")[:600]
+    assert "SELF-WRITTEN" in head

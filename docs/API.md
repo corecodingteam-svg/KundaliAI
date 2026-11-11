@@ -123,7 +123,8 @@ The answer object (`data`):
 | --- | --- |
 | `intake` | `topic`, `topic_name`, `question_type` (`when` / `will` / `period_outlook`), `time_range_months`, `confidence` (`high` / `low`), `source` (`keywords` / `llm` / `user`), `needs_topic` |
 | `topic_choices` | When `intake.needs_topic` is true: show this list and ask again with `topic` |
-| `refused`, `refusal_key`, `refusal` | Sensitive or out-of-scope questions are refused with a polite message: death, lifespan, health/medical, lottery/betting, harming others, another person's life. No windows. |
+| `refused`, `refusal_key`, `refusal` | Sensitive or out-of-scope questions are refused with a polite message: death, lifespan, specific diseases / diagnosis / surgery, lottery/betting, harming others, and another person's life when asked on the user's own profile. No windows. |
+| `about` | `self`, or `family` when asked on one of the user's saved family profiles. Ask about a family member from **their** profile: there, "When will my son get married?" is answered. Same rules and disclaimer. |
 | `summary` | One templated sentence |
 | `likelihood` | `label` strong / moderate / weak and its text. **Never a percentage.** |
 | `windows[]` (max 3) | `rank`, `start`/`end` (first/last day), `start_month`/`end_month`, `period` (localised), `score` (relative, 50 = typical month), `confidence` + `confidence_label` ("Strong indicators"), `reasons[]` (`key`, `text`), `prediction_id` |
@@ -133,13 +134,17 @@ The answer object (`data`):
 | `versions` | engine, ruleset, template, model, `timing_version`, `topics_version`, `intake_version` |
 | `disclaimer` | Always present |
 
+A general **wellbeing outlook** ("How will my health be next year?",
+"अगले साल मेरा स्वास्थ्य कैसा रहेगा?") is answered with gentle wording. The
+`summary` always ends with a note to see a doctor for any concern.
+
 Timings come only from engine calculations (ADR 0009). An optional LLM may
 only classify the text, and is off by default.
 
 **Live now, internal only (tester role).**
 - `POST /v1/questions/preview`: birth details + `question`, with optional
-  `as_of`, `karaka_mode` (`neutral` / `traditional`), `gender` and
-  `working`. Adds `working`: significators with roles, afflicting planets,
+  `as_of`, `karaka_mode` (`neutral` / `traditional`), `gender`, `working`
+  and `relation` (`self` / `family`). Adds `working`: significators with roles, afflicting planets,
   dasha periods in the range, double-transit months, and factor
   contributions per window.
 - `POST/GET /v1/console/profiles/{id}/questions`: ask for a console subject

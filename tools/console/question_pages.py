@@ -90,6 +90,9 @@ def ask_tab(cfg: ConsoleConfig, api: ApiClient) -> None:
         mode = _pick(c2[1], "radio", L("console.ask.karaka_mode"), ["neutral", "traditional"],
                      lambda m: L(f"console.ask.karaka_{m}"), "ask_mode", horizontal=True)  # fmt: skip
         gender = c2[2].selectbox(L("console.ask.gender"), ["", "female", "male"], key="ask_gender")
+        relation = _pick(st, "radio", L("console.ask.relation"), ["self", "family"],
+                         lambda r: L(f"console.ask.relation_{r}"), "ask_relation",
+                         horizontal=True)  # fmt: skip
         subject = _subject_for_loaded_profile(api)
         save = st.checkbox(L("console.ask.store"), key="ask_store", disabled=subject is None)
         if subject is None:
@@ -113,11 +116,11 @@ def ask_tab(cfg: ConsoleConfig, api: ApiClient) -> None:
                 )
                 st.success(L("console.ask.stored", id=resp["data"]["question_id"],
                              count=len(resp["data"]["prediction_ids"])))  # fmt: skip
-                prev = api.question_preview(_preview_body(body, q, as_of, mode, gender))
+                prev = api.question_preview(_preview_body(body, q, as_of, mode, gender, relation))
                 st.session_state.qa = prev
             else:
                 st.session_state.qa = api.question_preview(
-                    _preview_body(body, q, as_of, mode, gender)
+                    _preview_body(body, q, as_of, mode, gender, relation)
                 )
         except ApiError as exc:
             st.error(L("console.error.api", detail=str(exc)))
@@ -128,7 +131,7 @@ def ask_tab(cfg: ConsoleConfig, api: ApiClient) -> None:
 
 
 def _preview_body(
-    body: dict[str, Any], q: dict[str, Any], as_of: date, mode: str, gender: str
+    body: dict[str, Any], q: dict[str, Any], as_of: date, mode: str, gender: str, relation: str
 ) -> dict[str, Any]:
     return {
         "birth": body["birth"],
@@ -138,6 +141,7 @@ def _preview_body(
         "karaka_mode": mode,
         "gender": gender or None,
         "working": True,
+        "relation": relation,
     }
 
 

@@ -44,12 +44,14 @@ def _llm() -> Any:
     return default_llm(s.question_llm, s.llm_model)
 
 
-def intake_for(q: QuestionIn, as_of: dt.date) -> Intake:
-    """Classifier for free text; the user's chosen topic wins over it."""
+def intake_for(q: QuestionIn, as_of: dt.date, family: bool = False) -> Intake:
+    """Classifier for free text; the user's chosen topic wins over it.
+    ``family``: asked on one of the user's saved family profiles, so a
+    question about that person is allowed (owner decision 2026-11-11)."""
     if q.topic is not None:
-        return from_user(q.topic, q.question_type, q.range_months, q.text, as_of)
+        return from_user(q.topic, q.question_type, q.range_months, q.text, as_of, family=family)
     assert q.text is not None  # noqa: S101 (validated: text or topic)
-    it = classify(q.text, as_of, llm=_llm())
+    it = classify(q.text, as_of, llm=_llm(), family=family)
     if q.question_type is not None or q.range_months is not None:
         from dataclasses import replace
 
@@ -71,6 +73,7 @@ def _ask(
     gender: str | None,
     karaka_mode: Any,
     working: bool,
+    family: bool = False,
 ) -> Result:
     from api.deps import horoscope_versions
     from api.services import live_weights
@@ -78,7 +81,7 @@ def _ask(
     _, overrides = live_weights()
     findings = build_findings(chart, overrides=overrides)
     return answer(
-        intake_for(q, as_of),
+        intake_for(q, as_of, family),
         chart=chart,
         findings=findings,
         as_of=as_of,
@@ -89,6 +92,7 @@ def _ask(
         gender=gender,
         karaka_mode=karaka_mode,
         working=working,
+        family=family,
     )
 
 
@@ -100,6 +104,7 @@ def preview(body: QuestionPreviewIn, lang: str) -> Answer:
     res = _ask(
         chart, body.question, body.as_of or today_ist(), lang, birth_subject(chart),
         gender=body.gender, karaka_mode=body.karaka_mode, working=body.working,
+        family=body.relation == "family",
     )  # fmt: skip
     return res.answer
 
@@ -127,6 +132,7 @@ def ask_for_subject(
     res = _ask(
         chart, body, body.as_of or today_ist(), lang, str(profile.id),
         gender=profile.gender, karaka_mode=body.karaka_mode, working=False,
+        family=profile.relation != "self",
     )  # fmt: skip
     a = res.answer
     area = load_topics().get(a.intake.topic).life_area if a.intake.topic else None

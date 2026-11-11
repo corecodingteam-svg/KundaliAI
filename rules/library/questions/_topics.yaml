@@ -4,7 +4,7 @@
 #
 # These files are NOT loaded by the rule engine (rules/dsl.py reads only
 # rules/library/*.yaml); horoscope/questions/topics.py loads them.
-version: "1.0.0"
+version: "1.1.0"
 topics:
   - marriage
   - career_job
@@ -16,4 +16,5 @@ topics:
   - childbirth
   - relationship
   - legal_matters
+  - health_wellbeing
   - general_period_outlook

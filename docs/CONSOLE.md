@@ -124,11 +124,17 @@ attempts, a browser session is locked until it is reloaded.
    - set the **Range** (1-15 years, default 5) and the **As of** date
      (pretend "today" is that date)
    - set the **Karakas**: gender-neutral (default) or traditional by gender
+   - say **whose chart** it is: the user's own, or a saved family profile.
+     A question about another person ("When will my son get married?") is
+     answered only for a family profile; on the user's own chart it is
+     refused.
 3. **Ask** shows:
    - the detected topic, type, range and confidence (`keywords` / `llm` /
      `user`)
    - refused questions show the polite refusal; unclear ones ask you to pick
      a topic
+   - health questions get only a general wellbeing outlook ending with the
+     doctor note; specific illnesses, surgery and the like are refused
    - the summary and likelihood
    - the **top windows as cards** (period, relative score, strong /
      moderate / weak indicators, reasons)
