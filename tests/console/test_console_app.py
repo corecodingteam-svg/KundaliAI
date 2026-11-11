@@ -29,6 +29,7 @@ from api.settings import Settings, get_settings
 from db.crypto import generate_key, get_cipher
 from engine.geo import PlaceIndex, search_places
 from tests.db.test_database import ADMIN_URL, _alembic, _reachable
+from tests.settings_patch import use_settings
 from tools.console import store
 from tools.console.auth import hash_password
 
@@ -66,8 +67,8 @@ def db_url() -> Iterator[str]:
 @pytest.fixture(scope="module")
 def api_url(db_url: str) -> Iterator[str]:
     mp = pytest.MonkeyPatch()
-    settings = Settings(env="staging", console_api_token=TOKEN, database_url=db_url)
-    mp.setattr("api.deps.get_settings", lambda: settings)
+    settings = Settings(env="dev", console_api_token=TOKEN, database_url=db_url)
+    use_settings(mp, settings)
     mp.setattr(places, "engine_search", partial(search_places, index=PlaceIndex(FIXTURE)))
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -96,9 +97,9 @@ def env(monkeypatch: pytest.MonkeyPatch, api_url: str, db_url: str) -> Iterator[
     monkeypatch.setenv(
         "KUNDALI_CONSOLE_USERS", "tester:" + hash_password(PASSWORD, iterations=1000)
     )
-    monkeypatch.setenv("KUNDALI_ENV", "staging")
+    # env logins + the console token are local-development only (Stage 8)
+    monkeypatch.setenv("KUNDALI_ENV", "dev")
     monkeypatch.setenv("KUNDALI_DATABASE_URL", db_url)
-    # staging refuses the development encryption key, so give it a real one
     monkeypatch.setenv("KUNDALI_FIELD_ENCRYPTION_KEY", FIELD_KEY)
     get_settings.cache_clear()
     get_cipher.cache_clear()
@@ -125,6 +126,14 @@ def test_console_refuses_prod(monkeypatch: pytest.MonkeyPatch, env: str) -> None
     monkeypatch.setenv("KUNDALI_ENV", "prod")
     at = AppTest.from_file(APP, default_timeout=60).run()
     assert "runs only in dev, staging" in at.error[0].value
+    assert not at.text_input
+
+
+def test_env_logins_refused_in_staging(monkeypatch: pytest.MonkeyPatch, env: str) -> None:
+    monkeypatch.setenv("KUNDALI_ENV", "staging")
+    monkeypatch.setenv("KUNDALI_CONSOLE_AUTH", "env")
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert "only in local development" in at.error[0].value
     assert not at.text_input
 
 
@@ -162,7 +171,7 @@ def test_horoscope_tab_and_production_charts(env: str, lang: str) -> None:
     at.radio(key="lang_pick").set_value(lang).run()
     at.button(key="compute").click().run()
     _ok(at)
-    assert any("<svg" in str(getattr(i, "proto", "")) or True for i in at.get("imgs"))
+    assert at.get("image") or at.get("imgs")  # chart image (element renamed in Streamlit 1.6x)
     at.button(key="h_go").click().run()
     _ok(at)
     generic, personal = at.session_state["horoscopes"]
@@ -203,18 +212,18 @@ def test_matching_returns_a_score(env: str) -> None:
 def test_verdict_saves_and_shows_in_dashboard_and_csv(env: str) -> None:
     at = _login()
     at.button(key="compute").click().run()
-    at.radio(key="v_summary_tab_r_en").set_value(t("console.incorrect", "en"))
-    at.text_input(key="v_summary_tab_c").input("Lagna degree looks off")
     rule = next(
         r["rule_id"]
         for r in at.session_state["resp"]["data"]["findings"]["active"]
         if r["family"] not in ("lordship", "placement")
     )
-    at.radio(key=f"v_findings_{rule}_r_en").set_value(t("console.incorrect", "en"))
-    at.run()
-    labels = [b for b in at.button if b.label == "Save verdict"]
-    labels[0].click().run()  # summary tab form
+    # Form values are committed only by that form's submit (Streamlit 1.6x
+    # drops pending form values on other reruns): set, then submit, per form.
+    at.radio(key="v_summary_tab_r_en").set_value(t("console.incorrect", "en"))
+    at.text_input(key="v_summary_tab_c").input("Lagna degree looks off")
+    next(b for b in at.button if b.label == "Save verdict").click().run()  # summary tab form
     _ok(at)
+    at.radio(key=f"v_findings_{rule}_r_en").set_value(t("console.incorrect", "en"))
     finding_form = next(b for b in at.button if b.label == "Save verdict" and rule in b.form_id)
     finding_form.click().run()
     _ok(at)
@@ -358,7 +367,7 @@ def test_ask_question_tab(env: str, lang: str, question: str) -> None:
     assert d["intake"]["topic"] == "marriage" and d["windows"] and d["language"] == lang
     shown = " ".join(m.value for m in at.markdown)
     assert d["windows"][0]["reasons"][0]["text"] in shown
-    assert at.get("arrow_vega_lite_chart"), "timeline chart"
+    assert at.get("vega_lite_chart") or at.get("arrow_vega_lite_chart"), "timeline chart"
     at.toggle(key="ask_working").set_value(True).run()
     _ok(at)
     assert len(at.dataframe) >= 3  # significators, dasha periods, contributions

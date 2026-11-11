@@ -1,0 +1,20 @@
+meta {
+  name: Health (Hindi)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/health
+  body: none
+  auth: none
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+}
+
+docs {
+  Liveness: the process is up and serving requests.
+}

@@ -1,163 +1,361 @@
-# Kundali Engine API v1: guide for the app team
+# Kundali Engine API v1: integration guide for the app team
 
-**Contract:** [`openapi/openapi-v1.yaml`](../openapi/openapi-v1.yaml) (OpenAPI 3.1,
-43 operations). It is generated from the server code by
-`scripts/export_openapi.py`, and CI fails if it drifts from the code.
+Everything the Astro app (Flutter: Android, iOS, web) needs to call the API.
 
-## Mock server (use it now)
+| What | Where |
+| --- | --- |
+| Contract (source of truth) | [`openapi/openapi-v1.yaml`](../openapi/openapi-v1.yaml): OpenAPI 3.1, 78 operations, en + hi examples for each. Interactive docs: `GET /v1/docs` on any dev/staging server. |
+| Dart SDK (Flutter) | [`clients/dart/kundali_api`](../clients/dart/kundali_api): generated, do not edit. Regenerate with `uv run python scripts/generate_sdk.py --check`. |
+| Bruno collection | [`clients/bruno`](../clients/bruno): every app operation in English and Hindi, with `local` and `staging` environments. |
+| Mock server | `docker compose up -d mock` → `http://127.0.0.1:4010` (returns the spec examples). |
 
-```bash
-docker compose up -d mock          # http://127.0.0.1:4010
-curl -H 'Authorization: Bearer test' http://127.0.0.1:4010/v1/profiles
-curl -H 'Authorization: Bearer test' -H 'Prefer: example=hi' \
-     'http://127.0.0.1:4010/v1/horoscope/leo?period=daily'
+Internal operations (Test Console previews, `/v1/console/*`, `/v1/admin/*`)
+are marked `x-internal` and are **not** in the SDK or the Bruno collection.
+
+---
+
+## 1. Signing in (Firebase)
+
+The API never issues credentials. The app signs the user in with **Firebase
+Auth** (project **`kundalipro`**) and sends the Firebase **ID token** on
+every call:
+
+```text
+Authorization: Bearer <Firebase ID token>
 ```
 
-- Every operation returns its documented example: English by default, Hindi
-  with `Prefer: example=hi`.
-- Any non-empty `Authorization: Bearer …` header is accepted. Without one, you
-  get `401`.
-- The mock validates your requests against the schema (bad input → `422`), so
-  it catches contract mistakes early.
-- To run the mock without this repo:
-  `docker run -p 4010:4010 -v $PWD/openapi:/o stoplight/prism:5.14.1 mock -h 0.0.0.0 /o/openapi-v1.yaml`.
+```dart
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:kundali_api/api.dart';
 
-## Conventions
+final auth = HttpBearerAuth()
+  ..accessToken = () => _cachedIdToken;   // String or String Function()
+final client = ApiClient(basePath: 'https://api.staging.example', authentication: auth)
+  ..addDefaultHeader('Accept-Language', 'hi');
+
+// Before calls (and on every refresh): the SDK reads the token synchronously.
+_cachedIdToken = await FirebaseAuth.instance.currentUser!.getIdToken();
+```
+
+- **Token lifetime:** an ID token lasts 1 hour. `getIdToken()` refreshes it
+  automatically when needed. Listen to `FirebaseAuth.instance.idTokenChanges()`
+  to keep `_cachedIdToken` current.
+- **On `401`:** look at `code`:
+  - `token_expired` / `token_revoked` / `invalid_token`: call
+    `getIdToken(true)` and retry **once**; if it fails again, sign the user out.
+  - `user_disabled`: show "account disabled".
+  - `unauthorized`: no token was sent.
+- **`503 auth_unavailable`:** Google's key service could not be reached; retry with back-off.
+- **First call creates the account.** There is no sign-up endpoint: the first
+  authenticated request creates the internal user. `GET /v1/me` is a good
+  first call. Only the Firebase uid is stored; the API never reads the
+  user's email, phone or display name from the token.
+- **Roles:** the custom claim `role` (`tester`, `admin`) grants internal
+  access. Normal users have none. `GET /v1/me` shows the role.
+
+### Signing in during development
+
+| Situation | How |
+| --- | --- |
+| Local API (`docker compose up api`, `KUNDALI_ENV=dev`) without Firebase | Send `X-Dev-User: <any name>` instead of a token, e.g. `X-Dev-User: priya-test`. Each name is a separate test user. Add `X-Dev-Role: tester` or `admin` for internal endpoints. **These headers are ignored in staging and prod.** The Bruno `local` environment already does this. |
+| Local API with real sign-in | Create test accounts in the Firebase console (project `kundalipro`, Authentication → Users, Email/Password provider enabled) and sign in from the app. The local API verifies real tokens from that project. |
+| Firebase Auth Emulator | Start the emulator and set `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099` for the API (dev only; any other environment refuses all tokens while that variable is set). |
+| Staging | Real Firebase accounts only. Testers get the `tester` role with `scripts/set_role.py` (backend team). |
+
+---
+
+## 2. Conventions
 
 | Topic | Rule |
 | --- | --- |
-| Base path | `/v1` |
-| Success body | `{"data": …, "meta": {engine_version, ruleset_version, template_version, model_version, language, generated_at}}` |
-| Errors | RFC 9457 `application/problem+json`: `{type, title, status, code, detail?, instance?, errors?}`. Branch on `code` (stable), show `title` (localised). |
-| Language | `Accept-Language` picks any served language (`en`, `hi` at launch; exact tag, then base language, then `en`). `meta.language` says what you got; `meta.template_version` which interpretation templates produced the text. See `docs/LANGUAGES.md`. |
-| Auth | `Authorization: Bearer <Firebase ID token>`; only `/v1/health` and `/v1/version` are public. |
-| Engine keys | Planets (`sun` … `ketu`), signs `1-12` (Aries = 1), nakshatras `1-27` and dasha lords are language-neutral keys. Responses keep these keys and add text next to them: findings carry `name`, `interpretation`, `timing`, `reason_texts`, `cancellation_texts`, `life_areas[].text`, remedy `text`; matching carries `text` (koota names and explanations, verdict, flags, Manglik). Reasons also stay as `{key, args}` messages for audit. |
-| Dates | ISO 8601. Datetimes are UTC (`Z`) unless the field is local, e.g. panchang times carry their offset. |
-| Regions | `PlaceResult.region` (e.g. `IN.36`) from place search should be sent back as `birth.place.region`; it selects the Purnimanta/Amanta month. Both month names are always returned. |
-| Durations | `utc_offset` in charts is an ISO 8601 duration (`PT5H30M`); in requests, send `"+05:30"`. |
-| Pagination | `?cursor=&limit=`; the response has `data.next_cursor` (null on the last page). |
-| Status | `x-status: live` operations work on the real server today. `x-status: draft` operations return `501 not_implemented` until their stage lands. |
+| Base path | `/v1`. JSON over HTTPS. Request bodies up to 64 KB (`413 payload_too_large`). |
+| Success body | `{"data": …, "meta": {engine_version, ruleset_version, template_version, model_version, language, generated_at}}`. Keep `meta` with anything you store or report as a bug. |
+| Errors | RFC 9457 `application/problem+json`: `{type, title, status, code, detail?, instance?, errors?}`. **Branch on `code`** (stable); **show `title`** (already localised). `errors[]` lists bad fields as `{loc, msg}`. |
+| Language | `Accept-Language: hi` or `en` (any served language; falls back to `en`). `meta.language` says what you got. |
+| Disclaimer | Every prediction (horoscope, findings, yogas, doshas, matching, question answer) carries `disclaimer`: show it. |
+| Ownership | A profile, event, question, prediction or device that is not the caller's answers **404** (never 403). |
+| Engine keys | Planets (`sun` … `ketu`), signs `1-12` (Aries = 1), nakshatras `1-27`: language-neutral keys next to localised text. |
+| Dates | ISO 8601. Instants are UTC (`Z`) unless the field is local; birth `time` is local clock time (`HH:MM:SS`). Supported dates: 1800-01-02 … 2399-12-30. |
+| Pagination | `?limit=` and `?cursor=`; responses carry `data.next_cursor` (null on the last page). Cursors are opaque. |
+| Compression | Send `Accept-Encoding: br, gzip` (Dart's `http` does gzip by default). |
+| IDs | UUIDs. Question and prediction ids are deterministic (asking the same question on the same day returns the same answer). |
 
-## Live today (real server, `docker compose up api`)
+---
 
-| Endpoint | Notes |
+## 3. Recommended onboarding flow
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant Firebase
+  participant API
+  App->>Firebase: sign in (phone / Google / email)
+  App->>API: GET /v1/notices (public)
+  App->>App: show privacy notice
+  App->>API: PUT /v1/me/privacy {privacy_notice_version}
+  App->>API: GET /v1/places/search?q=…
+  App->>API: POST /v1/profiles (relation self, time accuracy, time source)
+  App->>App: optional: training-consent screen (separate, default off)
+  App->>API: PUT /v1/me/consent {training_consent, consent_text_version}
+  App->>API: POST /v1/profiles/{id}/events/batch (3-5 past events)
+  App->>API: POST /v1/devices (push token)
+  App->>API: GET /v1/profiles/{id}/horoscope?period=daily
+```
+
+1. **Sign in** with Firebase, then `GET /v1/me` (creates the account).
+2. **Privacy notice:** `GET /v1/notices` returns the current privacy notice
+   and training-consent notice in the user's language, with their versions.
+   Show the privacy notice and record acceptance with
+   `PUT /v1/me/privacy {"privacy_notice_version": "2026-11-v1"}`. When
+   `GET /v1/notices` shows a newer version than `GET /v1/me`, show it again.
+3. **Birth details:** place search (`GET /v1/places/search?q=लखनऊ`), then
+   `POST /v1/profiles` with `relation: self`:
+   - `birth.time` (or `null` if unknown) and `birth.time_accuracy` (`exact`,
+     `approx_15min`, `approx_1hr`, `unknown`);
+   - `birth.place` exactly as returned by place search (keep `geoname_id` and
+     `region`: the region selects the lunar month system);
+   - `birth_time_source` (`birth_certificate`, `hospital_record`,
+     `family_memory`, `estimate`): ask "Where does this time come from?".
+     Only documented times are used for learning and backtests.
+4. **Training consent (separate, optional):** show the
+   `training_consent` notice text with an unticked choice. Send
+   `PUT /v1/me/consent {"training_consent": true|false, "consent_text_version": "2026-11-v1"}`.
+   Using the app must not depend on it.
+5. **3-5 past events:** `POST /v1/profiles/{id}/events/batch` (all or
+   nothing) — e.g. first job, marriage, relocation, with `date_precision`
+   (`day` / `month` / `year`: send the first day of the month/year). They
+   power backtesting and, with consent, learning.
+6. **Push:** `POST /v1/devices` with the FCM token.
+7. **First horoscope:** `GET /v1/profiles/{id}/horoscope?period=daily`.
+
+Family members: `POST /v1/profiles` with `relation` `spouse`, `child`,
+`parent`, `sibling`, `friend` or `other` (max 20 profiles, one `self`).
+Questions about a family member ("When will my son marry?") must be asked on
+**that member's** profile.
+
+---
+
+## 4. Endpoints with examples
+
+`$T` is a Firebase ID token; `$P` a profile id. Full request and response
+examples (en + hi) for every operation are in the spec and in Bruno.
+
+### Meta, notices, places (public except search)
+
+```bash
+curl https://$HOST/v1/health
+curl https://$HOST/v1/version
+curl -H 'Accept-Language: hi' https://$HOST/v1/notices
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/places/search?q=Lucknow&limit=5'
+```
+
+### Account
+
+```bash
+curl -H "Authorization: Bearer $T" https://$HOST/v1/me
+curl -X PUT -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d '{"privacy_notice_version":"2026-11-v1"}' https://$HOST/v1/me/privacy
+curl -X PUT -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d '{"training_consent":true,"consent_text_version":"2026-11-v1"}' https://$HOST/v1/me/consent
+curl -H "Authorization: Bearer $T" https://$HOST/v1/me/consent      # 404 until decided
+curl -H "Authorization: Bearer $T" https://$HOST/v1/me/export       # everything, as JSON
+curl -X DELETE -H "Authorization: Bearer $T" https://$HOST/v1/me    # see §7
+```
+
+### Profiles
+
+```bash
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' https://$HOST/v1/profiles -d '{
+  "name": "Asha Verma", "relation": "self", "gender": "female",
+  "birth": {"date": "1990-05-15", "time": "10:30:00", "time_accuracy": "exact",
+            "place": {"geoname_id": 1264733, "name": "Lucknow, Uttar Pradesh, India",
+                      "latitude": 26.8467, "longitude": 80.9462,
+                      "timezone": "Asia/Kolkata", "region": "IN.36"}},
+  "birth_time_source": "birth_certificate"}'
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles?limit=20'
+curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P
+curl -X PUT -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d @profile.json https://$HOST/v1/profiles/$P
+curl -X DELETE -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P
+```
+
+Errors: `409 self_profile_exists`, `409 profile_limit`, `422 birth_outside_range`.
+
+### Charts and dashas
+
+```bash
+curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/kundali               # ?ayanamsa=raman&house_system=equal
+curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/charts/D9
+curl -H "Authorization: Bearer $T" -H 'Accept-Language: hi' \
+     'https://$HOST/v1/profiles/$P/charts/D1/image?style=north&theme=dark&format=svg' -o d1.svg
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/charts/D9/image?format=png&scale=3' -o d9.png
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/dasha?levels=2&limit=200'
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/dasha?system=yogini&levels=2'
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/dasha/current?date=2026-11-10T00:00:00Z'
+```
+
+Images: SVG (default) or PNG at 1x/2x/3x; labels in the request language;
+versions in `X-Engine-Version` etc. headers.
+
+### Interpretation and transits
+
+```bash
+curl -H "Authorization: Bearer $T" -H 'Accept-Language: hi' https://$HOST/v1/profiles/$P/findings
+curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/yogas
+curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/doshas
+curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/ashtakavarga
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/transits?date=2026-11-10'
+```
+
+### Horoscopes
+
+```bash
+curl -H 'Accept-Language: hi' 'https://$HOST/v1/horoscope/leo?period=daily'               # public, CDN
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/horoscope?period=weekly'
+```
+
+Periods: `daily`, `weekly`, `monthly`, `quarterly`, `yearly` (personal
+yearly = Varshphal-lite). Each horoscope has `predictions[]` with
+`prediction_id`s: these come back later as check-ins.
+
+### Questions
+
+```bash
+curl -X POST -H "Authorization: Bearer $T" -H 'Accept-Language: hi' -H 'Content-Type: application/json' \
+     -d '{"text":"मेरी शादी कब होगी?"}' https://$HOST/v1/profiles/$P/questions
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d '{"topic":"career_job","question_type":"when","range_months":36}' https://$HOST/v1/profiles/$P/questions
+curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/questions?limit=20'   # newest first
+```
+
+| Answer field | Use |
 | --- | --- |
-| `GET /v1/health`, `GET /v1/version` | public |
-| `GET /v1/places/search?q=&lang=&limit=` | English or Hindi query and display; old names (Bombay) work; `"Lucknow, Uttar"` narrows by state |
-| `POST /v1/charts/preview` | **Internal (tester role)**, not for the app. D1 + 16 vargas + current Vimshottari/Yogini dasha + panchang at birth + transits (Sade Sati/Dhaiya) at `at` + Ashtakavarga; nothing is stored. In local dev, send `X-Dev-Role: tester`. |
-| `POST /v1/matching/preview` | **Internal (tester role).** Guna Milan (8 kootas, explanation keys) + Manglik for two births; nothing is stored. |
-| `GET /v1/horoscope/{moon_sign}?period=&date=` | **Public.** Generic horoscope (Moon sign as Lagna, transits only), pre-generated nightly and served from the cache; `Cache-Control: public, max-age=` until the period ends. Text in the `Accept-Language` language. |
-| `GET /v1/horoscope/{moon_sign}/preview` | **Internal (tester role).** Same, computed fresh. |
-| `POST /v1/horoscope/preview` | **Internal (tester role).** Personal horoscope for unsaved birth details (dasha, transits from Moon and Lagna, Ashtakavarga, active yogas; yearly = Varshphal year). |
-| `POST /v1/charts/preview/image` | **Internal (tester role).** Production chart image: North/South Indian, any varga, light/dark, degrees, SVG or PNG (1x/2x/3x; 503 `png_unavailable` without Cairo). Version headers `X-Engine-Version` etc. |
+| `intake.needs_topic`, `topic_choices` | The text was unclear: show the topics and ask again with `topic`. |
+| `refused`, `refusal` | Show `refusal` (polite, localised). Death, lifespan, specific illnesses/diagnosis/surgery, gambling, harming others, and another person on your own profile. |
+| `about` | `self` or `family` (asked on a family profile). |
+| `summary`, `likelihood` | Headline text; likelihood is strong / moderate / weak, **never a percentage**. |
+| `windows[]` (≤ 3) | `period` (localised), `score` (50 = typical month), `confidence_label`, `reasons[].text`, `prediction_id`. |
+| `delaying_factors[]`, `monthly_scores[]` | Explanations; draw `monthly_scores` as a timeline. |
+| `disclaimer` | Always show. Health outlooks end with "see a doctor". |
 
-Horoscope fields: `overall_score`, `areas[]` (score, band, text, `drivers`),
-`summary`, `key_dates[]`, `events[]`, `lucky` (colour, number, hora window,
-rule), `dos`, `donts`, `remedies` + `remedies_disclaimer`, `predictions[]`
-(`prediction_id`, area, kind, window, `rule_ids`), `dasha`, `varshphal`,
-`versions` (incl. `scoring_version`) and `disclaimer`. Rules: ADR 0007.
-`GET /v1/profiles/{id}/horoscope` and `/charts/{varga}/image` use the same
-builders once profiles are stored (Stage 8).
+Timings come only from engine calculations; no LLM ever produces dates.
 
-## Stage 7: life events, check-ins, consent, learning
+### Life events, check-ins, reactions
 
-**For the app (contract only, live in Stage 8).** The drafts are updated:
-- `POST /v1/profiles/{id}/events` (month/year precision: send the first day)
-- `POST /v1/profiles/{id}/events/batch`: onboarding, 3-5 past events, all or
-  nothing
-- `GET /v1/feedback/pending`: items now carry `area` and `kind`
-- `POST /v1/predictions/{id}/feedback`: allowed only after the window ends;
-  409 `feedback_not_due` before
-- `POST /v1/horoscope/reactions`: thumbs up/down, engagement only, never an
-  accuracy label
-- `PUT /v1/me/consent`: `consent_text_version` `2026-11-v1`; the text is the
-  i18n key `consent.training.v1` (en + hi)
+```bash
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' https://$HOST/v1/profiles/$P/events/batch -d '{
+  "events": [{"type":"first_job","date":"2012-07-01","date_precision":"month"},
+             {"type":"marriage","date":"2016-02-14"},
+             {"type":"relocation","date":"2019-01-01","date_precision":"year"}]}'
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d '{"type":"promotion","date":"2025-04-01","date_precision":"month","note":"Team lead"}' https://$HOST/v1/profiles/$P/events
+curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/events
+curl -X DELETE -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/events/$EVENT
+curl -H "Authorization: Bearer $T" -H 'Accept-Language: hi' https://$HOST/v1/feedback/pending
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d '{"outcome":"happened","comment":"Got the offer"}' https://$HOST/v1/predictions/$PRED/feedback
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d '{"scope":"sign","moon_sign":5,"period":"daily","start_date":"2026-11-10","reaction":"up"}' \
+     https://$HOST/v1/horoscope/reactions
+```
 
-Life events now return `source` (`user` / `astrologer` / `import`). New
-error codes:
-- `event_in_future`, `event_before_birth`, `duplicate_event` (409)
-- `event_batch_size`, `feedback_not_due` (409)
-- `unknown_consent_version`
+Event types: `marriage`, `engagement`, `divorce`, `childbirth`, `first_job`,
+`job_change`, `promotion`, `job_loss`, `business_start`, `relocation`,
+`foreign_travel`, `property_purchase`, `vehicle_purchase`,
+`education_milestone`, `major_illness`, `surgery`, `accident`,
+`death_of_parent`, `financial_gain`, `financial_loss`, `legal_case`,
+`spiritual_initiation`, `other`.
 
-**Live now, internal only (Test Console, tester role).** All under
-`/v1/console/`:
-- `subjects`: enable events for a saved test profile
-- `profiles/{id}/events` (+ `/batch`, `PATCH` verified, `DELETE`)
-- `profiles/{id}/consent`
-- `profiles/{id}/horoscope`: generate and store, with live and shadow
-  scores
-- `profiles/{id}/predictions`
-- `profiles/{id}/feedback/pending`
-- `predictions/{id}/feedback`
-- `profiles/{id}/reactions`
-- `learning`
+Check-ins: a prediction appears in `GET /v1/feedback/pending` once its
+window has ended. The pending item's `text` is the question to show
+(localised). Outcomes: `happened`, `partly`, `did_not_happen`, `not_sure`.
+Thumbs up/down (`reactions`) is engagement only.
 
-These endpoints refuse app users' profiles (404).
+### Panchang and matching
 
-**Live, admin only.**
-- `GET/PUT /v1/admin/learning`: the `learning.live` flag; 409
-  `no_live_model`
-- `GET /v1/admin/models`, `POST /v1/admin/models/{id}/promote` (409
-  `model_not_promotable`) and `/retire`
-- `GET /v1/admin/reports/learning`
-- `GET /v1/admin/review-queue`, `POST /v1/admin/review-queue/{id}/decision`
+```bash
+curl -H 'Accept-Language: hi' 'https://$HOST/v1/panchang?lat=26.8467&lng=80.9462&date=2026-11-10'   # public
+curl 'https://$HOST/v1/panchang?place_id=1264733'                                               # GeoNames id
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d "{\"bride_profile_id\":\"$P1\",\"groom_profile_id\":\"$P2\"}" https://$HOST/v1/matching
+```
 
-`meta.model_version` is `none` while learning is in shadow mode. It becomes
-the promoted model's id only after an admin switches `learning.live` on.
-See `docs/LEARNING.md`.
+### Devices
 
-## Stage 7A: questions ("When will I get married?") and backtests
+```bash
+curl -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+     -d '{"token":"<FCM token>","platform":"android","language":"hi","daily_horoscope":true}' https://$HOST/v1/devices
+curl -H "Authorization: Bearer $T" https://$HOST/v1/devices
+curl -X DELETE -H "Authorization: Bearer $T" https://$HOST/v1/devices/$DEVICE    # on sign-out
+```
 
-**For the app (contract final, live with Firebase auth in Stage 8).**
-- `POST /v1/profiles/{id}/questions` with `{"text": "मेरी शादी कब होगी?"}`
-  (English or Hindi), or `{"topic": "marriage", "question_type": "when",
-  "range_months": 60}` after the user picked a topic.
-- `GET /v1/profiles/{id}/questions`: history, newest first
-  (`{question_id, created_at, answer}`).
-- Until Stage 8 the real server returns 501; the mock server returns the en
-  and hi examples.
+Registering the same token again updates the device (also after another
+account signs in on the same phone). Tokens are encrypted and never returned.
 
-The answer object (`data`):
+---
 
-| Field | Meaning |
-| --- | --- |
-| `intake` | `topic`, `topic_name`, `question_type` (`when` / `will` / `period_outlook`), `time_range_months`, `confidence` (`high` / `low`), `source` (`keywords` / `llm` / `user`), `needs_topic` |
-| `topic_choices` | When `intake.needs_topic` is true: show this list and ask again with `topic` |
-| `refused`, `refusal_key`, `refusal` | Sensitive or out-of-scope questions are refused with a polite message: death, lifespan, specific diseases / diagnosis / surgery, lottery/betting, harming others, and another person's life when asked on the user's own profile. No windows. |
-| `about` | `self`, or `family` when asked on one of the user's saved family profiles. Ask about a family member from **their** profile: there, "When will my son get married?" is answered. Same rules and disclaimer. |
-| `summary` | One templated sentence |
-| `likelihood` | `label` strong / moderate / weak and its text. **Never a percentage.** |
-| `windows[]` (max 3) | `rank`, `start`/`end` (first/last day), `start_month`/`end_month`, `period` (localised), `score` (relative, 50 = typical month), `confidence` + `confidence_label` ("Strong indicators"), `reasons[]` (`key`, `text`), `prediction_id` |
-| `delaying_factors[]` | `key`, `text` |
-| `monthly_scores[]` | `month` (`YYYY-MM`), `score`, `window` (rank or null): draw the timeline |
-| `prediction_ids` | One per window; check-ins appear in `GET /v1/feedback/pending` after the window ends |
-| `versions` | engine, ruleset, template, model, `timing_version`, `topics_version`, `intake_version` |
-| `disclaimer` | Always present |
+## 5. Error codes
 
-A general **wellbeing outlook** ("How will my health be next year?",
-"अगले साल मेरा स्वास्थ्य कैसा रहेगा?") is answered with gentle wording. The
-`summary` always ends with a note to see a doctor for any concern.
+| HTTP | `code` | Meaning | App action |
+| --- | --- | --- | --- |
+| 400 | `bad_request` | Body is not valid JSON | Bug: fix the request |
+| 401 | `unauthorized` | No token | Sign in |
+| 401 | `invalid_token`, `token_expired`, `token_revoked` | Token rejected | `getIdToken(true)` and retry once |
+| 401 | `user_disabled` | Firebase account disabled | Explain, sign out |
+| 403 | `forbidden` | Role missing (internal endpoints) | — |
+| 404 | `not_found` | Unknown id, or not yours | Refresh the list |
+| 409 | `self_profile_exists`, `profile_limit` | One `self` profile; max 20 | Explain |
+| 409 | `duplicate_event`, `event_batch_size`, `feedback_not_due` | Event already recorded; 3-5 events; window not ended | Explain |
+| 413 | `payload_too_large` | Body over 64 KB | Bug |
+| 422 | `validation_error` | Invalid fields (`errors[]`) | Show field errors |
+| 422 | `birth_outside_range`, `date_out_of_range` | Outside 1800-2399 | Explain |
+| 422 | `event_in_future`, `event_before_birth` | Impossible event date | Explain |
+| 422 | `unknown_consent_version`, `unknown_notice_version` | Stale notice | Reload `GET /v1/notices` |
+| 422 | `invalid_cursor` | Bad page cursor | Restart the list |
+| 422 | `unsupported_dasha_system`, `no_sunrise` | Not available | Explain |
+| 429 | `rate_limited` | Too many requests | Wait `Retry-After` seconds |
+| 500 | `internal_error` | Server bug (reported to us) | Retry later |
+| 503 | `ephemeris_unavailable`, `place_index_unavailable`, `png_unavailable`, `auth_unavailable`, `database_unavailable` | Temporary | Retry with back-off; use SVG if PNG fails |
 
-Timings come only from engine calculations (ADR 0009). An optional LLM may
-only classify the text, and is off by default.
+---
 
-**Live now, internal only (tester role).**
-- `POST /v1/questions/preview`: birth details + `question`, with optional
-  `as_of`, `karaka_mode` (`neutral` / `traditional`), `gender`, `working`
-  and `relation` (`self` / `family`). Adds `working`: significators with roles, afflicting planets,
-  dasha periods in the range, double-transit months, and factor
-  contributions per window.
-- `POST/GET /v1/console/profiles/{id}/questions`: ask for a console subject
-  and store the answer and window predictions (idempotent); history.
-- `POST /v1/console/backtests` (`years_before` 2 or 5, `topic`,
-  `include_undocumented_times`), `GET /v1/console/backtests` and
-  `GET /v1/console/backtests/{run_id}`. Each run gives a summary (overall,
-  by topic, by version: top-3 hit rate with 95% interval, top-1, median
-  distance, random and age baselines, improvement intervals, `reliable` at
-  30+ events) and per-event rows.
+## 6. Caching
 
-## Questions or changes
+| Response | Server sends | What the app should do |
+| --- | --- | --- |
+| Kundali, vargas, chart images, dasha, findings, yogas, doshas, Ashtakavarga, transits | `ETag`, `Cache-Control: private, max-age=3600, must-revalidate` | Cache per profile; after an hour revalidate with `If-None-Match` (→ `304`, no body). Drop on profile edit. |
+| Personal horoscope | `ETag`, `private, max-age=<until period end>` | Cache until the period ends (e.g. the daily one until midnight IST). |
+| Generic horoscope, panchang, notices | `ETag`, `public, max-age=…` | CDN-cacheable; shared by all users. |
+| Profile | `ETag`, `private, max-age=0` | Revalidate on open. |
+| Everything else | `Cache-Control: no-store` | Do not cache. |
 
-Propose contract changes before building against a new shape. Draft
-operations may still change until their stage is done; live ones change only
-with a version bump.
+ETags are weak (`W/"…"`) and identical with or without compression. A
+`304` also means `meta` is unchanged except `generated_at`.
+
+Rate limits are generous (per user and per IP, per minute; tighter for
+questions, matching and PNG). On `429` wait `Retry-After` seconds.
+
+---
+
+## 7. Privacy duties of the app
+
+- Show the **privacy notice** before collecting birth details, and the
+  **training-consent** notice as a separate, optional choice (both from
+  `GET /v1/notices`, versioned, en + hi).
+- Offer **Download my data** (`GET /v1/me/export`, JSON) and **Delete my
+  account** (`DELETE /v1/me`). Deletion is immediate. If the response says
+  `firebase_user_deleted: false`, also call `FirebaseAuth.instance.currentUser!.delete()`.
+  Encrypted backups expire by `backups_purged_by` (30 days).
+- Never log birth details, names, notes or tokens in app analytics or crash
+  reports.
+- See `docs/PRIVACY.md` for the full checklist.
+
+---
+
+## 8. Mock server and changes
+
+- `docker compose up -d mock` → `http://127.0.0.1:4010`. Every operation
+  returns its documented example; Hindi with `Prefer: example=hi`. Any
+  non-empty bearer token is accepted.
+- The contract changes only with a version bump; propose changes before
+  building against a new shape. Regenerate the SDK after every spec update.
+- Internal endpoints for the Test Console are described in `docs/CONSOLE.md`.

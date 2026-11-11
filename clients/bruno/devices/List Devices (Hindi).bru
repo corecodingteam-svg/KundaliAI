@@ -1,0 +1,25 @@
+meta {
+  name: List Devices (Hindi)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/devices
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Your registered devices (tokens are never returned).
+}

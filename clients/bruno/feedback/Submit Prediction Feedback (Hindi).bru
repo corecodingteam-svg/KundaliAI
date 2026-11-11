@@ -1,0 +1,33 @@
+meta {
+  name: Submit Prediction Feedback (Hindi)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/predictions/{{predictionId}}/feedback
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "outcome": "happened",
+    "comment": "टीम मीटिंग में सराहना मिली"
+  }
+}
+
+docs {
+  Did it happen? Allowed once the prediction window has ended (409
+  ``feedback_not_due`` before); answering again revises it.
+}

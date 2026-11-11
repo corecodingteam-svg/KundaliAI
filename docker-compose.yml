@@ -9,8 +9,19 @@ x-app-env: &app-env
   KUNDALI_REDIS_URL: redis://redis:6379/0
   KUNDALI_MLFLOW_TRACKING_URI: http://mlflow:5000
   KUNDALI_DATA_DIR: /app/data
-  # Shared secret the Test Console sends as X-Console-Token (dev/staging only).
+  # Shared secret the Test Console sends as X-Console-Token (local dev only;
+  # staging uses Firebase sign-in with the tester/admin claim).
   KUNDALI_CONSOLE_API_TOKEN: ${CONSOLE_API_TOKEN:-dev-console-token}
+  # Firebase: tokens are verified against this project. The service-account
+  # JSON is optional locally (only scripts/set_role.py and Firebase-user
+  # deletion need it); mount it read-only and point this variable at it.
+  KUNDALI_FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-kundalipro}
+  KUNDALI_FIREBASE_CREDENTIALS: ${FIREBASE_CREDENTIALS_IN_CONTAINER:-}
+  KUNDALI_FIREBASE_WEB_API_KEY: ${FIREBASE_WEB_API_KEY:-}
+  # Generous local limits so contract and load tests are not throttled.
+  KUNDALI_RATE_LIMIT_IP_PER_MINUTE: ${RATE_LIMIT_IP_PER_MINUTE:-6000}
+  KUNDALI_RATE_LIMIT_USER_PER_MINUTE: ${RATE_LIMIT_USER_PER_MINUTE:-6000}
+  KUNDALI_RATE_LIMIT_HEAVY_PER_MINUTE: ${RATE_LIMIT_HEAVY_PER_MINUTE:-600}
 
 x-worker-build: &worker-build
   context: .
@@ -65,7 +76,10 @@ services:
         EXTRAS: "--extra render"
     image: kundali-api:dev
     environment: *app-env
-    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+    # Gunicorn supervises uvicorn workers with a 120 s timeout (uvicorn's own
+    # supervisor kills a worker that misses a 5 s ping during CPU-heavy chart
+    # work). No access log: the API writes its own scrubbed request log.
+    command: ["gunicorn", "api.main:app", "-k", "uvicorn.workers.UvicornWorker", "-w", "2", "-b", "0.0.0.0:8000", "--timeout", "120", "--graceful-timeout", "30"]
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     volumes: ["./data:/app/data:ro"]
     depends_on:

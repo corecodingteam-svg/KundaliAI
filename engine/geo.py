@@ -221,6 +221,7 @@ class PlaceIndex:
                         keys.append((" ".join(words[i:]), idx, _WORD_EXACT, alias))
         keys.sort()
         self._grid_cache: dict[tuple[int, int], list[int]] | None = None
+        self._by_id: dict[int, int] | None = None
         self._places = places
         self._keys = keys
         self._key_strings = [k[0] for k in keys]
@@ -271,6 +272,34 @@ class PlaceIndex:
     def _localized(names: dict[str, str], lang: str, default: str) -> str:
         return names.get(lang) or names.get("en") or default
 
+    def _result(self, place: _Place, alias: str, lang: str) -> PlaceResult:
+        admin_names = self._admin1.get(f"{place.country_code}.{place.admin1}")
+        return PlaceResult(
+            geoname_id=place.geoname_id,
+            name=self._localized(place.display, lang, place.name),
+            matched_name=alias,
+            admin1=self._localized(admin_names, lang, "") or None if admin_names else None,
+            country_code=place.country_code,
+            region=f"{place.country_code}.{place.admin1}" if place.admin1 else None,
+            country=self._localized(
+                self._countries.get(place.country_code, {}), lang, place.country_code
+            ),
+            latitude=place.lat,
+            longitude=place.lng,
+            timezone=timezone_at(place.lat, place.lng) or place.tz_geonames,
+            population=place.population,
+        )
+
+    def place(self, geoname_id: int, lang: str = "en") -> PlaceResult | None:
+        """The place with this GeoNames id, or None."""
+        if self._by_id is None:
+            self._by_id = {p.geoname_id: i for i, p in enumerate(self._places)}
+        idx = self._by_id.get(geoname_id)
+        if idx is None:
+            return None
+        place = self._places[idx]
+        return self._result(place, place.name, lang)
+
     def search(self, query: str, lang: str = "en", limit: int = 10) -> list[PlaceResult]:
         """Ranked search: exact name, then name prefix, then word matches;
         ties broken by population (desc), name, geoname id.
@@ -307,24 +336,7 @@ class PlaceIndex:
             place = self._places[idx]
             if qualifiers and not self._qualifies(place, qualifiers):
                 continue
-            admin_names = self._admin1.get(f"{place.country_code}.{place.admin1}")
-            results.append(
-                PlaceResult(
-                    geoname_id=place.geoname_id,
-                    name=self._localized(place.display, lang, place.name),
-                    matched_name=alias,
-                    admin1=self._localized(admin_names, lang, "") or None if admin_names else None,
-                    country_code=place.country_code,
-                    region=f"{place.country_code}.{place.admin1}" if place.admin1 else None,
-                    country=self._localized(
-                        self._countries.get(place.country_code, {}), lang, place.country_code
-                    ),
-                    latitude=place.lat,
-                    longitude=place.lng,
-                    timezone=timezone_at(place.lat, place.lng) or place.tz_geonames,
-                    population=place.population,
-                )
-            )
+            results.append(self._result(place, alias, lang))
             if len(results) >= limit:
                 break
         return results

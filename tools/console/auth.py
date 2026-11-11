@@ -1,6 +1,7 @@
 """Tester login for the console (PBKDF2-SHA256 password hashes, stdlib only).
 
-Replaced by Firebase tester/admin claims in Stage 8.
+Local development only since Stage 8: staging signs testers in with Firebase
+(tools/console/firebase_auth.py and the tester/admin claim).
 """
 
 from __future__ import annotations

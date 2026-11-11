@@ -1,0 +1,29 @@
+meta {
+  name: Get Panchang (Hindi)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/panchang?lat=26.8467&lng=80.9462&date=2026-11-10
+  body: none
+  auth: none
+}
+
+params:query {
+  lat: 26.8467
+  lng: 80.9462
+  date: 2026-11-10
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+}
+
+docs {
+  Daily panchang for a place (lat/lng or place_id): tithi, vara,
+  nakshatra, yoga, karana with times, sunrise/sunset, moonrise/moonset,
+  Rahu Kaal, Yamaganda, Gulika, Abhijit and Brahma muhurat. Public.
+  Coordinates are not logged.
+}

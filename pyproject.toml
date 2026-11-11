@@ -8,13 +8,13 @@ license = { text = "Proprietary (Swiss Ephemeris licence: AGPL or commercial, ow
 
 # Pinned exactly (CLAUDE.md Part 2). Runtime deps needed by API, worker and beat.
 dependencies = [
-    "fastapi==0.115.12",
+    "fastapi==0.162.4",
     "uvicorn[standard]==0.34.3",
     "gunicorn==23.0.0",
     "pydantic==2.11.5",
     "pydantic-settings==2.9.1",
     "pyswisseph==2.10.3.2",
-    "timezonefinder==6.5.9",
+    "timezonefinder==9.2.0",
     "tzdata==2025.2",
     "sqlalchemy==2.0.41",
     "alembic==1.16.1",
@@ -25,7 +25,12 @@ dependencies = [
     "babel==2.17.0",
     "pyyaml==6.0.2",
     "httpx==0.28.1",
-    "cryptography==46.0.0",
+    "cryptography==50.0.2",
+    "firebase-admin==7.7.0",
+    "structlog==26.1.0",
+    "sentry-sdk==2.74.0",
+    "brotli==1.2.1",
+    "boto3==1.44.0",
 ]
 
 [project.optional-dependencies]
@@ -41,28 +46,30 @@ ml = [
 ]
 # Optional PNG export of SVG charts (needs system libcairo).
 render = [
-    "cairosvg==2.8.2",
+    "cairosvg==2.9.1",
     "uharfbuzz==0.50.2",
 ]
 # Optional LLM rephraser / topic classifier (off by default).
 llm = ["anthropic==0.52.2"]
 # Internal Test & Validation Console.
-console = ["streamlit==1.45.1"]
+console = ["streamlit==1.67.0"]
 
 [dependency-groups]
 dev = [
-    "pytest==8.4.0",
+    "pytest==9.2.0",
     "hypothesis==6.131.0",
-    "pytest-benchmark==5.1.0",
+    "pytest-benchmark==5.3.1",
     "ruff==0.11.13",
-    "black==25.1.0",
+    "black==26.10.1",
     "mypy==1.16.0",
-    "pre-commit==4.2.0",
+    "pre-commit==4.7.0",
     "types-PyYAML==6.0.12.20250516",
     # Test & Validation Console (tools/console): dev/tool only, never in the API image.
-    "streamlit==1.45.1",
+    "streamlit==1.67.0",
     "playwright==1.52.0",
-    "fonttools==4.58.4",
+    "fonttools==4.68.0",
+    "schemathesis==4.33.2",
+    "pip-audit==2.10.1",
 ]
 
 [build-system]
@@ -110,8 +117,8 @@ ignore = [
 allowed-confusables = ["–", "−", "×", "›", "०"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106", "PLR2004", "S310", "S311", "S314", "S603"]  # localhost calls, seeded test data, fake test secrets, own scripts
-"scripts/**" = ["S310"] # urllib on fixed https URLs is the point of fetch_data
+"tests/**" = ["S101", "S105", "S106", "PLR2004", "S310", "S311", "S314", "S603", "S607", "S608", "F811", "N803"]  # localhost calls, seeded test data, fake test secrets, own scripts
+"scripts/**" = ["S310", "S603", "S607"] # urllib on fixed https URLs is the point of fetch_data
 
 [tool.ruff.lint.isort]
 known-first-party = [
@@ -137,6 +144,8 @@ module = [
     "swisseph", "celery", "celery.*", "kombu.*", "timezonefinder", "pytest_benchmark.*",
     "uharfbuzz", "fontTools", "fontTools.*", "cairosvg", "anthropic",
     "sklearn", "sklearn.*", "lightgbm", "mlflow", "mlflow.*",
+    "brotli", "firebase_admin", "firebase_admin.*", "google.oauth2.*", "boto3", "botocore.*",
+    "schemathesis", "schemathesis.*",
 ]
 ignore_missing_imports = true
 
@@ -151,4 +160,5 @@ markers = [
     "db: needs PostgreSQL (KUNDALI_TEST_DATABASE_URL)",
     "console: browser smoke test of the running Test Console (docker compose up -d console)",
     "live_learning: reads the learning state (flag, models) from the test database",
+    "contract: Schemathesis run against a live API (KUNDALI_CONTRACT_URL)",
 ]

@@ -1,0 +1,25 @@
+meta {
+  name: Get Profile (Hindi)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  One profile (ETag: revalidate with If-None-Match).
+}

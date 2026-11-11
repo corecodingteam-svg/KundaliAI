@@ -110,13 +110,19 @@ def training_export() -> dict[str, Any]:
     """Nightly: consented, pseudonymised Parquet snapshot + validation report."""
     from datetime import UTC
 
+    from api.settings import get_settings
     from db.session import session_scope
-    from learning.pipeline import export
+    from learning.pipeline import export, prune_snapshots
 
+    today = _today_ist(datetime.now(UTC))
     with session_scope() as session:
-        snap = export(session, _training_root(), _today_ist(datetime.now(UTC)))
-    logger.info("training export snapshot=%s people=%d", snap.snapshot_id, snap.persons.height)
-    return {"snapshot": snap.snapshot_id, "people": snap.persons.height}
+        snap = export(session, _training_root(), today)
+    removed = prune_snapshots(_training_root(), today, get_settings().deletion_backup_days)
+    logger.info(
+        "training export snapshot=%s people=%d pruned=%d",
+        snap.snapshot_id, snap.persons.height, len(removed),
+    )  # fmt: skip
+    return {"snapshot": snap.snapshot_id, "people": snap.persons.height, "pruned": removed}
 
 
 @celery_app.task(name="workers.tasks.weekly_retrain", acks_late=True, time_limit=6 * 3600)

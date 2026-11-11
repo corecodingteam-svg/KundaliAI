@@ -517,6 +517,8 @@ class Device(TimestampMixin, Base):
         ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
     token: Mapped[str] = mapped_column(EncryptedText("devices.token"))
+    # SHA-256 of the token: finds a re-registered token without decrypting.
+    token_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
     platform: Mapped[str] = mapped_column(String(8))
     language: Mapped[str] = mapped_column(String(8), default="en")
     daily_horoscope: Mapped[bool] = mapped_column(Boolean, default=True)

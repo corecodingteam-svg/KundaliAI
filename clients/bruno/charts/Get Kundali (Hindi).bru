@@ -1,0 +1,26 @@
+meta {
+  name: Get Kundali (Hindi)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/kundali
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Full D1 chart: planets, Lagna, houses, nakshatras, dignity,
+  combustion, aspects.
+}

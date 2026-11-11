@@ -20,7 +20,7 @@ from engine.vargas import (
     vimshopaka_bala,
 )
 
-(ARI, TAU, GEM, CAN, LEO, VIR, LIB, SCO, SAG, CAP, AQU, PIS) = range(1, 13)
+ARI, TAU, GEM, CAN, LEO, VIR, LIB, SCO, SAG, CAP, AQU, PIS = range(1, 13)
 
 
 def lon(sign: int, deg: float) -> float:

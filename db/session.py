@@ -14,8 +14,19 @@ from api.settings import get_settings
 
 @lru_cache(maxsize=4)
 def get_engine(url: str | None = None) -> Engine:
-    """Process-wide engine (pool) for a database URL (default: settings)."""
-    return create_engine(url or get_settings().database_url, pool_pre_ping=True, future=True)
+    """Process-wide engine (pool) for a database URL (default: settings).
+    ``hide_parameters``: SQL errors never carry bound values (coordinates and
+    other columns are plaintext; personal columns are already encrypted)."""
+    s = get_settings()
+    return create_engine(
+        url or s.database_url,
+        pool_pre_ping=True,
+        future=True,
+        hide_parameters=True,
+        pool_size=s.db_pool_size,
+        max_overflow=s.db_max_overflow,
+        pool_timeout=s.db_pool_timeout,
+    )
 
 
 @contextmanager

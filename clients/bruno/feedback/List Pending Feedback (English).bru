@@ -1,0 +1,26 @@
+meta {
+  name: List Pending Feedback (English)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/v1/feedback/pending
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Predictions across your profiles whose window has ended and that
+  await a check-in, oldest first, with the question in your language.
+}

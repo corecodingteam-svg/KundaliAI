@@ -12,6 +12,24 @@ if TYPE_CHECKING:
 
 
 @pytest.fixture(autouse=True)
+def no_real_firebase(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests never use the developer's service account (.env): no call may
+    reach the real Firebase project."""
+    monkeypatch.setenv("KUNDALI_FIREBASE_CREDENTIALS", "")
+
+
+@pytest.fixture(autouse=True)
+def isolated_rate_limits() -> Iterator[None]:
+    """Each test counts requests in its own in-memory store (never the
+    developer's Redis, never another test's counts)."""
+    from api.ratelimit import MemoryStore, set_store
+
+    set_store(MemoryStore())
+    yield
+    set_store(None)
+
+
+@pytest.fixture(autouse=True)
 def classical_learning_state(request: pytest.FixtureRequest) -> Iterator[None]:
     """Tests use classical weights (learning.live off) without reading any
     database, unless marked ``live_learning`` (they then read their own)."""

@@ -236,15 +236,24 @@ def set_consent(
 
 
 def generate_for_subject(
-    session: Session, profile: m.BirthProfile, kind: PeriodKind, on: dt.date, lang: str
+    session: Session,
+    profile: m.BirthProfile,
+    kind: PeriodKind,
+    on: dt.date,
+    lang: str,
+    chart: Any = None,
 ) -> StoredHoroscope:
-    """Personal horoscope for a subject; stores it and its predictions with
-    live scores, factor contributions and the shadow model's scores."""
-    from api.services import chart_or_error, live_weights
+    """Personal horoscope for a profile; stores it and its predictions with
+    live scores, factor contributions and the shadow model's scores.
+    ``chart``: the profile's chart when already computed (app users' own
+    chart settings); default: default settings (console subjects)."""
+    from api.services import chart_or_error, check_date, live_weights
     from engine.models import ChartSettings
     from horoscope.service import personal_scored
 
-    chart = chart_or_error(birth_details(profile), ChartSettings(), "profile.birth")
+    check_date(on, "body.date")
+    if chart is None:
+        chart = chart_or_error(birth_details(profile), ChartSettings(), "profile.birth")
     cfg, overrides = live_weights()
     h, ps = personal_scored(
         chart, kind, on, lang, horoscope_versions(), str(profile.id), cfg=cfg, overrides=overrides

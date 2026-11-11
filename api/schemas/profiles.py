@@ -104,13 +104,22 @@ def parse_offset(text: str) -> dt.timedelta:
     return sign * dt.timedelta(hours=parts[0], minutes=parts[1], seconds=parts[2])
 
 
+BirthTimeSource = Literal["birth_certificate", "hospital_record", "family_memory", "estimate"]
+
+
 class ProfileIn(ApiModel):
-    """Create or replace a birth profile (max 20 per user)."""
+    """Create or replace a birth profile (max 20 per user, one ``self``).
+    Name and birth details are encrypted at rest."""
 
     name: str = Field(min_length=1, max_length=100)
     relation: Relation = Relation.SELF
     gender: Gender = Gender.UNDISCLOSED
     birth: BirthDetails
+    birth_time_source: BirthTimeSource | None = Field(
+        default=None,
+        description="Where the birth time comes from. Documented times (certificate, hospital "
+        "record) are the only ones used for learning and backtests.",
+    )
     settings: ChartSettings = Field(default_factory=ChartSettings)
 
 

@@ -4,6 +4,7 @@ internal API (/v1/console/...)."""
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -61,7 +62,7 @@ def _pick_subject(cfg: ConsoleConfig, api: ApiClient) -> dict[str, Any] | None:
     subject = subjects.get(pick)
     if subject is None or subject["profile_id"] is None:
         st.info(L("console_learning.enable_hint"))
-        c = st.columns(2)
+        c: Sequence[Any] = st.columns(2)
         src = c[0].selectbox(
             L("console_learning.time_source"),
             ["", *TIME_SOURCES],
@@ -123,7 +124,7 @@ def _events(api: ApiClient, pid: str) -> None:  # noqa: PLR0915 (one widget per 
         )
         st.dataframe(df, hide_index=True)
         ids = {e["id"]: f"{L('life_event.' + e['type'])} {e['date']}" for e in events}
-        c = st.columns(3)
+        c: Sequence[Any] = st.columns(3)
         eid = c[0].selectbox(L("console_learning.event"), list(ids), format_func=ids.__getitem__)
         if c[1].button(L("console_learning.verify"), key="lp_verify"):
             try:
@@ -189,7 +190,7 @@ def _events(api: ApiClient, pid: str) -> None:  # noqa: PLR0915 (one widget per 
 
 def _predictions(api: ApiClient, pid: str) -> None:
     st.subheader(L("console_learning.predictions"))
-    c = st.columns(3)
+    c: Sequence[Any] = st.columns(3)
     period = c[0].selectbox(L("console_learning.period"), ("daily", "weekly", "monthly", "quarterly", "yearly"), index=1, format_func=_fmt("period"))  # fmt: skip
     on = c[1].date_input(
         L("console_learning.horoscope_date"),
@@ -289,7 +290,7 @@ def learning_page(api: ApiClient) -> None:
     except ApiError as exc:
         _err(exc)
         return
-    c = st.columns(3)
+    c: Sequence[Any] = st.columns(3)
     c[0].metric(L("console_learning.flag"), L("common.yes") if d["live"] else L("common.no"))
     c[1].metric(L("console_learning.model_in_force"), d["model_version"])
     c[2].metric(L("console_learning.shadow_model"), d["shadow_model_version"] or "—")

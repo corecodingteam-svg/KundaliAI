@@ -4,7 +4,10 @@ Worker:  ``celery -A workers.celery_app worker``
 Beat:    ``celery -A workers.celery_app beat``
 """
 
+from typing import Any
+
 from celery import Celery
+from celery.signals import setup_logging
 
 from api.settings import get_settings
 from workers.schedule import beat_schedule
@@ -31,5 +34,17 @@ celery_app.conf.update(
     # Generic horoscopes (workers/schedule.py); Asia/Kolkata wall-clock.
     beat_schedule=beat_schedule(),
 )
+
+
+@setup_logging.connect
+def _logging(**_: Any) -> None:
+    """Workers log through the same scrubbing JSON pipeline as the API
+    (no personal data) and report errors to Sentry when configured."""
+    from api.observability import configure_logging, init_sentry
+    from engine import __version__
+
+    configure_logging(_settings.log_level, _settings.log_json)
+    init_sentry(_settings.sentry_dsn, _settings.env, __version__)
+
 
 app = celery_app

@@ -1,0 +1,25 @@
+meta {
+  name: List Devices (English)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/devices
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Your registered devices (tokens are never returned).
+}

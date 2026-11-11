@@ -23,6 +23,21 @@ errors:
   unknown_consent_version: This consent notice version is not recognised
   no_live_model: No promoted model is available to switch on
   model_not_promotable: This model has not beaten both baselines and cannot be promoted
+  token_expired: Your session has expired, please sign in again
+  token_revoked: Your session has ended, please sign in again
+  user_disabled: This account is disabled
+  invalid_token: Please sign in again
+  auth_unavailable: Sign-in checks are temporarily unavailable
+  invalid_cursor: This page link is invalid, please start again
+  self_profile_exists: You already have a profile for yourself
+  profile_limit: You can save up to 20 profiles
+  unsupported_dasha_system: This dasha system is not available
+  date_out_of_range: This date is outside the supported range
+  no_sunrise: There is no sunrise at this place on this date
+  database_unavailable: The service is busy, please try again in a moment
+  unknown_notice_version: This notice version is not recognised
+guard:
+  withheld: This part of the reading is not available right now.
 disclaimer:
   guidance: >-
     Astrological guidance only. This is not medical, legal or financial advice.

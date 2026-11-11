@@ -1,0 +1,22 @@
+meta {
+  name: Get Notices (English)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/notices
+  body: none
+  auth: none
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+}
+
+docs {
+  Current privacy notice and training-consent notice (versioned, in
+  the request language), the grievance contact and the deletion period.
+  Public: show it before sign-up.
+}

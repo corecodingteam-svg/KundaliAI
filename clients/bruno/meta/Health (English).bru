@@ -1,0 +1,20 @@
+meta {
+  name: Health (English)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/health
+  body: none
+  auth: none
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+}
+
+docs {
+  Liveness: the process is up and serving requests.
+}

@@ -28,6 +28,7 @@ from db.repositories import ConsoleRepo, LearningRepo, TrainingRepo
 from horoscope.periods import IST
 from learning.live import STATE_CACHE
 from tests.db.test_database import ADMIN_URL, _alembic, _reachable
+from tests.settings_patch import use_settings
 
 pytestmark = [
     pytest.mark.db,
@@ -88,7 +89,7 @@ def session(db_url: str) -> Iterator[Session]:
 @pytest.fixture
 def client(db_url: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     settings = Settings(env="dev", database_url=db_url, console_api_token=TOKEN)
-    monkeypatch.setattr("api.deps.get_settings", lambda: settings)
+    use_settings(monkeypatch, settings)
     STATE_CACHE.invalidate()
     yield TestClient(app)
     STATE_CACHE.invalidate()

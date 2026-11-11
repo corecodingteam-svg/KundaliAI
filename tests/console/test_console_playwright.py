@@ -67,7 +67,13 @@ def _idle(page: object, timeout: int = 60_000) -> None:
 def _tab(page: object, key: str, lang: str) -> None:
     _idle(page)
     tab = page.get_by_role("tab", name=t(f"console.tab.{key}", lang), exact=True)  # type: ignore[attr-defined]
-    tab.click()
+    try:
+        tab.click()
+    except playwright.TimeoutError:
+        shots = os.environ.get("KUNDALI_CONSOLE_SHOTS")
+        if shots:
+            page.screenshot(path=os.path.join(shots, f"tab_{key}_{lang}.png"))  # type: ignore[attr-defined]
+        raise
     page.wait_for_function(  # type: ignore[attr-defined]
         "id => document.getElementById(id)?.getAttribute('aria-selected') === 'true'",
         arg=tab.get_attribute("id"),
@@ -188,16 +194,31 @@ def test_ask_question_for_saved_profile_en_and_hi(  # noqa: PLR0915 (one flow)
     picker = sb.locator('[data-testid="stSelectbox"]').filter(
         has_text=t("console.load_profile", "en")
     )
-    picker.click()
+    option = page.get_by_role("option", name=name).first
     try:
-        page.get_by_role("option", name=name).first.click(timeout=slow)
+        # A rerun can close the open list (Streamlit 1.6x): reopen until the
+        # saved profile is offered, within the generous overall timeout.
+        deadline = _time.monotonic() + slow / 1000
+        while True:
+            picker.click()
+            try:
+                option.wait_for(state="visible", timeout=15_000)
+                break
+            except playwright.TimeoutError:
+                if _time.monotonic() > deadline:
+                    raise
+                page.keyboard.press("Escape")
+                _idle(page, slow)
+        option.click(timeout=slow)
     except playwright.TimeoutError:
         shots = os.environ.get("KUNDALI_CONSOLE_SHOTS")
         if shots:
             page.screenshot(path=os.path.join(shots, "ask_profile_pick.png"))
         raise
     _idle(page, slow)
-    assert name in picker.inner_text()
+    # Streamlit 1.6x shows the chosen value in the combobox input.
+    shown = picker.inner_text() + " ".join(i.input_value() for i in picker.locator("input").all())
+    assert name in shown
 
     for lang, question in (("en", "When will I get married?"), ("hi", "मेरी शादी कब होगी?")):
         if lang == "hi":

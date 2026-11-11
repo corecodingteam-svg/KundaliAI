@@ -5,7 +5,7 @@ The committed ``openapi/openapi-v1.yaml`` is produced by
 drift. On top of FastAPI's output this adds: Firebase bearer security,
 Accept-Language, RFC 9457 problem responses, English + Hindi examples for
 every operation, path-parameter examples (for the Prism mock) and
-``x-status`` (live | draft) / ``x-internal`` markers.
+``x-status: live`` / ``x-internal`` markers.
 """
 
 from __future__ import annotations
@@ -23,57 +23,18 @@ from api.schemas.common import Problem
 from api.settings import get_settings
 from engine import __version__ as engine_version
 
-API_VERSION = "1.0.0-draft.1"
-LIVE_OPERATIONS = frozenset(
-    {
-        "health",
-        "version",
-        "search_places",
-        "preview_chart",
-        "preview_matching",
-        # Stage 6
-        "get_generic_horoscope",
-        "preview_generic_horoscope",
-        "preview_personal_horoscope",
-        "preview_chart_image",
-        # Stage 7: console learning endpoints and admin learning
-        "list_console_subjects",
-        "create_console_subject",
-        "list_console_events",
-        "create_console_event",
-        "create_console_event_batch",
-        "verify_console_event",
-        "delete_console_event",
-        "get_console_consent",
-        "set_console_consent",
-        "create_console_horoscope",
-        "list_console_predictions",
-        "list_console_pending_feedback",
-        "submit_console_feedback",
-        "submit_console_reaction",
-        "get_console_learning",
-        "admin_get_learning_flag",
-        "admin_set_learning_flag",
-        "admin_list_models",
-        "admin_promote_model",
-        "admin_retire_model",
-        "admin_get_learning_report",
-        "admin_list_review_queue",
-        "admin_decide_review_item",
-        # Stage 7A
-        "preview_question",
-        "ask_console_question",
-        "list_console_questions",
-        "run_console_backtest",
-        "list_console_backtests",
-        "get_console_backtest",
-    }
+API_VERSION = "1.0.0"
+# Operations without authentication (non-personal, CDN-cacheable or shown
+# before sign-up). Everything else needs a Firebase ID token.
+PUBLIC_OPERATIONS = frozenset(
+    {"health", "version", "get_notices", "get_generic_horoscope", "get_panchang"}
 )
-PUBLIC_OPERATIONS = frozenset({"health", "version"})
 # Operations that answer 409 (duplicate event, check-in before the window
 # ends, flag on without a live model, promoting a non-promotable model).
 CONFLICT_OPERATIONS = frozenset(
     {
+        "create_profile",
+        "update_profile",
         "create_life_event",
         "create_life_event_batch",
         "submit_prediction_feedback",
@@ -84,6 +45,8 @@ CONFLICT_OPERATIONS = frozenset(
         "admin_promote_model",
     }
 )
+# Operations whose body names profiles (404 when they are not the caller's).
+BODY_ID_OPERATIONS = frozenset({"match_profiles", "submit_horoscope_reaction"})
 INTERNAL_OPERATIONS = frozenset(
     {
         "preview_chart",
@@ -104,11 +67,19 @@ Private REST API for the Astro app (Android, iOS, web).
   localised `title`.
 * **Language:** send `Accept-Language: hi` or `en` (fallback `en`). In the mock
   server, add `Prefer: example=hi` to get the Hindi example.
-* **Auth:** Firebase ID token as `Authorization: Bearer <token>` (verified from
-  Stage 8). Tester/admin endpoints (`x-internal`) are never exposed publicly.
-* **Status:** operations marked `x-status: draft` are contract-only and return
-  `501 not_implemented` from the real server until their stage lands; the mock
-  server returns their examples.
+* **Auth:** Firebase ID token as `Authorization: Bearer <token>` on every
+  operation except health, version, notices, generic horoscope and panchang.
+  The account is created on the first call. Roles come from the `role`
+  custom claim (`tester`, `admin`). Tester endpoints (`x-internal`) exist in
+  dev and staging only.
+* **Ownership:** a profile, event, question or prediction of another user
+  answers 404, never 403.
+* **Caching:** cacheable GETs send `ETag` and `Cache-Control`; send
+  `If-None-Match` to get `304 Not Modified`. Responses are gzip/brotli
+  compressed when you send `Accept-Encoding`.
+* **Pagination:** list responses carry `next_cursor`; pass it as `?cursor=`.
+* **Limits:** generous per-user and per-IP rate limits (429 with
+  `Retry-After`); request bodies up to 64 KB (413).
 * All engine identifiers (planets, signs 1-12, nakshatras 1-27) are
   language-neutral keys; display names come from the app's i18n packs.
 """
@@ -142,14 +113,15 @@ SERVERS = [
 ]
 
 _ERRORS: dict[int, str] = {
+    400: "bad_request",
     401: "unauthorized",
     403: "forbidden",
     404: "not_found",
     409: "conflict",
+    413: "payload_too_large",
     422: "validation_error",
     429: "rate_limited",
     500: "internal_error",
-    501: "not_implemented",
     503: "ephemeris_unavailable",
 }
 
@@ -188,6 +160,32 @@ def _problem_example(status: int, code: str, lang: str, instance: str) -> dict[s
     if code == "validation_error":
         body["errors"] = [{"loc": "query.q", "msg": "String should have at least 1 character"}]
     return body
+
+
+NAIVE_DATETIME = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$"
+# ISO 8601 durations as Pydantic writes them, including negative UTC offsets
+# ("-PT4H"), which the JSON Schema "duration" format does not allow.
+SIGNED_DURATION = r"^-?P(\d+D)?(T(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$"
+
+
+def _naive_formats(node: Any, key: str | None = None) -> None:
+    """Local wall-clock values carry no UTC offset, so they are RFC 3339
+    ``partial-time`` (not ``time``, which requires an offset) and naive
+    date-times get a pattern instead of ``date-time``."""
+    if isinstance(node, dict):
+        if node.get("format") == "time":
+            node["format"] = "partial-time"
+        if node.get("format") == "duration":
+            node.pop("format")
+            node["pattern"] = SIGNED_DURATION
+        if key == "local_datetime" and node.get("format") == "date-time":
+            node.pop("format")
+            node["pattern"] = NAIVE_DATETIME
+        for k, v in node.items():
+            _naive_formats(v, k)
+    elif isinstance(node, list):
+        for v in node:
+            _naive_formats(v)
 
 
 def _components(spec: dict[str, Any]) -> None:
@@ -240,19 +238,17 @@ def _components(spec: dict[str, Any]) -> None:
 def _error_codes(path: str, op: dict[str, Any], *, has_inputs: bool) -> list[int]:
     """Problem responses that apply to an operation."""
     oid = op["operationId"]
-    codes = {429, 500}
+    codes = {429, 500, 503}  # 503: ephemeris, place index or Firebase keys unavailable
     if oid not in PUBLIC_OPERATIONS:
         codes.add(401)
-    if op.get("x-internal"):
+    if op.get("x-internal") or oid.startswith("admin_"):
         codes.add(403)
-    if "{" in path:
-        codes.add(404)
+    if "{" in path or op.get("x-internal") or oid == "get_panchang" or oid in BODY_ID_OPERATIONS:
+        codes.add(404)  # unknown/foreign ids; internal endpoints outside dev/staging
     if has_inputs:
         codes.add(422)
-    if op["x-status"] == "draft":
-        codes.add(501)
-    if oid in ("search_places", "preview_chart", "preview_matching"):
-        codes.add(503)
+    if "requestBody" in op:
+        codes.update({400, 413})  # 400: body is not valid JSON
     if oid in CONFLICT_OPERATIONS:
         codes.add(409)
     return sorted(codes)
@@ -267,7 +263,7 @@ def _operation(path: str, op: dict[str, Any], examples: dict[str, Any]) -> None:
     params.append({"$ref": "#/components/parameters/AcceptLanguage"})
 
     op["security"] = [] if oid in PUBLIC_OPERATIONS else [{"firebase": []}]
-    op["x-status"] = "live" if oid in LIVE_OPERATIONS else "draft"
+    op["x-status"] = "live"
     if oid in INTERNAL_OPERATIONS or oid.startswith("admin_") or path.startswith("/v1/console/"):
         op["x-internal"] = True
 
@@ -291,7 +287,16 @@ def _operation(path: str, op: dict[str, Any], examples: dict[str, Any]) -> None:
 
 
 def build_openapi(app: FastAPI) -> dict[str, Any]:
-    """Full OpenAPI document with examples (deterministic)."""
+    """Full OpenAPI document with examples (deterministic: classical weights,
+    never the learning flag or admin rule edits of whatever database is
+    configured)."""
+    from learning.live import CLASSICAL_STATE, STATE_CACHE
+
+    with STATE_CACHE.forced(CLASSICAL_STATE):
+        return _build(app)
+
+
+def _build(app: FastAPI) -> dict[str, Any]:
     spec = get_openapi(
         title="Kundali Engine API",
         version=API_VERSION,
@@ -305,6 +310,7 @@ def build_openapi(app: FastAPI) -> dict[str, Any]:
     )
     spec["info"]["contact"] = {"name": "Kundali Engine team"}
     _components(spec)
+    _naive_formats(spec["components"]["schemas"])
     examples = operation_examples()
     for path, item in spec["paths"].items():
         for op in item.values():

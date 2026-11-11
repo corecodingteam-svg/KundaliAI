@@ -1,0 +1,32 @@
+meta {
+  name: Get Personal Horoscope (Hindi)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/horoscope?period=daily
+  body: none
+  auth: bearer
+}
+
+params:query {
+  period: daily
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Personalised horoscope from dasha, transits from Moon and Lagna,
+  Ashtakavarga and active yogas (yearly: Varshphal-lite). Computed on the
+  first request per profile and period, then cached until the period
+  ends; its checkable predictions are stored for later check-ins.
+}

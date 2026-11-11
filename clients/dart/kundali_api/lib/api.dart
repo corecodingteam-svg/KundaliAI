@@ -1,0 +1,222 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+// @dart=2.18
+
+// ignore_for_file: unused_element, unused_import
+// ignore_for_file: always_put_required_named_parameters_first
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: lines_longer_than_80_chars
+
+library openapi.api;
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:collection/collection.dart';
+import 'package:http/http.dart';
+import 'package:intl/intl.dart';
+import 'package:meta/meta.dart';
+
+part 'api_client.dart';
+part 'api_helper.dart';
+part 'api_exception.dart';
+part 'auth/authentication.dart';
+part 'auth/api_key_auth.dart';
+part 'auth/oauth.dart';
+part 'auth/http_basic_auth.dart';
+part 'auth/http_bearer_auth.dart';
+
+part 'api/account_api.dart';
+part 'api/charts_api.dart';
+part 'api/dasha_api.dart';
+part 'api/devices_api.dart';
+part 'api/events_api.dart';
+part 'api/feedback_api.dart';
+part 'api/horoscope_api.dart';
+part 'api/interpretation_api.dart';
+part 'api/matching_api.dart';
+part 'api/meta_api.dart';
+part 'api/panchang_api.dart';
+part 'api/places_api.dart';
+part 'api/profiles_api.dart';
+part 'api/questions_api.dart';
+part 'api/transits_api.dart';
+
+part 'model/account_deleted.dart';
+part 'model/activation_window.dart';
+part 'model/affliction_out.dart';
+part 'model/answer.dart';
+part 'model/api_schemas_responses_versions.dart';
+part 'model/area_out.dart';
+part 'model/args_value.dart';
+part 'model/ashtakavarga.dart';
+part 'model/ashtakavarga_response.dart';
+part 'model/ayanamsa.dart';
+part 'model/birth_details.dart';
+part 'model/birth_input.dart';
+part 'model/birth_moment.dart';
+part 'model/birth_place.dart';
+part 'model/birth_time_accuracy.dart';
+part 'model/chart.dart';
+part 'model/chart_response.dart';
+part 'model/chart_settings.dart';
+part 'model/conjunction.dart';
+part 'model/consent.dart';
+part 'model/consent_change.dart';
+part 'model/consent_in.dart';
+part 'model/consent_response.dart';
+part 'model/current_dasha.dart';
+part 'model/current_dasha_response.dart';
+part 'model/dasha_out.dart';
+part 'model/dasha_period.dart';
+part 'model/dasha_system.dart';
+part 'model/dasha_timeline.dart';
+part 'model/dasha_timeline_response.dart';
+part 'model/dasha_use_out.dart';
+part 'model/data_export.dart';
+part 'model/data_export_response.dart';
+part 'model/delay_out.dart';
+part 'model/deletion_response.dart';
+part 'model/device.dart';
+part 'model/device_in.dart';
+part 'model/device_page.dart';
+part 'model/device_page_response.dart';
+part 'model/device_response.dart';
+part 'model/dignity.dart';
+part 'model/dosha_list.dart';
+part 'model/dosha_list_response.dart';
+part 'model/double_transit_out.dart';
+part 'model/event_out.dart';
+part 'model/event_source.dart';
+part 'model/event_type.dart';
+part 'model/export_prediction.dart';
+part 'model/export_reaction.dart';
+part 'model/feedback.dart';
+part 'model/feedback_in.dart';
+part 'model/feedback_response.dart';
+part 'model/field_error.dart';
+part 'model/findings_out.dart';
+part 'model/findings_response.dart';
+part 'model/friendship.dart';
+part 'model/gender.dart';
+part 'model/health.dart';
+part 'model/health_response.dart';
+part 'model/horoscope.dart';
+part 'model/horoscope_models_versions.dart';
+part 'model/horoscope_period.dart';
+part 'model/horoscope_response.dart';
+part 'model/house.dart';
+part 'model/house_system.dart';
+part 'model/intake_out.dart';
+part 'model/key_date_out.dart';
+part 'model/koota_result.dart';
+part 'model/life_area_summary.dart';
+part 'model/life_event.dart';
+part 'model/life_event_batch_in.dart';
+part 'model/life_event_in.dart';
+part 'model/life_event_list.dart';
+part 'model/life_event_list_response.dart';
+part 'model/life_event_page.dart';
+part 'model/life_event_page_response.dart';
+part 'model/life_event_response.dart';
+part 'model/likelihood_out.dart';
+part 'model/localized_dosha.dart';
+part 'model/localized_koota.dart';
+part 'model/localized_manglik.dart';
+part 'model/localized_remedy.dart';
+part 'model/localized_rule.dart';
+part 'model/lucky_out.dart';
+part 'model/lunar_month.dart';
+part 'model/manglik_result.dart';
+part 'model/matching_in.dart';
+part 'model/matching_out.dart';
+part 'model/matching_response.dart';
+part 'model/matching_settings.dart';
+part 'model/matching_text.dart';
+part 'model/me.dart';
+part 'model/me_response.dart';
+part 'model/meta.dart';
+part 'model/model_source.dart';
+part 'model/month_out.dart';
+part 'model/month_working.dart';
+part 'model/msg.dart';
+part 'model/natal_transit.dart';
+part 'model/node_type.dart';
+part 'model/notice.dart';
+part 'model/notices.dart';
+part 'model/notices_response.dart';
+part 'model/panchang.dart';
+part 'model/panchang_response.dart';
+part 'model/panchang_settings.dart';
+part 'model/panchang_span.dart';
+part 'model/pending_feedback.dart';
+part 'model/pending_feedback_page.dart';
+part 'model/pending_feedback_page_response.dart';
+part 'model/place_list.dart';
+part 'model/place_list_response.dart';
+part 'model/place_result.dart';
+part 'model/placement.dart';
+part 'model/planet.dart';
+part 'model/planet_placement.dart';
+part 'model/planetary_war.dart';
+part 'model/prediction_out.dart';
+part 'model/privacy_accept_in.dart';
+part 'model/problem.dart';
+part 'model/profile.dart';
+part 'model/profile_in.dart';
+part 'model/profile_page.dart';
+part 'model/profile_page_response.dart';
+part 'model/profile_response.dart';
+part 'model/question_answer_response.dart';
+part 'model/question_in.dart';
+part 'model/question_page.dart';
+part 'model/question_page_response.dart';
+part 'model/question_versions.dart';
+part 'model/reaction.dart';
+part 'model/reaction_in.dart';
+part 'model/reaction_response.dart';
+part 'model/reason_out.dart';
+part 'model/relation.dart';
+part 'model/relationship.dart';
+part 'model/remedy_out.dart';
+part 'model/role_out.dart';
+part 'model/rule_settings.dart';
+part 'model/saturn_phase.dart';
+part 'model/saturn_segment.dart';
+part 'model/saturn_status.dart';
+part 'model/sign_key.dart';
+part 'model/significator_out.dart';
+part 'model/stored_question.dart';
+part 'model/time_window.dart';
+part 'model/time_window_out.dart';
+part 'model/topic_choice.dart';
+part 'model/transit_report.dart';
+part 'model/transits_response.dart';
+part 'model/varga_chart.dart';
+part 'model/varga_chart_response.dart';
+part 'model/varga_placement.dart';
+part 'model/varga_planet.dart';
+part 'model/varshphal_out.dart';
+part 'model/version_response.dart';
+part 'model/window_out.dart';
+part 'model/window_working.dart';
+part 'model/working.dart';
+part 'model/yoga_list.dart';
+part 'model/yoga_list_response.dart';
+
+
+/// An [ApiClient] instance that uses the default values obtained from
+/// the OpenAPI specification file.
+var defaultApiClient = ApiClient();
+
+const _delimiters = {'csv': ',', 'ssv': ' ', 'tsv': '\t', 'pipes': '|'};
+const _dateEpochMarker = 'epoch';
+const _deepEquality = DeepCollectionEquality();
+final _dateFormatter = DateFormat('yyyy-MM-dd');
+final _regList = RegExp(r'^List<(.*)>$');
+final _regSet = RegExp(r'^Set<(.*)>$');
+final _regMap = RegExp(r'^Map<String,(.*)>$');
+
+bool _isEpochMarker(String? pattern) => pattern == _dateEpochMarker || pattern == '/$_dateEpochMarker/';

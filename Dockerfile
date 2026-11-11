@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1.7
 # One Dockerfile for API, worker and beat. Build arg EXTRAS selects optional
 # dependency groups, e.g. EXTRAS="--extra ml" for the worker image.
-ARG PYTHON_IMAGE=python:3.12.11-slim-bookworm
+# Debian 13 (trixie): far fewer unfixed OS CVEs than bookworm (Stage 8 Trivy scan).
+ARG PYTHON_IMAGE=python:3.12.15-slim-trixie
 
 FROM ghcr.io/astral-sh/uv:0.7.12 AS uv
 
@@ -9,6 +10,7 @@ FROM ghcr.io/astral-sh/uv:0.7.12 AS uv
 FROM ${PYTHON_IMAGE} AS builder
 COPY --from=uv /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
+    UV_COMPILE_BYTECODE_TIMEOUT=600 \
     UV_LINK_MODE=copy \
     UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT=/opt/venv
@@ -29,7 +31,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM ${PYTHON_IMAGE} AS runtime
 # libcairo2: PNG chart images (CairoSVG, extra "render"). Labels are drawn as
 # HarfBuzz-shaped outlines from render/fonts, so no system fonts are needed.
+# apt-get upgrade: take every Debian security fix published after the base image.
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends libgomp1 libcairo2 \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --uid 10001 --create-home --shell /usr/sbin/nologin app
@@ -41,4 +45,5 @@ ENV PATH=/opt/venv/bin:$PATH \
 WORKDIR /app
 USER app
 EXPOSE 8000
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Gunicorn + uvicorn workers (120 s worker timeout); no access log (scrubbed app log instead).
+CMD ["gunicorn", "api.main:app", "-k", "uvicorn.workers.UvicornWorker", "-w", "2", "-b", "0.0.0.0:8000", "--timeout", "120", "--graceful-timeout", "30"]

@@ -21,17 +21,62 @@ class Settings(BaseSettings):
     mlflow_tracking_uri: str = "http://localhost:5000"
     data_dir: str = "data"
     log_level: str = "INFO"
+    # Connection pool per process (2 uvicorn workers x this <= Postgres max_connections).
+    db_pool_size: int = 10
+    db_max_overflow: int = 10
+    db_pool_timeout: float = 10.0
 
-    # Field-level encryption key: base64 of 32 random bytes (AES-256-GCM).
-    # Required outside dev/test; moves to AWS KMS in Stage 9.
+    # ---- field encryption (AES-256-GCM; db.crypto) ----
+    # staging/prod: AWS KMS envelope encryption. ``kms_data_key`` is the
+    # base64 CiphertextBlob of a 256-bit data key from KMS GenerateDataKey
+    # (scripts/kms_data_key.py); it is decrypted once at start-up with
+    # ``kms_key_id``. dev/test: a local base64 key, else the built-in dev key.
     field_encryption_key: str | None = None
     field_encryption_key_id: int = 1
+    kms_key_id: str | None = None
+    kms_data_key: str | None = None
+    # Older data keys still needed to read existing rows after a rotation:
+    # "<key_id>:<base64 CiphertextBlob>" entries separated by ";".
+    kms_previous_data_keys: str | None = None
+    kms_region: str = "ap-south-1"
+    kms_endpoint_url: str | None = None  # local KMS mock only
     chart_cache_ttl_seconds: int = 30 * 24 * 3600
 
-    # Shared secret the internal Test & Validation Console sends as
-    # X-Console-Token. Accepted only in dev and staging (never prod); grants
-    # the tester role. Replaced by Firebase tester claims in Stage 8.
+    # ---- auth (Firebase) ----
+    firebase_project_id: str = "kundalipro"
+    # Path to the service-account JSON, read from the environment only
+    # (KUNDALI_FIREBASE_CREDENTIALS); never stored in the repository. Needed
+    # only for scripts/set_role.py, revocation checks and deleting the
+    # Firebase user on account deletion. Token verification needs none.
+    firebase_credentials: str | None = None
+    firebase_check_revoked: bool = False
+    # Firebase Web API key (public identifier, not a secret) for the console's
+    # email/password sign-in in staging.
+    firebase_web_api_key: str | None = None
+
+    # Shared secret the Test & Validation Console sends as X-Console-Token
+    # (tester role). Local development only (env=dev); staging uses Firebase.
     console_api_token: str | None = None
+
+    # ---- HTTP hardening ----
+    cors_origins: list[str] = Field(
+        default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"],
+        description="Exact web origins allowed by CORS (JSON list in the env var)",
+    )
+    max_body_bytes: int = 64 * 1024
+    rate_limit_enabled: bool = True
+    rate_limit_ip_per_minute: int = 600
+    rate_limit_user_per_minute: int = 300
+    rate_limit_heavy_per_minute: int = 30  # questions, matching, PNG images
+
+    # ---- observability ----
+    log_json: bool = True
+    sentry_dsn: str | None = None
+    sentry_traces_sample_rate: float = 0.0
+
+    # ---- privacy ----
+    grievance_contact: str = "grievance@example.invalid"  # owner to set (DPDP)
+    deletion_backup_days: int = 30
 
     # Version fields carried on every result (CLAUDE.md Part 3, rule 4).
     # None = the version of the loaded rules/library (see api.deps.active_ruleset_version).

@@ -1,0 +1,27 @@
+meta {
+  name: Get Generic Horoscope (Hindi)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/horoscope/sagittarius?period=daily
+  body: none
+  auth: none
+}
+
+params:query {
+  period: daily
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+}
+
+docs {
+  Generic horoscope by Moon sign (Chandra Lagna, transits only).
+  Pre-generated nightly by Celery Beat and served from the cache; computed
+  on demand for other dates. Public and CDN-cacheable until the period
+  ends (ETag for revalidation).
+}

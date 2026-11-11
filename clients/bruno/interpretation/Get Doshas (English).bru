@@ -1,0 +1,26 @@
+meta {
+  name: Get Doshas (English)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/doshas
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Dosha checks with cancellations and remedies (remedies are optional
+  traditional suggestions; see the disclaimer).
+}

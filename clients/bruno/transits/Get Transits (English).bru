@@ -1,0 +1,29 @@
+meta {
+  name: Get Transits (English)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/transits?date=2026-11-10
+  body: none
+  auth: bearer
+}
+
+params:query {
+  date: 2026-11-10
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Gochar from Lagna and Moon, Sade Sati and Dhaiya on a date.
+}

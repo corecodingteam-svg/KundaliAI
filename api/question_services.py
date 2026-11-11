@@ -98,8 +98,9 @@ def _ask(
 
 def preview(body: QuestionPreviewIn, lang: str) -> Answer:
     """Answer for unsaved birth details (console; nothing stored)."""
-    from api.services import chart_or_error
+    from api.services import chart_or_error, check_date
 
+    check_date(body.as_of, "body.as_of")
     chart = chart_or_error(body.birth, body.settings, "body.birth")
     res = _ask(
         chart, body.question, body.as_of or today_ist(), lang, birth_subject(chart),
@@ -126,8 +127,9 @@ def ask_for_subject(
     """Answer for a console subject and store it with one prediction per
     window (idempotent). Returns (answer, newly stored)."""
     from api.learning_services import birth_details
-    from api.services import chart_or_error
+    from api.services import chart_or_error, check_date
 
+    check_date(body.as_of, "body.as_of")
     chart = chart_or_error(birth_details(profile), ChartSettings(), "profile.birth")
     res = _ask(
         chart, body, body.as_of or today_ist(), lang, str(profile.id),

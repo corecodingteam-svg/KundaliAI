@@ -1,0 +1,25 @@
+meta {
+  name: Get Ashtakavarga (English)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/ashtakavarga
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Bhinnashtakavarga (7 planets) and Sarvashtakavarga (total 337).
+}

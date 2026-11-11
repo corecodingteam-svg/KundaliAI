@@ -10,6 +10,16 @@ feedback:
   status: {upcoming: Not due yet, pending: Awaiting your answer, answered: Answered}
 reaction: {up: Helpful, down: Not helpful}
 consent:
+  privacy:
+    v1: >-
+      We store the birth details, profiles, questions and life events you add
+      so we can calculate your charts, horoscopes and answers. Names, birth
+      details, places and notes are encrypted, stored in India (AWS Mumbai) and
+      never sold or shared for advertising. Using your data to improve
+      predictions needs your separate consent, which you can withdraw at any
+      time. You can download all your data or delete your account in the app;
+      deletion is immediate, and encrypted backups expire within {days} days.
+      Questions or complaints: {contact}.
   training:
     v1: >-
       I agree that my birth details, the life events I add and my answers to

@@ -1,0 +1,35 @@
+meta {
+  name: Register Device (Hindi)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/v1/devices
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "token": "fcm-token-example-0123456789abcdef",
+    "platform": "android",
+    "language": "hi",
+    "daily_horoscope": true
+  }
+}
+
+docs {
+  Register (or refresh) a push token for daily horoscope notifications.
+  The same token registered again updates the existing device.
+}

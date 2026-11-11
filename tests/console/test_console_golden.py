@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from api.main import app
 from tests.golden.schema import load_cases, load_panchang_cases, save_cases
+from tests.settings_patch import use_settings
 from tools.console.accuracy import run_golden_suite, summarise
 from tools.console.api_client import ApiClient
 
@@ -19,7 +20,7 @@ GOLDEN = Path(__file__).resolve().parents[1] / "golden"
 def api(monkeypatch: pytest.MonkeyPatch) -> ApiClient:
     from api.settings import Settings
 
-    monkeypatch.setattr("api.deps.get_settings", lambda: Settings(env="dev", console_api_token="t"))
+    use_settings(monkeypatch, Settings(env="dev", console_api_token="t"))
     return ApiClient(token="t", http=TestClient(app))
 
 

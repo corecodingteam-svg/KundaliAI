@@ -15,8 +15,21 @@ htmlcov/
 
 # Local config / secrets
 .env
+.env.*
+!.env.example
 *.pem
 *.key
+*.p12
+# Firebase / Google service-account keys: load from KUNDALI_FIREBASE_CREDENTIALS,
+# never commit (tests/security/test_gitignore.py checks these patterns).
+*-adminsdk-*.json
+*firebase*.json
+*service-account*.json
+*service_account*.json
+*serviceAccount*.json
+*credentials*.json
+secrets/
+.secrets/
 
 # Fetched data (scripts/fetch_data.py)
 data/*

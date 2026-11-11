@@ -1,0 +1,35 @@
+meta {
+  name: Update Consent (English)
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{baseUrl}}/v1/me/consent
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "training_consent": true,
+    "consent_text_version": "2026-11-v1"
+  }
+}
+
+docs {
+  Grant or withdraw consent to use your data (without your name, place
+  rounded to the district) to improve predictions. Separate from using the
+  app; audit-logged. Withdrawal excludes you from the next and every later
+  training run.
+}

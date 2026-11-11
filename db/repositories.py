@@ -6,6 +6,7 @@ Repositories take a ``Session`` and never commit; callers own the transaction
 
 from __future__ import annotations
 
+import hashlib
 import json
 import uuid
 from collections.abc import Callable, Iterable, Mapping
@@ -24,6 +25,7 @@ from db.models import (
     BacktestRun,
     BirthProfile,
     ComputedChart,
+    Device,
     GoldenRun,
     Horoscope,
     HoroscopeReaction,
@@ -73,12 +75,21 @@ class UserRepo:
         self.s = session
 
     def get_or_create(self, firebase_uid: str, language: str = "en") -> User:
-        user = self.s.scalar(select(User).where(User.firebase_uid == firebase_uid))
-        if user is None:
-            user = User(firebase_uid=firebase_uid, language=language, roles=["user"])
-            self.s.add(user)
-            self.s.flush()
-        return user
+        """The user for a uid; created atomically on first use (an app sends
+        several requests at once on first launch). Retries when a concurrent
+        account deletion removes the row between the insert and the read."""
+        for _ in range(3):
+            user = self.s.scalar(select(User).where(User.firebase_uid == firebase_uid))
+            if user is not None:
+                return user
+            self.s.execute(
+                pg_insert(User)
+                .values(
+                    id=uuid.uuid4(), firebase_uid=firebase_uid, language=language, roles=["user"]
+                )
+                .on_conflict_do_nothing(index_elements=["firebase_uid"])
+            )
+        raise RuntimeError("user row could not be created (concurrent deletion)")
 
     def set_training_consent(self, user: User, granted: bool, text_version: str) -> User:
         user.training_consent = granted
@@ -1181,3 +1192,51 @@ class BacktestRepo:
                 .order_by(BacktestResult.id)
             )
         )
+
+
+class DeviceRepo:
+    """Push-notification devices. The token is encrypted; its SHA-256 finds
+    a re-registered token (also when another account signs in on the same
+    phone, which moves the device to that account)."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    @staticmethod
+    def token_hash(token: str) -> str:
+        return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+    def register(
+        self, user_id: uuid.UUID, token: str, platform: str, language: str, daily: bool
+    ) -> tuple[Device, bool]:
+        h = self.token_hash(token)
+        row = self.s.scalar(select(Device).where(Device.token_hash == h))
+        created = row is None
+        if row is None:
+            row = Device(token_hash=h, token=token)
+            self.s.add(row)
+        row.user_id, row.platform, row.language, row.daily_horoscope = (
+            user_id,
+            platform,
+            language,
+            daily,
+        )
+        self.s.flush()
+        return row, created
+
+    def list(self, user_id: uuid.UUID) -> list[Device]:
+        return list(
+            self.s.scalars(
+                select(Device)
+                .where(Device.user_id == user_id)
+                .order_by(Device.created_at, Device.id)
+            )
+        )
+
+    def delete(self, user_id: uuid.UUID, device_id: uuid.UUID) -> bool:
+        row = self.s.scalar(select(Device).where(Device.id == device_id, Device.user_id == user_id))
+        if row is None:
+            return False
+        self.s.delete(row)
+        self.s.flush()
+        return True

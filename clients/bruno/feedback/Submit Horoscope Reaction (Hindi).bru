@@ -1,0 +1,37 @@
+meta {
+  name: Submit Horoscope Reaction (Hindi)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/horoscope/reactions
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "scope": "profile",
+    "moon_sign": null,
+    "profile_id": "3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01",
+    "period": "weekly",
+    "start_date": "2026-11-08",
+    "reaction": "up"
+  }
+}
+
+docs {
+  Thumbs up/down on a horoscope (one per horoscope; the last one
+  counts). Engagement only: never used as an accuracy label.
+}

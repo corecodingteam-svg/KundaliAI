@@ -1,0 +1,32 @@
+meta {
+  name: Search Places (Hindi)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/places/search?q=Lucknow
+  body: none
+  auth: bearer
+}
+
+params:query {
+  q: Lucknow
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Place autocomplete in English or Hindi (or any indexed language), ranked
+  exact match → prefix → word match → population. ``"Lucknow, Uttar"``
+  filters by state/country prefix. Signed-in callers only; the query is
+  never logged.
+}

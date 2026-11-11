@@ -74,6 +74,19 @@ def chart_or_error(birth: BirthDetails, settings: ChartSettings, loc: str) -> Ch
         raise ApiError(503, "ephemeris_unavailable") from exc
 
 
+def check_date(value: dt.date | datetime | None, loc: str) -> None:
+    """422 ``date_out_of_range`` outside the ephemeris range (1800-2399)."""
+    if value is None:
+        return
+    d = value.date() if isinstance(value, datetime) else value
+    if not MIN_DATE <= d <= MAX_DATE:
+        raise ApiError(
+            422,
+            "date_out_of_range",
+            errors=[FieldError(loc=loc, msg="must be 1800-01-02 .. 2399-12-30")],
+        )
+
+
 def region_for(place: BirthPlace) -> str | None:
     """Region code for the month system: as sent by the app (from place
     search), else the nearest indexed place, else None (Amanta)."""
@@ -134,6 +147,7 @@ def _tree(
 
 def chart_preview(body: ChartPreviewIn, at: datetime, lang: str = "en") -> ChartPreview:
     """D1, vargas, dashas, panchang at birth, transits at ``at``, Ashtakavarga."""
+    check_date(at, "body.at")
     chart = chart_or_error(body.birth, body.settings, "body.birth")
     vim = vimshottari.vimshottari(chart, body.dasha_settings)
     yog = yogini.yogini(chart, body.dasha_settings)
@@ -210,15 +224,23 @@ def _redis() -> Any:
 
 
 def live_weights() -> tuple[Any, Any]:
-    """(scoring config, rule overrides) of the live learned model, or
-    (None, None) for classical weights (learning.live off: the default)."""
+    """(scoring config, rule overrides) in force: admin rule edits
+    (enable/disable, weight) plus the live learned model when
+    ``learning.live`` is on; (None, None) = the classical library weights."""
     from api.deps import learning_state
     from horoscope.config import load_config
+    from rules.findings import Override
 
-    live = learning_state().live
+    state = learning_state()
+    admin: dict[str, Override] = dict(state.admin_overrides or {})
+    live = state.live
     if live is None:
-        return None, None
-    return live.scoring_config(load_config()), live.rule_overrides()
+        return None, admin or None
+    merged = dict(admin)
+    for rid, o in live.rule_overrides().items():
+        base = admin.get(rid)
+        merged[rid] = Override(enabled=base.enabled if base else o.enabled, weight=o.weight)
+    return live.scoring_config(load_config()), merged
 
 
 def _rephraser() -> Any:
@@ -271,6 +293,7 @@ def personal_horoscope_preview(body: HoroscopePreviewIn, lang: str) -> Horoscope
     """Personal horoscope for unsaved birth details (console; nothing stored)."""
     from api.deps import horoscope_versions
 
+    check_date(body.date, "body.date")
     chart = chart_or_error(body.birth, body.settings, "body.birth")
     cfg, overrides = live_weights()
     return personal_horoscope(

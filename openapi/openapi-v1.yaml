@@ -11,17 +11,25 @@ info:
       localised `title`.
     * **Language:** send `Accept-Language: hi` or `en` (fallback `en`). In the mock
       server, add `Prefer: example=hi` to get the Hindi example.
-    * **Auth:** Firebase ID token as `Authorization: Bearer <token>` (verified from
-      Stage 8). Tester/admin endpoints (`x-internal`) are never exposed publicly.
-    * **Status:** operations marked `x-status: draft` are contract-only and return
-      `501 not_implemented` from the real server until their stage lands; the mock
-      server returns their examples.
+    * **Auth:** Firebase ID token as `Authorization: Bearer <token>` on every
+      operation except health, version, notices, generic horoscope and panchang.
+      The account is created on the first call. Roles come from the `role`
+      custom claim (`tester`, `admin`). Tester endpoints (`x-internal`) exist in
+      dev and staging only.
+    * **Ownership:** a profile, event, question or prediction of another user
+      answers 404, never 403.
+    * **Caching:** cacheable GETs send `ETag` and `Cache-Control`; send
+      `If-None-Match` to get `304 Not Modified`. Responses are gzip/brotli
+      compressed when you send `Accept-Encoding`.
+    * **Pagination:** list responses carry `next_cursor`; pass it as `?cursor=`.
+    * **Limits:** generous per-user and per-IP rate limits (429 with
+      `Retry-After`); request bodies up to 64 KB (413).
     * All engine identifiers (planets, signs 1-12, nakshatras 1-27) are
       language-neutral keys; display names come from the app's i18n packs.
   license:
     name: Proprietary
     identifier: LicenseRef-Proprietary
-  version: 1.0.0-draft.1
+  version: 1.0.0
   contact:
     name: Kundali Engine team
 servers:
@@ -73,6 +81,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security: []
@@ -126,6 +136,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security: []
@@ -138,7 +150,8 @@ paths:
       description: |-
         Place autocomplete in English or Hindi (or any indexed language), ranked
         exact match → prefix → word match → population. ``"Lucknow, Uttar"``
-        filters by state/country prefix.
+        filters by state/country prefix. Signed-in callers only; the query is
+        never logged.
       operationId: search_places
       parameters:
       - name: q
@@ -6788,10 +6801,16 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
@@ -7449,10 +7468,16 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
@@ -8372,16 +8397,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -9036,6 +9069,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -9790,16 +9825,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -9940,16 +9983,24 @@ paths:
               schema:
                 type: string
                 format: binary
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -9961,7 +10012,10 @@ paths:
       tags:
       - profiles
       summary: Create Profile
-      description: Create a birth profile (self or family; max 20 per user).
+      description: |-
+        Create a birth profile: yourself (``relation: self``, at most one) or
+        a family member (max 20 profiles). Name and birth details are encrypted
+        at rest. 409 ``profile_limit`` / ``self_profile_exists``.
       operationId: create_profile
       requestBody:
         required: true
@@ -9988,6 +10042,7 @@ paths:
                       timezone: Asia/Kolkata
                       region: IN.36
                     utc_offset: null
+                  birth_time_source: birth_certificate
                   settings:
                     ayanamsa: lahiri
                     house_system: whole_sign
@@ -10016,6 +10071,7 @@ paths:
                       timezone: Asia/Kolkata
                       region: IN.36
                     utc_offset: null
+                  birth_time_source: birth_certificate
                   settings:
                     ayanamsa: lahiri
                     house_system: whole_sign
@@ -10054,6 +10110,7 @@ paths:
                           timezone: Asia/Kolkata
                           region: IN.36
                         utc_offset: null
+                      birth_time_source: birth_certificate
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -10093,6 +10150,7 @@ paths:
                           timezone: Asia/Kolkata
                           region: IN.36
                         utc_offset: null
+                      birth_time_source: birth_certificate
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -10112,26 +10170,32 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
     get:
       tags:
       - profiles
       summary: List Profiles
-      description: The caller's profiles.
+      description: Your profiles, oldest first.
       operationId: list_profiles
       parameters:
       - name: cursor
@@ -10141,9 +10205,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Cursor from the previous page
+          description: next_cursor from the previous page
           title: Cursor
-        description: Cursor from the previous page
+        description: next_cursor from the previous page
       - name: limit
         in: query
         required: false
@@ -10183,6 +10247,7 @@ paths:
                             timezone: Asia/Kolkata
                             region: IN.36
                           utc_offset: null
+                        birth_time_source: birth_certificate
                         settings:
                           ayanamsa: lahiri
                           house_system: whole_sign
@@ -10224,6 +10289,7 @@ paths:
                             timezone: Asia/Kolkata
                             region: IN.36
                           utc_offset: null
+                        birth_time_source: birth_certificate
                         settings:
                           ayanamsa: lahiri
                           house_system: whole_sign
@@ -10252,17 +10318,17 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}:
     get:
       tags:
       - profiles
       summary: Get Profile
-      description: One profile.
+      description: 'One profile (ETag: revalidate with If-None-Match).'
       operationId: get_profile
       parameters:
       - name: profile_id
@@ -10271,9 +10337,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
@@ -10304,6 +10370,7 @@ paths:
                           timezone: Asia/Kolkata
                           region: IN.36
                         utc_offset: null
+                      birth_time_source: birth_certificate
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -10343,6 +10410,7 @@ paths:
                           timezone: Asia/Kolkata
                           region: IN.36
                         utc_offset: null
+                      birth_time_source: birth_certificate
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -10372,16 +10440,16 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
     put:
       tags:
       - profiles
       summary: Update Profile
-      description: Replace a profile. Cached charts and horoscopes for it are invalidated.
+      description: Replace a profile. Its cached charts and horoscopes are dropped.
       operationId: update_profile
       parameters:
       - name: profile_id
@@ -10390,9 +10458,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       requestBody:
@@ -10420,6 +10488,7 @@ paths:
                       timezone: Asia/Kolkata
                       region: IN.36
                     utc_offset: null
+                  birth_time_source: birth_certificate
                   settings:
                     ayanamsa: lahiri
                     house_system: whole_sign
@@ -10448,6 +10517,7 @@ paths:
                       timezone: Asia/Kolkata
                       region: IN.36
                     utc_offset: null
+                  birth_time_source: birth_certificate
                   settings:
                     ayanamsa: lahiri
                     house_system: whole_sign
@@ -10486,6 +10556,7 @@ paths:
                           timezone: Asia/Kolkata
                           region: IN.36
                         utc_offset: null
+                      birth_time_source: birth_certificate
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -10525,6 +10596,7 @@ paths:
                           timezone: Asia/Kolkata
                           region: IN.36
                         utc_offset: null
+                      birth_time_source: birth_certificate
                       settings:
                         ayanamsa: lahiri
                         house_system: whole_sign
@@ -10544,26 +10616,34 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
     delete:
       tags:
       - profiles
       summary: Delete Profile
-      description: Delete a profile and everything derived from it.
+      description: |-
+        Delete a profile and everything derived from it (events, questions,
+        predictions, check-ins, cached charts and horoscopes).
       operationId: delete_profile
       parameters:
       - name: profile_id
@@ -10572,9 +10652,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
@@ -10590,17 +10670,19 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/kundali:
     get:
       tags:
       - charts
       summary: Get Kundali
-      description: Full D1 chart.
+      description: |-
+        Full D1 chart: planets, Lagna, houses, nakshatras, dignity,
+        combustion, aspects.
       operationId: get_kundali
       parameters:
       - name: profile_id
@@ -10609,9 +10691,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: ayanamsa
         in: query
@@ -11722,11 +11804,11 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/charts/{varga}:
     get:
       tags:
@@ -11741,9 +11823,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: varga
         in: path
@@ -11902,20 +11984,19 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/charts/{varga}/image:
     get:
       tags:
       - charts
       summary: Get Varga Chart Image
       description: |-
-        North or South Indian chart image (SVG, optional PNG at 1x/2x/3x),
-        labels in the request language. Versions are sent as X-Engine-Version
-        etc. headers. Renderer ready (Stage 6); profiles are stored from Stage 8.
+        North or South Indian chart image (SVG; PNG at 1x/2x/3x), labels in
+        the request language. Versions are sent as X-Engine-Version etc.
       operationId: get_varga_chart_image
       parameters:
       - name: profile_id
@@ -11924,9 +12005,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: varga
         in: path
@@ -12067,6 +12148,8 @@ paths:
               schema:
                 type: string
                 format: binary
+        '304':
+          description: Not modified (If-None-Match)
         '401':
           $ref: '#/components/responses/Problem401'
         '404':
@@ -12077,17 +12160,19 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/dasha:
     get:
       tags:
       - dasha
       summary: Get Dasha Timeline
-      description: Dasha periods (depth-first) overlapping [from, to), paginated.
+      description: |-
+        Dasha periods (depth-first: each period before its sub-periods)
+        overlapping [from, to), paginated.
       operationId: get_dasha_timeline
       parameters:
       - name: profile_id
@@ -12096,16 +12181,18 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: system
         in: query
         required: false
         schema:
           $ref: '#/components/schemas/DashaSystem'
+          description: vimshottari or yogini
           default: vimshottari
+        description: vimshottari or yogini
       - name: levels
         in: query
         required: false
@@ -12113,8 +12200,10 @@ paths:
           type: integer
           maximum: 5
           minimum: 1
+          description: 'Yogini: max 2'
           default: 2
           title: Levels
+        description: 'Yogini: max 2'
       - name: from
         in: query
         required: false
@@ -12144,9 +12233,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Cursor from the previous page
+          description: next_cursor from the previous page
           title: Cursor
-        description: Cursor from the previous page
+        description: next_cursor from the previous page
       - name: limit
         in: query
         required: false
@@ -12275,11 +12364,11 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/dasha/current:
     get:
       tags:
@@ -12294,9 +12383,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: date
         in: query
@@ -12314,7 +12403,9 @@ paths:
         required: false
         schema:
           $ref: '#/components/schemas/DashaSystem'
+          description: vimshottari or yogini
           default: vimshottari
+        description: vimshottari or yogini
       - name: levels
         in: query
         required: false
@@ -12322,8 +12413,10 @@ paths:
           type: integer
           maximum: 5
           minimum: 1
+          description: 'Yogini: max 2'
           default: 5
           title: Levels
+        description: 'Yogini: max 2'
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
         '200':
@@ -12471,17 +12564,20 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/findings:
     get:
       tags:
       - interpretation
       summary: Get Findings
-      description: All matched rules, life-area scores and doshas.
+      description: |-
+        All matched rules with strength, reasons and timing, life-area
+        scores, doshas and remedies, in the response language, with the
+        guidance disclaimer.
       operationId: get_findings
       parameters:
       - name: profile_id
@@ -12490,9 +12586,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
@@ -14581,17 +14677,17 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/yogas:
     get:
       tags:
       - interpretation
       summary: Get Yogas
-      description: Yogas present in the chart.
+      description: Yogas present (uncancelled) in the chart.
       operationId: get_yogas
       parameters:
       - name: profile_id
@@ -14600,9 +14696,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
@@ -16138,17 +16234,19 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/doshas:
     get:
       tags:
       - interpretation
       summary: Get Doshas
-      description: Dosha checks with cancellations and remedies.
+      description: |-
+        Dosha checks with cancellations and remedies (remedies are optional
+        traditional suggestions; see the disclaimer).
       operationId: get_doshas
       parameters:
       - name: profile_id
@@ -16157,9 +16255,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
@@ -16292,17 +16390,17 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/ashtakavarga:
     get:
       tags:
       - interpretation
       summary: Get Ashtakavarga
-      description: Bhinnashtakavarga and Sarvashtakavarga.
+      description: Bhinnashtakavarga (7 planets) and Sarvashtakavarga (total 337).
       operationId: get_ashtakavarga
       parameters:
       - name: profile_id
@@ -16311,9 +16409,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
@@ -16568,17 +16666,17 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/transits:
     get:
       tags:
       - transits
       summary: Get Transits
-      description: Gochar, Sade Sati and Dhaiya for a date.
+      description: Gochar from Lagna and Moon, Sade Sati and Dhaiya on a date.
       operationId: get_transits
       parameters:
       - name: profile_id
@@ -16587,9 +16685,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: date
         in: query
@@ -16599,9 +16697,9 @@ paths:
           - type: string
             format: date
           - type: 'null'
-          description: 'Default: today'
+          description: 'Default: today (IST); noon IST is used'
           title: Date
-        description: 'Default: today'
+        description: 'Default: today (IST); noon IST is used'
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
         '200':
@@ -17053,17 +17151,21 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/horoscope:
     get:
       tags:
       - horoscope
       summary: Get Personal Horoscope
-      description: Personalised horoscope (cached until the period ends).
+      description: |-
+        Personalised horoscope from dasha, transits from Moon and Lagna,
+        Ashtakavarga and active yogas (yearly: Varshphal-lite). Computed on the
+        first request per profile and period, then cached until the period
+        ends; its checkable predictions are stored for later check-ins.
       operationId: get_personal_horoscope
       parameters:
       - name: profile_id
@@ -17072,9 +17174,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: period
         in: query
@@ -17783,11 +17885,11 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/questions:
     post:
       tags:
@@ -17798,12 +17900,19 @@ paths:
         pick a topic from the list when ``intake.needs_topic`` was true. Returns
         the top 3 windows (relative score, strong / moderate / weak indicators,
         reasons), delaying factors, the monthly score series and a likelihood
-        label; never a certainty or a percentage. Sensitive questions (death,
-        lifespan, medical, gambling, harming others, another person) are
-        refused. Timings come only from engine calculations. Every answer is
-        stored with one prediction per window for later check-ins. Live with
-        Firebase auth in Stage 8 (the engine and storage are done: see the
-        console endpoints).
+        label; never a certainty or a percentage. Timings come only from engine
+        calculations.
+
+        * A general **health and wellbeing** outlook is answered gently from
+          the 1st and 6th houses, always suggesting a doctor; specific diseases,
+          diagnosis, surgery outcomes, death and lifespan are refused.
+        * A question about **another person** ("When will my son marry?") is
+          answered only when asked on that person's saved family profile; on
+          your own profile it is refused, asking you to select theirs.
+        * Other sensitive questions (gambling, harming others) are refused.
+
+        Every answer is stored with one prediction per window for later
+        check-ins (idempotent for the same question on the same day).
       operationId: ask_question
       parameters:
       - name: profile_id
@@ -17812,9 +17921,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       requestBody:
@@ -18162,26 +18271,30 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
     get:
       tags:
       - questions
       summary: List Questions
-      description: Question history, newest first. Live with Firebase auth in Stage 8.
+      description: Question history, newest first.
       operationId: list_questions
       parameters:
       - name: profile_id
@@ -18190,9 +18303,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: cursor
         in: query
@@ -18201,9 +18314,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Cursor from the previous page
+          description: next_cursor from the previous page
           title: Cursor
-        description: Cursor from the previous page
+        description: next_cursor from the previous page
       - name: limit
         in: query
         required: false
@@ -18565,19 +18678,20 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/events:
     post:
       tags:
       - events
       summary: Create Life Event
       description: |-
-        Record a life event (3-5 past events at signup enable backtesting).
-        Month/year precision: send the first day of the month/year.
+        Record a life event. Month/year precision: send the first day of the
+        month/year. Rejects future dates, dates before birth and duplicates
+        (409 ``duplicate_event``). Notes are encrypted at rest.
       operationId: create_life_event
       parameters:
       - name: profile_id
@@ -18586,9 +18700,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       requestBody:
@@ -18660,28 +18774,32 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
         '409':
           $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
     get:
       tags:
       - events
       summary: List Life Events
-      description: Life events for a profile.
+      description: Life events of a profile, by date.
       operationId: list_life_events
       parameters:
       - name: profile_id
@@ -18690,9 +18808,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: cursor
         in: query
@@ -18701,9 +18819,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Cursor from the previous page
+          description: next_cursor from the previous page
           title: Cursor
-        description: Cursor from the previous page
+        description: next_cursor from the previous page
       - name: limit
         in: query
         required: false
@@ -18776,11 +18894,11 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/events/batch:
     post:
       tags:
@@ -18795,9 +18913,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - $ref: '#/components/parameters/AcceptLanguage'
       requestBody:
@@ -18925,23 +19043,27 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
         '409':
           $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/profiles/{profile_id}/events/{event_id}:
     delete:
       tags:
@@ -18956,9 +19078,9 @@ paths:
         schema:
           type: string
           format: uuid
-          description: Profile id
+          description: Profile id (yours; others answer 404)
           title: Profile Id
-        description: Profile id
+        description: Profile id (yours; others answer 404)
         example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
       - name: event_id
         in: path
@@ -18984,11 +19106,11 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/horoscope/{moon_sign}:
     get:
       tags:
@@ -18997,7 +19119,8 @@ paths:
       description: |-
         Generic horoscope by Moon sign (Chandra Lagna, transits only).
         Pre-generated nightly by Celery Beat and served from the cache; computed
-        on demand for other dates. CDN-cacheable until the period ends.
+        on demand for other dates. Public and CDN-cacheable until the period
+        ends (ETag for revalidation).
       operationId: get_generic_horoscope
       parameters:
       - name: moon_sign
@@ -19626,8 +19749,6 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
-        '401':
-          $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
         '422':
@@ -19636,15 +19757,20 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-      security:
-      - firebase: []
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security: []
       x-status: live
   /v1/panchang:
     get:
       tags:
       - panchang
       summary: Get Panchang
-      description: Daily panchang for a place (lat/lng or place_id).
+      description: |-
+        Daily panchang for a place (lat/lng or place_id): tithi, vara,
+        nakshatra, yoga, karana with times, sunrise/sunset, moonrise/moonset,
+        Rahu Kaal, Yamaganda, Gulika, Abhijit and Brahma muhurat. Public.
+        Coordinates are not logged.
       operationId: get_panchang
       parameters:
       - name: date
@@ -19684,10 +19810,11 @@ paths:
         schema:
           anyOf:
           - type: integer
+            minimum: 1
           - type: 'null'
-          description: GeoNames id instead of lat/lng
+          description: GeoNames id (from /v1/places/search) instead of lat/lng
           title: Place Id
-        description: GeoNames id instead of lat/lng
+        description: GeoNames id (from /v1/places/search) instead of lat/lng
       - $ref: '#/components/parameters/AcceptLanguage'
       responses:
         '200':
@@ -19899,25 +20026,27 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
-        '401':
-          $ref: '#/components/responses/Problem401'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
-      security:
-      - firebase: []
-      x-status: draft
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security: []
+      x-status: live
   /v1/matching:
     post:
       tags:
       - matching
       summary: Match Profiles
-      description: Ashtakoota Guna Milan (36 points) and Manglik check for two profiles.
+      description: |-
+        Ashtakoota Guna Milan (36 points, with the standard exceptions) and
+        the Manglik check for two of your profiles, with text in the request
+        language and the guidance disclaimer.
       operationId: match_profiles
       requestBody:
         content:
@@ -20437,27 +20566,35 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/predictions/{prediction_id}/feedback:
     post:
       tags:
       - feedback
       summary: Submit Prediction Feedback
-      description: Did it happen? (Allowed once the prediction window has ended.)
+      description: |-
+        Did it happen? Allowed once the prediction window has ended (409
+        ``feedback_not_due`` before); answering again revises it.
       operationId: submit_prediction_feedback
       parameters:
       - name: prediction_id
@@ -20526,29 +20663,35 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
         '409':
           $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/feedback/pending:
     get:
       tags:
       - feedback
       summary: List Pending Feedback
-      description: Predictions awaiting a check-in.
+      description: |-
+        Predictions across your profiles whose window has ended and that
+        await a check-in, oldest first, with the question in your language.
       operationId: list_pending_feedback
       parameters:
       - name: cursor
@@ -20558,9 +20701,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Cursor from the previous page
+          description: next_cursor from the previous page
           title: Cursor
-        description: Cursor from the previous page
+        description: next_cursor from the previous page
       - name: limit
         in: query
         required: false
@@ -20627,19 +20770,19 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/horoscope/reactions:
     post:
       tags:
       - feedback
       summary: Submit Horoscope Reaction
       description: |-
-        Thumbs up/down on a horoscope. Engagement only: stored apart from
-        check-ins and never used as an accuracy label.
+        Thumbs up/down on a horoscope (one per horoscope; the last one
+        counts). Engagement only: never used as an accuracy label.
       operationId: submit_horoscope_reaction
       requestBody:
         content:
@@ -20710,29 +20853,406 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+  /v1/notices:
+    get:
+      tags:
+      - account
+      summary: Get Notices
+      description: |-
+        Current privacy notice and training-consent notice (versioned, in
+        the request language), the grievance contact and the deletion period.
+        Public: show it before sign-up.
+      operationId: get_notices
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoticesResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      privacy:
+                        version: 2026-11-v1
+                        text: 'We store the birth details, profiles, questions and life events you add
+                          so we can calculate your charts, horoscopes and answers. Names, birth details,
+                          places and notes are encrypted, stored in India (AWS Mumbai) and never sold
+                          or shared for advertising. Using your data to improve predictions needs your
+                          separate consent, which you can withdraw at any time. You can download all your
+                          data or delete your account in the app; deletion is immediate, and encrypted
+                          backups expire within 30 days. Questions or complaints: grievance@example.invalid.'
+                      training_consent:
+                        version: 2026-11-v1
+                        text: I agree that my birth details, the life events I add and my answers to prediction
+                          check-ins may be used, without my name and with my birth place rounded to the
+                          district, to improve the accuracy of predictions. I can withdraw this at any
+                          time; my data will then not be used in any later training.
+                      grievance_contact: grievance@example.invalid
+                      deletion_days: 30
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      privacy:
+                        version: 2026-11-v1
+                        text: 'आपके द्वारा जोड़ी गई जन्म जानकारी, प्रोफ़ाइल, प्रश्न और जीवन की घटनाएँ
+                          हम इसलिए सहेजते हैं ताकि आपकी कुंडली, राशिफल और उत्तर निकाले जा सकें। नाम, जन्म
+                          जानकारी, स्थान और टिप्पणियाँ एन्क्रिप्ट करके भारत (AWS मुंबई) में रखी जाती हैं;
+                          इन्हें कभी बेचा या विज्ञापन के लिए साझा नहीं किया जाता। भविष्यवाणियों को बेहतर
+                          बनाने में आपके डेटा के उपयोग के लिए अलग सहमति चाहिए, जिसे आप कभी भी वापस ले
+                          सकते हैं। ऐप में आप अपना सारा डेटा डाउनलोड कर सकते हैं या खाता हटा सकते हैं;
+                          हटाना तुरंत होता है और एन्क्रिप्टेड बैकअप 30 दिनों में समाप्त हो जाते हैं। प्रश्न
+                          या शिकायत: grievance@example.invalid।'
+                      training_consent:
+                        version: 2026-11-v1
+                        text: मैं सहमत हूँ कि मेरा जन्म विवरण, मेरे द्वारा जोड़ी गई जीवन घटनाएँ और भविष्यवाणियों
+                          पर मेरे उत्तर, मेरे नाम के बिना और जन्म स्थान को ज़िले तक सीमित करके, भविष्यवाणियों
+                          की सटीकता सुधारने के लिए उपयोग किए जा सकते हैं। मैं यह सहमति कभी भी वापस ले
+                          सकता/सकती हूँ; उसके बाद मेरा डेटा किसी भी आगे के प्रशिक्षण में उपयोग नहीं होगा।
+                      grievance_contact: grievance@example.invalid
+                      deletion_days: 30
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security: []
+      x-status: live
+  /v1/me:
+    get:
+      tags:
+      - account
+      summary: Get Me
+      description: |-
+        The signed-in account: internal id, role (from the Firebase ``role``
+        claim), consent and privacy-notice state. Creates the account on the
+        first call.
+      operationId: get_me
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                      language: en
+                      created_at: '2026-11-01T09:10:00Z'
+                      profiles: 1
+                      consent:
+                        training_consent: true
+                        consent_text_version: 2026-11-v1
+                        updated_at: '2026-11-10T06:00:00Z'
+                      privacy_notice_version: 2026-11-v1
+                      privacy_accepted_at: '2026-11-01T09:10:30Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                      language: hi
+                      created_at: '2026-11-01T09:10:00Z'
+                      profiles: 1
+                      consent:
+                        training_consent: true
+                        consent_text_version: 2026-11-v1
+                        updated_at: '2026-11-10T06:00:00Z'
+                      privacy_notice_version: 2026-11-v1
+                      privacy_accepted_at: '2026-11-01T09:10:30Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+    delete:
+      tags:
+      - account
+      summary: Delete My Account
+      description: |-
+        Delete your account and all your data now (hard delete). You are
+        removed from all later training runs; encrypted backups expire by
+        ``backups_purged_by``. If ``firebase_user_deleted`` is false, the app
+        also deletes the Firebase account (``user.delete()``).
+      operationId: delete_my_account
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeletionResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      deleted_at: '2026-11-10T06:00:00Z'
+                      backups_purged_by: '2026-12-10T06:00:00Z'
+                      firebase_user_deleted: false
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      deleted_at: '2026-11-10T06:00:00Z'
+                      backups_purged_by: '2026-12-10T06:00:00Z'
+                      firebase_user_deleted: false
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+  /v1/me/privacy:
+    put:
+      tags:
+      - account
+      summary: Accept Privacy Notice
+      description: |-
+        Record that the user accepted this privacy-notice version (sign-up,
+        and again when the notice changes). Audit-logged.
+      operationId: accept_privacy_notice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrivacyAcceptIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  privacy_notice_version: 2026-11-v1
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  privacy_notice_version: 2026-11-v1
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                      language: en
+                      created_at: '2026-11-01T09:10:00Z'
+                      profiles: 1
+                      consent:
+                        training_consent: true
+                        consent_text_version: 2026-11-v1
+                        updated_at: '2026-11-10T06:00:00Z'
+                      privacy_notice_version: 2026-11-v1
+                      privacy_accepted_at: '2026-11-01T09:10:30Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                      language: hi
+                      created_at: '2026-11-01T09:10:00Z'
+                      profiles: 1
+                      consent:
+                        training_consent: true
+                        consent_text_version: 2026-11-v1
+                        updated_at: '2026-11-10T06:00:00Z'
+                      privacy_notice_version: 2026-11-v1
+                      privacy_accepted_at: '2026-11-01T09:10:30Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
   /v1/me/consent:
+    get:
+      tags:
+      - account
+      summary: Get Consent
+      description: Your training-consent decision (404 until you have made one).
+      operationId: get_consent
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsentResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      training_consent: true
+                      consent_text_version: 2026-11-v1
+                      updated_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      training_consent: true
+                      consent_text_version: 2026-11-v1
+                      updated_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
     put:
       tags:
       - account
       summary: Update Consent
       description: |-
-        Grant or withdraw consent to use your data for model training.
-        Withdrawal excludes you from the next and every later training run.
+        Grant or withdraw consent to use your data (without your name, place
+        rounded to the district) to improve predictions. Separate from using the
+        app; audit-logged. Withdrawal excludes you from the next and every later
+        training run.
       operationId: update_consent
       requestBody:
         content:
@@ -20787,27 +21307,34 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/me/export:
     get:
       tags:
       - account
       summary: Export My Data
-      description: Download everything stored about you.
+      description: |-
+        Everything stored about you as one JSON document: account, profiles
+        (decrypted), events, predictions, check-ins, questions, reactions,
+        devices (no tokens), consent and its history.
       operationId: export_my_data
       responses:
         '200':
@@ -20822,6 +21349,18 @@ paths:
                   value:
                     data:
                       generated_at: '2026-11-10T06:00:00Z'
+                      account:
+                        user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                        role: user
+                        language: en
+                        created_at: '2026-11-01T09:10:00Z'
+                        profiles: 1
+                        consent:
+                          training_consent: true
+                          consent_text_version: 2026-11-v1
+                          updated_at: '2026-11-10T06:00:00Z'
+                        privacy_notice_version: 2026-11-v1
+                        privacy_accepted_at: '2026-11-01T09:10:30Z'
                       profiles:
                       - id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
                         name: Asha Verma
@@ -20839,6 +21378,7 @@ paths:
                             timezone: Asia/Kolkata
                             region: IN.36
                           utc_offset: null
+                        birth_time_source: birth_certificate
                         settings:
                           ayanamsa: lahiri
                           house_system: whole_sign
@@ -20861,6 +21401,14 @@ paths:
                         source: user
                         verified: false
                         created_at: '2026-11-01T09:20:00Z'
+                      predictions:
+                      - prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        source: horoscope
+                        area: career
+                        window_start: '2026-11-10'
+                        window_end: '2026-11-16'
+                        created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
                       - question_id: e1f84848-5a14-5178-92d2-579213db7cf0
@@ -21017,10 +21565,23 @@ paths:
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
                             advice.
                           about: self
+                      reactions: []
+                      devices:
+                      - id: f4a5b6c7-d8e9-4f0a-9b1c-2d3e4f5a6b7c
+                        platform: android
+                        language: en
+                        daily_horoscope: true
+                        created_at: '2026-11-10T06:00:00Z'
                       consent:
                         training_consent: true
                         consent_text_version: 2026-11-v1
                         updated_at: '2026-11-10T06:00:00Z'
+                      consent_history:
+                      - at: '2026-11-10T06:00:00Z'
+                        action: consent.training
+                        details:
+                          granted: true
+                          version: 2026-11-v1
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
@@ -21033,6 +21594,18 @@ paths:
                   value:
                     data:
                       generated_at: '2026-11-10T06:00:00Z'
+                      account:
+                        user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                        role: user
+                        language: hi
+                        created_at: '2026-11-01T09:10:00Z'
+                        profiles: 1
+                        consent:
+                          training_consent: true
+                          consent_text_version: 2026-11-v1
+                          updated_at: '2026-11-10T06:00:00Z'
+                        privacy_notice_version: 2026-11-v1
+                        privacy_accepted_at: '2026-11-01T09:10:30Z'
                       profiles:
                       - id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
                         name: आशा वर्मा
@@ -21050,6 +21623,7 @@ paths:
                             timezone: Asia/Kolkata
                             region: IN.36
                           utc_offset: null
+                        birth_time_source: birth_certificate
                         settings:
                           ayanamsa: lahiri
                           house_system: whole_sign
@@ -21072,6 +21646,14 @@ paths:
                         source: user
                         verified: false
                         created_at: '2026-11-01T09:20:00Z'
+                      predictions:
+                      - prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        source: horoscope
+                        area: career
+                        window_start: '2026-11-10'
+                        window_end: '2026-11-16'
+                        created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
                       - question_id: 6d986614-349f-5afe-9537-44cdc004de98
@@ -21227,10 +21809,23 @@ paths:
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                             है।
                           about: self
+                      reactions: []
+                      devices:
+                      - id: f4a5b6c7-d8e9-4f0a-9b1c-2d3e4f5a6b7c
+                        platform: android
+                        language: hi
+                        daily_horoscope: true
+                        created_at: '2026-11-10T06:00:00Z'
                       consent:
                         training_consent: true
                         consent_text_version: 2026-11-v1
                         updated_at: '2026-11-10T06:00:00Z'
+                      consent_history:
+                      - at: '2026-11-10T06:00:00Z'
+                        action: consent.training
+                        details:
+                          granted: true
+                          version: 2026-11-v1
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
@@ -21244,33 +21839,38 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
-  /v1/me:
-    delete:
+      x-status: live
+  /v1/devices:
+    get:
       tags:
-      - account
-      summary: Delete My Account
-      description: Delete your account and all data (completed within 30 days).
-      operationId: delete_my_account
+      - devices
+      summary: List Devices
+      description: Your registered devices (tokens are never returned).
+      operationId: list_devices
       responses:
-        '202':
+        '200':
           description: Successful Response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DeletionResponse'
+                $ref: '#/components/schemas/DevicePageResponse'
               examples:
                 en:
                   summary: English
                   value:
                     data:
-                      scheduled_for: '2026-12-10T06:00:00Z'
+                      items:
+                      - id: f4a5b6c7-d8e9-4f0a-9b1c-2d3e4f5a6b7c
+                        platform: android
+                        language: en
+                        daily_horoscope: true
+                        created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
@@ -21282,7 +21882,12 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      scheduled_for: '2026-12-10T06:00:00Z'
+                      items:
+                      - id: f4a5b6c7-d8e9-4f0a-9b1c-2d3e4f5a6b7c
+                        platform: android
+                        language: hi
+                        daily_horoscope: true
+                        created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
@@ -21296,19 +21901,20 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
-  /v1/devices:
+      x-status: live
     post:
       tags:
       - devices
       summary: Register Device
-      description: Register a push token for daily horoscope notifications.
+      description: |-
+        Register (or refresh) a push token for daily horoscope notifications.
+        The same token registered again updates the existing device.
       operationId: register_device
       requestBody:
         content:
@@ -21371,27 +21977,70 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+  /v1/devices/{device_id}:
+    delete:
+      tags:
+      - devices
+      summary: Delete Device
+      description: Unregister a device (sign-out or notifications off).
+      operationId: delete_device
+      parameters:
+      - name: device_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Device id
+          title: Device Id
+        description: Device id
+        example: f4a5b6c7-d8e9-4f0a-9b1c-2d3e4f5a6b7c
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
   /v1/admin/rules:
     get:
       tags:
       - admin
       summary: Admin List Rules
-      description: Rule library with current weights.
+      description: |-
+        Rule library with admin flags and current weights (the database copy
+        is synced from rules/library first).
       operationId: admin_list_rules
       parameters:
       - name: family
@@ -21400,6 +22049,7 @@ paths:
         schema:
           anyOf:
           - type: string
+            pattern: ^[a-z_]+$
           - type: 'null'
           title: Family
       - name: cursor
@@ -21409,9 +22059,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Cursor from the previous page
+          description: next_cursor from the previous page
           title: Cursor
-        description: Cursor from the previous page
+        description: next_cursor from the previous page
       - name: limit
         in: query
         required: false
@@ -21476,24 +22126,28 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
       x-internal: true
   /v1/admin/rules/{rule_id}:
     patch:
       tags:
       - admin
       summary: Admin Update Rule
-      description: Enable/disable or reweight a rule (creates a new ruleset_version).
+      description: |-
+        Enable/disable or reweight a rule. Writes a new ``ruleset_version``
+        (audited) that live results use within 30 seconds.
       operationId: admin_update_rule
       parameters:
       - name: rule_id
@@ -21564,30 +22218,37 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
       x-internal: true
   /v1/admin/templates:
     get:
       tags:
       - admin
       summary: Admin List Templates
-      description: Interpretation templates and their review status.
+      description: |-
+        Interpretation templates (content/templates) with their variant
+        counts. Status is ``draft`` until the astrologer and native-speaker
+        reviews are signed off in docs/PROGRESS.md.
       operationId: admin_list_templates
       parameters:
       - name: language
@@ -21606,9 +22267,9 @@ paths:
           anyOf:
           - type: string
           - type: 'null'
-          description: Cursor from the previous page
+          description: next_cursor from the previous page
           title: Cursor
-        description: Cursor from the previous page
+        description: next_cursor from the previous page
       - name: limit
         in: query
         required: false
@@ -21667,17 +22328,19 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
       x-internal: true
   /v1/console/subjects:
     get:
@@ -21760,10 +22423,14 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -21873,18 +22540,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -22008,6 +22681,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -22105,6 +22780,8 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
@@ -22113,12 +22790,16 @@ paths:
           $ref: '#/components/responses/Problem404'
         '409':
           $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -22279,6 +22960,8 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
@@ -22287,12 +22970,16 @@ paths:
           $ref: '#/components/responses/Problem404'
         '409':
           $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -22389,18 +23076,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -22448,6 +23141,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -22519,6 +23214,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -22597,18 +23294,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -23078,18 +23781,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -23191,6 +23900,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -23274,6 +23985,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -23355,6 +24068,8 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
@@ -23363,12 +24078,16 @@ paths:
           $ref: '#/components/responses/Problem404'
         '409':
           $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -23464,18 +24183,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -23593,10 +24318,14 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -23650,10 +24379,14 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -23720,18 +24453,26 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '409':
           $ref: '#/components/responses/Problem409'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -23838,12 +24579,16 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -23935,6 +24680,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -24022,6 +24769,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -24103,10 +24852,14 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -24199,12 +24952,16 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -24295,18 +25052,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -24680,18 +25443,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -25067,6 +25836,8 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -25407,16 +26178,24 @@ paths:
                       model_version: none
                       language: hi
                       generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
         '401':
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
@@ -25726,12 +26505,16 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
@@ -26075,12 +26858,38 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
       security:
       - firebase: []
       x-status: live
       x-internal: true
 components:
   schemas:
+    AccountDeleted:
+      properties:
+        deleted_at:
+          type: string
+          format: date-time
+          title: Deleted At
+        backups_purged_by:
+          type: string
+          format: date-time
+          title: Backups Purged By
+        firebase_user_deleted:
+          type: boolean
+          title: Firebase User Deleted
+          description: 'false: the app must also delete the Firebase account (user.delete())'
+      additionalProperties: false
+      type: object
+      required:
+      - deleted_at
+      - backups_purged_by
+      - firebase_user_deleted
+      title: AccountDeleted
+      description: |-
+        The account and all its data were deleted. Encrypted database
+        backups that still contain it expire by ``backups_purged_by``.
     ActivationWindow:
       properties:
         level:
@@ -26675,7 +27484,7 @@ components:
         time:
           anyOf:
           - type: string
-            format: time
+            format: partial-time
           - type: 'null'
           title: Time
           description: Local clock time; null when unknown (12:00 is then used)
@@ -26708,7 +27517,7 @@ components:
           title: Local Date
         local_time:
           type: string
-          format: time
+          format: partial-time
           title: Local Time
         tz_name:
           type: string
@@ -26727,7 +27536,7 @@ components:
         manual_utc_offset:
           anyOf:
           - type: string
-            format: duration
+            pattern: ^-?P(\d+D)?(T(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$
           - type: 'null'
           title: Manual Utc Offset
           description: Overrides tzdata, e.g. +04:51 for pre-1955 Bombay Time
@@ -26748,9 +27557,9 @@ components:
       properties:
         local_datetime:
           type: string
-          format: date-time
           title: Local Datetime
           description: Naive local wall-clock time as entered
+          pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$
         tz_name:
           type: string
           title: Tz Name
@@ -26760,9 +27569,9 @@ components:
           title: Utc Datetime
         utc_offset:
           type: string
-          format: duration
           title: Utc Offset
           description: Offset actually applied (local = UTC + offset)
+          pattern: ^-?P(\d+D)?(T(\d+H)?(\d+M)?(\d+(\.\d+)?S)?)?$
         jd_ut:
           type: number
           title: Jd Ut
@@ -27153,6 +27962,27 @@ components:
       - updated_at
       title: Consent
       description: Current consent state.
+    ConsentChange:
+      properties:
+        at:
+          type: string
+          format: date-time
+          title: At
+        action:
+          type: string
+          title: Action
+        details:
+          additionalProperties: true
+          type: object
+          title: Details
+      additionalProperties: false
+      type: object
+      required:
+      - at
+      - action
+      - details
+      title: ConsentChange
+      description: One consent or privacy-notice change (from the audit log).
     ConsentIn:
       properties:
         training_consent:
@@ -27169,7 +27999,9 @@ components:
       - training_consent
       - consent_text_version
       title: ConsentIn
-      description: Separate opt-in for using the user's data to train models.
+      description: |-
+        Separate opt-in for using the user's data to train models. Send the
+        version of the notice the user was shown (GET /v1/notices).
     ConsentResponse:
       properties:
         meta:
@@ -27587,6 +28419,8 @@ components:
           type: string
           format: date-time
           title: Generated At
+        account:
+          $ref: '#/components/schemas/Me'
         profiles:
           items:
             $ref: '#/components/schemas/Profile'
@@ -27597,6 +28431,11 @@ components:
             $ref: '#/components/schemas/LifeEvent'
           type: array
           title: Events
+        predictions:
+          items:
+            $ref: '#/components/schemas/ExportPrediction'
+          type: array
+          title: Predictions
         feedback:
           items:
             $ref: '#/components/schemas/Feedback'
@@ -27607,19 +28446,41 @@ components:
             $ref: '#/components/schemas/StoredQuestion'
           type: array
           title: Questions
+        reactions:
+          items:
+            $ref: '#/components/schemas/ExportReaction'
+          type: array
+          title: Reactions
+        devices:
+          items:
+            $ref: '#/components/schemas/Device'
+          type: array
+          title: Devices
         consent:
-          $ref: '#/components/schemas/Consent'
+          anyOf:
+          - $ref: '#/components/schemas/Consent'
+          - type: 'null'
+        consent_history:
+          items:
+            $ref: '#/components/schemas/ConsentChange'
+          type: array
+          title: Consent History
       additionalProperties: false
       type: object
       required:
       - generated_at
+      - account
       - profiles
       - events
+      - predictions
       - feedback
       - questions
+      - reactions
+      - devices
       - consent
+      - consent_history
       title: DataExport
-      description: Everything stored about the user (DPDP Act access right).
+      description: Everything stored about the user (DPDP Act right to access).
     DataExportResponse:
       properties:
         meta:
@@ -27651,25 +28512,13 @@ components:
         meta:
           $ref: '#/components/schemas/Meta'
         data:
-          $ref: '#/components/schemas/DeletionScheduled'
+          $ref: '#/components/schemas/AccountDeleted'
       additionalProperties: false
       type: object
       required:
       - meta
       - data
       title: DeletionResponse
-    DeletionScheduled:
-      properties:
-        scheduled_for:
-          type: string
-          format: date-time
-          title: Scheduled For
-      additionalProperties: false
-      type: object
-      required:
-      - scheduled_for
-      title: DeletionScheduled
-      description: Account deletion accepted; completes within 30 days.
     Device:
       properties:
         id:
@@ -27702,7 +28551,7 @@ components:
       - daily_horoscope
       - created_at
       title: Device
-      description: A registered device (token never echoed back).
+      description: A registered device (the token is encrypted and never echoed back).
     DeviceIn:
       properties:
         token:
@@ -27733,6 +28582,37 @@ components:
       - platform
       title: DeviceIn
       description: Push-token registration.
+    DevicePage:
+      properties:
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Cursor
+          description: Pass as ?cursor= to get the next page; null on the last page
+        items:
+          items:
+            $ref: '#/components/schemas/Device'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: DevicePage
+      description: The user's registered devices.
+    DevicePageResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/DevicePage'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: DevicePageResponse
     DeviceResponse:
       properties:
         meta:
@@ -27894,6 +28774,97 @@ components:
       - verified
       title: EventVerifyIn
       description: Reviewer sets or clears the verified flag.
+    ExportPrediction:
+      properties:
+        prediction_id:
+          type: string
+          format: uuid
+          title: Prediction Id
+        profile_id:
+          type: string
+          format: uuid
+          title: Profile Id
+        source:
+          type: string
+          enum:
+          - horoscope
+          - question
+          title: Source
+        area:
+          type: string
+          title: Area
+        window_start:
+          type: string
+          format: date
+          title: Window Start
+        window_end:
+          type: string
+          format: date
+          title: Window End
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      additionalProperties: false
+      type: object
+      required:
+      - prediction_id
+      - profile_id
+      - source
+      - area
+      - window_start
+      - window_end
+      - created_at
+      title: ExportPrediction
+      description: A stored checkable prediction (horoscope or question window).
+    ExportReaction:
+      properties:
+        scope:
+          type: string
+          enum:
+          - sign
+          - profile
+          title: Scope
+        moon_sign:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Moon Sign
+        profile_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Profile Id
+        period:
+          type: string
+          title: Period
+        start_date:
+          type: string
+          format: date
+          title: Start Date
+        reaction:
+          type: string
+          enum:
+          - up
+          - down
+          title: Reaction
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+      additionalProperties: false
+      type: object
+      required:
+      - scope
+      - moon_sign
+      - profile_id
+      - period
+      - start_date
+      - reaction
+      - recorded_at
+      title: ExportReaction
+      description: A thumbs up/down on a horoscope.
     Feedback:
       properties:
         outcome:
@@ -29559,6 +30530,69 @@ components:
       - language
       title: MatchingText
       description: Matching text in one language.
+    Me:
+      properties:
+        user_id:
+          type: string
+          format: uuid
+          title: User Id
+        role:
+          type: string
+          enum:
+          - user
+          - tester
+          - admin
+          title: Role
+        language:
+          type: string
+          title: Language
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        profiles:
+          type: integer
+          title: Profiles
+        consent:
+          anyOf:
+          - $ref: '#/components/schemas/Consent'
+          - type: 'null'
+        privacy_notice_version:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Privacy Notice Version
+        privacy_accepted_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Privacy Accepted At
+      additionalProperties: false
+      type: object
+      required:
+      - user_id
+      - role
+      - language
+      - created_at
+      - profiles
+      - consent
+      - privacy_notice_version
+      - privacy_accepted_at
+      title: Me
+      description: 'The signed-in user (no personal details: those live in profiles).'
+    MeResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/Me'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: MeResponse
     Meta:
       properties:
         engine_version:
@@ -29857,6 +30891,56 @@ components:
       - 'true'
       title: NodeType
       description: Lunar node calculation.
+    Notice:
+      properties:
+        version:
+          type: string
+          title: Version
+        text:
+          type: string
+          title: Text
+      additionalProperties: false
+      type: object
+      required:
+      - version
+      - text
+      title: Notice
+      description: A versioned notice in the response language.
+    Notices:
+      properties:
+        privacy:
+          $ref: '#/components/schemas/Notice'
+        training_consent:
+          $ref: '#/components/schemas/Notice'
+        grievance_contact:
+          type: string
+          title: Grievance Contact
+          description: Grievance officer contact
+        deletion_days:
+          type: integer
+          title: Deletion Days
+          description: Account deletion completes within this many days
+      additionalProperties: false
+      type: object
+      required:
+      - privacy
+      - training_consent
+      - grievance_contact
+      - deletion_days
+      title: Notices
+      description: Current privacy notice and training-consent notice (DPDP Act).
+    NoticesResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/Notices'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: NoticesResponse
     Panchang:
       properties:
         date:
@@ -30459,6 +31543,21 @@ components:
       - rule_ids
       title: PredictionOut
       description: A checkable prediction (stored for feedback in Stage 7).
+    PrivacyAcceptIn:
+      properties:
+        privacy_notice_version:
+          type: string
+          title: Privacy Notice Version
+          examples:
+          - 2026-11-v1
+      additionalProperties: false
+      type: object
+      required:
+      - privacy_notice_version
+      title: PrivacyAcceptIn
+      description: |-
+        The user accepted this version of the privacy notice (at sign-up and
+        whenever the notice changes).
     Profile:
       properties:
         name:
@@ -30474,6 +31573,18 @@ components:
           default: undisclosed
         birth:
           $ref: '#/components/schemas/BirthDetails'
+        birth_time_source:
+          anyOf:
+          - type: string
+            enum:
+            - birth_certificate
+            - hospital_record
+            - family_memory
+            - estimate
+          - type: 'null'
+          title: Birth Time Source
+          description: Where the birth time comes from. Documented times (certificate, hospital record)
+            are the only ones used for learning and backtests.
         settings:
           $ref: '#/components/schemas/ChartSettings'
         id:
@@ -30513,6 +31624,18 @@ components:
           default: undisclosed
         birth:
           $ref: '#/components/schemas/BirthDetails'
+        birth_time_source:
+          anyOf:
+          - type: string
+            enum:
+            - birth_certificate
+            - hospital_record
+            - family_memory
+            - estimate
+          - type: 'null'
+          title: Birth Time Source
+          description: Where the birth time comes from. Documented times (certificate, hospital record)
+            are the only ones used for learning and backtests.
         settings:
           $ref: '#/components/schemas/ChartSettings'
       additionalProperties: false
@@ -30521,7 +31644,9 @@ components:
       - name
       - birth
       title: ProfileIn
-      description: Create or replace a birth profile (max 20 per user).
+      description: |-
+        Create or replace a birth profile (max 20 per user, one ``self``).
+        Name and birth details are encrypted at rest.
     ProfilePage:
       properties:
         next_cursor:
@@ -31894,11 +33019,11 @@ components:
       properties:
         start:
           type: string
-          format: time
+          format: partial-time
           title: Start
         end:
           type: string
-          format: time
+          format: partial-time
           title: End
         place:
           type: string
@@ -32452,6 +33577,29 @@ components:
         default: en
       example: hi
   responses:
+    Problem400:
+      description: The request could not be understood
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            en:
+              summary: English
+              value:
+                type: urn:kundali:problem:bad_request
+                title: The request could not be understood
+                status: 400
+                code: bad_request
+                instance: /v1/...
+            hi:
+              summary: Hindi (हिन्दी)
+              value:
+                type: urn:kundali:problem:bad_request
+                title: अनुरोध समझा नहीं जा सका
+                status: 400
+                code: bad_request
+                instance: /v1/...
     Problem401:
       description: Please sign in to continue
       content:
@@ -32544,6 +33692,29 @@ components:
                 status: 409
                 code: conflict
                 instance: /v1/...
+    Problem413:
+      description: The request is too large
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            en:
+              summary: English
+              value:
+                type: urn:kundali:problem:payload_too_large
+                title: The request is too large
+                status: 413
+                code: payload_too_large
+                instance: /v1/...
+            hi:
+              summary: Hindi (हिन्दी)
+              value:
+                type: urn:kundali:problem:payload_too_large
+                title: अनुरोध बहुत बड़ा है
+                status: 413
+                code: payload_too_large
+                instance: /v1/...
     Problem422:
       description: Some details are missing or invalid
       content:
@@ -32618,29 +33789,6 @@ components:
                 title: हमारी ओर से कुछ गड़बड़ हो गई
                 status: 500
                 code: internal_error
-                instance: /v1/...
-    Problem501:
-      description: This feature is not available yet
-      content:
-        application/problem+json:
-          schema:
-            $ref: '#/components/schemas/Problem'
-          examples:
-            en:
-              summary: English
-              value:
-                type: urn:kundali:problem:not_implemented
-                title: This feature is not available yet
-                status: 501
-                code: not_implemented
-                instance: /v1/...
-            hi:
-              summary: Hindi (हिन्दी)
-              value:
-                type: urn:kundali:problem:not_implemented
-                title: यह सुविधा अभी उपलब्ध नहीं है
-                status: 501
-                code: not_implemented
                 instance: /v1/...
     Problem503:
       description: Chart calculation is temporarily unavailable

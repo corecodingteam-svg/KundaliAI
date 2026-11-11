@@ -14,8 +14,147 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 6 | 10–11: horoscopes, chart images | 🟡 Built and tested; **astrologer review of horoscopes pending** | 2026-11-11 |
 | 7 | 12–13: feedback, life events, ML (shadow) | 🟡 Built and tested; **owner decisions + real data pending** | 2026-11-11 |
 | 7A | 13A + console part 2: questions, backtest | 🟡 Built and tested, owner decisions applied; **astrologer check of topics + real events pending** | 2026-11-11 |
-| 8 | 14–15: API v1, security, privacy | Not started | |
+| 8 | 14–15: API v1, security, privacy | 🟡 Built and tested; **owner inputs pending** (service-account path, console web API key, grievance contact, lawyer review) | 2026-11-11 |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 8: API v1, authentication, security and privacy (2026-11-12)
+
+**Built and tested; owner inputs pending.** Prompt: `docs/prompts/stage-8.md`.
+Design decisions: ADR 0010. Setup from the owner: Firebase project
+**`kundalipro`**, app built with **Flutter** (Dart SDK generated), service
+account at a path outside the repo (set as `KUNDALI_FIREBASE_CREDENTIALS` in
+the git-ignored `.env`; tests blank it so they never reach Firebase).
+
+### Built
+
+- **All 78 operations live** (`x-status: live`; none returns 501):
+  - profiles CRUD (max 20, one `self`, `birth_time_source`)
+  - kundali, D1-D60, SVG/PNG chart images
+  - dasha timeline (cursor pages) + current (Vimshottari, Yogini)
+  - findings, yogas, doshas, Ashtakavarga, transits
+  - personal horoscope (computed once per period, stored with its
+    predictions, cached encrypted until the period ends); generic horoscope
+  - questions + history, including family profiles and the health outlook
+    (Stage 7A decisions)
+  - panchang (lat/lng or GeoNames `place_id`), matching
+  - life events + onboarding batch, check-ins + pending, reactions
+  - `GET /v1/me`, `GET /v1/notices`, `PUT /v1/me/privacy`,
+    `GET/PUT /v1/me/consent`, `GET /v1/me/export`, `DELETE /v1/me`
+  - devices (`POST`, `GET`, `DELETE`)
+  - admin rules (list, enable/disable, reweight: new `ruleset_version`
+    that live results use within 30 s) and templates
+- **Conventions:** `Accept-Language` (en, hi, fallback en); `meta` on
+  every response; disclaimer on all prediction content; RFC 9457 problems
+  with stable codes and localised titles (12 new codes, en + hi); cursor
+  pagination; weak ETags + `Cache-Control` + 304; brotli/gzip; routers stay
+  thin (`api/user_services.py`, `api/account_services.py`).
+- **Auth** (`api/auth.py`): Firebase ID tokens via firebase-admin; user
+  created on the first call (atomic); `role` custom claim (tester/admin);
+  `scripts/set_role.py <email-or-uid> <tester|admin|none>`. Dev-only
+  shortcuts (`X-Dev-User`, `X-Dev-Role`, `X-Console-Token`) ignored outside
+  `KUNDALI_ENV=dev`. Tester endpoints 404 in prod. Every foreign id → 404.
+- **Console** signs testers in with Firebase in staging
+  (`tools/console/firebase_auth.py`, tester/admin claim checked via
+  `/v1/me`); env logins remain for local development only.
+- **Hardening** (`api/middleware.py`, `api/ratelimit.py`): Redis rate
+  limits per IP / user / heavy operation; 64 KB bodies; strict CORS list;
+  security headers; date inputs limited to 1800-2399; database outage →
+  503 `database_unavailable`; the API runs under gunicorn with uvicorn
+  workers (120 s worker timeout).
+- **Encryption keys** (`db/crypto.py`): AWS KMS envelope encryption in
+  staging/prod (one KMS call at start-up, rotation by key id),
+  `scripts/kms_data_key.py`; local key in dev; tested with a local KMS mock.
+- **No PII in logs** (`api/observability.py`): structlog JSON; route
+  templates only; key and pattern scrubbers; third-party log arguments and
+  exception messages dropped; SQL parameters hidden; uvicorn access log off;
+  Sentry `before_send` scrubber; Celery workers use the same pipeline.
+- **Privacy:** versioned notices in en + hi (privacy + training consent),
+  audit-logged consent changes, full JSON export, immediate hard deletion
+  (cascades + per-profile cache registry), training snapshots pruned after
+  30 days. `docs/PRIVACY.md`: DPDP readiness checklist and breach process
+  (**to be confirmed with a lawyer**).
+- **Output guard** (`api/output_guard.py`): banned-phrase / health-wording
+  check on every prediction response at runtime.
+- **SDK and collection:** Dart client `clients/dart/kundali_api`
+  (`scripts/generate_sdk.py`, compiles with `dart analyze`: no issues);
+  Bruno collection `clients/bruno` (82 requests: every app operation in en
+  and hi; `local` and `staging` environments).
+- **Docs:** `docs/API.md` (integration guide: Firebase sign-in, dev
+  sign-in, onboarding flow, examples for every endpoint, error codes,
+  caching), `docs/PRIVACY.md`, `docs/SECURITY.md` (OWASP API Top 10
+  review), `docs/CONSOLE.md`, ADR 0010, `clients/README.md`.
+- **Dependencies** (security upgrades, pip-audit): FastAPI 0.162 /
+  Starlette 1.10, cryptography 50, Pillow 13, CairoSVG 2.9.1, Streamlit
+  1.67, timezonefinder 9.2, pytest 9.2, pytest-benchmark 5.3.1, black 26,
+  pre-commit 4.7; new: firebase-admin, structlog, sentry-sdk, brotli,
+  boto3, schemathesis, pip-audit. Images now on Debian 13
+  (`python:3.12.15-slim-trixie`) with `apt-get upgrade`.
+
+### Found and fixed by the new tests
+
+- Parallel first requests of a new user → 500 (unique-key race): atomic
+  insert.
+- Far-future dates (e.g. year 7853) → 500 after seconds of work: all dates
+  range-checked.
+- Database pool exhausted under load → 500: now 503 with `Retry-After`.
+- uvicorn's supervisor killed busy workers (5 s ping) → dropped requests:
+  gunicorn with a 120 s timeout.
+- Log leaks closed: uvicorn access log (query strings), exception messages
+  (Postgres `DETAIL` quotes key values), library log arguments.
+- Spec corrections: 400 for malformed JSON, 404 for profile ids in bodies,
+  naive local times and signed offsets.
+- Reserved uid prefixes could have let a token impersonate internal users;
+  emulator variable outside dev now refuses all tokens.
+
+### Acceptance results
+
+| Check | Result |
+| --- | --- |
+| Mac, full suite (incl. 2 browser tests) | ✅ **1374 passed**, 8 skipped (ML libraries that do not load on the Mac, as before), 0 failed |
+| Linux CI-like container (Debian 13), 8 chunks + static checks | ✅ **1212 passed**, 11 skipped (`.gitignore` checks need a git checkout), 0 failed; ruff, black, mypy, `mypy --strict engine`, i18n (1550/1550 en + hi), hard-coded text, OpenAPI drift: all clean |
+| Linux browser tests (Playwright → console container) | ✅ 2 passed |
+| Schemathesis contract (Docker API, all 78 operations, ~6,200 generated cases: examples, coverage, fuzzing) | ✅ passed: no 5xx, every status documented, every response matches its schema |
+| Firebase token tests (mocked RS256 tokens, real firebase-admin verification) | ✅ valid, expired, future, wrong project, wrong issuer, forged, unknown key, malformed, missing, wrong role, reserved uid, key endpoint down, emulator outside dev |
+| User A vs user B on every user endpoint (discovered from the app) + lists, export, matching, reactions | ✅ always 404, nothing changed |
+| PII in logs (full request set with distinctive birth data, DEBUG level) and Sentry scrubber | ✅ nothing found |
+| Export and delete end to end | ✅ export complete; every row gone after delete; audit kept |
+| pip-audit | ✅ runtime (API image) dependencies: **no known vulnerabilities**. All groups: 8 advisories in `virtualenv` 21.14.5 (dev-only, via pre-commit; fix needs `packaging>=26.3`, blocked by MLflow 2.22): **owner decision** |
+| Trivy (api, worker, console images) | ✅ **0 CRITICAL, 0 fixable HIGH**; Python packages: 0. 54 HIGH (16 Debian 13 CVEs) have **no fix released** (util-linux mount tools, X11 libs pulled in by Cairo, sqlite, ncurses, systemd-homed, expat, perl Archive::Tar): none reachable (non-root, no mounts, no X server, no sqlite, no untrusted XML); re-scan weekly |
+| Dart SDK | ✅ `dart analyze`: no issues; README example compiles |
+| Docker memory | 8 GB shared with other projects was not enough for parallel heavy runs (Docker hung once). **Recommend 12 GB** in Docker Desktop. |
+
+
+### Owner decisions and inputs
+
+1. **Enable Firebase Authentication** for `kundalipro` (console → Build →
+   Authentication → Get started) and the sign-in providers: Email/Password
+   (testers) plus the app's (Phone / Google). Today Firebase answers
+   `CONFIGURATION_NOT_FOUND`, so no one can sign in yet.
+2. **Firebase Web API key** (Project settings → General) for the staging
+   console's sign-in (`KUNDALI_FIREBASE_WEB_API_KEY`).
+3. **Tester/admin accounts:** send their emails; roles via
+   `scripts/set_role.py` (service account now configured).
+4. **Grievance officer contact** for the privacy notice (placeholder now).
+5. **Lawyer review** of the privacy and consent notices (en + hi) and the
+   DPDP items in `docs/PRIVACY.md`: children's profiles, breach timelines,
+   sub-processors (Firebase, Sentry region, AWS).
+6. **Web origins** for CORS (`KUNDALI_CORS_ORIGINS`) when the web app has
+   a domain.
+7. **Limits:** 600 req/min per IP, 300 per user, 30 heavy per user: OK?
+8. **Revocation check** (`KUNDALI_FIREBASE_CHECK_REVOKED`): off by default
+   (one extra Firebase call per request); tokens expire within an hour.
+9. **Deletion** is immediate (no grace period) and training snapshots are
+   kept 30 days: confirm.
+10. **virtualenv** dev-only advisory: accept until the MLflow 3 upgrade, or
+    schedule that upgrade.
+11. **Sentry:** DSN and data region, when you want error reporting.
+
+### Next stage
+
+**Stage 9 (Steps 16-18):** testing (golden set, load), deployment (AWS
+ap-south-1, Terraform, KMS, Secrets Manager), monitoring and handover.
 
 ---
 

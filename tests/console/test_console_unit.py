@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from api.i18n import t
 from api.main import app
 from api.settings import Settings
+from tests.settings_patch import use_settings
 from tools.console import views
 from tools.console.api_client import ApiClient, ApiError
 from tools.console.auth import authenticate, hash_password, verify_password
@@ -33,7 +34,7 @@ http = TestClient(app)
 
 
 def _settings(monkeypatch: pytest.MonkeyPatch, **kw: Any) -> None:
-    monkeypatch.setattr("api.deps.get_settings", lambda: Settings(**kw))
+    use_settings(monkeypatch, Settings(**kw))
 
 
 # ------------------------------------------------------------- login
@@ -72,8 +73,8 @@ def test_parse_users_and_config(monkeypatch: pytest.MonkeyPatch) -> None:
 # ------------------------------------------------------------- API auth for internal endpoints
 
 
-def test_console_token_grants_tester_in_staging(monkeypatch: pytest.MonkeyPatch) -> None:
-    _settings(monkeypatch, env="staging", console_api_token="s3cret")
+def test_console_token_grants_tester_in_dev_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    _settings(monkeypatch, env="dev", console_api_token="s3cret")
     ok = http.post("/v1/charts/preview", json=BODY, headers={"X-Console-Token": "s3cret"})
     assert ok.status_code == 200, ok.text
     assert http.post("/v1/charts/preview", json=BODY).status_code == 401
@@ -81,18 +82,17 @@ def test_console_token_grants_tester_in_staging(monkeypatch: pytest.MonkeyPatch)
         http.post("/v1/charts/preview", json=BODY, headers={"X-Console-Token": "nope"}).status_code
         == 401
     )
-    # X-Dev-Role is a dev-only shortcut
-    assert (
-        http.post("/v1/charts/preview", json=BODY, headers={"X-Dev-Role": "tester"}).status_code
-        == 401
-    )
+    # staging: Firebase sign-in only; the console token and X-Dev-Role are ignored
+    _settings(monkeypatch, env="staging", console_api_token="s3cret")
+    for headers in ({"X-Console-Token": "s3cret"}, {"X-Dev-Role": "tester"}):
+        assert http.post("/v1/charts/preview", json=BODY, headers=headers).status_code == 401
 
 
-def test_preview_endpoints_closed_in_prod_even_with_token(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_preview_endpoints_hidden_in_prod_even_with_token(monkeypatch: pytest.MonkeyPatch) -> None:
     _settings(monkeypatch, env="prod", console_api_token="s3cret")
     for path in ("/v1/charts/preview", "/v1/matching/preview"):
         r = http.post(path, json=BODY, headers={"X-Console-Token": "s3cret", "X-Dev-Role": "admin"})
-        assert r.status_code == 401
+        assert r.status_code == 404
 
 
 def test_token_without_configured_secret_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -102,7 +102,7 @@ def test_token_without_configured_secret_is_refused(monkeypatch: pytest.MonkeyPa
 
 
 def test_client_raises_problem_details(monkeypatch: pytest.MonkeyPatch) -> None:
-    _settings(monkeypatch, env="staging", console_api_token="s3cret")
+    _settings(monkeypatch, env="dev", console_api_token="s3cret")
     with pytest.raises(ApiError) as err:
         ApiClient(token="wrong", http=http).chart_preview(BODY)
     assert err.value.status == 401 and err.value.code

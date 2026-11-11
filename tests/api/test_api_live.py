@@ -12,6 +12,7 @@ from api.routers import places
 from api.settings import Settings
 from engine import __version__ as engine_version
 from engine.geo import PlaceIndex, search_places
+from tests.settings_patch import use_settings
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "places_sample.jsonl.gz"
 TESTER = {"X-Dev-Role": "tester"}
@@ -38,6 +39,7 @@ LUCKNOW_BODY: dict[str, Any] = {
 }
 
 client = TestClient(app)
+USER = {"X-Dev-User": "api-live-tests"}
 
 
 @pytest.fixture(autouse=True)
@@ -58,22 +60,24 @@ def test_version() -> None:
 
 
 def test_places_search_english_and_hindi() -> None:
-    en = client.get("/v1/places/search", params={"q": "Lucknow"}).json()
+    en = client.get("/v1/places/search", params={"q": "Lucknow"}, headers=USER).json()
     assert en["data"]["items"][0]["name"] == "Lucknow"
     assert en["meta"]["language"] == "en"
     hi = client.get(
-        "/v1/places/search", params={"q": "लखनऊ"}, headers={"Accept-Language": "hi-IN,hi;q=0.9"}
+        "/v1/places/search",
+        params={"q": "लखनऊ"},
+        headers={**USER, "Accept-Language": "hi-IN,hi;q=0.9"},
     ).json()
     top = hi["data"]["items"][0]
     assert (top["name"], top["admin1"], top["country"]) == ("लखनऊ", "उत्तर प्रदेश", "भारत")
     assert hi["meta"]["language"] == "hi"
     # Explicit ?lang= wins over Accept-Language.
-    r = client.get("/v1/places/search", params={"q": "Mumbai", "lang": "hi"})
+    r = client.get("/v1/places/search", params={"q": "Mumbai", "lang": "hi"}, headers=USER)
     assert r.json()["data"]["items"][0]["name"] == "मुंबई"
 
 
 def test_places_validation_problem_is_localised() -> None:
-    r = client.get("/v1/places/search", params={"q": ""}, headers={"Accept-Language": "hi"})
+    r = client.get("/v1/places/search", params={"q": ""}, headers={**USER, "Accept-Language": "hi"})
     assert r.status_code == 422
     assert r.headers["content-type"].startswith("application/problem+json")
     p = r.json()
@@ -87,7 +91,7 @@ def test_places_index_missing_is_503(monkeypatch: pytest.MonkeyPatch) -> None:
         raise FileNotFoundError
 
     monkeypatch.setattr(places, "engine_search", missing)
-    r = client.get("/v1/places/search", params={"q": "x"})
+    r = client.get("/v1/places/search", params={"q": "x"}, headers=USER)
     assert r.status_code == 503 and r.json()["code"] == "place_index_unavailable"
 
 
@@ -133,10 +137,13 @@ def test_preview_requires_tester_role() -> None:
     )
 
 
-def test_preview_closed_outside_dev(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("api.deps.get_settings", lambda: Settings(env="staging"))
+def test_preview_dev_headers_only_in_dev(monkeypatch: pytest.MonkeyPatch) -> None:
+    use_settings(monkeypatch, Settings(env="staging"))
     r = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER)
     assert r.status_code == 401
+    use_settings(monkeypatch, Settings(env="prod"))
+    r = client.post("/v1/charts/preview", json=LUCKNOW_BODY, headers=TESTER)
+    assert r.status_code == 404  # internal endpoints do not exist in prod
 
 
 def test_preview_validation() -> None:
@@ -162,13 +169,14 @@ def test_preview_manual_offset() -> None:
     assert data["chart"]["moment"]["manual_offset_used"] is True
 
 
-def test_draft_endpoint_returns_501_problem() -> None:
+def test_signed_out_problem_is_localised() -> None:
     r = client.get(
         "/v1/profiles/3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01", headers={"Accept-Language": "hi"}
     )
-    assert r.status_code == 501
-    assert r.json()["code"] == "not_implemented"
-    assert r.json()["title"] == "यह सुविधा अभी उपलब्ध नहीं है"
+    assert r.status_code == 401
+    assert r.json()["code"] == "unauthorized"
+    assert r.json()["title"] == "कृपया आगे बढ़ने के लिए साइन इन करें"
+    assert r.headers["www-authenticate"].startswith("Bearer")
 
 
 def test_unknown_route_is_problem() -> None:

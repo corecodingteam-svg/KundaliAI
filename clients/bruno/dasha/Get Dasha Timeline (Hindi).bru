@@ -1,0 +1,31 @@
+meta {
+  name: Get Dasha Timeline (Hindi)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/dasha?levels=2&limit=50
+  body: none
+  auth: bearer
+}
+
+params:query {
+  levels: 2
+  limit: 50
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Dasha periods (depth-first: each period before its sub-periods)
+  overlapping [from, to), paginated.
+}

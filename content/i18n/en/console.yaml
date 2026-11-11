@@ -13,6 +13,12 @@ console:
   signed_in_as: "Signed in as **{user}**"
   env_refused: "The console runs only in {envs} (KUNDALI_ENV={env})."
   no_users: No tester accounts configured (KUNDALI_CONSOLE_USERS).
+  email: Email
+  login_firebase_hint: Internal tool. Sign in with the Firebase account that has the tester or admin role.
+  login_no_role: This account does not have the tester or admin role (scripts/set_role.py).
+  firebase_not_configured: Firebase sign-in is not configured (KUNDALI_FIREBASE_WEB_API_KEY).
+  env_login_dev_only: Username/password logins work only in local development; staging uses Firebase sign-in.
+  session_expired: Your session expired. Please sign in again.
   language: Language / भाषा
   compute: Compute chart
   start_hint: "Enter birth details in the sidebar and press **{button}**."

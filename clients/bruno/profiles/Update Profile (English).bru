@@ -1,0 +1,60 @@
+meta {
+  name: Update Profile (English)
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "name": "Asha Verma",
+    "relation": "self",
+    "gender": "female",
+    "birth": {
+      "date": "1990-05-15",
+      "time": "10:30:00",
+      "time_accuracy": "exact",
+      "place": {
+        "geoname_id": 1264733,
+        "name": "Lucknow, Uttar Pradesh, India",
+        "latitude": 26.8467,
+        "longitude": 80.9462,
+        "timezone": "Asia/Kolkata",
+        "region": "IN.36"
+      },
+      "utc_offset": null
+    },
+    "birth_time_source": "birth_certificate",
+    "settings": {
+      "ayanamsa": "lahiri",
+      "house_system": "whole_sign",
+      "node_type": "mean",
+      "include_outer_planets": false,
+      "node_aspects": [
+        5,
+        7,
+        9
+      ],
+      "node_exaltation": "taurus"
+    }
+  }
+}
+
+docs {
+  Replace a profile. Its cached charts and horoscopes are dropped.
+}

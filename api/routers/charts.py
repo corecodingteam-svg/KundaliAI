@@ -24,6 +24,7 @@ from api.schemas.responses import (
 from api.services import (
     chart_image_preview,
     chart_preview,
+    check_date,
     generic_horoscope_preview,
     matching_preview,
     personal_horoscope_preview,
@@ -91,6 +92,7 @@ def preview_generic_horoscope(
     """Generic horoscope computed fresh (not from the cache), for review in
     the Test Console. **Nothing is stored.** Tester/admin role only."""
     on = date or datetime.now(UTC).astimezone(IST).date()
+    check_date(on, "query.date")
     sign = list(SignKey).index(moon_sign) + 1
     h = generic_horoscope_preview(sign, period.value, on, lang)
     return HoroscopeResponse(data=h, meta=build_meta(lang))

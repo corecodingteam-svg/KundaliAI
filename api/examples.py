@@ -1,10 +1,9 @@
 """English and Hindi examples for every operation in the OpenAPI contract.
 
-Chart, varga, dasha, transit and place examples are **computed by the engine**
-for a fixed sample birth (Lucknow, 1990-05-15 10:30 IST) so they are real.
-Interpretation/horoscope/question/panchang examples are hand-written
-illustrations of future-stage output (values are plausible, not computed);
-they are marked ``x-status: draft`` in the spec.
+Chart, varga, dasha, transit, place, panchang, findings, matching and
+horoscope examples are **computed by the engine** for a fixed sample birth
+(Lucknow, 1990-05-15 10:30 IST) so they are real. Account, event, feedback
+and admin examples are hand-written with realistic values.
 
 Every example is validated against its Pydantic model in
 tests/api/test_openapi.py.
@@ -61,6 +60,7 @@ PARAM_EXAMPLES: dict[str, Any] = {
     "model_id": MODEL_ID,
     "item_id": REVIEW_ID,
     "run_id": "5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f70819",  # api.examples_questions.RUN_ID
+    "device_id": DEVICE_ID,
 }
 
 SAMPLE_BIRTH = BirthDetails(
@@ -120,6 +120,7 @@ def _profile(lang: str) -> dict[str, Any]:
         "relation": "self",
         "gender": "female",
         "birth": _json(SAMPLE_BIRTH if lang == "en" else SAMPLE_BIRTH_HI),
+        "birth_time_source": "birth_certificate",
         "settings": _json(ChartSettings()),
         "created_at": "2026-11-01T09:15:00Z",
         "updated_at": "2026-11-01T09:15:00Z",
@@ -128,7 +129,8 @@ def _profile(lang: str) -> dict[str, Any]:
 
 def _profile_in(lang: str) -> dict[str, Any]:
     p = _profile(lang)
-    return {k: p[k] for k in ("name", "relation", "gender", "birth", "settings")}
+    keys = ("name", "relation", "gender", "birth", "birth_time_source", "settings")
+    return {k: p[k] for k in keys}
 
 
 # ---------------------------------------------------------------- computed examples
@@ -272,6 +274,43 @@ def _event(lang: str) -> dict[str, Any]:
 def _event_in(lang: str) -> dict[str, Any]:
     e = _event(lang)
     return {k: e[k] for k in ("type", "date", "date_precision", "note")}
+
+
+CONSENT = {
+    "training_consent": True,
+    "consent_text_version": "2026-11-v1",
+    "updated_at": GENERATED_AT,
+}
+USER_ID = "9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
+
+
+def _me(lang: str) -> dict[str, Any]:
+    return {
+        "user_id": USER_ID,
+        "role": "user",
+        "language": lang,
+        "created_at": "2026-11-01T09:10:00Z",
+        "profiles": 1,
+        "consent": CONSENT,
+        "privacy_notice_version": "2026-11-v1",
+        "privacy_accepted_at": "2026-11-01T09:10:30Z",
+    }
+
+
+def _device(lang: str) -> dict[str, Any]:
+    return {
+        "id": DEVICE_ID,
+        "platform": "android",
+        "language": lang,
+        "daily_horoscope": True,
+        "created_at": GENERATED_AT,
+    }
+
+
+def _notices(lang: str) -> dict[str, Any]:
+    from api.account_services import notices
+
+    return notices(lang).model_dump(mode="json")
 
 
 # ---------------------------------------------------------------- registry
@@ -454,32 +493,49 @@ def operation_examples() -> dict[str, OpExamples]:
             {
                 lang: {
                     "generated_at": GENERATED_AT,
+                    "account": _me(lang),
                     "profiles": [_profile(lang)],
                     "events": [_event(lang)],
+                    "predictions": [
+                        {
+                            "prediction_id": PREDICTION_ID,
+                            "profile_id": PROFILE_ID,
+                            "source": "horoscope",
+                            "area": "career",
+                            "window_start": "2026-11-10",
+                            "window_end": "2026-11-16",
+                            "created_at": GENERATED_AT,
+                        }
+                    ],
                     "feedback": [],
                     "questions": [stored_item(lang)],
-                    "consent": {
-                        "training_consent": True,
-                        "consent_text_version": "2026-11-v1",
-                        "updated_at": GENERATED_AT,
-                    },
+                    "reactions": [],
+                    "devices": [_device(lang)],
+                    "consent": CONSENT,
+                    "consent_history": [
+                        {
+                            "at": GENERATED_AT,
+                            "action": "consent.training",
+                            "details": {"granted": True, "version": "2026-11-v1"},
+                        }
+                    ],
                 }
                 for lang in ("en", "hi")
             },
         ),
-        "delete_my_account": OpExamples(202, _same({"scheduled_for": "2026-12-10T06:00:00Z"})),
+        "delete_my_account": OpExamples(
+            200,
+            _same(
+                {
+                    "deleted_at": GENERATED_AT,
+                    "backups_purged_by": "2026-12-10T06:00:00Z",
+                    "firebase_user_deleted": False,
+                }
+            ),
+        ),
         "register_device": OpExamples(
             201,
-            {
-                lang: {
-                    "id": DEVICE_ID,
-                    "platform": "android",
-                    "language": lang,
-                    "daily_horoscope": True,
-                    "created_at": GENERATED_AT,
-                }
-                for lang in ("en", "hi")
-            },
+            {lang: _device(lang) for lang in ("en", "hi")},
             request={
                 lang: {
                     "token": "fcm-token-example-0123456789abcdef",
@@ -490,6 +546,18 @@ def operation_examples() -> dict[str, OpExamples]:
                 for lang in ("en", "hi")
             },
         ),
+        "list_devices": OpExamples(
+            200, {lang: {"items": [_device(lang)]} for lang in ("en", "hi")}
+        ),
+        "delete_device": OpExamples(204, None),
+        "get_me": OpExamples(200, {lang: _me(lang) for lang in ("en", "hi")}),
+        "accept_privacy_notice": OpExamples(
+            200,
+            {lang: _me(lang) for lang in ("en", "hi")},
+            request=_same({"privacy_notice_version": "2026-11-v1"}),
+        ),
+        "get_consent": OpExamples(200, _same(CONSENT)),
+        "get_notices": OpExamples(200, {lang: _notices(lang) for lang in ("en", "hi")}),
         "admin_list_rules": OpExamples(
             200,
             {

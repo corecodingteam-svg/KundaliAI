@@ -1,0 +1,25 @@
+meta {
+  name: List Life Events (Hindi)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/events
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Life events of a profile, by date.
+}

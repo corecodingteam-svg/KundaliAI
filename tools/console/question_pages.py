@@ -377,6 +377,8 @@ def backtest_page(api: ApiClient) -> None:
     default = current["id"] if current and current["id"] in labels else runs[0]["id"]
     pick = st.selectbox(L("console.backtest.runs"), list(labels), index=list(labels).index(default),
                         format_func=labels.__getitem__, key="bt_pick")  # fmt: skip
+    if pick not in labels:  # a label kept from another language (Streamlit 1.6x)
+        pick = default
     run = current if current and current["id"] == pick else api.backtest(pick)
     _run_view(run)
 

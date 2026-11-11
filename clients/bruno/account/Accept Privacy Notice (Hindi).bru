@@ -1,0 +1,32 @@
+meta {
+  name: Accept Privacy Notice (Hindi)
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/v1/me/privacy
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "privacy_notice_version": "2026-11-v1"
+  }
+}
+
+docs {
+  Record that the user accepted this privacy-notice version (sign-up,
+  and again when the notice changes). Audit-logged.
+}

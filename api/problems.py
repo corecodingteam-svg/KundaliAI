@@ -41,12 +41,14 @@ class ApiError(Exception):
         code: str,
         detail: str | None = None,
         errors: list[FieldError] | None = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
         super().__init__(code)
         self.status = status
         self.code = code
         self.detail = detail
         self.errors = errors
+        self.headers = headers or {}
 
 
 def problem(
@@ -70,12 +72,16 @@ def problem(
     )
 
 
-def _response(request: Request, p: Problem) -> JSONResponse:
+def _response(request: Request, p: Problem, headers: dict[str, str] | None = None) -> JSONResponse:
     return JSONResponse(
         p.model_dump(exclude_none=True),
         status_code=p.status,
         media_type=PROBLEM_MEDIA_TYPE,
-        headers={"Content-Language": negotiate_language(request.headers.get("accept-language"))},
+        headers={
+            "Content-Language": negotiate_language(request.headers.get("accept-language")),
+            "Cache-Control": "no-store",
+            **(headers or {}),
+        },
     )
 
 
@@ -85,6 +91,13 @@ def _lang(request: Request) -> str:
 
 def install_handlers(app: FastAPI) -> None:
     """Register problem+json handlers on the app."""
+    from fastapi.responses import Response
+
+    from api.pagination import NotModifiedError
+
+    @app.exception_handler(NotModifiedError)
+    async def _not_modified(request: Request, exc: NotModifiedError) -> Response:
+        return Response(status_code=304, headers=exc.headers)
 
     @app.exception_handler(ApiError)
     async def _api_error(request: Request, exc: ApiError) -> JSONResponse:
@@ -98,6 +111,7 @@ def install_handlers(app: FastAPI) -> None:
                 instance=request.url.path,
                 errors=exc.errors,
             ),
+            exc.headers,
         )
 
     @app.exception_handler(RequestValidationError)
@@ -118,6 +132,20 @@ def install_handlers(app: FastAPI) -> None:
         code = _STATUS_CODES.get(exc.status_code, "bad_request")
         return _response(
             request, problem(exc.status_code, code, _lang(request), instance=request.url.path)
+        )
+
+    from sqlalchemy.exc import OperationalError
+    from sqlalchemy.exc import TimeoutError as PoolTimeoutError
+
+    @app.exception_handler(OperationalError)
+    @app.exception_handler(PoolTimeoutError)
+    async def _database(request: Request, exc: Exception) -> JSONResponse:
+        # Database down or connection pool exhausted: temporary, retryable.
+        logger.error("database unavailable on %s: %s", request.url.path, type(exc).__name__)
+        return _response(
+            request,
+            problem(503, "database_unavailable", _lang(request), instance=request.url.path),
+            {"Retry-After": "5"},
         )
 
     @app.exception_handler(Exception)

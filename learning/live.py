@@ -34,9 +34,14 @@ CLASSICAL = "none"
 
 @dataclass(frozen=True)
 class LearningState:
+    """Weights in force: admin rule edits (``/v1/admin/rules``, a ruleset
+    version in the database) and the live/shadow learned models."""
+
     live_flag: bool
     live: Weights | None  # set only when the flag is on and a live model exists
     shadow: Weights | None
+    admin_version: str | None = None  # current ruleset version row, if synced
+    admin_overrides: dict[str, Any] | None = None  # rule id -> rules.findings.Override
 
     @property
     def model_version(self) -> str:
@@ -54,11 +59,33 @@ def read_state(session: Any) -> LearningState:
     flag = repo.learning_live()
     live_row = repo.latest("live", WEIGHTS_MODEL) if flag else None
     shadow_row = repo.latest("shadow", WEIGHTS_MODEL)
+    admin_version, admin_overrides = _admin_rules(session)
     return LearningState(
         live_flag=flag,
         live=Weights.from_params(live_row.id, live_row.params) if live_row else None,
         shadow=Weights.from_params(shadow_row.id, shadow_row.params) if shadow_row else None,
+        admin_version=admin_version,
+        admin_overrides=admin_overrides,
     )
+
+
+def _admin_rules(session: Any) -> tuple[str | None, dict[str, Any] | None]:
+    """Admin rule edits, only while some rule differs from the library
+    (disabled or reweighted); otherwise the rules library is used as is."""
+    from db.repositories import RuleRepo
+    from rules.findings import Override
+
+    repo = RuleRepo(session)
+    current = repo.current_version()
+    if current is None or not any(
+        not r.enabled or r.current_weight != r.base_weight for r in repo.list()
+    ):
+        return None, None
+    overrides = {
+        rid: Override(enabled=bool(v["enabled"]), weight=float(v["weight"]))
+        for rid, v in current.snapshot.items()
+    }
+    return current.id, overrides
 
 
 class StateCache:

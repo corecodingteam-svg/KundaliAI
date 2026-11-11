@@ -1,0 +1,25 @@
+meta {
+  name: Get Varga Chart (Hindi)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/charts/D9
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Any divisional chart (D1-D60).
+}

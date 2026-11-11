@@ -1,0 +1,25 @@
+meta {
+  name: Get Current Dasha (English)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/dasha/current
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Active Maha … Prana periods at a date.
+}

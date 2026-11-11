@@ -1,0 +1,27 @@
+meta {
+  name: Get Me (Hindi)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v1/me
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  The signed-in account: internal id, role (from the Firebase ``role``
+  claim), consent and privacy-notice state. Creates the account on the
+  first call.
+}

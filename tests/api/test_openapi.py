@@ -9,8 +9,8 @@ import yaml
 from fastapi.routing import APIRoute
 from pydantic import BaseModel
 
-from api.main import app
-from api.openapi import LIVE_OPERATIONS
+from api.main import api_routes, app
+from api.openapi import PUBLIC_OPERATIONS
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -23,7 +23,7 @@ OPS = {
     for path, item in SPEC["paths"].items()
     for method, o in item.items()
 }
-ROUTES = {r.name: r for r in app.routes if isinstance(r, APIRoute)}
+ROUTES = {r.name: r for r in api_routes(app)}
 
 # Every endpoint in BUILD_PROMPT.md Part 8, Step 14.
 REQUIRED = {
@@ -60,6 +60,14 @@ REQUIRED = {
     ("get", "/v1/me/export"),
     ("delete", "/v1/me"),
     ("post", "/v1/devices"),
+    # Stage 8 additions
+    ("get", "/v1/me"),
+    ("get", "/v1/me/consent"),
+    ("put", "/v1/me/privacy"),
+    ("get", "/v1/notices"),
+    ("get", "/v1/devices"),
+    ("delete", "/v1/devices/{device_id}"),
+    ("post", "/v1/profiles/{profile_id}/events/batch"),
     ("post", "/v1/charts/preview"),
     ("post", "/v1/questions/preview"),
     ("post", "/v1/matching/preview"),
@@ -91,8 +99,9 @@ def test_all_step14_endpoints_present() -> None:
     assert any(p.startswith("/v1/admin/") for _m, p in present)
 
 
-def test_live_operations() -> None:
-    assert {o for o, (_m, _p, op) in OPS.items() if op["x-status"] == "live"} == LIVE_OPERATIONS
+def test_every_operation_is_live() -> None:
+    assert {op["x-status"] for _m, _p, op in OPS.values()} == {"live"}
+    assert '"draft"' not in OUT.read_text(encoding="utf-8").replace("x-status: live", "")
     assert OPS["preview_chart"][2]["x-internal"] is True
     assert all(
         op.get("x-internal") for oid, (_m, _p, op) in OPS.items() if oid.startswith("admin_")
@@ -117,8 +126,12 @@ def test_operation_has_en_and_hi_examples_and_problems(oid: str) -> None:
     if "requestBody" in op:
         assert set(op["requestBody"]["content"]["application/json"]["examples"]) == {"en", "hi"}
     assert "500" in op["responses"]
-    if oid not in ("health", "version"):
+    if oid in PUBLIC_OPERATIONS:
+        assert op["security"] == [] and "401" not in op["responses"]
+    else:
         assert op["security"] == [{"firebase": []}] and "401" in op["responses"]
+    if "requestBody" in op:
+        assert "413" in op["responses"]
     for p in op["parameters"]:
         if p.get("in") == "path":
             assert "example" in p, f"{oid}: path param {p['name']} needs an example (mock)"
@@ -141,7 +154,8 @@ def test_examples_validate_against_models(oid: str) -> None:
                 model.model_validate(ex["value"])
                 assert ex["value"]["meta"]["language"] == lang, f"{oid} {lang}"
     if "requestBody" in op and route.body_field is not None:
-        body_model = route.body_field.type_
+        body_model = route.body_field.field_info.annotation
+        assert body_model is not None
         for ex in op["requestBody"]["content"]["application/json"]["examples"].values():
             body_model.model_validate(ex["value"])
 

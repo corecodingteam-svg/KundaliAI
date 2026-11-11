@@ -381,6 +381,28 @@ def write_snapshot(snap: Snapshot, root: Path) -> Path:
     return out
 
 
+def prune_snapshots(root: Path, today: date, keep_days: int = 30) -> list[str]:
+    """Delete snapshots older than ``keep_days`` (privacy: a deleted account
+    or withdrawn consent must leave every copy of the training data within
+    that time; models keep only aggregate weights and the snapshot hash).
+    Returns the removed snapshot ids."""
+    import shutil
+
+    removed: list[str] = []
+    base = root / "snapshots"
+    if not base.is_dir():
+        return removed
+    for d in sorted(base.iterdir()):
+        manifest = d / "manifest.json"
+        if not manifest.is_file():
+            continue
+        as_of = date.fromisoformat(json.loads(manifest.read_text(encoding="utf-8"))["as_of"])
+        if (today - as_of).days > keep_days:
+            shutil.rmtree(d)
+            removed.append(d.name)
+    return removed
+
+
 def load_snapshot(path: Path) -> Snapshot:
     manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
     snap = Snapshot(

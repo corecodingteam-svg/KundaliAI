@@ -1,0 +1,62 @@
+meta {
+  name: Create Profile (Hindi)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/profiles
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "name": "आशा वर्मा",
+    "relation": "self",
+    "gender": "female",
+    "birth": {
+      "date": "1990-05-15",
+      "time": "10:30:00",
+      "time_accuracy": "exact",
+      "place": {
+        "geoname_id": 1264733,
+        "name": "लखनऊ, उत्तर प्रदेश, भारत",
+        "latitude": 26.8467,
+        "longitude": 80.9462,
+        "timezone": "Asia/Kolkata",
+        "region": "IN.36"
+      },
+      "utc_offset": null
+    },
+    "birth_time_source": "birth_certificate",
+    "settings": {
+      "ayanamsa": "lahiri",
+      "house_system": "whole_sign",
+      "node_type": "mean",
+      "include_outer_planets": false,
+      "node_aspects": [
+        5,
+        7,
+        9
+      ],
+      "node_exaltation": "taurus"
+    }
+  }
+}
+
+docs {
+  Create a birth profile: yourself (``relation: self``, at most one) or
+  a family member (max 20 profiles). Name and birth details are encrypted
+  at rest. 409 ``profile_limit`` / ``self_profile_exists``.
+}

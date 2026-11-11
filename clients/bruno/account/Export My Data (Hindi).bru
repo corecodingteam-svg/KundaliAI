@@ -1,0 +1,27 @@
+meta {
+  name: Export My Data (Hindi)
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/v1/me/export
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Everything stored about you as one JSON document: account, profiles
+  (decrypted), events, predictions, check-ins, questions, reactions,
+  devices (no tokens), consent and its history.
+}

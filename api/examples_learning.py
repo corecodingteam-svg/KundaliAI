@@ -208,7 +208,7 @@ def learning_examples(c: dict[str, Any]) -> dict[str, OpExamples]:
         },
     }
     return {
-        # ---- user-facing drafts (Stage 8)
+        # ---- user-facing (Stage 8)
         "create_life_event_batch": OpExamples(
             201,
             {lang: {"items": _events(lang)} for lang in LANGS},

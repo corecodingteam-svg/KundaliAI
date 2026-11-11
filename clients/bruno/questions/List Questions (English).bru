@@ -1,0 +1,25 @@
+meta {
+  name: List Questions (English)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/questions
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Question history, newest first.
+}

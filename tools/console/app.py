@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import httpx  # noqa: E402
 import pandas as pd  # type: ignore[import-untyped]  # noqa: E402
 import streamlit as st  # noqa: E402
 
@@ -33,7 +34,7 @@ from tests.golden.schema import (  # noqa: E402
     save_cases,
     save_panchang_cases,
 )
-from tools.console import learning_pages, question_pages, store, views  # noqa: E402
+from tools.console import firebase_auth, learning_pages, question_pages, store, views  # noqa: E402
 from tools.console.accuracy import (  # noqa: E402
     Diff,
     compare_chart,
@@ -89,32 +90,77 @@ def choose(
 
 
 def client(cfg: ConsoleConfig) -> ApiClient:
-    return ApiClient(cfg.api_url, cfg.api_token, st.session_state.get("lang", "en"))
+    lang = st.session_state.get("lang", "en")
+    if cfg.auth_mode != "firebase":
+        return ApiClient(cfg.api_url, cfg.api_token, lang)
+    session = st.session_state.get("fb_session")
+    if session is not None and cfg.firebase_web_api_key:
+        try:
+            session = firebase_auth.fresh(session, cfg.firebase_web_api_key, httpx.Client())
+        except firebase_auth.FirebaseAuthError:
+            st.session_state.pop("fb_session", None)
+            st.session_state.pop("user", None)
+            st.error(L("console.session_expired"))
+            st.stop()
+        st.session_state.fb_session = session
+    return ApiClient(cfg.api_url, None, lang, bearer=session.id_token if session else None)
 
 
 # ---------------------------------------------------------------- login
 
 
+def _firebase_login(cfg: ConsoleConfig, email: str, password: str) -> str | None:
+    """Sign in with Firebase and require the tester/admin claim; returns an
+    error message key, or None on success."""
+    if not cfg.firebase_web_api_key:
+        return "console.firebase_not_configured"
+    try:
+        session = firebase_auth.sign_in(
+            email.strip(), password, cfg.firebase_web_api_key, httpx.Client()
+        )
+    except firebase_auth.FirebaseAuthError:
+        return "console.login_failed"
+    if session is None:
+        return "console.login_failed"
+    lang = st.session_state.get("lang", "en")
+    try:
+        role = ApiClient(cfg.api_url, None, lang, bearer=session.id_token).me()["role"]
+    except ApiError:
+        return "console.login_failed"
+    if role not in ("tester", "admin"):
+        return "console.login_no_role"
+    st.session_state.fb_session = session
+    return None
+
+
 def login(cfg: ConsoleConfig) -> bool:
-    """Login gate. The form lives in a placeholder that is cleared on success."""
+    """Login gate. The form lives in a placeholder that is cleared on success.
+    Staging: Firebase account with the tester/admin claim. Local dev: the
+    KUNDALI_CONSOLE_USERS logins."""
     if st.session_state.get("user"):
         return True
+    firebase = cfg.auth_mode == "firebase"
     box = st.empty()
     with box.container():
         st.title(L("console.title"))
-        st.caption(L("console.login_hint"))
+        st.caption(L("console.login_firebase_hint" if firebase else "console.login_hint"))
         if st.session_state.get("failures", 0) >= MAX_LOGIN_FAILURES:
             st.error(L("console.login_locked"))
             return False
         with st.form("login"):
-            name = st.text_input(L("console.username"), key="login_user")
+            label = "console.email" if firebase else "console.username"
+            name = st.text_input(L(label), key="login_user")
             password = st.text_input(L("console.password"), type="password", key="login_pw")
             submitted = st.form_submit_button(L("console.login"))
         if not submitted:
             return False
-        if not authenticate(cfg.users, name, password):
+        if firebase:
+            error = _firebase_login(cfg, name, password)
+        else:
+            error = None if authenticate(cfg.users, name, password) else "console.login_failed"
+        if error is not None:
             st.session_state.failures = st.session_state.get("failures", 0) + 1
-            st.error(L("console.login_failed"))
+            st.error(L(error))
             return False
     st.session_state.user = name.strip()
     box.empty()
@@ -352,6 +398,16 @@ def profile_loader(cfg: ConsoleConfig) -> dict[str, Any] | None:
         format_func=lambda k: labels.get(k, "—"),
         key="profile_pick",
     )
+    if pick not in labels:
+        # Streamlit 1.6x keeps a selectbox choice by its label: after a
+        # language switch it can return the other language's label. Map any
+        # served language's label back to the profile id.
+        by_label = {
+            t("console.profile_label", code, name=p[1], tester=p[2]): p[0]
+            for p in profiles
+            for code in served_languages()
+        }
+        pick = by_label.get(str(pick), "—")
     if pick == "—":
         return None
     return store.load_profile(cfg.database_url, pick)
@@ -1200,9 +1256,13 @@ def main() -> None:
     if cfg.env not in ALLOWED_ENVS:
         st.error(L("console.env_refused", envs=", ".join(ALLOWED_ENVS), env=cfg.env))
         st.stop()
-    if not cfg.users:
-        st.error(L("console.no_users"))
-        st.stop()
+    if cfg.auth_mode != "firebase":
+        if cfg.env != "dev":
+            st.error(L("console.env_login_dev_only"))
+            st.stop()
+        if not cfg.users:
+            st.error(L("console.no_users"))
+            st.stop()
     if not login(cfg):
         st.stop()
     page = st.navigation(

@@ -5,18 +5,21 @@ from __future__ import annotations
 from pydantic import Field
 
 from api.schemas.account import (
+    AccountDeleted,
     Consent,
     DataExport,
-    DeletionScheduled,
     Device,
+    DevicePage,
     Feedback,
     LearningFlag,
     LearningReport,
     LifeEvent,
     LifeEventList,
     LifeEventPage,
+    Me,
     ModelPage,
     ModelSummary,
+    Notices,
     PendingFeedbackPage,
     Reaction,
     ReviewItem,
@@ -98,7 +101,7 @@ class FeedbackResponse(Envelope): data: Feedback  # noqa: E701
 class PendingFeedbackPageResponse(Envelope): data: PendingFeedbackPage  # noqa: E701
 class ConsentResponse(Envelope): data: Consent  # noqa: E701
 class DataExportResponse(Envelope): data: DataExport  # noqa: E701
-class DeletionResponse(Envelope): data: DeletionScheduled  # noqa: E701
+class DeletionResponse(Envelope): data: AccountDeleted  # noqa: E701
 class DeviceResponse(Envelope): data: Device  # noqa: E701
 class RulePageResponse(Envelope): data: RulePage  # noqa: E701
 class RuleResponse(Envelope): data: RuleSummary  # noqa: E701
@@ -145,3 +148,15 @@ class StoredPredictionPageResponse(Envelope):
 
 class LearningSummaryResponse(Envelope):
     data: LearningSummary
+
+
+class MeResponse(Envelope):
+    data: Me
+
+
+class NoticesResponse(Envelope):
+    data: Notices
+
+
+class DevicePageResponse(Envelope):
+    data: DevicePage

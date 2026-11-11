@@ -18,6 +18,7 @@ from api.settings import Settings
 from db.models import Prediction, Question
 from tests.db.test_database import _reachable
 from tests.learning.test_learning_db import BIRTH, TESTER, TODAY, TOKEN, _subject
+from tests.settings_patch import use_settings
 
 needs_db = pytest.mark.skipif(not _reachable(), reason="PostgreSQL not reachable")
 
@@ -55,7 +56,7 @@ PREVIEW = {"birth": BIRTH, "as_of": "2026-11-10"}
 @pytest.fixture
 def client(db_url: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     settings = Settings(env="dev", database_url=db_url, console_api_token=TOKEN)
-    monkeypatch.setattr("api.deps.get_settings", lambda: settings)
+    use_settings(monkeypatch, settings)
     yield TestClient(app)
 
 
@@ -120,7 +121,7 @@ def test_preview_validation_and_roles(api: TestClient) -> None:
     assert r.status_code in (401, 403)
     r = api.post("/v1/profiles/3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01/questions",
                  json={"text": "When will I get married?"})  # fmt: skip
-    assert r.status_code == 501  # user endpoint: Stage 8 (Firebase auth)
+    assert r.status_code == 401  # user endpoint: Firebase token required (Stage 8)
 
 
 # ---------------------------------------------------------------- database

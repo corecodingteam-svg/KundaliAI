@@ -1,0 +1,50 @@
+meta {
+  name: Create Life Event Batch (Hindi)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/events/batch
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+body:json {
+  {
+    "events": [
+      {
+        "type": "first_job",
+        "date": "2012-07-01",
+        "date_precision": "month",
+        "note": "पुणे में एक बैंक में नौकरी शुरू की"
+      },
+      {
+        "type": "marriage",
+        "date": "2016-02-14",
+        "date_precision": "day",
+        "note": null
+      },
+      {
+        "type": "relocation",
+        "date": "2019-01-01",
+        "date_precision": "year",
+        "note": "बेंगलुरु चले गए"
+      }
+    ]
+  }
+}
+
+docs {
+  Onboarding: 3-5 past events in one request, stored all or nothing.
+}

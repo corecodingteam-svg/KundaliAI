@@ -1,0 +1,26 @@
+meta {
+  name: Delete Profile (English)
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Delete a profile and everything derived from it (events, questions,
+  predictions, check-ins, cached charts and horoscopes).
+}

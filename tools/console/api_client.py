@@ -29,7 +29,8 @@ class ApiError(Exception):
 
 
 class ApiClient:
-    """Calls the API with the console token and the chosen language."""
+    """Calls the API with the tester's Firebase ID token (staging) or the
+    console token (local dev) and the chosen language."""
 
     def __init__(
         self,
@@ -38,16 +39,20 @@ class ApiClient:
         lang: str = "en",
         http: httpx.Client | None = None,
         timeout: float = 60.0,
+        bearer: str | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.token = token
+        self.bearer = bearer
         self.lang = lang
         # fastapi.testclient.TestClient is an httpx.Client too (used by the tests).
         self.http = http if http is not None else httpx.Client(timeout=timeout)
 
     def _headers(self) -> dict[str, str]:
         h = {"Accept-Language": self.lang}
-        if self.token:
+        if self.bearer:
+            h["Authorization"] = f"Bearer {self.bearer}"
+        elif self.token:
             h["X-Console-Token"] = self.token
         return h
 
@@ -83,6 +88,10 @@ class ApiClient:
     ) -> list[dict[str, Any]]:
         params = {"q": q, "lang": lang or self.lang, "limit": limit}
         return list(self._send("GET", "/v1/places/search", params=params)["data"]["items"])
+
+    def me(self) -> dict[str, Any]:
+        """The signed-in account (role from the Firebase claim)."""
+        return dict(self._send("GET", "/v1/me")["data"])
 
     def chart_preview(self, body: dict[str, Any]) -> dict[str, Any]:
         """Full response {data, meta}."""

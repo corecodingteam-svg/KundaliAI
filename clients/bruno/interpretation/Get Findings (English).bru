@@ -1,0 +1,27 @@
+meta {
+  name: Get Findings (English)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/findings
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  All matched rules with strength, reasons and timing, life-area
+  scores, doshas and remedies, in the response language, with the
+  guidance disclaimer.
+}

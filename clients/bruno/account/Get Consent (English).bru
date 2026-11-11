@@ -1,0 +1,25 @@
+meta {
+  name: Get Consent (English)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/v1/me/consent
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Your training-consent decision (404 until you have made one).
+}

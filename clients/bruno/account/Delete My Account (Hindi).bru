@@ -1,0 +1,28 @@
+meta {
+  name: Delete My Account (Hindi)
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/v1/me
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Delete your account and all your data now (hard delete). You are
+  removed from all later training runs; encrypted backups expire by
+  ``backups_purged_by``. If ``firebase_user_deleted`` is false, the app
+  also deletes the Firebase account (``user.delete()``).
+}

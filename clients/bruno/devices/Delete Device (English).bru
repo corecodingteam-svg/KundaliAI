@@ -1,0 +1,25 @@
+meta {
+  name: Delete Device (English)
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/v1/devices/{{deviceId}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  Unregister a device (sign-out or notifications off).
+}

@@ -142,7 +142,8 @@ class PendingFeedbackPage(Page):
 
 
 class ConsentIn(ApiModel):
-    """Separate opt-in for using the user's data to train models."""
+    """Separate opt-in for using the user's data to train models. Send the
+    version of the notice the user was shown (GET /v1/notices)."""
 
     training_consent: bool
     consent_text_version: str = Field(examples=["2026-11-v1"])
@@ -154,21 +155,40 @@ class Consent(ConsentIn):
     updated_at: dt.datetime
 
 
-class DataExport(ApiModel):
-    """Everything stored about the user (DPDP Act access right)."""
+class PrivacyAcceptIn(ApiModel):
+    """The user accepted this version of the privacy notice (at sign-up and
+    whenever the notice changes)."""
 
-    generated_at: dt.datetime
-    profiles: list[Profile]
-    events: list[LifeEvent]
-    feedback: list[Feedback]
-    questions: list[StoredQuestion]
-    consent: Consent
+    privacy_notice_version: str = Field(examples=["2026-11-v1"])
 
 
-class DeletionScheduled(ApiModel):
-    """Account deletion accepted; completes within 30 days."""
+class Notice(ApiModel):
+    """A versioned notice in the response language."""
 
-    scheduled_for: dt.datetime
+    version: str
+    text: str
+
+
+class Notices(ApiModel):
+    """Current privacy notice and training-consent notice (DPDP Act)."""
+
+    privacy: Notice
+    training_consent: Notice
+    grievance_contact: str = Field(description="Grievance officer contact")
+    deletion_days: int = Field(description="Account deletion completes within this many days")
+
+
+class Me(ApiModel):
+    """The signed-in user (no personal details: those live in profiles)."""
+
+    user_id: UUID
+    role: Literal["user", "tester", "admin"]
+    language: str
+    created_at: dt.datetime
+    profiles: int
+    consent: Consent | None
+    privacy_notice_version: str | None
+    privacy_accepted_at: dt.datetime | None
 
 
 class DeviceIn(ApiModel):
@@ -181,13 +201,72 @@ class DeviceIn(ApiModel):
 
 
 class Device(ApiModel):
-    """A registered device (token never echoed back)."""
+    """A registered device (the token is encrypted and never echoed back)."""
 
     id: UUID
     platform: Literal["android", "ios", "web"]
     language: str
     daily_horoscope: bool
     created_at: dt.datetime
+
+
+class ExportPrediction(ApiModel):
+    """A stored checkable prediction (horoscope or question window)."""
+
+    prediction_id: UUID
+    profile_id: UUID
+    source: Literal["horoscope", "question"]
+    area: str
+    window_start: dt.date
+    window_end: dt.date
+    created_at: dt.datetime
+
+
+class ExportReaction(ApiModel):
+    """A thumbs up/down on a horoscope."""
+
+    scope: Literal["sign", "profile"]
+    moon_sign: int | None
+    profile_id: UUID | None
+    period: str
+    start_date: dt.date
+    reaction: Literal["up", "down"]
+    recorded_at: dt.datetime
+
+
+class ConsentChange(ApiModel):
+    """One consent or privacy-notice change (from the audit log)."""
+
+    at: dt.datetime
+    action: str
+    details: dict[str, Any]
+
+
+class DataExport(ApiModel):
+    """Everything stored about the user (DPDP Act right to access)."""
+
+    generated_at: dt.datetime
+    account: Me
+    profiles: list[Profile]
+    events: list[LifeEvent]
+    predictions: list[ExportPrediction]
+    feedback: list[Feedback]
+    questions: list[StoredQuestion]
+    reactions: list[ExportReaction]
+    devices: list[Device]
+    consent: Consent | None
+    consent_history: list[ConsentChange]
+
+
+class AccountDeleted(ApiModel):
+    """The account and all its data were deleted. Encrypted database
+    backups that still contain it expire by ``backups_purged_by``."""
+
+    deleted_at: dt.datetime
+    backups_purged_by: dt.datetime
+    firebase_user_deleted: bool = Field(
+        description="false: the app must also delete the Firebase account (user.delete())"
+    )
 
 
 # ---------------------------------------------------------------- admin
@@ -233,6 +312,12 @@ class TemplatePage(Page):
     """A page of templates."""
 
     items: list[TemplateSummary]
+
+
+class DevicePage(Page):
+    """The user's registered devices."""
+
+    items: list[Device]
 
 
 class ReviewItem(ApiModel):

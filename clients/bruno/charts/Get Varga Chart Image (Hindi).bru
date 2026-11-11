@@ -1,0 +1,32 @@
+meta {
+  name: Get Varga Chart Image (Hindi)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/charts/D9/image?style=north&theme=light&format=svg
+  body: none
+  auth: bearer
+}
+
+params:query {
+  style: north
+  theme: light
+  format: svg
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  North or South Indian chart image (SVG; PNG at 1x/2x/3x), labels in
+  the request language. Versions are sent as X-Engine-Version etc.
+}

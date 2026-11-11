@@ -1,20 +1,21 @@
-"""Request dependencies: language, meta block, roles."""
+"""Request dependencies: language, meta block, database session, caller,
+user and roles."""
 
 from __future__ import annotations
 
-import hmac
 from collections.abc import Iterator
 from datetime import UTC, datetime
-from enum import StrEnum
 from typing import TYPE_CHECKING, Annotated, Any
 
-from fastapi import Depends, Header
+from fastapi import Depends, Header, Request
 from sqlalchemy.orm import Session
 
+from api.auth import INTERNAL_ENVS, Role, heavy, resolve_caller, user_for  # noqa: F401 (re-export)
+from api.auth import require_role as _require_role
 from api.i18n import negotiate_language
-from api.problems import ApiError
 from api.schemas.common import Meta
 from api.settings import get_settings
+from db.models import User
 from engine import __version__ as engine_version
 
 if TYPE_CHECKING:
@@ -33,10 +34,14 @@ Lang = Annotated[str, Depends(language)]
 
 
 def active_ruleset_version() -> str:
-    """Ruleset in force: an explicit KUNDALI_RULESET_VERSION, else the loaded library's."""
+    """Ruleset in force: an explicit KUNDALI_RULESET_VERSION, else the admin-edited
+    ruleset version (database), else the loaded library's."""
     from rules.findings import default_library
 
-    return get_settings().ruleset_version or default_library().version
+    explicit = get_settings().ruleset_version
+    if explicit:
+        return explicit
+    return learning_state().admin_version or default_library().version
 
 
 def active_template_version() -> str:
@@ -108,62 +113,16 @@ def build_meta(lang: str) -> Meta:
     )
 
 
-class Role(StrEnum):
-    """Caller roles (from Firebase custom claims from Stage 8)."""
-
-    USER = "user"
-    TESTER = "tester"
-    ADMIN = "admin"
+def require_role(minimum: Role, *, internal: bool | None = None) -> Any:
+    """Dependency enforcing a minimum role (api.auth). Tester endpoints are
+    internal by default: dev and staging only, 404 in prod."""
+    return _require_role(minimum, internal=minimum is Role.TESTER if internal is None else internal)
 
 
-_RANK = {Role.USER: 0, Role.TESTER: 1, Role.ADMIN: 2}
+def current_user(request: Request, session: DbSession, lang: Lang) -> User:
+    """The signed-in user's internal row (created on the first call)."""
+    return user_for(session, resolve_caller(request), lang)
 
 
-INTERNAL_ENVS = ("dev", "staging")
-
-
-def require_role(minimum: Role) -> Any:
-    """Dependency enforcing a minimum role for internal endpoints.
-
-    Until Firebase verification lands (Stage 8):
-
-    * internal endpoints exist only in ``dev`` and ``staging``; any other
-      environment (prod) answers 401;
-    * the Test & Validation Console authenticates with ``X-Console-Token``
-      (``KUNDALI_CONSOLE_API_TOKEN``, constant-time compare) as tester;
-    * in ``dev`` only, ``X-Dev-Role: tester|admin`` is also accepted.
-    """
-
-    def check(
-        x_dev_role: Annotated[str | None, Header(include_in_schema=False)] = None,
-        x_console_token: Annotated[str | None, Header(include_in_schema=False)] = None,
-    ) -> Role:
-        s = get_settings()
-        if s.env not in INTERNAL_ENVS:
-            raise ApiError(
-                401, "unauthorized", "Internal endpoints require Firebase auth (Stage 8)"
-            )
-        role: Role | None = None
-        if x_console_token is not None:
-            if not s.console_api_token or not hmac.compare_digest(
-                x_console_token.encode(), s.console_api_token.encode()
-            ):
-                raise ApiError(401, "unauthorized", "Invalid console token")
-            role = Role.TESTER
-        elif s.env == "dev" and x_dev_role:
-            try:
-                role = Role(x_dev_role)
-            except ValueError as exc:
-                raise ApiError(401, "unauthorized", "X-Dev-Role must be tester or admin") from exc
-        if role is None:
-            raise ApiError(401, "unauthorized", "Tester credentials required")
-        if _RANK[role] < _RANK[minimum]:
-            raise ApiError(403, "forbidden", f"Requires role {minimum.value}")
-        return role
-
-    return Depends(check)
-
-
-def not_implemented(stage: str) -> ApiError:
-    """Error for draft endpoints (contract published, implementation pending)."""
-    return ApiError(501, "not_implemented", f"Draft endpoint; implemented in {stage}")
+CurrentUser = Annotated["User", Depends(current_user)]
+Heavy = Depends(heavy)
