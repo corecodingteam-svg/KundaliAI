@@ -47,6 +47,8 @@ PREDICTION_2_ID = "d2e3f4a5-b6c7-4d8e-9f0a-1b2c3d4e5f60"
 QUESTION_ID = "e3f4a5b6-c7d8-4e9f-8a1b-2c3d4e5f6071"
 DEVICE_ID = "f4a5b6c7-d8e9-4f0a-9b1c-2d3e4f5a6b7c"
 REVIEW_ID = "a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e"
+TEST_PROFILE_ID = "0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d"
+MODEL_ID = "weights-20261108-3f9a2c1b"
 
 PARAM_EXAMPLES: dict[str, Any] = {
     "profile_id": PROFILE_ID,
@@ -55,6 +57,9 @@ PARAM_EXAMPLES: dict[str, Any] = {
     "rule_id": "yoga.gaja_kesari",
     "varga": "D9",
     "moon_sign": "sagittarius",
+    "test_profile_id": TEST_PROFILE_ID,
+    "model_id": MODEL_ID,
+    "item_id": REVIEW_ID,
 }
 
 SAMPLE_BIRTH = BirthDetails(
@@ -156,6 +161,15 @@ def _trim_preview(p: dict[str, Any]) -> dict[str, Any]:
 
 @lru_cache(maxsize=1)
 def _computed() -> dict[str, Any]:
+    """Engine-computed examples, always with classical weights (the spec must
+    not depend on the learning flag of whatever database is configured)."""
+    from learning.live import CLASSICAL_STATE, STATE_CACHE
+
+    with STATE_CACHE.forced(CLASSICAL_STATE):
+        return _compute()
+
+
+def _compute() -> dict[str, Any]:
     preview = chart_preview(ChartPreviewIn(birth=SAMPLE_BIRTH, at=AT), AT)
     preview_hi = chart_preview(ChartPreviewIn(birth=SAMPLE_BIRTH_HI, at=AT), AT, "hi")
     findings = {"en": preview.findings, "hi": preview_hi.findings}
@@ -277,6 +291,7 @@ def _event(lang: str) -> dict[str, Any]:
         "date": "2012-07-01",
         "date_precision": "month",
         "note": "Joined a bank in Pune" if lang == "en" else "पुणे में एक बैंक में नौकरी शुरू की",
+        "source": "user",
         "verified": False,
         "created_at": "2026-11-01T09:20:00Z",
     }
@@ -473,6 +488,8 @@ def operation_examples() -> dict[str, OpExamples]:
                         {
                             "prediction_id": PREDICTION_ID,
                             "profile_id": PROFILE_ID,
+                            "area": "career",
+                            "kind": "positive",
                             "text": (
                                 "Recognition for recent work"
                                 if lang == "en"
@@ -593,47 +610,8 @@ def operation_examples() -> dict[str, OpExamples]:
                 }
             ),
         ),
-        "admin_list_review_queue": OpExamples(
-            200,
-            _same(
-                {
-                    "items": [
-                        {
-                            "id": REVIEW_ID,
-                            "kind": "interpretation",
-                            "created_at": GENERATED_AT,
-                            "payload": {"rule_id": "yoga.gaja_kesari", "language": "hi"},
-                        }
-                    ],
-                    **page,
-                }
-            ),
-        ),
-        "admin_get_learning_flag": OpExamples(
-            200, _same({"live": False, "model_version": "none", "updated_at": GENERATED_AT})
-        ),
-        "admin_set_learning_flag": OpExamples(
-            200,
-            _same({"live": False, "model_version": "none", "updated_at": GENERATED_AT}),
-            request=_same({"live": False}),
-        ),
-        "admin_get_learning_report": OpExamples(
-            200,
-            {
-                lang: {
-                    "generated_at": GENERATED_AT,
-                    "model_version": "shadow-2026-11-09",
-                    "data_volume": {"users": 0, "events": 0, "feedback": 0},
-                    "metrics": {"auc": 0.0},
-                    "baselines": {"classical_rules_auc": 0.0, "base_rate_auc": 0.0},
-                    "recommendation": (
-                        "Not enough data yet; keep shadow mode."
-                        if lang == "en"
-                        else "अभी पर्याप्त डेटा नहीं है; शैडो मोड जारी रखें।"
-                    ),
-                }
-                for lang in ("en", "hi")
-            },
-        ),
     }
+    from api.examples_learning import learning_examples
+
+    ex.update(learning_examples(c))
     return ex

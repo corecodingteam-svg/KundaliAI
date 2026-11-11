@@ -42,13 +42,31 @@ class EventType(StrEnum):
     OTHER = "other"
 
 
+class EventSource(StrEnum):
+    """Who reported a life event."""
+
+    USER = "user"
+    ASTROLOGER = "astrologer"
+    IMPORT = "import"
+
+
+DatePrecision = Literal["day", "month", "year"]
+
+
 class LifeEventIn(ApiModel):
-    """A past (or recent) life event."""
+    """A past (or recent) life event. With ``date_precision`` month or year,
+    send the first day of the month or year."""
 
     type: EventType
     date: dt.date
-    date_precision: Literal["day", "month", "year"] = "day"
+    date_precision: DatePrecision = "day"
     note: str | None = Field(default=None, max_length=500, description="Encrypted at rest")
+
+
+class LifeEventBatchIn(ApiModel):
+    """Onboarding: 3-5 past events in one request (all or nothing)."""
+
+    events: list[LifeEventIn] = Field(min_length=3, max_length=5)
 
 
 class LifeEvent(LifeEventIn):
@@ -56,12 +74,19 @@ class LifeEvent(LifeEventIn):
 
     id: UUID
     profile_id: UUID
+    source: EventSource = EventSource.USER
     verified: bool = Field(description="Set by reviewers, not by the user")
     created_at: dt.datetime
 
 
 class LifeEventPage(Page):
     """A page of life events."""
+
+    items: list[LifeEvent]
+
+
+class LifeEventList(ApiModel):
+    """Events created by one batch request."""
 
     items: list[LifeEvent]
 
@@ -85,9 +110,29 @@ class PendingFeedback(ApiModel):
 
     prediction_id: UUID
     profile_id: UUID
-    text: str
+    area: str = Field(description="Life area key")
+    kind: Literal["positive", "caution"] | None = None
+    text: str = Field(description="Check-in question in the response language")
     window_start: dt.date
     window_end: dt.date
+
+
+class ReactionIn(ApiModel):
+    """Thumbs up/down on a horoscope. Engagement only: never used as an
+    accuracy label for learning."""
+
+    scope: Literal["sign", "profile"]
+    moon_sign: int | None = Field(default=None, ge=1, le=12, description="For scope=sign")
+    profile_id: UUID | None = Field(default=None, description="For scope=profile")
+    period: Literal["daily", "weekly", "monthly", "quarterly", "yearly"]
+    start_date: dt.date = Field(description="First day of the horoscope period")
+    reaction: Literal["up", "down"]
+
+
+class Reaction(ReactionIn):
+    """A stored reaction (one per user and horoscope; the last one counts)."""
+
+    recorded_at: dt.datetime
 
 
 class PendingFeedbackPage(Page):
@@ -195,8 +240,17 @@ class ReviewItem(ApiModel):
 
     id: UUID
     kind: Literal["interpretation", "event_label", "rule_candidate"]
+    status: Literal["pending", "approved", "rejected"] = "pending"
     created_at: dt.datetime
     payload: dict[str, Any]
+
+
+class ReviewDecisionIn(ApiModel):
+    """Approve or reject a review item. Approving a rule candidate never adds
+    a rule: an astrologer writes it into rules/library."""
+
+    decision: Literal["approved", "rejected"]
+    note: str = Field(default="", max_length=1000)
 
 
 class ReviewPage(Page):
@@ -227,3 +281,27 @@ class LearningReport(ApiModel):
     metrics: dict[str, float]
     baselines: dict[str, float]
     recommendation: str
+    promotable: bool = False
+    details: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Full report: data quality, per-family metrics, weight moves",
+    )
+
+
+class ModelSummary(ApiModel):
+    """A registered model (rule + factor weights, or event timing)."""
+
+    id: str
+    name: Literal["weights", "timing"]
+    status: Literal["shadow", "live", "retired"]
+    promotable: bool
+    snapshot_hash: str | None
+    mlflow_run_id: str | None
+    metrics: dict[str, Any]
+    created_at: dt.datetime
+
+
+class ModelPage(Page):
+    """Registered models, newest first."""
+
+    items: list[ModelSummary]

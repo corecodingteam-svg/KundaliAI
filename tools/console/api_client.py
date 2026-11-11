@@ -119,3 +119,71 @@ class ApiClient:
 
     def version(self) -> dict[str, Any]:
         return dict(self._send("GET", "/v1/version")["data"])
+
+    # -- Stage 7: console subjects, events, check-ins, consent, learning ----------
+
+    def subjects(self) -> list[dict[str, Any]]:
+        return list(self._send("GET", "/v1/console/subjects")["data"]["items"])
+
+    def create_subject(self, test_profile_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        return dict(
+            self._send("POST", f"/v1/console/subjects/{test_profile_id}", json=body)["data"]
+        )
+
+    def events(self, profile_id: str) -> list[dict[str, Any]]:
+        path = f"/v1/console/profiles/{profile_id}/events"
+        return list(self._send("GET", path)["data"]["items"])
+
+    def add_event(self, profile_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        path = f"/v1/console/profiles/{profile_id}/events"
+        return dict(self._send("POST", path, json=body)["data"])
+
+    def add_events(self, profile_id: str, events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        path = f"/v1/console/profiles/{profile_id}/events/batch"
+        return list(self._send("POST", path, json={"events": events})["data"]["items"])
+
+    def verify_event(self, profile_id: str, event_id: str, verified: bool) -> dict[str, Any]:
+        path = f"/v1/console/profiles/{profile_id}/events/{event_id}"
+        return dict(self._send("PATCH", path, json={"verified": verified})["data"])
+
+    def delete_event(self, profile_id: str, event_id: str) -> None:
+        try:
+            r = self.http.request(
+                "DELETE",
+                f"{self.base_url}/v1/console/profiles/{profile_id}/events/{event_id}",
+                headers=self._headers(),
+            )
+        except httpx.HTTPError as exc:
+            raise ApiError(
+                0, "api_unreachable", "Could not reach the API", type(exc).__name__
+            ) from exc
+        if r.status_code >= 400:
+            self._check(r)
+
+    def set_consent(self, profile_id: str, granted: bool, version: str) -> dict[str, Any]:
+        body = {"training_consent": granted, "consent_text_version": version}
+        path = f"/v1/console/profiles/{profile_id}/consent"
+        return dict(self._send("PUT", path, json=body)["data"])
+
+    def store_horoscope(self, profile_id: str, period: str, on: str) -> dict[str, Any]:
+        path = f"/v1/console/profiles/{profile_id}/horoscope"
+        return dict(self._send("POST", path, json={"period": period, "date": on})["data"])
+
+    def predictions(self, profile_id: str) -> list[dict[str, Any]]:
+        path = f"/v1/console/profiles/{profile_id}/predictions"
+        return list(self._send("GET", path)["data"]["items"])
+
+    def pending(self, profile_id: str) -> list[dict[str, Any]]:
+        path = f"/v1/console/profiles/{profile_id}/feedback/pending"
+        return list(self._send("GET", path)["data"]["items"])
+
+    def feedback(self, prediction_id: str, outcome: str) -> dict[str, Any]:
+        path = f"/v1/console/predictions/{prediction_id}/feedback"
+        return dict(self._send("POST", path, json={"outcome": outcome})["data"])
+
+    def react(self, profile_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        path = f"/v1/console/profiles/{profile_id}/reactions"
+        return dict(self._send("POST", path, json=body)["data"])
+
+    def learning(self) -> dict[str, Any]:
+        return dict(self._send("GET", "/v1/console/learning")["data"])

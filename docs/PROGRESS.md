@@ -12,10 +12,183 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 4 | 8 + database: rule engine, launch rules | 🟡 Built and tested; **astrologer review and references pending** | 2026-11-10 |
 | 5 | 9: content, en + hi, i18n framework | 🟡 Built and tested; **native-speaker and astrologer review pending** | 2026-11-10 |
 | 6 | 10–11: horoscopes, chart images | 🟡 Built and tested; **astrologer review of horoscopes pending** | 2026-11-11 |
-| 7 | 12–13: feedback, life events, ML (shadow) | Not started | |
+| 7 | 12–13: feedback, life events, ML (shadow) | 🟡 Built and tested; **owner decisions + real data pending** | 2026-11-11 |
 | 7A | 13A + console part 2: questions, backtest | Not started | |
 | 8 | 14–15: API v1, security, privacy | Not started | |
 | 9 | 16–18: testing, deployment, handover | Not started | |
+
+---
+
+## Stage 7: Life events, check-ins and the learning layer, shadow mode (2026-11-11)
+
+**Built and tested.** Prompt saved in `docs/prompts/stage-7.md`.
+
+**The pasted prompt was cut off** mid-sentence in Task 6, after "updates
+model_version". The rest was taken from CLAUDE.md Step 13: the weekly
+retraining report and the acceptance criteria. Please check nothing else was
+intended.
+
+Choices: ADR 0008. Runbook: `docs/LEARNING.md`.
+
+**Guarantee.** Learning never changes astronomical calculations. It only
+proposes rule weights and Stage 6 horoscope factor weights, by rescaling
+stored score contributions. A test shows this equals a full recomputation
+with the tuned config, with an identical sky.
+
+### Built
+
+- **Life events and check-ins (Task 1).**
+  - Taxonomy: 23 types, en + hi names.
+  - Event fields:
+    - type and date
+    - precision (day/month/year; stored as the first day)
+    - encrypted note
+    - **source** (user/astrologer/import)
+    - verified
+  - Onboarding batch of 3-5 events, all or nothing.
+  - Future dates, dates before birth and duplicates are refused, compared at
+    the event's own precision.
+  - **Check-ins.**
+    - A prediction becomes pending once its window has ended; earlier
+      answers get 409 `feedback_not_due`.
+    - Answers: happened, partly, did_not_happen, not_sure. They can be
+      revised.
+  - **Thumbs up/down.** Stored in their own table (`horoscope_reactions`)
+    and never exported or used as labels.
+  - **Consent.** Flag, timestamp, text version `2026-11-v1` (text in en +
+    hi), audited. Read at run time, so a withdrawal excludes the person
+    from the next and every later run (tested).
+  - Migration `c7d8e9f0a1b2`. A new test checks the models match the
+    migrations.
+- **Internal console API (live, tester role).** 15 operations under
+  `/v1/console/` for subjects, events, batch, verify, delete, consent,
+  stored horoscopes, predictions (live + shadow score), pending check-ins,
+  feedback, reactions and the learning summary. They refuse app users'
+  profiles.
+- **Admin API (live).**
+  - `learning.live` flag (409 without a live model)
+  - model registry list / promote (409 unless promotable) / retire
+  - weekly report
+  - review queue list and decide
+- **User-facing drafts (Stage 8).** Events batch and horoscope reactions
+  are new; feedback and consent descriptions are updated.
+- **OpenAPI.** Re-exported with en + hi examples for every new operation.
+  Spec 1079 KB; mock serves all 135 examples. Stage 6's horoscope and
+  image endpoints were still marked `draft`; they are now `live`, and the
+  tester-only previews are `x-internal`.
+- **Import (Task 2).**
+  - `tests/golden/training_import_template.csv` and
+    `scripts/import_training_data.py`.
+  - Every row validated with `row N, column C: problem`; nothing is written
+    if any row fails (or use `--skip-invalid`).
+  - Rows without consent are skipped, and withdraw consent for people
+    imported earlier.
+  - Creates console test profiles + birth profiles + events; re-runs are
+    idempotent.
+  - Places are resolved offline when lat/lng/tz are empty.
+  - Same format for astrologer case files. Only AA/A or certificate/hospital
+    times count for training.
+- **Pipeline (Task 3)**, `learning/pipeline.py`, nightly 02:30 IST.
+  - Consented people only.
+  - Random training id per snapshot; no names, notes or prediction ids.
+  - Place rounded to the GeoNames district centroid
+    (`scripts/build_district_index.py`; 36,188 districts), 0.25° grid
+    fallback.
+  - Birth time kept as UTC.
+  - Parquet with SHA-256 content hash, verified on load.
+  - Validation report: people excluded (by reason), duplicates and
+    impossible dates removed, year-only events excluded from monthly
+    models, check-ins without an answer.
+- **Features (Task 4)**, `learning/features.py`. One row per person-month,
+  about 750 rows per person in under a second. Columns:
+  - Maha/Antar/Pratyantar lords, their houses, strength and lordships
+  - transits of Jupiter/Saturn/Rahu/Ketu/Mars from the Moon and the Lagna,
+    with BAV/SAV bindus
+  - active rules with strengths
+  - age and gender (baseline only)
+  - label and mask per event family (14 families, config file)
+- **Models (Task 5)**, `learning/models/`.
+  - **Model A:** Beta-Binomial per rule × family over Maha-Antar activation
+    windows; prior from base_weight with 20 pseudo-observations, ±30%,
+    ≥ 50 observations.
+  - **Factor weights:** tuned the same way from check-ins.
+  - **Model B:** LightGBM per family, time-based split (last 3 years held
+    out). ROC-AUC, precision@50, Brier, calibration curve.
+  - **Baselines:** classical unweighted rules and an age/gender base rate.
+    The gate is a person-level bootstrap 95% CI above zero against both.
+  - **Rule discovery:** interface plus review queue only.
+- **Registry and shadow mode (Task 6).**
+  - Every run is logged to MLflow: snapshot hash, parameters, metrics,
+    baseline comparison, report.
+  - Models are `shadow` / `live` / `retired`.
+  - The newest shadow model's score is stored next to every prediction
+    (back-filled weekly).
+  - `learning.live` + a promoted model switch horoscopes and findings to
+    the learned weights and set `model_version`. The state is cached 30 s
+    and falls back to classical if the database is down.
+  - Weekly job Sunday 03:30 IST writes the report to
+    `data/training/reports/<date>.md` and the admin endpoint.
+- **Console.** New **Events & feedback** and **Learning** pages, en + hi.
+- **Infra.**
+  - Worker writes to `data/training` (compose volume).
+  - CI installs the `ml` extra and `libgomp1`.
+  - mypy ignores untyped sklearn/lightgbm/mlflow.
+  - A test proves the API never imports numpy, polars, sklearn, lightgbm or
+    mlflow (the API image has no ML extra).
+
+### Tests
+
+| Check | Mac | Linux (CI container) |
+| --- | --- | --- |
+| ruff, black, mypy --strict engine, mypy . | ✅ | ✅ |
+| i18n (1,375 keys en + hi), hard-coded text, generated files, OpenAPI current | ✅ | ✅ |
+| Full suite (`-m "not network"`) | ✅ **1185 passed**, 8 skipped (2 empty golden sets, 4 PNG: no Cairo, **2 LightGBM: no libomp**) | ✅ **1055 passed**, 2 skipped (mock and browser tests deselected, as before; **LightGBM tests ran**) |
+| Synthetic data, planted signal: Model A raises the planted rule to the +30% bound, the largest relative rise | ✅ | ✅ |
+| Synthetic data, planted signal: LightGBM beats both baselines (CI > 0), report deterministic | skipped | ✅ |
+| Null data: nothing promotable; planted rule moves about 6% | ✅ (Model A) | ✅ (all) |
+| Factor weights follow planted check-in signal, stay within ±30%, nothing below 50 observations | ✅ | ✅ |
+| Export: no names, place rounded, UTC birth time, random ids per run, validation counts, hash tamper detected | ✅ | ✅ |
+| Consent withdrawal removes the person from the next export (API + repo) | ✅ | ✅ |
+| Switching `learning.live` changes scores and `model_version` (meta, versions, /v1/version); off restores identical output; same sky | ✅ | ✅ |
+| Events/batch/check-in rules, reactions kept apart, importer idempotent + withdrawal, console refuses app users | ✅ | ✅ |
+| Weekly job end to end (registry, MLflow file store, report, shadow back-fill, admin report) | ✅ | ✅ |
+| Real worker container: export + weekly retrain against the compose MLflow server and `data/training` | ✅ (empty data → `insufficient_data`) | n/a |
+| Mock server: all examples en + hi | ✅ 135 | n/a |
+| Console AppTest (Events & feedback, Learning; en + hi, no missing keys); Playwright smoke | ✅ | not rerun |
+
+### Open issues / owner actions
+
+1. **Decisions needed** (ADR 0008):
+   - **Lift vs literal posterior.** Taken literally, "weight = posterior
+     mean" sends every rule weight to the −30% floor: hit rates (5-30%)
+     are far below base weights (0.5-0.8). The planted signal then can't be
+     recovered (a test documents this). Lift mode is the default; the
+     literal reading is one setting away. Please confirm.
+   - **App users with a self-reported "exact" time** and no stated source
+     are excluded from training by default. Should they count?
+   - **Rodden C/DD** are excluded even with a claimed certificate. OK?
+   - **Import consent version** `import-2026-11-v1`: keep the wording you
+     used when collecting the sheet.
+   - **Event families and age ranges** in `learning/config/learning_v1.yaml`
+     (e.g. engagement counted with marriage).
+2. **Real data.** Nothing is learned yet. The first real report will say
+   `insufficient_data` until about 20+ events per family exist before the
+   held-out period.
+3. **macOS host.** LightGBM needs `brew install libomp`. On Darwin 27,
+   SciPy's compiled module also fails to load (dyld error), so scikit-learn
+   doesn't import on the host. Model B tests run in the Linux container and
+   in CI.
+4. **Production storage.** Snapshots go to `data/training/`. S3 upload and
+   deleting old snapshots for withdrawn or deleted users are Stage 8/9.
+5. **Admin identity.** Admin endpoints still use `X-Dev-Role: admin` (dev
+   only); audit entries say `admin` until Firebase claims (Stage 8).
+6. **Docker memory.** The Linux full run was OOM-killed twice while other
+   projects' stacks were up. It passed after stopping this project's idle
+   services.
+7. GitHub push still waits for `gh` login and a remote.
+
+**Next:** Stage 7A (question answering, backtesting, console part 2) or
+Stage 8 (API v1, security, privacy).
 
 ---
 

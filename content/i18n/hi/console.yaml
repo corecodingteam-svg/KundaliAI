@@ -2,7 +2,7 @@
 console:
   title: कुंडली परीक्षण एवं सत्यापन कंसोल
   page_title: कुंडली कंसोल
-  page: {kundali: कुंडली, golden: गोल्डन सूट, dashboard: सटीकता डैशबोर्ड}
+  page: {kundali: कुंडली, golden: गोल्डन सूट, dashboard: सटीकता डैशबोर्ड, events: घटनाएँ और फ़ीडबैक, learning: लर्निंग}
   login: साइन इन करें
   username: उपयोगकर्ता नाम
   password: पासवर्ड

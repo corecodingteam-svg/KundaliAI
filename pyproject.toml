@@ -136,6 +136,7 @@ exclude = ["^data/", "^db/migrations/versions/"]
 module = [
     "swisseph", "celery", "celery.*", "kombu.*", "timezonefinder", "pytest_benchmark.*",
     "uharfbuzz", "fontTools", "fontTools.*", "cairosvg", "anthropic",
+    "sklearn", "sklearn.*", "lightgbm", "mlflow", "mlflow.*",
 ]
 ignore_missing_imports = true
 
@@ -149,4 +150,5 @@ markers = [
     "mock: needs the Prism mock server (docker compose up -d mock)",
     "db: needs PostgreSQL (KUNDALI_TEST_DATABASE_URL)",
     "console: browser smoke test of the running Test Console (docker compose up -d console)",
+    "live_learning: reads the learning state (flag, models) from the test database",
 ]

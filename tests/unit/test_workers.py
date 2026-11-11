@@ -16,3 +16,16 @@ def test_heartbeat_task_runs_eagerly() -> None:
 
 def test_beat_schedule_registered() -> None:
     assert "heartbeat" in celery_app.conf.beat_schedule
+
+
+def test_learning_jobs_scheduled_in_ist() -> None:
+    """Nightly export 02:30 and weekly retraining Sunday 03:30 (Asia/Kolkata)."""
+    from workers.schedule import EXPORT_TASK, RETRAIN_TASK
+
+    sched = celery_app.conf.beat_schedule
+    assert celery_app.conf.timezone == "Asia/Kolkata"
+    export, retrain = sched["training-export"], sched["weekly-retrain"]
+    assert export["task"] == EXPORT_TASK and retrain["task"] == RETRAIN_TASK
+    assert export["schedule"].hour == {2} and export["schedule"].minute == {30}
+    assert retrain["schedule"].day_of_week == {0} and retrain["schedule"].hour == {3}
+    assert {EXPORT_TASK, RETRAIN_TASK} <= set(celery_app.tasks)

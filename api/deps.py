@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 import hmac
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from enum import StrEnum
-from typing import Annotated, Any
+from typing import TYPE_CHECKING, Annotated, Any
 
 from fastapi import Depends, Header
+from sqlalchemy.orm import Session
 
 from api.i18n import negotiate_language
 from api.problems import ApiError
 from api.schemas.common import Meta
 from api.settings import get_settings
 from engine import __version__ as engine_version
+
+if TYPE_CHECKING:
+    from learning.live import LearningState
 
 
 def language(
@@ -41,13 +46,42 @@ def active_template_version() -> str:
     return get_settings().template_version or template_version()
 
 
+def db_session() -> Iterator[Session]:
+    """A database transaction for the request (commit on success)."""
+    from db.session import session_scope
+
+    with session_scope(get_settings().database_url) as session:
+        yield session
+
+
+DbSession = Annotated[Session, Depends(db_session)]
+
+
+def learning_state() -> LearningState:
+    """Learned weights in force (cached ~30 s; classical when the database is
+    unreachable or the ``learning.live`` flag is off)."""
+    from db.session import session_scope
+    from learning.live import STATE_CACHE, read_state
+
+    def load() -> LearningState:
+        with session_scope(get_settings().database_url) as session:
+            return read_state(session)
+
+    return STATE_CACHE.get(load)
+
+
+def active_model_version() -> str:
+    """``model_version`` in force: the live model's id when learning is live,
+    else KUNDALI_MODEL_VERSION (default ``none``)."""
+    state = learning_state()
+    return state.model_version if state.live is not None else get_settings().model_version
+
+
 def horoscope_versions() -> Any:
     """All version fields for horoscopes (horoscope.models.Versions)."""
     from horoscope.service import versions
 
-    return versions(
-        active_ruleset_version(), active_template_version(), get_settings().model_version
-    )
+    return versions(active_ruleset_version(), active_template_version(), active_model_version())
 
 
 def version_headers(lang: str) -> dict[str, str]:
@@ -64,12 +98,11 @@ def version_headers(lang: str) -> dict[str, str]:
 
 def build_meta(lang: str) -> Meta:
     """Meta block for a response generated now."""
-    s = get_settings()
     return Meta(
         engine_version=engine_version,
         ruleset_version=active_ruleset_version(),
         template_version=active_template_version(),
-        model_version=s.model_version,
+        model_version=active_model_version(),
         language=lang,
         generated_at=datetime.now(UTC),
     )

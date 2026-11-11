@@ -64,9 +64,10 @@ def db_url() -> Iterator[str]:
 
 
 @pytest.fixture(scope="module")
-def api_url() -> Iterator[str]:
+def api_url(db_url: str) -> Iterator[str]:
     mp = pytest.MonkeyPatch()
-    mp.setattr("api.deps.get_settings", lambda: Settings(env="staging", console_api_token=TOKEN))
+    settings = Settings(env="staging", console_api_token=TOKEN, database_url=db_url)
+    mp.setattr("api.deps.get_settings", lambda: settings)
     mp.setattr(places, "engine_search", partial(search_places, index=PlaceIndex(FIXTURE)))
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -287,3 +288,53 @@ def test_save_and_load_test_profile(env: str) -> None:
         and loaded["date"] == "1990-08-15"
         and loaded["name"] == "Console test person"
     )
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_events_and_learning_pages(env: str, lang: str) -> None:
+    """Stage 7: enable events for a saved profile, record consent, store a
+    horoscope and see the learning summary, in English and Hindi."""
+    import datetime as dt
+
+    label = f"Events page {lang}"
+    store.save_profile(
+        env,
+        label,
+        {"date": "1990-08-15", "time": "10:30:00", "time_accuracy": "exact", "utc_offset": None,
+         "name": label, "place": {"name": "Lucknow", "latitude": 26.8467, "longitude": 80.9462,
+                                  "timezone": "Asia/Kolkata"}},
+        "tester",
+    )  # fmt: skip
+    script = f"""
+import sys
+sys.path.insert(0, {str(ROOT)!r})
+import streamlit as st
+from tools.console import app, learning_pages
+from tools.console.config import load_config
+st.session_state.user = "tester"
+st.session_state.lang = {lang!r}
+cfg = load_config()
+learning_pages.events_page(cfg, app.client(cfg))
+"""
+    at = AppTest.from_string(script, default_timeout=300).run()
+    _ok(at)
+    at.button(key="lp_enable").click().run()
+    _ok(at)
+    at.button(key="lp_consent").click().run()
+    _ok(at)
+    at.date_input[-1].set_value(dt.date(2026, 9, 1))
+    at.button(key="lp_store").click().run()
+    _ok(at)
+    assert at.session_state["stored_horoscope"]["language"] == lang
+    assert at.dataframe  # stored predictions
+    if lang == "hi":
+        from content.i18n import catalog
+
+        assert catalog().missing.report().get("hi", []) == []
+    page = AppTest.from_string(
+        script.replace("learning_pages.events_page(cfg, app.client(cfg))",
+                       "learning_pages.learning_page(app.client(cfg))"),
+        default_timeout=120,
+    ).run()  # fmt: skip
+    _ok(page)
+    assert page.metric[1].value == "none"  # shadow mode: classical weights in force

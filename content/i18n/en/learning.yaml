@@ -1,0 +1,75 @@
+# Life events, check-ins, consent and the learning layer (Stage 7).
+event_source: {user: Reported by the user, astrologer: Entered by an astrologer, import: Imported}
+feedback:
+  outcome: {happened: It happened, partly: Partly, did_not_happen: It did not happen, not_sure: Not sure}
+  question:
+    positive: "Did your {area} go well between {start} and {end}?"
+    caution: "Was your {area} difficult between {start} and {end}?"
+    neutral: "How was your {area} between {start} and {end}?"
+  status: {upcoming: Not due yet, pending: Awaiting your answer, answered: Answered}
+reaction: {up: Helpful, down: Not helpful}
+consent:
+  training:
+    v1: >-
+      I agree that my birth details, the life events I add and my answers to
+      prediction check-ins may be used, without my name and with my birth place
+      rounded to the district, to improve the accuracy of predictions. I can
+      withdraw this at any time; my data will then not be used in any later
+      training.
+learning:
+  recommendation:
+    keep_shadow: Keep shadow mode; the new weights have not beaten both baselines.
+    insufficient_data: Not enough data yet; keep shadow mode.
+    promote: The new weights beat both baselines on held-out data; an admin may promote them.
+  status: {shadow: Shadow, live: Live, retired: Retired}
+  eligibility:
+    rodden: Rodden AA/A rating
+    documented_time: Birth certificate or hospital record
+    self_reported_exact: Self-reported exact time
+    no_birth_time: No birth time
+    time_accuracy_too_low: Birth time not documented
+    rodden_low: Rodden C/DD rating
+    no_profile: No profile yet
+console_learning:
+  no_profiles: Save a test profile on the Kundali page first.
+  enable_hint: This test profile has no events yet. Say where its birth time comes from, then enable events and check-ins.
+  enable: Enable events and check-ins
+  time_source: Birth time source
+  time_source_name: {birth_certificate: Birth certificate, hospital_record: Hospital record, family_memory: Family memory, estimate: Estimate}
+  rodden: Rodden rating
+  subject_line: "Usable for training: {eligible} ({reason}) · events {events} · predictions {predictions} · check-ins {feedback}"
+  consent: Training consent
+  consent_state: "Consent given: {state}"
+  grant: Record consent
+  withdraw: Withdraw consent
+  events: Life events
+  event: Event
+  verify: Toggle verified
+  delete: Delete
+  no_events: No events yet.
+  note: Note (stored encrypted)
+  add_event: Add event
+  batch: Onboarding batch (3-5 past events)
+  batch_hint: All events are saved together or none at all.
+  add_batch: Save batch
+  predictions: Stored predictions
+  period: Period
+  horoscope_date: Any date in the period
+  store_horoscope: Generate and store horoscope
+  stored: "{n} new predictions stored"
+  reaction_saved: Reaction saved
+  reaction_hint: Thumbs up/down measure engagement only and are never used to judge accuracy.
+  pending: Check-ins due
+  no_pending: Nothing is due. A prediction becomes due when its time window has ended.
+  answer: Answer
+  save: Save
+  col: {type: Type, date: Date, precision: Precision, source: Source, verified: Verified, area: Life area, window: Window, kind: Kind, live: Live score, shadow: Shadow score, status: Status, outcome: Answer}
+  flag: Live learning (learning.live)
+  model_in_force: Model in force
+  shadow_model: Shadow model
+  shadow_hint: Shadow models learn and are compared but never change live results until an admin promotes one and switches learning.live on.
+  data_volume: Data volume
+  models: Model registry
+  no_models: No models yet. The weekly retraining job registers them.
+  runs: Recent runs
+  no_runs: No export or retraining runs yet.

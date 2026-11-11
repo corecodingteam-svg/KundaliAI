@@ -114,6 +114,44 @@ attempts, a browser session is locked until it is reloaded.
 | Horoscope | Pick a period and date, press **Generate horoscopes**: generic (Moon sign) and personal side by side: overall score, life-area chart and texts, key dates, lucky factors, do's and don'ts, remedies, predictions (each with a verdict box), versions and raw JSON; a verdict box for each horoscope |
 | Ask a Question | Placeholder (Stage 7A) |
 
+## Events & feedback page (Stage 7)
+
+1. **Pick a saved test profile.** Save one on the Kundali page first. The
+   first time, choose the birth-time source and Rodden rating, then press
+   **Enable events and check-ins**. The page then shows whether the birth
+   time is good enough for training.
+2. **Training consent.** Shows the consent text (version `2026-11-v1`).
+   **Record consent** / **Withdraw consent** are timestamped and audited. A
+   withdrawal excludes the profile from the next export.
+3. **Life events.**
+   - Add one at a time (type, date, day/month/year precision, source,
+     encrypted note), or 3-5 at once in **Onboarding batch** (all or
+     nothing).
+   - **Toggle verified** marks a reviewed event.
+   - Future dates, dates before birth and duplicates are refused.
+4. **Stored predictions.**
+   - **Generate and store horoscope** for a past period stores its
+     predictions with the live score and the shadow model's score.
+   - Thumbs up/down are recorded for engagement only.
+5. **Check-ins due.** Predictions whose window has ended. Answer happened /
+   partly / did_not_happen / not_sure; answers can be changed.
+
+Bulk data: `scripts/import_training_data.py` creates the same test profiles
+and events from the owner's spreadsheet (`docs/LEARNING.md`).
+
+## Learning page (Stage 7)
+
+Read-only:
+- whether `learning.live` is on
+- the model in force (`none` = classical)
+- the newest shadow model
+- the model registry
+- recent export/retraining runs
+- data volume
+- thumbs counts
+
+Promotion is an admin action (`docs/LEARNING.md`).
+
 ## Mark verdicts
 
 Each tab ends with a **Your verdict** box, and every yoga/dosha has its own box:

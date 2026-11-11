@@ -8275,6 +8275,8 @@ paths:
                       generated_at: '2026-11-10T06:00:00Z'
         '401':
           $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
         '404':
           $ref: '#/components/responses/Problem404'
         '422':
@@ -8283,11 +8285,10 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+      x-internal: true
   /v1/horoscope/preview:
     post:
       tags:
@@ -9040,19 +9041,20 @@ paths:
                       generated_at: '2026-11-10T06:00:00Z'
         '401':
           $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+      x-internal: true
   /v1/charts/preview/image:
     post:
       tags:
@@ -9189,19 +9191,20 @@ paths:
                 format: binary
         '401':
           $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+      x-internal: true
   /v1/profiles:
     post:
       tags:
@@ -17312,7 +17315,9 @@ paths:
       tags:
       - events
       summary: Create Life Event
-      description: Record a life event (3-5 past events at signup enable backtesting).
+      description: |-
+        Record a life event (3-5 past events at signup enable backtesting).
+        Month/year precision: send the first day of the month/year.
       operationId: create_life_event
       parameters:
       - name: profile_id
@@ -17365,6 +17370,7 @@ paths:
                       date: '2012-07-01'
                       date_precision: month
                       note: Joined a bank in Pune
+                      source: user
                       verified: false
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
@@ -17384,6 +17390,7 @@ paths:
                       date: '2012-07-01'
                       date_precision: month
                       note: पुणे में एक बैंक में नौकरी शुरू की
+                      source: user
                       verified: false
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
@@ -17397,6 +17404,8 @@ paths:
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
@@ -17464,6 +17473,7 @@ paths:
                         date: '2012-07-01'
                         date_precision: month
                         note: Joined a bank in Pune
+                        source: user
                         verified: false
                         created_at: '2026-11-01T09:20:00Z'
                       next_cursor: null
@@ -17485,6 +17495,7 @@ paths:
                         date: '2012-07-01'
                         date_precision: month
                         note: पुणे में एक बैंक में नौकरी शुरू की
+                        source: user
                         verified: false
                         created_at: '2026-11-01T09:20:00Z'
                       next_cursor: null
@@ -17499,6 +17510,167 @@ paths:
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '501':
+          $ref: '#/components/responses/Problem501'
+      security:
+      - firebase: []
+      x-status: draft
+  /v1/profiles/{profile_id}/events/batch:
+    post:
+      tags:
+      - events
+      summary: Create Life Event Batch
+      description: 'Onboarding: 3-5 past events in one request, stored all or nothing.'
+      operationId: create_life_event_batch
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Profile id
+          title: Profile Id
+        description: Profile id
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LifeEventBatchIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  events:
+                  - type: first_job
+                    date: '2012-07-01'
+                    date_precision: month
+                    note: Joined a bank in Pune
+                  - type: marriage
+                    date: '2016-02-14'
+                    date_precision: day
+                    note: null
+                  - type: relocation
+                    date: '2019-01-01'
+                    date_precision: year
+                    note: Moved to Bengaluru
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  events:
+                  - type: first_job
+                    date: '2012-07-01'
+                    date_precision: month
+                    note: पुणे में एक बैंक में नौकरी शुरू की
+                  - type: marriage
+                    date: '2016-02-14'
+                    date_precision: day
+                    note: null
+                  - type: relocation
+                    date: '2019-01-01'
+                    date_precision: year
+                    note: बेंगलुरु चले गए
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifeEventListResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: first_job
+                        date: '2012-07-01'
+                        date_precision: month
+                        note: Joined a bank in Pune
+                        source: user
+                        verified: false
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: c5d6e7f8-0912-4b2c-8d3e-4f5a6b7c8d9e
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-14'
+                        date_precision: day
+                        note: null
+                        source: user
+                        verified: false
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: d6e7f809-1a23-4c3d-9e4f-5a6b7c8d9e0f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: relocation
+                        date: '2019-01-01'
+                        date_precision: year
+                        note: Moved to Bengaluru
+                        source: user
+                        verified: false
+                        created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: first_job
+                        date: '2012-07-01'
+                        date_precision: month
+                        note: पुणे में एक बैंक में नौकरी शुरू की
+                        source: user
+                        verified: false
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: c5d6e7f8-0912-4b2c-8d3e-4f5a6b7c8d9e
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-14'
+                        date_precision: day
+                        note: null
+                        source: user
+                        verified: false
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: d6e7f809-1a23-4c3d-9e4f-5a6b7c8d9e0f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: relocation
+                        date: '2019-01-01'
+                        date_precision: year
+                        note: बेंगलुरु चले गए
+                        source: user
+                        verified: false
+                        created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
@@ -18204,11 +18376,9 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
   /v1/panchang:
     get:
       tags:
@@ -19100,6 +19270,8 @@ paths:
           $ref: '#/components/responses/Problem401'
         '404':
           $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
@@ -19154,6 +19326,8 @@ paths:
                       items:
                       - prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
                         profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        area: career
+                        kind: positive
                         text: Recognition for recent work
                         window_start: '2026-11-10'
                         window_end: '2026-11-16'
@@ -19172,6 +19346,8 @@ paths:
                       items:
                       - prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
                         profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        area: career
+                        kind: positive
                         text: हाल के काम की सराहना
                         window_start: '2026-11-10'
                         window_end: '2026-11-16'
@@ -19196,12 +19372,107 @@ paths:
       security:
       - firebase: []
       x-status: draft
+  /v1/horoscope/reactions:
+    post:
+      tags:
+      - feedback
+      summary: Submit Horoscope Reaction
+      description: |-
+        Thumbs up/down on a horoscope. Engagement only: stored apart from
+        check-ins and never used as an accuracy label.
+      operationId: submit_horoscope_reaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReactionIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  scope: profile
+                  moon_sign: null
+                  profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                  period: weekly
+                  start_date: '2026-11-08'
+                  reaction: up
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  scope: profile
+                  moon_sign: null
+                  profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                  period: weekly
+                  start_date: '2026-11-08'
+                  reaction: up
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReactionResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      scope: profile
+                      moon_sign: null
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      period: weekly
+                      start_date: '2026-11-08'
+                      reaction: up
+                      recorded_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      scope: profile
+                      moon_sign: null
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      period: weekly
+                      start_date: '2026-11-08'
+                      reaction: up
+                      recorded_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '501':
+          $ref: '#/components/responses/Problem501'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: draft
   /v1/me/consent:
     put:
       tags:
       - account
       summary: Update Consent
-      description: Grant or withdraw consent to use your data for model training.
+      description: |-
+        Grant or withdraw consent to use your data for model training.
+        Withdrawal excludes you from the next and every later training run.
       operationId: update_consent
       requestBody:
         content:
@@ -19327,6 +19598,7 @@ paths:
                         date: '2012-07-01'
                         date_precision: month
                         note: Joined a bank in Pune
+                        source: user
                         verified: false
                         created_at: '2026-11-01T09:20:00Z'
                       feedback: []
@@ -19409,6 +19681,7 @@ paths:
                         date: '2012-07-01'
                         date_precision: month
                         note: पुणे में एक बैंक में नौकरी शुरू की
+                        source: user
                         verified: false
                         created_at: '2026-11-01T09:20:00Z'
                       feedback: []
@@ -19891,53 +20164,45 @@ paths:
       - firebase: []
       x-status: draft
       x-internal: true
-  /v1/admin/review-queue:
+  /v1/console/subjects:
     get:
       tags:
-      - admin
-      summary: Admin List Review Queue
-      description: Items awaiting astrologer review.
-      operationId: admin_list_review_queue
-      parameters:
-      - name: cursor
-        in: query
-        required: false
-        schema:
-          anyOf:
-          - type: string
-          - type: 'null'
-          description: Cursor from the previous page
-          title: Cursor
-        description: Cursor from the previous page
-      - name: limit
-        in: query
-        required: false
-        schema:
-          type: integer
-          maximum: 100
-          minimum: 1
-          default: 50
-          title: Limit
-      - $ref: '#/components/parameters/AcceptLanguage'
+      - internal
+      summary: List Console Subjects
+      description: |-
+        Saved console test profiles with event/prediction/feedback counts,
+        training eligibility and consent. Tester role.
+      operationId: list_console_subjects
       responses:
         '200':
           description: Successful Response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ReviewPageResponse'
+                $ref: '#/components/schemas/SubjectPageResponse'
               examples:
                 en:
                   summary: English
                   value:
                     data:
                       items:
-                      - id: a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e
-                        kind: interpretation
-                        created_at: '2026-11-10T06:00:00Z'
-                        payload:
-                          rule_id: yoga.gaja_kesari
-                          language: hi
+                      - test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        label: P0001
+                        created_by: tester
+                        time_accuracy: exact
+                        birth_time_source: birth_certificate
+                        rodden_rating: AA
+                        training_eligible: true
+                        eligibility_reason: rodden
+                        consent:
+                          training_consent: true
+                          consent_text_version: 2026-11-v1
+                          updated_at: '2026-11-10T06:00:00Z'
+                        counts:
+                          events: 3
+                          predictions: 4
+                          feedback: 1
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
@@ -19951,12 +20216,23 @@ paths:
                   value:
                     data:
                       items:
-                      - id: a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e
-                        kind: interpretation
-                        created_at: '2026-11-10T06:00:00Z'
-                        payload:
-                          rule_id: yoga.gaja_kesari
-                          language: hi
+                      - test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        label: P0001
+                        created_by: tester
+                        time_accuracy: exact
+                        birth_time_source: birth_certificate
+                        rodden_rating: AA
+                        training_eligible: true
+                        eligibility_reason: rodden
+                        consent:
+                          training_consent: true
+                          consent_text_version: 2026-11-v1
+                          updated_at: '2026-11-10T06:00:00Z'
+                        counts:
+                          events: 3
+                          predictions: 4
+                          feedback: 1
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
@@ -19969,17 +20245,1848 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/subjects/{test_profile_id}:
+    post:
+      tags:
+      - internal
+      summary: Create Console Subject
+      description: |-
+        Create (or return) the birth profile behind a console test profile,
+        so events, predictions and consent can be recorded. Idempotent.
+        Tester role.
+      operationId: create_console_subject
+      parameters:
+      - name: test_profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Console test profile id
+          title: Test Profile Id
+        description: Console test profile id
+        example: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectTimeIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  birth_time_source: birth_certificate
+                  rodden_rating: AA
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  birth_time_source: birth_certificate
+                  rodden_rating: AA
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      label: P0001
+                      created_by: tester
+                      time_accuracy: exact
+                      birth_time_source: birth_certificate
+                      rodden_rating: AA
+                      training_eligible: true
+                      eligibility_reason: rodden
+                      consent:
+                        training_consent: true
+                        consent_text_version: 2026-11-v1
+                        updated_at: '2026-11-10T06:00:00Z'
+                      counts:
+                        events: 3
+                        predictions: 4
+                        feedback: 1
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      label: P0001
+                      created_by: tester
+                      time_accuracy: exact
+                      birth_time_source: birth_certificate
+                      rodden_rating: AA
+                      training_eligible: true
+                      eligibility_reason: rodden
+                      consent:
+                        training_consent: true
+                        consent_text_version: 2026-11-v1
+                        updated_at: '2026-11-10T06:00:00Z'
+                      counts:
+                        events: 3
+                        predictions: 4
+                        feedback: 1
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/events:
+    get:
+      tags:
+      - internal
+      summary: List Console Events
+      description: Life events of a console subject. Tester role.
+      operationId: list_console_events
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifeEventPageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: first_job
+                        date: '2012-07-01'
+                        date_precision: month
+                        note: Joined a bank in Pune
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: c5d6e7f8-0912-4b2c-8d3e-4f5a6b7c8d9e
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-14'
+                        date_precision: day
+                        note: null
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: d6e7f809-1a23-4c3d-9e4f-5a6b7c8d9e0f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: relocation
+                        date: '2019-01-01'
+                        date_precision: year
+                        note: Moved to Bengaluru
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: first_job
+                        date: '2012-07-01'
+                        date_precision: month
+                        note: पुणे में एक बैंक में नौकरी शुरू की
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: c5d6e7f8-0912-4b2c-8d3e-4f5a6b7c8d9e
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-14'
+                        date_precision: day
+                        note: null
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: d6e7f809-1a23-4c3d-9e4f-5a6b7c8d9e0f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: relocation
+                        date: '2019-01-01'
+                        date_precision: year
+                        note: बेंगलुरु चले गए
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+    post:
+      tags:
+      - internal
+      summary: Create Console Event
+      description: |-
+        Record one life event (month/year precision: stored as the first day).
+        Rejects future dates, dates before birth and duplicates. Tester role.
+      operationId: create_console_event
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsoleEventIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  type: first_job
+                  date: '2012-07-01'
+                  date_precision: month
+                  note: Joined a bank in Pune
+                  source: astrologer
+                  verified: true
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  type: first_job
+                  date: '2012-07-01'
+                  date_precision: month
+                  note: पुणे में एक बैंक में नौकरी शुरू की
+                  source: astrologer
+                  verified: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifeEventResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      type: first_job
+                      date: '2012-07-01'
+                      date_precision: month
+                      note: Joined a bank in Pune
+                      source: astrologer
+                      verified: true
+                      created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      type: first_job
+                      date: '2012-07-01'
+                      date_precision: month
+                      note: पुणे में एक बैंक में नौकरी शुरू की
+                      source: astrologer
+                      verified: true
+                      created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/events/batch:
+    post:
+      tags:
+      - internal
+      summary: Create Console Event Batch
+      description: 'Onboarding: 3-5 past events, stored all or nothing. Tester role.'
+      operationId: create_console_event_batch
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsoleEventBatchIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  events:
+                  - type: first_job
+                    date: '2012-07-01'
+                    date_precision: month
+                    note: Joined a bank in Pune
+                    source: astrologer
+                    verified: true
+                  - type: marriage
+                    date: '2016-02-14'
+                    date_precision: day
+                    note: null
+                    source: astrologer
+                    verified: true
+                  - type: relocation
+                    date: '2019-01-01'
+                    date_precision: year
+                    note: Moved to Bengaluru
+                    source: astrologer
+                    verified: true
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  events:
+                  - type: first_job
+                    date: '2012-07-01'
+                    date_precision: month
+                    note: पुणे में एक बैंक में नौकरी शुरू की
+                    source: astrologer
+                    verified: true
+                  - type: marriage
+                    date: '2016-02-14'
+                    date_precision: day
+                    note: null
+                    source: astrologer
+                    verified: true
+                  - type: relocation
+                    date: '2019-01-01'
+                    date_precision: year
+                    note: बेंगलुरु चले गए
+                    source: astrologer
+                    verified: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifeEventListResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: first_job
+                        date: '2012-07-01'
+                        date_precision: month
+                        note: Joined a bank in Pune
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: c5d6e7f8-0912-4b2c-8d3e-4f5a6b7c8d9e
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-14'
+                        date_precision: day
+                        note: null
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: d6e7f809-1a23-4c3d-9e4f-5a6b7c8d9e0f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: relocation
+                        date: '2019-01-01'
+                        date_precision: year
+                        note: Moved to Bengaluru
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: first_job
+                        date: '2012-07-01'
+                        date_precision: month
+                        note: पुणे में एक बैंक में नौकरी शुरू की
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: c5d6e7f8-0912-4b2c-8d3e-4f5a6b7c8d9e
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-14'
+                        date_precision: day
+                        note: null
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                      - id: d6e7f809-1a23-4c3d-9e4f-5a6b7c8d9e0f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: relocation
+                        date: '2019-01-01'
+                        date_precision: year
+                        note: बेंगलुरु चले गए
+                        source: astrologer
+                        verified: true
+                        created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/events/{event_id}:
+    patch:
+      tags:
+      - internal
+      summary: Verify Console Event
+      description: Reviewer sets or clears an event's verified flag (audited). Tester role.
+      operationId: verify_console_event
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Life event id
+          title: Event Id
+        description: Life event id
+        example: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventVerifyIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  verified: true
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  verified: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LifeEventResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      type: first_job
+                      date: '2012-07-01'
+                      date_precision: month
+                      note: Joined a bank in Pune
+                      source: astrologer
+                      verified: true
+                      created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      type: first_job
+                      date: '2012-07-01'
+                      date_precision: month
+                      note: पुणे में एक बैंक में नौकरी शुरू की
+                      source: astrologer
+                      verified: true
+                      created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+    delete:
+      tags:
+      - internal
+      summary: Delete Console Event
+      description: Delete a life event. Tester role.
+      operationId: delete_console_event
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Life event id
+          title: Event Id
+        description: Life event id
+        example: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/consent:
+    get:
+      tags:
+      - internal
+      summary: Get Console Consent
+      description: Training consent of a console subject (404 until it has been set). Tester role.
+      operationId: get_console_consent
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsentResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      training_consent: true
+                      consent_text_version: 2026-11-v1
+                      updated_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      training_consent: true
+                      consent_text_version: 2026-11-v1
+                      updated_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+    put:
+      tags:
+      - internal
+      summary: Set Console Consent
+      description: |-
+        Grant or withdraw training consent (timestamp + consent-text version,
+        audited). A withdrawal excludes the subject from the next and every
+        later training run. Tester role.
+      operationId: set_console_consent
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  training_consent: true
+                  consent_text_version: 2026-11-v1
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  training_consent: true
+                  consent_text_version: 2026-11-v1
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConsentResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      training_consent: true
+                      consent_text_version: 2026-11-v1
+                      updated_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      training_consent: true
+                      consent_text_version: 2026-11-v1
+                      updated_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/horoscope:
+    post:
+      tags:
+      - internal
+      summary: Create Console Horoscope
+      description: |-
+        Generate and store a personal horoscope; its predictions are stored
+        with the live score, factor contributions and the shadow model's score.
+        Idempotent per period and versions. Tester role.
+      operationId: create_console_horoscope
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsoleHoroscopeIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  period: weekly
+                  date: '2026-11-10'
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  period: weekly
+                  date: '2026-11-10'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoredHoroscopeResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      horoscope:
+                        kind: personal
+                        period: weekly
+                        start: '2026-11-08'
+                        end: '2026-11-14'
+                        language: en
+                        moon_sign: 9
+                        moon_sign_key: sagittarius
+                        moon_sign_name: Sagittarius
+                        overall_score: 54
+                        overall_band: mixed
+                        areas:
+                        - area: career
+                          name: Career
+                          score: 46
+                          band: mixed
+                          text: 'A balanced time at work this week: plan well and keep communication clear.'
+                          drivers:
+                          - gochar.venus
+                          - event.retrograde.mercury
+                          - rule.dosha.shrapit
+                          - event.retrograde.saturn
+                        - area: wealth
+                          name: Wealth
+                          score: 70
+                          band: good
+                          text: A good time for money matters this week, especially income through your
+                            own skills.
+                          drivers:
+                          - gochar.sun
+                          - gochar.mercury
+                          - gochar.jupiter
+                          - gochar_lagna.jupiter
+                        - area: love_marriage
+                          name: Love and marriage
+                          score: 52
+                          band: mixed
+                          text: 'A mixed time in love this week: honest conversation keeps things smooth.'
+                          drivers:
+                          - gochar.jupiter
+                          - gochar.sun
+                          - gochar.mercury
+                          - gochar_lagna.jupiter
+                        - area: health
+                          name: Health
+                          score: 50
+                          band: mixed
+                          text: Health stays steady this week with sensible habits.
+                          drivers:
+                          - gochar.sun
+                          - gochar.moon
+                          - gochar.mercury
+                          - gochar.jupiter
+                        - area: family
+                          name: Family
+                          score: 44
+                          band: mixed
+                          text: Family matters are balanced this week; spend some relaxed time together.
+                          drivers:
+                          - event.dhaiya.kantaka
+                          - rule.dosha.shrapit
+                          - gochar.saturn
+                          - gochar_lagna.sun
+                        - area: education
+                          name: Education
+                          score: 58
+                          band: mixed
+                          text: 'A balanced time for learning this week: plan your study hours.'
+                          drivers:
+                          - gochar.jupiter
+                          - gochar.mercury
+                          - gochar_lagna.mercury
+                          - gochar_lagna.jupiter
+                        - area: travel
+                          name: Travel
+                          score: 52
+                          band: mixed
+                          text: Journeys are steady this week; prepare well in advance.
+                          drivers:
+                          - gochar.jupiter
+                          - gochar.rahu
+                          - gochar.sun
+                          - gochar_lagna.venus
+                        - area: spirituality
+                          name: Spirituality
+                          score: 59
+                          band: mixed
+                          text: A steady time for reflection this week; keep your daily practice.
+                          drivers:
+                          - gochar.jupiter
+                          - event.retrograde.saturn
+                          - gochar_lagna.jupiter
+                          - gochar.sun
+                        summary: This week brings a mix of progress and adjustment; plan your key tasks
+                          early. Look to finances for the best results this week. Give family life a little
+                          extra care this week. Saturn's Dhaiya asks for patience at home and with health
+                          routines. Mercury resumes direct motion on 13 November 2026. Venus resumes direct
+                          motion on 14 November 2026. Your running dasha (Rahu–Sun) colours this period.
+                        text_source: template
+                        key_dates:
+                        - date: '2026-11-08'
+                          kind: best
+                          area: wealth
+                          text: Good day for finances
+                          reasons:
+                          - Moon in your 11th house (Libra)
+                          - Krishna Chaturdashi
+                          - Kshema tara (supportive)
+                        - date: '2026-11-10'
+                          kind: challenging
+                          area: career
+                          text: Go gently with career
+                          reasons:
+                          - Moon in your 12th house (Scorpio)
+                          - Shukla Pratipada
+                          - Pratyak tara (needs care)
+                        events:
+                        - kind: dhaiya
+                          date: null
+                          planet: saturn
+                          text: Saturn's Dhaiya
+                        lucky:
+                          date: '2026-11-14'
+                          planet: moon
+                          planet_name: Moon
+                          colour_key: colour.white
+                          colour: White
+                          number: 2
+                          time_window:
+                            start: '11:50:00'
+                            end: '12:44:00'
+                            place: Birth place
+                          rule: Moon rules your sign and is well placed for you
+                        dos:
+                        - Follow up on money that is due to you.
+                        - Practise gratitude.
+                        donts:
+                        - Avoid harsh words at home.
+                        - Don't rush messages or paperwork.
+                        remedies:
+                        - key: remedy.planet.moon.mantra
+                          kind: mantra
+                          kind_name: Mantra
+                          planet: moon
+                          text: Chanting the Chandra mantra on Mondays is traditionally suggested.
+                        remedies_disclaimer: Remedies are traditional suggestions for reflection and are
+                          optional. They are not a substitute for professional advice.
+                        predictions:
+                        - prediction_id: 4acecd69-39e8-591c-ba58-77cd3339857c
+                          area: wealth
+                          kind: positive
+                          text: Expect money matters to move in your favour this week.
+                          text_key: horoscope:prediction.wealth.positive
+                          window_start: '2026-11-08'
+                          window_end: '2026-11-14'
+                          rule_ids:
+                          - gochar.sun
+                          - gochar.mercury
+                          - gochar.jupiter
+                          - gochar_lagna.jupiter
+                          - bindus.jupiter
+                          - gochar.moon
+                        dasha:
+                        - level: 1
+                          lord: rahu
+                          name: Rahu
+                        - level: 2
+                          lord: sun
+                          name: Sun
+                        - level: 3
+                          lord: jupiter
+                          name: Jupiter
+                        varshphal: null
+                        versions:
+                          engine_version: 0.4.0
+                          ruleset_version: 1.1.0
+                          template_version: 1.1.0
+                          model_version: none
+                          scoring_version: scoring-1
+                        disclaimer: Astrological guidance only. This is not medical, legal or financial
+                          advice.
+                      stored: 1
+                      predictions:
+                      - prediction_id: 4acecd69-39e8-591c-ba58-77cd3339857c
+                        area: wealth
+                        kind: positive
+                        period: weekly
+                        window_start: '2026-11-08'
+                        window_end: '2026-11-14'
+                        score: 70
+                        shadow:
+                          model_version: weights-20261115-7c2e9d04
+                          score: 72
+                          kind: positive
+                          weights_hash: 5b1f0c9e2d7a4e11
+                        model_version: none
+                        status: pending
+                        outcome: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      horoscope:
+                        kind: personal
+                        period: weekly
+                        start: '2026-11-08'
+                        end: '2026-11-14'
+                        language: hi
+                        moon_sign: 9
+                        moon_sign_key: sagittarius
+                        moon_sign_name: धनु
+                        overall_score: 54
+                        overall_band: mixed
+                        areas:
+                        - area: career
+                          name: करियर
+                          score: 46
+                          band: mixed
+                          text: 'इस सप्ताह काम में संतुलित समय है: अच्छी योजना बनाएँ और संवाद स्पष्ट रखें।'
+                          drivers:
+                          - gochar.venus
+                          - event.retrograde.mercury
+                          - rule.dosha.shrapit
+                          - event.retrograde.saturn
+                        - area: wealth
+                          name: धन
+                          score: 70
+                          band: good
+                          text: इस सप्ताह पैसों के मामलों के लिए अच्छा समय है, विशेषकर अपने कौशल से आय
+                            में।
+                          drivers:
+                          - gochar.sun
+                          - gochar.mercury
+                          - gochar.jupiter
+                          - gochar_lagna.jupiter
+                        - area: love_marriage
+                          name: प्रेम और विवाह
+                          score: 52
+                          band: mixed
+                          text: 'इस सप्ताह प्रेम में मिला-जुला समय है: ईमानदार बातचीत सब सहज रखती है।'
+                          drivers:
+                          - gochar.jupiter
+                          - gochar.sun
+                          - gochar.mercury
+                          - gochar_lagna.jupiter
+                        - area: health
+                          name: स्वास्थ्य
+                          score: 50
+                          band: mixed
+                          text: इस सप्ताह समझदार आदतों से स्वास्थ्य स्थिर रहता है।
+                          drivers:
+                          - gochar.sun
+                          - gochar.moon
+                          - gochar.mercury
+                          - gochar.jupiter
+                        - area: family
+                          name: परिवार
+                          score: 44
+                          band: mixed
+                          text: इस सप्ताह पारिवारिक मामले संतुलित हैं; साथ में कुछ आरामदायक समय बिताएँ।
+                          drivers:
+                          - event.dhaiya.kantaka
+                          - rule.dosha.shrapit
+                          - gochar.saturn
+                          - gochar_lagna.sun
+                        - area: education
+                          name: शिक्षा
+                          score: 58
+                          band: mixed
+                          text: 'इस सप्ताह सीखने के लिए संतुलित समय है: पढ़ाई के घंटे तय करें।'
+                          drivers:
+                          - gochar.jupiter
+                          - gochar.mercury
+                          - gochar_lagna.mercury
+                          - gochar_lagna.jupiter
+                        - area: travel
+                          name: यात्रा
+                          score: 52
+                          band: mixed
+                          text: इस सप्ताह यात्राएँ स्थिर हैं; पहले से तैयारी करें।
+                          drivers:
+                          - gochar.jupiter
+                          - gochar.rahu
+                          - gochar.sun
+                          - gochar_lagna.venus
+                        - area: spirituality
+                          name: आध्यात्मिकता
+                          score: 59
+                          band: mixed
+                          text: इस सप्ताह चिंतन के लिए स्थिर समय है; अपनी दैनिक साधना जारी रखें।
+                          drivers:
+                          - gochar.jupiter
+                          - event.retrograde.saturn
+                          - gochar_lagna.jupiter
+                          - gochar.sun
+                        summary: इस सप्ताह प्रगति और तालमेल दोनों हैं; मुख्य काम पहले से तय करें। इस सप्ताह
+                          सबसे अच्छे परिणाम आर्थिक स्थिति में दिख सकते हैं। इस सप्ताह पारिवारिक जीवन पर
+                          थोड़ा अधिक ध्यान दें। शनि की ढैया घर और स्वास्थ्य की दिनचर्या में धैर्य माँगती
+                          है। बुध 13 नवंबर 2026 को फिर से मार्गी होता है। शुक्र 14 नवंबर 2026 को फिर से
+                          मार्गी होता है। आपकी चल रही दशा (राहु–सूर्य) इस समय पर अपना रंग डालती है।
+                        text_source: template
+                        key_dates:
+                        - date: '2026-11-08'
+                          kind: best
+                          area: wealth
+                          text: आर्थिक स्थिति के लिए अच्छा दिन
+                          reasons:
+                          - चंद्र आपके एकादश भाव में (तुला)
+                          - कृष्ण चतुर्दशी
+                          - क्षेम तारा (सहायक)
+                        - date: '2026-11-10'
+                          kind: challenging
+                          area: career
+                          text: करियर में सँभलकर चलें
+                          reasons:
+                          - चंद्र आपके द्वादश भाव में (वृश्चिक)
+                          - शुक्ल प्रतिपदा
+                          - प्रत्यक तारा (सावधानी)
+                        events:
+                        - kind: dhaiya
+                          date: null
+                          planet: saturn
+                          text: शनि की ढैया
+                        lucky:
+                          date: '2026-11-14'
+                          planet: moon
+                          planet_name: चंद्र
+                          colour_key: colour.white
+                          colour: सफ़ेद
+                          number: 2
+                          time_window:
+                            start: '11:50:00'
+                            end: '12:44:00'
+                            place: जन्म स्थान
+                          rule: चंद्र आपकी राशि का स्वामी है और अनुकूल स्थिति में है
+                        dos:
+                        - जो पैसा आपको मिलना है, उसकी याद दिलाएँ।
+                        - कृतज्ञता का अभ्यास करें।
+                        donts:
+                        - घर में कठोर शब्दों से बचें।
+                        - संदेश और काग़ज़ी काम जल्दबाज़ी में न करें।
+                        remedies:
+                        - key: remedy.planet.moon.mantra
+                          kind: mantra
+                          kind_name: मंत्र
+                          planet: moon
+                          text: सोमवार को चंद्र मंत्र का जाप परंपरागत रूप से सुझाया जाता है।
+                        remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ
+                          की सलाह का विकल्प नहीं हैं।
+                        predictions:
+                        - prediction_id: 4acecd69-39e8-591c-ba58-77cd3339857c
+                          area: wealth
+                          kind: positive
+                          text: इस सप्ताह पैसों के मामले आपके पक्ष में जा सकते हैं।
+                          text_key: horoscope:prediction.wealth.positive
+                          window_start: '2026-11-08'
+                          window_end: '2026-11-14'
+                          rule_ids:
+                          - gochar.sun
+                          - gochar.mercury
+                          - gochar.jupiter
+                          - gochar_lagna.jupiter
+                          - bindus.jupiter
+                          - gochar.moon
+                        dasha:
+                        - level: 1
+                          lord: rahu
+                          name: राहु
+                        - level: 2
+                          lord: sun
+                          name: सूर्य
+                        - level: 3
+                          lord: jupiter
+                          name: गुरु
+                        varshphal: null
+                        versions:
+                          engine_version: 0.4.0
+                          ruleset_version: 1.1.0
+                          template_version: 1.1.0
+                          model_version: none
+                          scoring_version: scoring-1
+                        disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
+                          है।
+                      stored: 1
+                      predictions:
+                      - prediction_id: 4acecd69-39e8-591c-ba58-77cd3339857c
+                        area: wealth
+                        kind: positive
+                        period: weekly
+                        window_start: '2026-11-08'
+                        window_end: '2026-11-14'
+                        score: 70
+                        shadow:
+                          model_version: weights-20261115-7c2e9d04
+                          score: 72
+                          kind: positive
+                          weights_hash: 5b1f0c9e2d7a4e11
+                        model_version: none
+                        status: pending
+                        outcome: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/predictions:
+    get:
+      tags:
+      - internal
+      summary: List Console Predictions
+      description: |-
+        Stored predictions with live and shadow scores, status (upcoming /
+        pending / answered) and answer. Tester role.
+      operationId: list_console_predictions
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoredPredictionPageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - prediction_id: 4acecd69-39e8-591c-ba58-77cd3339857c
+                        area: wealth
+                        kind: positive
+                        period: weekly
+                        window_start: '2026-11-08'
+                        window_end: '2026-11-14'
+                        score: 70
+                        shadow:
+                          model_version: weights-20261115-7c2e9d04
+                          score: 72
+                          kind: positive
+                          weights_hash: 5b1f0c9e2d7a4e11
+                        model_version: none
+                        status: answered
+                        outcome: happened
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - prediction_id: 4acecd69-39e8-591c-ba58-77cd3339857c
+                        area: wealth
+                        kind: positive
+                        period: weekly
+                        window_start: '2026-11-08'
+                        window_end: '2026-11-14'
+                        score: 70
+                        shadow:
+                          model_version: weights-20261115-7c2e9d04
+                          score: 72
+                          kind: positive
+                          weights_hash: 5b1f0c9e2d7a4e11
+                        model_version: none
+                        status: answered
+                        outcome: happened
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/feedback/pending:
+    get:
+      tags:
+      - internal
+      summary: List Console Pending Feedback
+      description: Predictions whose window has ended and that have no answer yet. Tester role.
+      operationId: list_console_pending_feedback
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PendingFeedbackPageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        area: career
+                        kind: positive
+                        text: Did your career go well between 8 November 2026 and 14 November 2026?
+                        window_start: '2026-11-08'
+                        window_end: '2026-11-14'
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        area: career
+                        kind: positive
+                        text: क्या 8 नवंबर 2026 से 14 नवंबर 2026 के बीच करियर के मामले में समय अच्छा रहा?
+                        window_start: '2026-11-08'
+                        window_end: '2026-11-14'
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/predictions/{prediction_id}/feedback:
+    post:
+      tags:
+      - internal
+      summary: Submit Console Feedback
+      description: |-
+        Check-in for a console subject's prediction: happened / partly /
+        did_not_happen / not_sure. Allowed once the window has ended (409
+        ``feedback_not_due`` before); answering again revises it. Tester role.
+      operationId: submit_console_feedback
+      parameters:
+      - name: prediction_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Stored prediction id
+          title: Prediction Id
+        description: Stored prediction id
+        example: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  outcome: partly
+                  comment: null
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  outcome: partly
+                  comment: null
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
+                      outcome: partly
+                      comment: null
+                      recorded_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      prediction_id: c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f
+                      outcome: partly
+                      comment: null
+                      recorded_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/reactions:
+    post:
+      tags:
+      - internal
+      summary: Submit Console Reaction
+      description: |-
+        Thumbs up/down on a horoscope, recorded for the subject's user.
+        Engagement only: stored apart from check-ins and never used as an
+        accuracy label. Tester role.
+      operationId: submit_console_reaction
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReactionIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  scope: profile
+                  moon_sign: null
+                  profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                  period: weekly
+                  start_date: '2026-11-08'
+                  reaction: up
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  scope: profile
+                  moon_sign: null
+                  profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                  period: weekly
+                  start_date: '2026-11-08'
+                  reaction: up
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReactionResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      scope: profile
+                      moon_sign: null
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      period: weekly
+                      start_date: '2026-11-08'
+                      reaction: up
+                      recorded_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      scope: profile
+                      moon_sign: null
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      period: weekly
+                      start_date: '2026-11-08'
+                      reaction: up
+                      recorded_at: '2026-11-10T06:00:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/learning:
+    get:
+      tags:
+      - internal
+      summary: Get Console Learning
+      description: |-
+        Learning state for the console: flag, model in force, shadow model,
+        registry, recent runs, data volume, reaction counts. Read-only. Tester role.
+      operationId: get_console_learning
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningSummaryResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      live: false
+                      model_version: none
+                      shadow_model_version: weights-20261115-7c2e9d04
+                      models:
+                      - id: weights-20261115-7c2e9d04
+                        name: weights
+                        status: shadow
+                        promotable: false
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                        metrics:
+                          rules.marriage.auc: 0.58
+                          baseline.unweighted_rules.marriage.auc: 0.56
+                          baseline.age_gender.marriage.auc: 0.61
+                        created_at: '2026-11-15T21:30:00Z'
+                      runs:
+                      - id: e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b
+                        kind: export
+                        status: ok
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        model_version: null
+                        created_at: '2026-11-15T20:30:00Z'
+                        summary:
+                          people: 0
+                          events: 0
+                          feedback: 0
+                      data_volume:
+                        users: 3
+                        consented_users: 1
+                        events: 3
+                        predictions: 4
+                        feedback: 1
+                        reactions: 1
+                      reactions:
+                        up: 1
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      live: false
+                      model_version: none
+                      shadow_model_version: weights-20261115-7c2e9d04
+                      models:
+                      - id: weights-20261115-7c2e9d04
+                        name: weights
+                        status: shadow
+                        promotable: false
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                        metrics:
+                          rules.marriage.auc: 0.58
+                          baseline.unweighted_rules.marriage.auc: 0.56
+                          baseline.age_gender.marriage.auc: 0.61
+                        created_at: '2026-11-15T21:30:00Z'
+                      runs:
+                      - id: e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a5b
+                        kind: export
+                        status: ok
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        model_version: null
+                        created_at: '2026-11-15T20:30:00Z'
+                        summary:
+                          people: 0
+                          events: 0
+                          feedback: 0
+                      data_volume:
+                        users: 3
+                        consented_users: 1
+                        events: 3
+                        predictions: 4
+                        feedback: 1
+                        reactions: 1
+                      reactions:
+                        up: 1
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
       x-internal: true
   /v1/admin/learning:
     get:
@@ -20032,19 +22139,20 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
       x-internal: true
     put:
       tags:
       - admin
       summary: Admin Set Learning Flag
-      description: Switch learning.live on or off.
+      description: |-
+        Switch learning.live on or off (audited). Turning it on needs a
+        promoted (status live) weights model: 409 ``no_live_model`` otherwise.
+        Live responses then use its weights and report its id as model_version.
       operationId: admin_set_learning_flag
       requestBody:
         content:
@@ -20101,26 +22209,314 @@ paths:
           $ref: '#/components/responses/Problem401'
         '403':
           $ref: '#/components/responses/Problem403'
+        '409':
+          $ref: '#/components/responses/Problem409'
         '422':
           $ref: '#/components/responses/Problem422'
         '429':
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+      x-internal: true
+  /v1/admin/models:
+    get:
+      tags:
+      - admin
+      summary: Admin List Models
+      description: Model registry (shadow / live / retired), newest first.
+      operationId: admin_list_models
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 50
+          title: Limit
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelPageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - id: weights-20261115-7c2e9d04
+                        name: weights
+                        status: shadow
+                        promotable: false
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                        metrics:
+                          rules.marriage.auc: 0.58
+                          baseline.unweighted_rules.marriage.auc: 0.56
+                          baseline.age_gender.marriage.auc: 0.61
+                        created_at: '2026-11-15T21:30:00Z'
+                      - id: weights-20261108-3f9a2c1b
+                        name: weights
+                        status: retired
+                        promotable: false
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                        metrics:
+                          rules.marriage.auc: 0.58
+                          baseline.unweighted_rules.marriage.auc: 0.56
+                          baseline.age_gender.marriage.auc: 0.61
+                        created_at: '2026-11-15T21:30:00Z'
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - id: weights-20261115-7c2e9d04
+                        name: weights
+                        status: shadow
+                        promotable: false
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                        metrics:
+                          rules.marriage.auc: 0.58
+                          baseline.unweighted_rules.marriage.auc: 0.56
+                          baseline.age_gender.marriage.auc: 0.61
+                        created_at: '2026-11-15T21:30:00Z'
+                      - id: weights-20261108-3f9a2c1b
+                        name: weights
+                        status: retired
+                        promotable: false
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                        metrics:
+                          rules.marriage.auc: 0.58
+                          baseline.unweighted_rules.marriage.auc: 0.56
+                          baseline.age_gender.marriage.auc: 0.61
+                        created_at: '2026-11-15T21:30:00Z'
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/admin/models/{model_id}/promote:
+    post:
+      tags:
+      - admin
+      summary: Admin Promote Model
+      description: |-
+        Make a promotable model live (the previous live model is retired).
+        409 ``model_not_promotable`` unless it beat both baselines.
+      operationId: admin_promote_model
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-z0-9_.:-]+$
+          description: Model version id
+          title: Model Id
+        description: Model version id
+        example: weights-20261108-3f9a2c1b
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      id: weights-20261108-3f9a2c1b
+                      name: weights
+                      status: live
+                      promotable: true
+                      snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                      mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                      metrics:
+                        rules.marriage.auc: 0.58
+                        baseline.unweighted_rules.marriage.auc: 0.56
+                        baseline.age_gender.marriage.auc: 0.61
+                      created_at: '2026-11-15T21:30:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      id: weights-20261108-3f9a2c1b
+                      name: weights
+                      status: live
+                      promotable: true
+                      snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                      mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                      metrics:
+                        rules.marriage.auc: 0.58
+                        baseline.unweighted_rules.marriage.auc: 0.56
+                        baseline.age_gender.marriage.auc: 0.61
+                      created_at: '2026-11-15T21:30:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '409':
+          $ref: '#/components/responses/Problem409'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/admin/models/{model_id}/retire:
+    post:
+      tags:
+      - admin
+      summary: Admin Retire Model
+      description: Retire a model (a retired live model stops driving results at once).
+      operationId: admin_retire_model
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-z0-9_.:-]+$
+          description: Model version id
+          title: Model Id
+        description: Model version id
+        example: weights-20261108-3f9a2c1b
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      id: weights-20261108-3f9a2c1b
+                      name: weights
+                      status: retired
+                      promotable: false
+                      snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                      mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                      metrics:
+                        rules.marriage.auc: 0.58
+                        baseline.unweighted_rules.marriage.auc: 0.56
+                        baseline.age_gender.marriage.auc: 0.61
+                      created_at: '2026-11-15T21:30:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      id: weights-20261108-3f9a2c1b
+                      name: weights
+                      status: retired
+                      promotable: false
+                      snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                      mlflow_run_id: 4b8e2d1c9a7f4e3b8c6d5a2f1e0b9c7d
+                      metrics:
+                        rules.marriage.auc: 0.58
+                        baseline.unweighted_rules.marriage.auc: 0.56
+                        baseline.age_gender.marriage.auc: 0.61
+                      created_at: '2026-11-15T21:30:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
       x-internal: true
   /v1/admin/reports/learning:
     get:
       tags:
       - admin
       summary: Admin Get Learning Report
-      description: Latest weekly retraining report vs baselines.
+      description: Latest weekly retraining report vs baselines (404 before the first run).
       operationId: admin_get_learning_report
       responses:
         '200':
@@ -20135,17 +22531,23 @@ paths:
                   value:
                     data:
                       generated_at: '2026-11-10T06:00:00Z'
-                      model_version: shadow-2026-11-09
+                      model_version: weights-20261115-7c2e9d04
                       data_volume:
-                        users: 0
+                        people: 0
                         events: 0
                         feedback: 0
-                      metrics:
-                        auc: 0.0
-                      baselines:
-                        classical_rules_auc: 0.0
-                        base_rate_auc: 0.0
-                      recommendation: Not enough data yet; keep shadow mode.
+                      metrics: {}
+                      baselines: {}
+                      recommendation: Keep shadow mode; the new weights have not beaten both baselines.
+                      promotable: false
+                      details:
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        data_volume:
+                          people: 0
+                          events: 0
+                          feedback: 0
+                        recommendation: keep_shadow
+                        promotable: false
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
@@ -20158,17 +22560,23 @@ paths:
                   value:
                     data:
                       generated_at: '2026-11-10T06:00:00Z'
-                      model_version: shadow-2026-11-09
+                      model_version: weights-20261115-7c2e9d04
                       data_volume:
-                        users: 0
+                        people: 0
                         events: 0
                         feedback: 0
-                      metrics:
-                        auc: 0.0
-                      baselines:
-                        classical_rules_auc: 0.0
-                        base_rate_auc: 0.0
-                      recommendation: अभी पर्याप्त डेटा नहीं है; शैडो मोड जारी रखें।
+                      metrics: {}
+                      baselines: {}
+                      recommendation: शैडो मोड जारी रखें; नए भार दोनों आधार-मॉडलों से बेहतर नहीं रहे।
+                      promotable: false
+                      details:
+                        snapshot_hash: 9e3b1d4c7a2f6e08b5c1d9a3e7f20461
+                        data_volume:
+                          people: 0
+                          events: 0
+                          feedback: 0
+                        recommendation: keep_shadow
+                        promotable: false
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
@@ -20184,13 +22592,209 @@ paths:
           $ref: '#/components/responses/Problem429'
         '500':
           $ref: '#/components/responses/Problem500'
-        '501':
-          $ref: '#/components/responses/Problem501'
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
       - firebase: []
-      x-status: draft
+      x-status: live
+      x-internal: true
+  /v1/admin/review-queue:
+    get:
+      tags:
+      - admin
+      summary: Admin List Review Queue
+      description: |-
+        Items awaiting astrologer review (interpretations, event labels, rule
+        candidates from rule discovery).
+      operationId: admin_list_review_queue
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            pattern: ^(pending|approved|rejected)$
+          - type: 'null'
+          default: pending
+          title: Status
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 50
+          title: Limit
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewPageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - id: a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e
+                        kind: rule_candidate
+                        status: pending
+                        created_at: '2026-11-10T06:00:00Z'
+                        payload:
+                          description: Jupiter transit over natal Venus during Venus antar
+                          event_family: marriage
+                          support: 64
+                          lift: 1.4
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - id: a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e
+                        kind: rule_candidate
+                        status: pending
+                        created_at: '2026-11-10T06:00:00Z'
+                        payload:
+                          description: Jupiter transit over natal Venus during Venus antar
+                          event_family: marriage
+                          support: 64
+                          lift: 1.4
+                      next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/admin/review-queue/{item_id}/decision:
+    post:
+      tags:
+      - admin
+      summary: Admin Decide Review Item
+      description: |-
+        Approve or reject a review item (audited). Approving a rule candidate
+        never adds a rule by itself.
+      operationId: admin_decide_review_item
+      parameters:
+      - name: item_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Review item id
+          title: Item Id
+        description: Review item id
+        example: a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecisionIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  decision: rejected
+                  note: Not a classical combination
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  decision: rejected
+                  note: Not a classical combination
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewItemResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      id: a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e
+                      kind: rule_candidate
+                      status: rejected
+                      created_at: '2026-11-10T06:00:00Z'
+                      payload:
+                        description: Jupiter transit over natal Venus during Venus antar
+                        event_family: marriage
+                        support: 64
+                        lift: 1.4
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      id: a5b6c7d8-e9f0-4a1b-8c2d-3e4f5a6b7c8e
+                      kind: rule_candidate
+                      status: rejected
+                      created_at: '2026-11-10T06:00:00Z'
+                      payload:
+                        description: Jupiter transit over natal Venus during Venus antar
+                        event_family: marriage
+                        support: 64
+                        lift: 1.4
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.1.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+      security:
+      - firebase: []
+      x-status: live
       x-internal: true
 components:
   schemas:
@@ -20826,6 +23430,76 @@ components:
       - meta
       - data
       title: ConsentResponse
+    ConsoleEventBatchIn:
+      properties:
+        events:
+          items:
+            $ref: '#/components/schemas/ConsoleEventIn'
+          type: array
+          maxItems: 5
+          minItems: 3
+          title: Events
+      additionalProperties: false
+      type: object
+      required:
+      - events
+      title: ConsoleEventBatchIn
+      description: 'Onboarding test: 3-5 past events (all or nothing).'
+    ConsoleEventIn:
+      properties:
+        type:
+          $ref: '#/components/schemas/EventType'
+        date:
+          type: string
+          format: date
+          title: Date
+        date_precision:
+          type: string
+          enum:
+          - day
+          - month
+          - year
+          title: Date Precision
+          default: day
+        note:
+          anyOf:
+          - type: string
+            maxLength: 500
+          - type: 'null'
+          title: Note
+          description: Encrypted at rest
+        source:
+          $ref: '#/components/schemas/EventSource'
+          default: astrologer
+        verified:
+          type: boolean
+          title: Verified
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - type
+      - date
+      title: ConsoleEventIn
+      description: A life event entered by a tester or astrologer.
+    ConsoleHoroscopeIn:
+      properties:
+        period:
+          $ref: '#/components/schemas/HoroscopePeriod'
+          default: daily
+        date:
+          type: string
+          format: date
+          title: Date
+          description: Any date in the period (Asia/Kolkata)
+      additionalProperties: false
+      type: object
+      required:
+      - date
+      title: ConsoleHoroscopeIn
+      description: |-
+        Generate and store a personal horoscope for a console subject, so its
+        predictions can be checked in after the window ends.
     CurrentDasha:
       properties:
         system:
@@ -21290,6 +23964,14 @@ components:
       - planet
       - text
       title: EventOut
+    EventSource:
+      type: string
+      enum:
+      - user
+      - astrologer
+      - import
+      title: EventSource
+      description: Who reported a life event.
     EventType:
       type: string
       enum:
@@ -21318,6 +24000,17 @@ components:
       - other
       title: EventType
       description: Fixed life-event taxonomy (CLAUDE.md Step 12).
+    EventVerifyIn:
+      properties:
+        verified:
+          type: boolean
+          title: Verified
+      additionalProperties: false
+      type: object
+      required:
+      - verified
+      title: EventVerifyIn
+      description: Reviewer sets or clears the verified flag.
     Feedback:
       properties:
         outcome:
@@ -21917,6 +24610,15 @@ components:
         recommendation:
           type: string
           title: Recommendation
+        promotable:
+          type: boolean
+          title: Promotable
+          default: false
+        details:
+          additionalProperties: true
+          type: object
+          title: Details
+          description: 'Full report: data quality, per-family metrics, weight moves'
       additionalProperties: false
       type: object
       required:
@@ -21940,6 +24642,66 @@ components:
       - meta
       - data
       title: LearningReportResponse
+    LearningSummary:
+      properties:
+        live:
+          type: boolean
+          title: Live
+          description: Admin flag learning.live
+        model_version:
+          type: string
+          title: Model Version
+          description: Model in force for live responses
+        shadow_model_version:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Shadow Model Version
+        models:
+          items:
+            $ref: '#/components/schemas/ModelSummary'
+          type: array
+          title: Models
+        runs:
+          items:
+            $ref: '#/components/schemas/RunSummary'
+          type: array
+          title: Runs
+        data_volume:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Data Volume
+        reactions:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Reactions
+          description: Thumbs up/down counts (engagement only)
+      additionalProperties: false
+      type: object
+      required:
+      - live
+      - model_version
+      - shadow_model_version
+      - models
+      - runs
+      - data_volume
+      - reactions
+      title: LearningSummary
+      description: Read-only learning state for the console.
+    LearningSummaryResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/LearningSummary'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: LearningSummaryResponse
     LifeAreaSummary:
       properties:
         area:
@@ -21997,6 +24759,9 @@ components:
           type: string
           format: uuid
           title: Profile Id
+        source:
+          $ref: '#/components/schemas/EventSource'
+          default: user
         verified:
           type: boolean
           title: Verified
@@ -22016,6 +24781,21 @@ components:
       - created_at
       title: LifeEvent
       description: A stored life event.
+    LifeEventBatchIn:
+      properties:
+        events:
+          items:
+            $ref: '#/components/schemas/LifeEventIn'
+          type: array
+          maxItems: 5
+          minItems: 3
+          title: Events
+      additionalProperties: false
+      type: object
+      required:
+      - events
+      title: LifeEventBatchIn
+      description: 'Onboarding: 3-5 past events in one request (all or nothing).'
     LifeEventIn:
       properties:
         type:
@@ -22045,7 +24825,34 @@ components:
       - type
       - date
       title: LifeEventIn
-      description: A past (or recent) life event.
+      description: |-
+        A past (or recent) life event. With ``date_precision`` month or year,
+        send the first day of the month or year.
+    LifeEventList:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/LifeEvent'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: LifeEventList
+      description: Events created by one batch request.
+    LifeEventListResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/LifeEventList'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: LifeEventListResponse
     LifeEventPage:
       properties:
         next_cursor:
@@ -22817,6 +25624,101 @@ components:
       - generated_at
       title: Meta
       description: Present on every JSON response (CLAUDE.md Step 14).
+    ModelPage:
+      properties:
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Cursor
+          description: Pass as ?cursor= to get the next page; null on the last page
+        items:
+          items:
+            $ref: '#/components/schemas/ModelSummary'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: ModelPage
+      description: Registered models, newest first.
+    ModelPageResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ModelPage'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ModelPageResponse
+    ModelResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ModelSummary'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ModelResponse
+    ModelSummary:
+      properties:
+        id:
+          type: string
+          title: Id
+        name:
+          type: string
+          enum:
+          - weights
+          - timing
+          title: Name
+        status:
+          type: string
+          enum:
+          - shadow
+          - live
+          - retired
+          title: Status
+        promotable:
+          type: boolean
+          title: Promotable
+        snapshot_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Snapshot Hash
+        mlflow_run_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Mlflow Run Id
+        metrics:
+          additionalProperties: true
+          type: object
+          title: Metrics
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - name
+      - status
+      - promotable
+      - snapshot_hash
+      - mlflow_run_id
+      - metrics
+      - created_at
+      title: ModelSummary
+      description: A registered model (rule + factor weights, or event timing).
     MonthlyScore:
       properties:
         month:
@@ -23166,9 +26068,22 @@ components:
           type: string
           format: uuid
           title: Profile Id
+        area:
+          type: string
+          title: Area
+          description: Life area key
+        kind:
+          anyOf:
+          - type: string
+            enum:
+            - positive
+            - caution
+          - type: 'null'
+          title: Kind
         text:
           type: string
           title: Text
+          description: Check-in question in the response language
         window_start:
           type: string
           format: date
@@ -23182,6 +26097,7 @@ components:
       required:
       - prediction_id
       - profile_id
+      - area
       - text
       - window_start
       - window_end
@@ -23879,6 +26795,129 @@ components:
       - meta
       - data
       title: QuestionPreviewResponse
+    Reaction:
+      properties:
+        scope:
+          type: string
+          enum:
+          - sign
+          - profile
+          title: Scope
+        moon_sign:
+          anyOf:
+          - type: integer
+            maximum: 12.0
+            minimum: 1.0
+          - type: 'null'
+          title: Moon Sign
+          description: For scope=sign
+        profile_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Profile Id
+          description: For scope=profile
+        period:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          - quarterly
+          - yearly
+          title: Period
+        start_date:
+          type: string
+          format: date
+          title: Start Date
+          description: First day of the horoscope period
+        reaction:
+          type: string
+          enum:
+          - up
+          - down
+          title: Reaction
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+      additionalProperties: false
+      type: object
+      required:
+      - scope
+      - period
+      - start_date
+      - reaction
+      - recorded_at
+      title: Reaction
+      description: A stored reaction (one per user and horoscope; the last one counts).
+    ReactionIn:
+      properties:
+        scope:
+          type: string
+          enum:
+          - sign
+          - profile
+          title: Scope
+        moon_sign:
+          anyOf:
+          - type: integer
+            maximum: 12.0
+            minimum: 1.0
+          - type: 'null'
+          title: Moon Sign
+          description: For scope=sign
+        profile_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Profile Id
+          description: For scope=profile
+        period:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          - quarterly
+          - yearly
+          title: Period
+        start_date:
+          type: string
+          format: date
+          title: Start Date
+          description: First day of the horoscope period
+        reaction:
+          type: string
+          enum:
+          - up
+          - down
+          title: Reaction
+      additionalProperties: false
+      type: object
+      required:
+      - scope
+      - period
+      - start_date
+      - reaction
+      title: ReactionIn
+      description: |-
+        Thumbs up/down on a horoscope. Engagement only: never used as an
+        accuracy label for learning.
+    ReactionResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/Reaction'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ReactionResponse
     Relation:
       type: string
       enum:
@@ -23927,6 +26966,27 @@ components:
       - planet
       - text
       title: RemedyOut
+    ReviewDecisionIn:
+      properties:
+        decision:
+          type: string
+          enum:
+          - approved
+          - rejected
+          title: Decision
+        note:
+          type: string
+          maxLength: 1000
+          title: Note
+          default: ''
+      additionalProperties: false
+      type: object
+      required:
+      - decision
+      title: ReviewDecisionIn
+      description: |-
+        Approve or reject a review item. Approving a rule candidate never adds
+        a rule: an astrologer writes it into rules/library.
     ReviewItem:
       properties:
         id:
@@ -23940,6 +27000,14 @@ components:
           - event_label
           - rule_candidate
           title: Kind
+        status:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+          title: Status
+          default: pending
         created_at:
           type: string
           format: date-time
@@ -23957,6 +27025,18 @@ components:
       - payload
       title: ReviewItem
       description: An item awaiting astrologer review.
+    ReviewItemResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ReviewItem'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ReviewItemResponse
     ReviewPage:
       properties:
         next_cursor:
@@ -24126,6 +27206,51 @@ components:
       - version
       title: RuleSummary
       description: A rule in the rule library.
+    RunSummary:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        kind:
+          type: string
+          enum:
+          - export
+          - retrain
+          title: Kind
+        status:
+          type: string
+          title: Status
+        snapshot_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Snapshot Hash
+        model_version:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Model Version
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        summary:
+          additionalProperties: true
+          type: object
+          title: Summary
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - kind
+      - status
+      - snapshot_hash
+      - model_version
+      - created_at
+      - summary
+      title: RunSummary
+      description: A training export or retraining run (no personal data).
     SaturnPhase:
       properties:
         kind:
@@ -24258,6 +27383,34 @@ components:
       - dhaiya
       title: SaturnStatus
       description: Sade Sati and Dhaiya at an instant.
+    ShadowView:
+      properties:
+        model_version:
+          type: string
+          title: Model Version
+        score:
+          type: integer
+          title: Score
+        kind:
+          anyOf:
+          - type: string
+            enum:
+            - positive
+            - caution
+          - type: 'null'
+          title: Kind
+        weights_hash:
+          type: string
+          title: Weights Hash
+      additionalProperties: false
+      type: object
+      required:
+      - model_version
+      - score
+      - kind
+      - weights_hash
+      title: ShadowView
+      description: What the shadow model says about the same prediction.
     SignKey:
       type: string
       enum:
@@ -24319,6 +27472,301 @@ components:
       - chapter
       title: Source
       description: Classical citation. ``verified`` is set by the astrologer after checking.
+    StoredHoroscope:
+      properties:
+        horoscope:
+          $ref: '#/components/schemas/Horoscope'
+        stored:
+          type: integer
+          title: Stored
+          description: Predictions newly stored by this call
+        predictions:
+          items:
+            $ref: '#/components/schemas/StoredPrediction'
+          type: array
+          title: Predictions
+      additionalProperties: false
+      type: object
+      required:
+      - horoscope
+      - stored
+      - predictions
+      title: StoredHoroscope
+      description: A generated horoscope and the predictions stored from it.
+    StoredHoroscopeResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/StoredHoroscope'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: StoredHoroscopeResponse
+    StoredPrediction:
+      properties:
+        prediction_id:
+          type: string
+          format: uuid
+          title: Prediction Id
+        area:
+          type: string
+          title: Area
+        kind:
+          anyOf:
+          - type: string
+            enum:
+            - positive
+            - caution
+          - type: 'null'
+          title: Kind
+        period:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Period
+        window_start:
+          type: string
+          format: date
+          title: Window Start
+        window_end:
+          type: string
+          format: date
+          title: Window End
+        score:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Score
+          description: Live area score (classical unless learning is live)
+        shadow:
+          anyOf:
+          - $ref: '#/components/schemas/ShadowView'
+          - type: 'null'
+        model_version:
+          type: string
+          title: Model Version
+        status:
+          type: string
+          enum:
+          - upcoming
+          - pending
+          - answered
+          title: Status
+        outcome:
+          anyOf:
+          - type: string
+            enum:
+            - happened
+            - partly
+            - did_not_happen
+            - not_sure
+          - type: 'null'
+          title: Outcome
+      additionalProperties: false
+      type: object
+      required:
+      - prediction_id
+      - area
+      - kind
+      - period
+      - window_start
+      - window_end
+      - score
+      - shadow
+      - model_version
+      - status
+      title: StoredPrediction
+      description: A stored checkable prediction with its live and shadow scores.
+    StoredPredictionPage:
+      properties:
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Cursor
+          description: Pass as ?cursor= to get the next page; null on the last page
+        items:
+          items:
+            $ref: '#/components/schemas/StoredPrediction'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: StoredPredictionPage
+    StoredPredictionPageResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/StoredPredictionPage'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: StoredPredictionPageResponse
+    Subject:
+      properties:
+        test_profile_id:
+          type: string
+          format: uuid
+          title: Test Profile Id
+        profile_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Profile Id
+          description: Null until events or predictions are added
+        label:
+          type: string
+          title: Label
+        created_by:
+          type: string
+          title: Created By
+        time_accuracy:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Time Accuracy
+        birth_time_source:
+          anyOf:
+          - type: string
+            enum:
+            - birth_certificate
+            - hospital_record
+            - family_memory
+            - estimate
+          - type: 'null'
+          title: Birth Time Source
+        rodden_rating:
+          anyOf:
+          - type: string
+            enum:
+            - AA
+            - A
+            - B
+            - C
+            - DD
+          - type: 'null'
+          title: Rodden Rating
+        training_eligible:
+          type: boolean
+          title: Training Eligible
+          description: Birth time good enough for training
+        eligibility_reason:
+          type: string
+          title: Eligibility Reason
+        consent:
+          anyOf:
+          - $ref: '#/components/schemas/Consent'
+          - type: 'null'
+        counts:
+          $ref: '#/components/schemas/SubjectCounts'
+      additionalProperties: false
+      type: object
+      required:
+      - test_profile_id
+      - profile_id
+      - label
+      - created_by
+      - training_eligible
+      - eligibility_reason
+      - counts
+      title: Subject
+      description: A console test profile with its backing birth profile.
+    SubjectCounts:
+      properties:
+        events:
+          type: integer
+          title: Events
+        predictions:
+          type: integer
+          title: Predictions
+        feedback:
+          type: integer
+          title: Feedback
+      additionalProperties: false
+      type: object
+      required:
+      - events
+      - predictions
+      - feedback
+      title: SubjectCounts
+    SubjectPage:
+      properties:
+        next_cursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Next Cursor
+          description: Pass as ?cursor= to get the next page; null on the last page
+        items:
+          items:
+            $ref: '#/components/schemas/Subject'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: SubjectPage
+    SubjectPageResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/SubjectPage'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: SubjectPageResponse
+    SubjectResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/Subject'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: SubjectResponse
+    SubjectTimeIn:
+      properties:
+        birth_time_source:
+          anyOf:
+          - type: string
+            enum:
+            - birth_certificate
+            - hospital_record
+            - family_memory
+            - estimate
+          - type: 'null'
+          title: Birth Time Source
+        rodden_rating:
+          anyOf:
+          - type: string
+            enum:
+            - AA
+            - A
+            - B
+            - C
+            - DD
+          - type: 'null'
+          title: Rodden Rating
+      additionalProperties: false
+      type: object
+      title: SubjectTimeIn
+      description: Optional birth-time provenance when creating a subject's profile.
     TemplatePage:
       properties:
         next_cursor:
@@ -24897,6 +28345,29 @@ components:
                 title: यह नहीं मिला
                 status: 404
                 code: not_found
+                instance: /v1/...
+    Problem409:
+      description: This conflicts with existing data
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            en:
+              summary: English
+              value:
+                type: urn:kundali:problem:conflict
+                title: This conflicts with existing data
+                status: 409
+                code: conflict
+                instance: /v1/...
+            hi:
+              summary: Hindi (हिन्दी)
+              value:
+                type: urn:kundali:problem:conflict
+                title: यह मौजूदा जानकारी से टकराता है
+                status: 409
+                code: conflict
                 instance: /v1/...
     Problem422:
       description: Some details are missing or invalid

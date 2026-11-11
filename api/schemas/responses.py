@@ -13,8 +13,13 @@ from api.schemas.account import (
     LearningFlag,
     LearningReport,
     LifeEvent,
+    LifeEventList,
     LifeEventPage,
+    ModelPage,
+    ModelSummary,
     PendingFeedbackPage,
+    Reaction,
+    ReviewItem,
     ReviewPage,
     RulePage,
     RuleSummary,
@@ -29,6 +34,13 @@ from api.schemas.insights import (
     QuestionPage,
     QuestionPreview,
     YogaList,
+)
+from api.schemas.learning import (
+    LearningSummary,
+    StoredHoroscope,
+    StoredPredictionPage,
+    Subject,
+    SubjectPage,
 )
 from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
 from engine.models import Ashtakavarga, Chart, Panchang, PlaceResult, TransitReport, VargaChart
@@ -93,3 +105,41 @@ class ReviewPageResponse(Envelope): data: ReviewPage  # noqa: E701
 class LearningFlagResponse(Envelope): data: LearningFlag  # noqa: E701
 class LearningReportResponse(Envelope): data: LearningReport  # noqa: E701
 # fmt: on
+class LifeEventListResponse(Envelope):
+    data: LifeEventList
+
+
+class ReactionResponse(Envelope):
+    data: Reaction
+
+
+class ReviewItemResponse(Envelope):
+    data: ReviewItem
+
+
+class ModelPageResponse(Envelope):
+    data: ModelPage
+
+
+class ModelResponse(Envelope):
+    data: ModelSummary
+
+
+class SubjectResponse(Envelope):
+    data: Subject
+
+
+class SubjectPageResponse(Envelope):
+    data: SubjectPage
+
+
+class StoredHoroscopeResponse(Envelope):
+    data: StoredHoroscope
+
+
+class StoredPredictionPageResponse(Envelope):
+    data: StoredPredictionPage
+
+
+class LearningSummaryResponse(Envelope):
+    data: LearningSummary

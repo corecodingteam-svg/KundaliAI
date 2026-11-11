@@ -25,10 +25,68 @@ from engine import __version__ as engine_version
 
 API_VERSION = "1.0.0-draft.1"
 LIVE_OPERATIONS = frozenset(
-    {"health", "version", "search_places", "preview_chart", "preview_matching"}
+    {
+        "health",
+        "version",
+        "search_places",
+        "preview_chart",
+        "preview_matching",
+        # Stage 6
+        "get_generic_horoscope",
+        "preview_generic_horoscope",
+        "preview_personal_horoscope",
+        "preview_chart_image",
+        # Stage 7: console learning endpoints and admin learning
+        "list_console_subjects",
+        "create_console_subject",
+        "list_console_events",
+        "create_console_event",
+        "create_console_event_batch",
+        "verify_console_event",
+        "delete_console_event",
+        "get_console_consent",
+        "set_console_consent",
+        "create_console_horoscope",
+        "list_console_predictions",
+        "list_console_pending_feedback",
+        "submit_console_feedback",
+        "submit_console_reaction",
+        "get_console_learning",
+        "admin_get_learning_flag",
+        "admin_set_learning_flag",
+        "admin_list_models",
+        "admin_promote_model",
+        "admin_retire_model",
+        "admin_get_learning_report",
+        "admin_list_review_queue",
+        "admin_decide_review_item",
+    }
 )
 PUBLIC_OPERATIONS = frozenset({"health", "version"})
-INTERNAL_OPERATIONS = frozenset({"preview_chart", "preview_matching", "preview_question"})
+# Operations that answer 409 (duplicate event, check-in before the window
+# ends, flag on without a live model, promoting a non-promotable model).
+CONFLICT_OPERATIONS = frozenset(
+    {
+        "create_life_event",
+        "create_life_event_batch",
+        "submit_prediction_feedback",
+        "create_console_event",
+        "create_console_event_batch",
+        "submit_console_feedback",
+        "admin_set_learning_flag",
+        "admin_promote_model",
+    }
+)
+INTERNAL_OPERATIONS = frozenset(
+    {
+        "preview_chart",
+        "preview_matching",
+        "preview_question",
+        "preview_generic_horoscope",
+        "preview_personal_horoscope",
+        "preview_chart_image",
+    }
+)
 
 DESCRIPTION = """\
 Private REST API for the Astro app (Android, iOS, web).
@@ -80,6 +138,7 @@ _ERRORS: dict[int, str] = {
     401: "unauthorized",
     403: "forbidden",
     404: "not_found",
+    409: "conflict",
     422: "validation_error",
     429: "rate_limited",
     500: "internal_error",
@@ -187,6 +246,8 @@ def _error_codes(path: str, op: dict[str, Any], *, has_inputs: bool) -> list[int
         codes.add(501)
     if oid in ("search_places", "preview_chart", "preview_matching"):
         codes.add(503)
+    if oid in CONFLICT_OPERATIONS:
+        codes.add(409)
     return sorted(codes)
 
 
@@ -200,7 +261,7 @@ def _operation(path: str, op: dict[str, Any], examples: dict[str, Any]) -> None:
 
     op["security"] = [] if oid in PUBLIC_OPERATIONS else [{"firebase": []}]
     op["x-status"] = "live" if oid in LIVE_OPERATIONS else "draft"
-    if oid in INTERNAL_OPERATIONS or oid.startswith("admin_"):
+    if oid in INTERNAL_OPERATIONS or oid.startswith("admin_") or path.startswith("/v1/console/"):
         op["x-internal"] = True
 
     responses: dict[str, Any] = op["responses"]

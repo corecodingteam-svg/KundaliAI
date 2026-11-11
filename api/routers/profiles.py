@@ -7,7 +7,7 @@ from uuid import UUID
 from fastapi import APIRouter, Path, Query, Response, status
 
 from api.deps import Lang, not_implemented
-from api.schemas.account import LifeEventIn
+from api.schemas.account import LifeEventBatchIn, LifeEventIn
 from api.schemas.insights import HoroscopePeriod, QuestionIn
 from api.schemas.profiles import ProfileIn
 from api.schemas.responses import (
@@ -18,6 +18,7 @@ from api.schemas.responses import (
     DoshaListResponse,
     FindingsResponse,
     HoroscopeResponse,
+    LifeEventListResponse,
     LifeEventPageResponse,
     LifeEventResponse,
     ProfilePageResponse,
@@ -264,8 +265,22 @@ def list_questions(
     tags=["events"],
 )
 def create_life_event(profile_id: ProfileId, body: LifeEventIn, lang: Lang) -> LifeEventResponse:
-    """Record a life event (3-5 past events at signup enable backtesting)."""
-    raise not_implemented("Stage 7")
+    """Record a life event (3-5 past events at signup enable backtesting).
+    Month/year precision: send the first day of the month/year."""
+    raise not_implemented("Stage 8")
+
+
+@router.post(
+    "/v1/profiles/{profile_id}/events/batch",
+    response_model=LifeEventListResponse,
+    status_code=status.HTTP_201_CREATED,
+    tags=["events"],
+)
+def create_life_event_batch(
+    profile_id: ProfileId, body: LifeEventBatchIn, lang: Lang
+) -> LifeEventListResponse:
+    """Onboarding: 3-5 past events in one request, stored all or nothing."""
+    raise not_implemented("Stage 8")
 
 
 @router.get(
@@ -275,7 +290,7 @@ def list_life_events(
     profile_id: ProfileId, lang: Lang, cursor: Cursor = None, limit: Limit = 50
 ) -> LifeEventPageResponse:
     """Life events for a profile."""
-    raise not_implemented("Stage 7")
+    raise not_implemented("Stage 8")
 
 
 @router.delete(
@@ -288,4 +303,4 @@ def delete_life_event(
     profile_id: ProfileId, event_id: Annotated[UUID, Path(description="Event id")]
 ) -> Response:
     """Delete a life event."""
-    raise not_implemented("Stage 7")
+    raise not_implemented("Stage 8")

@@ -13,6 +13,8 @@ quarterly  25 Mar, 24 Jun, 24 Sep, 25 Dec 21:00         next quarter (7 days ahe
 yearly     15 December 21:00                            next calendar year
 watchdog   every day 23:00                              alerts if any job due
                                                         today is incomplete
+export     every day 02:30                              training snapshot
+retrain    Sunday 03:30                                 shadow models + report
 =========  ===========================================  ==================
 """
 
@@ -27,6 +29,8 @@ from horoscope.periods import PERIODS, Period, PeriodKind, next_period, period_f
 
 GENERATE_TASK = "workers.tasks.generate_generic"
 WATCHDOG_TASK = "workers.tasks.check_generic_complete"
+EXPORT_TASK = "workers.tasks.training_export"
+RETRAIN_TASK = "workers.tasks.weekly_retrain"
 QUARTER_LEAD_DAYS = 7
 
 
@@ -63,6 +67,12 @@ def beat_schedule() -> dict[str, dict[str, Any]]:
             "args": ("yearly",),
         },
         "horoscope-watchdog": {"task": WATCHDOG_TASK, "schedule": crontab(hour=23, minute=0)},
+        # Learning (shadow mode): nightly export, weekly retraining on Sunday.
+        "training-export": {"task": EXPORT_TASK, "schedule": crontab(hour=2, minute=30)},
+        "weekly-retrain": {
+            "task": RETRAIN_TASK,
+            "schedule": crontab(day_of_week="sun", hour=3, minute=30),
+        },
     }
 
 

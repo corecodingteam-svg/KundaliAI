@@ -33,7 +33,7 @@ from tests.golden.schema import (  # noqa: E402
     save_cases,
     save_panchang_cases,
 )
-from tools.console import store, views  # noqa: E402
+from tools.console import learning_pages, store, views  # noqa: E402
 from tools.console.accuracy import (  # noqa: E402
     Diff,
     compare_chart,
@@ -1218,6 +1218,16 @@ def main() -> None:
                 lambda: dashboard_page(cfg),
                 title=L("console.page.dashboard"),
                 url_path="dashboard",
+            ),
+            st.Page(
+                lambda: learning_pages.events_page(cfg, client(cfg)),
+                title=L("console.page.events"),
+                url_path="events",
+            ),
+            st.Page(
+                lambda: learning_pages.learning_page(client(cfg)),
+                title=L("console.page.learning"),
+                url_path="learning",
             ),
         ]
     )

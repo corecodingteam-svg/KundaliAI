@@ -8,25 +8,33 @@ from __future__ import annotations
 
 import json
 import uuid
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from db.models import (
+    AppFlag,
     AuditLog,
     BirthProfile,
     ComputedChart,
     GoldenRun,
     Horoscope,
+    HoroscopeReaction,
+    LifeEvent,
+    ModelVersion,
     Prediction,
+    PredictionFeedback,
+    ReviewItem,
     ReviewNote,
     Rule,
     RulesetVersion,
     TestProfile,
+    TrainingRun,
     User,
 )
 
@@ -434,11 +442,24 @@ class PredictionRepo:
     def __init__(self, session: Session) -> None:
         self.s = session
 
-    def save_from_horoscope(self, profile_id: uuid.UUID, horoscope: Any) -> int:
-        """Store a horoscope's predictions; returns how many were new."""
+    def save_from_horoscope(
+        self,
+        profile_id: uuid.UUID,
+        horoscope: Any,
+        *,
+        scores: Mapping[str, tuple[int, Mapping[str, float]]] | None = None,
+        shadow: Callable[[str, Mapping[str, float]], dict[str, Any]] | None = None,
+    ) -> int:
+        """Store a horoscope's predictions; returns how many were new.
+
+        ``scores`` (area -> (live score, factor contributions), from
+        ``horoscope.scoring.PeriodScore``) is stored for learning; ``shadow``
+        (period, contributions) -> record adds the shadow model's view
+        (learning.shadow.ShadowScorer.record)."""
         v = horoscope.versions
         new = 0
         for p in horoscope.predictions:
+            score, contrib = (scores or {}).get(p.area, (None, {}))
             stmt = (
                 pg_insert(Prediction)
                 .values(
@@ -455,6 +476,11 @@ class PredictionRepo:
                     template_version=v.template_version,
                     model_version=v.model_version,
                     scoring_version=v.scoring_version,
+                    kind=p.kind,
+                    period=horoscope.period,
+                    score=score,
+                    contributions=dict(contrib),
+                    shadow=shadow(horoscope.period, contrib) if shadow and contrib else {},
                 )
                 .on_conflict_do_nothing()
                 .returning(Prediction.id)
@@ -469,3 +495,507 @@ class PredictionRepo:
             .order_by(Prediction.window_end)
         )
         return list(self.s.scalars(q))
+
+    def get(self, prediction_id: uuid.UUID) -> Prediction | None:
+        return self.s.get(Prediction, prediction_id)
+
+
+# ---------------------------------------------------------------- Stage 7
+
+
+class EventError(ValueError):
+    """A life event was rejected (code is a stable error code)."""
+
+    def __init__(self, code: str, detail: str = "") -> None:
+        super().__init__(code)
+        self.code = code
+        self.detail = detail
+
+
+ONBOARDING_MIN, ONBOARDING_MAX = 3, 5
+
+
+class EventRepo:
+    """Life events of a birth profile (notes encrypted)."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    @staticmethod
+    def normalise(fields: dict[str, Any]) -> dict[str, Any]:
+        """Month/year precision dates are stored as the first day of the month/year."""
+        when: date = fields["event_date"]
+        precision = fields.get("date_precision", "day")
+        if precision == "month":
+            when = when.replace(day=1)
+        elif precision == "year":
+            when = when.replace(month=1, day=1)
+        return {**fields, "event_date": when}
+
+    def _check(self, profile: BirthProfile, fields: Mapping[str, Any], today: date) -> None:
+        """Reject impossible dates, compared at the event's own precision."""
+        when: date = fields["event_date"]
+        precision = fields.get("date_precision", "day")
+        birth = date.fromisoformat(profile.birth_date)
+
+        def key(d: date) -> tuple[int, ...]:
+            return {"day": (d.year, d.month, d.day), "month": (d.year, d.month)}.get(
+                precision, (d.year,)
+            )
+
+        if key(when) > key(today):
+            raise EventError("event_in_future", f"{when.isoformat()} is after {today.isoformat()}")
+        if key(when) < key(birth):
+            raise EventError("event_before_birth", f"{when.isoformat()} is before the birth date")
+
+    def duplicate(self, profile_id: uuid.UUID, type_: str, when: date) -> LifeEvent | None:
+        return self.s.scalar(
+            select(LifeEvent).where(
+                LifeEvent.profile_id == profile_id,
+                LifeEvent.type == type_,
+                LifeEvent.event_date == when,
+            )
+        )
+
+    def add(self, profile: BirthProfile, today: date, **fields: Any) -> LifeEvent:
+        """Add one event; the same type on the same date is a duplicate (409)."""
+        fields = self.normalise(fields)
+        self._check(profile, fields, today)
+        if self.duplicate(profile.id, fields["type"], fields["event_date"]) is not None:
+            raise EventError("duplicate_event")
+        event = LifeEvent(profile_id=profile.id, **fields)
+        self.s.add(event)
+        self.s.flush()
+        return event
+
+    def add_batch(
+        self, profile: BirthProfile, today: date, items: list[dict[str, Any]]
+    ) -> list[LifeEvent]:
+        """Onboarding: 3-5 past events, all or nothing."""
+        if not ONBOARDING_MIN <= len(items) <= ONBOARDING_MAX:
+            raise EventError("event_batch_size", f"send {ONBOARDING_MIN}-{ONBOARDING_MAX} events")
+        keys = [(n["type"], n["event_date"]) for n in map(self.normalise, items)]
+        if len(set(keys)) != len(keys):
+            raise EventError("duplicate_event", "the batch repeats an event")
+        return [self.add(profile, today, **i) for i in items]
+
+    def list(self, profile_id: uuid.UUID) -> list[LifeEvent]:
+        return list(
+            self.s.scalars(
+                select(LifeEvent)
+                .where(LifeEvent.profile_id == profile_id)
+                .order_by(LifeEvent.event_date, LifeEvent.created_at)
+            )
+        )
+
+    def get(self, profile_id: uuid.UUID, event_id: uuid.UUID) -> LifeEvent | None:
+        return self.s.scalar(
+            select(LifeEvent).where(LifeEvent.id == event_id, LifeEvent.profile_id == profile_id)
+        )
+
+    def delete(self, profile_id: uuid.UUID, event_id: uuid.UUID) -> bool:
+        event = self.get(profile_id, event_id)
+        if event is None:
+            return False
+        self.s.delete(event)
+        self.s.flush()
+        return True
+
+    def set_verified(
+        self, profile_id: uuid.UUID, event_id: uuid.UUID, verified: bool, actor: str
+    ) -> LifeEvent | None:
+        event = self.get(profile_id, event_id)
+        if event is None:
+            return None
+        event.verified = verified
+        self.s.flush()
+        AuditRepo(self.s).record(
+            actor, "event.verify", "life_event", str(event_id), {"verified": verified}
+        )
+        return event
+
+
+class FeedbackRepo:
+    """Prediction check-ins. A prediction becomes pending once its window has
+    ended; answers can be revised. Thumbs up/down live in ReactionRepo."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def pending(self, profile_ids: Iterable[uuid.UUID], today: date) -> list[Prediction]:
+        ids = list(profile_ids)
+        if not ids:
+            return []
+        answered = select(PredictionFeedback.prediction_id)
+        q = (
+            select(Prediction)
+            .where(
+                Prediction.profile_id.in_(ids),
+                Prediction.window_end < today,
+                Prediction.id.not_in(answered),
+            )
+            .order_by(Prediction.window_end, Prediction.id)
+        )
+        return list(self.s.scalars(q))
+
+    def submit(
+        self,
+        prediction: Prediction,
+        user_id: uuid.UUID,
+        outcome: str,
+        comment: str | None,
+        today: date,
+    ) -> PredictionFeedback:
+        """Record (or revise) a check-in; only after the window has ended."""
+        if prediction.window_end >= today:
+            raise EventError("feedback_not_due", f"window ends {prediction.window_end.isoformat()}")
+        row = self.s.scalar(
+            select(PredictionFeedback).where(
+                PredictionFeedback.prediction_id == prediction.id,
+                PredictionFeedback.user_id == user_id,
+            )
+        )
+        if row is None:
+            row = PredictionFeedback(prediction_id=prediction.id, user_id=user_id)
+            self.s.add(row)
+        row.outcome, row.comment = outcome, comment
+        self.s.flush()
+        return row
+
+    def for_profile(self, profile_id: uuid.UUID) -> list[tuple[Prediction, PredictionFeedback]]:
+        q = (
+            select(Prediction, PredictionFeedback)
+            .join(PredictionFeedback, PredictionFeedback.prediction_id == Prediction.id)
+            .where(Prediction.profile_id == profile_id)
+            .order_by(Prediction.window_end)
+        )
+        return [(p, f) for p, f in self.s.execute(q).all()]
+
+
+class ReactionRepo:
+    """Horoscope thumbs up/down: engagement only (never an accuracy label)."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def set(
+        self,
+        user_id: uuid.UUID,
+        *,
+        scope: str,
+        period: str,
+        start: date,
+        reaction: str,
+        sign: int | None = None,
+        profile_id: uuid.UUID | None = None,
+    ) -> HoroscopeReaction:
+        if reaction not in ("up", "down"):
+            raise ValueError("reaction must be up or down")
+        stmt = (
+            pg_insert(HoroscopeReaction)
+            .values(
+                id=uuid.uuid4(),
+                user_id=user_id,
+                scope=scope,
+                sign=sign,
+                profile_id=profile_id,
+                period=period,
+                start_date=start,
+                reaction=reaction,
+            )
+            .on_conflict_do_update(
+                index_elements=["user_id", "scope", "sign", "profile_id", "period", "start_date"],
+                set_={"reaction": reaction, "updated_at": func.now()},
+            )
+            .returning(HoroscopeReaction.id)
+        )
+        rid = self.s.execute(stmt).scalar_one()
+        self.s.flush()
+        row = self.s.get(HoroscopeReaction, rid)
+        assert row is not None  # noqa: S101 (just written)
+        self.s.refresh(row)
+        return row
+
+    def counts(self) -> dict[str, int]:
+        q = select(HoroscopeReaction.reaction, func.count()).group_by(HoroscopeReaction.reaction)
+        return {r: int(n) for r, n in self.s.execute(q).all()}
+
+
+CONSOLE_UID_PREFIX = "console:"
+IMPORT_UID_PREFIX = "import:"
+
+
+class SubjectRepo:
+    """Console test profiles backed by a birth profile under an internal
+    (non-Firebase) user, so life events, predictions and consent work for
+    them exactly as for app users."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def ensure(self, test_profile_id: uuid.UUID) -> BirthProfile | None:
+        tp = self.s.get(TestProfile, test_profile_id)
+        if tp is None:
+            return None
+        if tp.birth_profile_id is not None:
+            existing = self.s.get(BirthProfile, tp.birth_profile_id)
+            if existing is not None:
+                return existing
+        inputs = json.loads(tp.inputs)
+        user = UserRepo(self.s).get_or_create(f"{CONSOLE_UID_PREFIX}{tp.id}")
+        user.roles = ["console"]
+        profile = self.create_profile(user, label=tp.label, inputs=inputs)
+        tp.birth_profile_id = profile.id
+        self.s.flush()
+        return profile
+
+    def create_profile(self, user: User, *, label: str, inputs: Mapping[str, Any]) -> BirthProfile:
+        """A birth profile from console inputs: the BirthDetails fields (date,
+        time, time_accuracy, place, utc_offset) plus an optional ``training``
+        block (gender, birth_time_source, rodden_rating, origin)."""
+        place = inputs["place"]
+        extra = dict(inputs.get("training") or {})
+        profile = BirthProfile(
+            user_id=user.id,
+            relation="self",
+            gender=extra.get("gender") or "undisclosed",
+            name=label,
+            birth_date=str(inputs["date"]),
+            birth_time=inputs.get("time"),
+            place_name=place.get("name") or "",
+            place_id=place.get("geoname_id"),
+            region=place.get("region"),
+            latitude=float(place["latitude"]),
+            longitude=float(place["longitude"]),
+            tz_name=place["timezone"],
+            utc_offset_override=inputs.get("utc_offset"),
+            time_accuracy=inputs.get("time_accuracy")
+            or ("exact" if inputs.get("time") else "unknown"),
+            birth_time_source=extra.get("birth_time_source"),
+            rodden_rating=extra.get("rodden_rating"),
+            settings={"origin": extra["origin"]} if extra.get("origin") else {},
+        )
+        self.s.add(profile)
+        self.s.flush()
+        return profile
+
+    def profile(self, profile_id: uuid.UUID) -> BirthProfile | None:
+        """A birth profile that belongs to a console or import subject."""
+        p = self.s.get(BirthProfile, profile_id)
+        if p is None:
+            return None
+        uid = self.s.get(User, p.user_id)
+        if uid is None or not uid.firebase_uid.startswith((CONSOLE_UID_PREFIX, IMPORT_UID_PREFIX)):
+            return None
+        return p
+
+    def owner(self, profile: BirthProfile) -> User:
+        user = self.s.get(User, profile.user_id)
+        assert user is not None  # noqa: S101 (FK)
+        return user
+
+    def list(self) -> list[tuple[TestProfile, BirthProfile | None]]:
+        rows = self.s.scalars(select(TestProfile).order_by(TestProfile.created_at.desc()))
+        out = []
+        for tp in rows:
+            bp = self.s.get(BirthProfile, tp.birth_profile_id) if tp.birth_profile_id else None
+            out.append((tp, bp))
+        return out
+
+    def counts(self, profile_id: uuid.UUID) -> dict[str, int]:
+        events = self.s.scalar(
+            select(func.count()).select_from(LifeEvent).where(LifeEvent.profile_id == profile_id)
+        )
+        preds = self.s.scalar(
+            select(func.count()).select_from(Prediction).where(Prediction.profile_id == profile_id)
+        )
+        fb = self.s.scalar(
+            select(func.count())
+            .select_from(PredictionFeedback)
+            .join(Prediction, Prediction.id == PredictionFeedback.prediction_id)
+            .where(Prediction.profile_id == profile_id)
+        )
+        return {
+            "events": int(events or 0),
+            "predictions": int(preds or 0),
+            "feedback": int(fb or 0),
+        }
+
+
+LEARNING_LIVE_FLAG = "learning.live"
+MODEL_STATUSES = ("shadow", "live", "retired")
+
+
+class LearningRepo:
+    """Model registry, the learning.live flag, training runs and the review queue."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    # -- flags ---------------------------------------------------------------------
+
+    def flag(self, key: str) -> AppFlag | None:
+        return self.s.get(AppFlag, key)
+
+    def set_flag(self, key: str, value: dict[str, Any], actor: str) -> AppFlag:
+        row = self.s.get(AppFlag, key)
+        before = dict(row.value) if row else None
+        if row is None:
+            row = AppFlag(key=key, value=value, updated_by=actor)
+            self.s.add(row)
+        else:
+            row.value, row.updated_by = value, actor
+        self.s.flush()
+        AuditRepo(self.s).record(actor, "flag.set", "flag", key, {"before": before, "after": value})
+        self.s.refresh(row)
+        return row
+
+    def learning_live(self) -> bool:
+        row = self.flag(LEARNING_LIVE_FLAG)
+        return bool(row and row.value.get("live"))
+
+    # -- models --------------------------------------------------------------------
+
+    def add_model(self, **fields: Any) -> ModelVersion:
+        row = ModelVersion(**fields)
+        self.s.add(row)
+        self.s.flush()
+        return row
+
+    def model(self, model_id: str) -> ModelVersion | None:
+        return self.s.get(ModelVersion, model_id)
+
+    def models(self, limit: int = 50) -> list[ModelVersion]:
+        q = select(ModelVersion).order_by(ModelVersion.created_at.desc()).limit(limit)
+        return list(self.s.scalars(q))
+
+    def latest(self, status: str, name: str | None = None) -> ModelVersion | None:
+        q = select(ModelVersion).where(ModelVersion.status == status)
+        if name:
+            q = q.where(ModelVersion.name == name)
+        return self.s.scalars(q.order_by(ModelVersion.created_at.desc())).first()
+
+    def promote(self, model_id: str, actor: str) -> ModelVersion:
+        """Make a promotable model the live one (the previous live model is retired)."""
+        row = self.model(model_id)
+        if row is None:
+            raise KeyError(model_id)
+        if not row.promotable:
+            raise EventError("model_not_promotable", "it did not beat both baselines")
+        for old in self.s.scalars(select(ModelVersion).where(ModelVersion.status == "live")):
+            if old.id != row.id:
+                old.status = "retired"
+        row.status = "live"
+        self.s.flush()
+        AuditRepo(self.s).record(actor, "model.promote", "model", model_id, {})
+        return row
+
+    def retire(self, model_id: str, actor: str) -> ModelVersion:
+        row = self.model(model_id)
+        if row is None:
+            raise KeyError(model_id)
+        row.status = "retired"
+        self.s.flush()
+        AuditRepo(self.s).record(actor, "model.retire", "model", model_id, {})
+        return row
+
+    # -- runs ----------------------------------------------------------------------
+
+    def add_run(self, **fields: Any) -> TrainingRun:
+        row = TrainingRun(**fields)
+        self.s.add(row)
+        self.s.flush()
+        return row
+
+    def latest_run(self, kind: str) -> TrainingRun | None:
+        q = select(TrainingRun).where(TrainingRun.kind == kind, TrainingRun.status == "ok")
+        return self.s.scalars(q.order_by(TrainingRun.created_at.desc())).first()
+
+    def runs(self, limit: int = 20) -> list[TrainingRun]:
+        q = select(TrainingRun).order_by(TrainingRun.created_at.desc()).limit(limit)
+        return list(self.s.scalars(q))
+
+    # -- review queue --------------------------------------------------------------
+
+    def enqueue(self, kind: str, payload: dict[str, Any]) -> ReviewItem:
+        row = ReviewItem(kind=kind, status="pending", payload=payload, note="")
+        self.s.add(row)
+        self.s.flush()
+        return row
+
+    def queue(self, status: str | None = "pending", limit: int = 50) -> list[ReviewItem]:
+        q = select(ReviewItem)
+        if status:
+            q = q.where(ReviewItem.status == status)
+        return list(self.s.scalars(q.order_by(ReviewItem.created_at, ReviewItem.id).limit(limit)))
+
+    def decide(self, item_id: uuid.UUID, decision: str, actor: str, note: str) -> ReviewItem:
+        row = self.s.get(ReviewItem, item_id)
+        if row is None:
+            raise KeyError(str(item_id))
+        if decision not in ("approved", "rejected"):
+            raise ValueError("decision must be approved or rejected")
+        row.status, row.decided_by, row.note = decision, actor, note
+        row.decided_at = datetime.now(UTC)
+        self.s.flush()
+        AuditRepo(self.s).record(
+            actor, "review.decide", "review_item", str(item_id), {"decision": decision}
+        )
+        return row
+
+
+@dataclass(frozen=True)
+class ExportPerson:
+    """One consented birth profile with its events and feedback (decrypted)."""
+
+    profile: BirthProfile
+    user: User
+    events: list[LifeEvent]
+    feedback: list[tuple[Prediction, PredictionFeedback]]
+
+
+class TrainingRepo:
+    """Read-only queries for the nightly training export."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def consented(self) -> list[ExportPerson]:
+        """Profiles of users who have training consent **now** and have not
+        asked for deletion. Consent is read at run time, so a withdrawal
+        excludes the user from the next and every later run."""
+        users = list(
+            self.s.scalars(
+                select(User)
+                .where(User.training_consent.is_(True), User.deletion_requested_at.is_(None))
+                .order_by(User.id)
+            )
+        )
+        out: list[ExportPerson] = []
+        for u in users:
+            profiles = self.s.scalars(
+                select(BirthProfile).where(BirthProfile.user_id == u.id).order_by(BirthProfile.id)
+            )
+            for p in profiles:
+                out.append(
+                    ExportPerson(
+                        profile=p,
+                        user=u,
+                        events=EventRepo(self.s).list(p.id),
+                        feedback=FeedbackRepo(self.s).for_profile(p.id),
+                    )
+                )
+        return out
+
+    def counts(self) -> dict[str, int]:
+        def n(model: Any, *where: Any) -> int:
+            return int(self.s.scalar(select(func.count()).select_from(model).where(*where)) or 0)
+
+        return {
+            "users": n(User),
+            "consented_users": n(User, User.training_consent.is_(True)),
+            "events": n(LifeEvent),
+            "predictions": n(Prediction),
+            "feedback": n(PredictionFeedback),
+            "reactions": n(HoroscopeReaction),
+        }

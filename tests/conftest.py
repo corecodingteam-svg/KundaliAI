@@ -2,10 +2,28 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from typing import TYPE_CHECKING
+
+import pytest
 
 if TYPE_CHECKING:
     from _pytest.terminal import TerminalReporter
+
+
+@pytest.fixture(autouse=True)
+def classical_learning_state(request: pytest.FixtureRequest) -> Iterator[None]:
+    """Tests use classical weights (learning.live off) without reading any
+    database, unless marked ``live_learning`` (they then read their own)."""
+    from learning.live import CLASSICAL_STATE, STATE_CACHE
+
+    STATE_CACHE.invalidate()
+    if request.node.get_closest_marker("live_learning"):
+        yield
+        STATE_CACHE.invalidate()
+        return
+    with STATE_CACHE.forced(CLASSICAL_STATE):
+        yield
 
 
 def pytest_terminal_summary(terminalreporter: TerminalReporter) -> None:

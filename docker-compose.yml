@@ -126,7 +126,8 @@ services:
     image: kundali-worker:dev
     environment: *app-env
     command: ["celery", "-A", "workers.celery_app", "worker", "--loglevel=INFO", "--concurrency=2"]
-    volumes: ["./data:/app/data:ro"]
+    # Training snapshots, models and reports are written to data/training.
+    volumes: ["./data:/app/data:ro", "./data/training:/app/data/training"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }

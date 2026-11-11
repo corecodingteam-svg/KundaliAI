@@ -169,7 +169,7 @@ def chart_preview(body: ChartPreviewIn, at: datetime, lang: str = "en") -> Chart
         transits=transits_on_natal(chart, at),
         ashtakavarga=ashtakavarga(chart),
         findings=localize_findings(
-            build_findings(chart),
+            build_findings(chart, overrides=live_weights()[1]),
             chart,
             lang,
             seed=SIGN_KEYS[chart.planet(Planet.MOON).sign - 1],
@@ -209,6 +209,18 @@ def _redis() -> Any:
         return None
 
 
+def live_weights() -> tuple[Any, Any]:
+    """(scoring config, rule overrides) of the live learned model, or
+    (None, None) for classical weights (learning.live off: the default)."""
+    from api.deps import learning_state
+    from horoscope.config import load_config
+
+    live = learning_state().live
+    if live is None:
+        return None, None
+    return live.scoring_config(load_config()), live.rule_overrides()
+
+
 def _rephraser() -> Any:
     from api.settings import get_settings
     from horoscope.llm import default_rephraser
@@ -237,7 +249,7 @@ def generic_horoscope_served(
                 return hit
         except Exception:
             logger.warning("generic horoscope cache read failed")
-    h = generic_horoscope(sign, kind, on, lang, v, _rephraser())
+    h = generic_horoscope(sign, kind, on, lang, v, _rephraser(), cfg=live_weights()[0])
     if store is not None:
         try:
             HoroscopeCache(store).put(key, h, now, encrypted=False)
@@ -250,7 +262,9 @@ def generic_horoscope_preview(sign: int, kind: PeriodKind, on: dt.date, lang: st
     """Freshly computed generic horoscope (console; nothing is stored)."""
     from api.deps import horoscope_versions
 
-    return generic_horoscope(sign, kind, on, lang, horoscope_versions(), _rephraser())
+    return generic_horoscope(
+        sign, kind, on, lang, horoscope_versions(), _rephraser(), cfg=live_weights()[0]
+    )
 
 
 def personal_horoscope_preview(body: HoroscopePreviewIn, lang: str) -> Horoscope:
@@ -258,6 +272,7 @@ def personal_horoscope_preview(body: HoroscopePreviewIn, lang: str) -> Horoscope
     from api.deps import horoscope_versions
 
     chart = chart_or_error(body.birth, body.settings, "body.birth")
+    cfg, overrides = live_weights()
     return personal_horoscope(
         chart,
         body.period.value,
@@ -266,6 +281,8 @@ def personal_horoscope_preview(body: HoroscopePreviewIn, lang: str) -> Horoscope
         horoscope_versions(),
         birth_subject(chart),
         rephraser=_rephraser(),
+        cfg=cfg,
+        overrides=overrides,
     )
 
 

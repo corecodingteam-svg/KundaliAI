@@ -123,6 +123,11 @@ class BirthProfile(TimestampMixin, Base):
     tz_name: Mapped[str] = mapped_column(String(64))
     utc_offset_override: Mapped[str | None] = mapped_column(String(9))
     time_accuracy: Mapped[str] = mapped_column(String(16), default="exact")
+    # Where the birth time comes from (Stage 7 training eligibility):
+    # birth_certificate | hospital_record | family_memory | estimate; NULL = not asked.
+    birth_time_source: Mapped[str | None] = mapped_column(String(24))
+    # Rodden rating for imported/astrologer cases: AA | A | B | C | DD.
+    rodden_rating: Mapped[str | None] = mapped_column(String(2))
     settings: Mapped[dict[str, Any]] = mapped_column(default=dict)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
@@ -265,12 +270,25 @@ class Prediction(TimestampMixin, Base):
     template_version: Mapped[str] = mapped_column(String(32))
     model_version: Mapped[str] = mapped_column(String(32))
     scoring_version: Mapped[str] = mapped_column(String(32), server_default="")
+    # Stage 7: what produced the prediction and what the shadow model says.
+    kind: Mapped[str | None] = mapped_column(String(8), comment="positive | caution")
+    period: Mapped[str | None] = mapped_column(String(16))
+    score: Mapped[int | None] = mapped_column(Integer, comment="Live area score 0-100")
+    contributions: Mapped[dict[str, Any]] = mapped_column(
+        default=dict, server_default="{}", comment="factor id -> contribution (live weights)"
+    )
+    shadow: Mapped[dict[str, Any]] = mapped_column(
+        default=dict,
+        server_default="{}",
+        comment="{model_version, score, kind, weights_hash} from the shadow model",
+    )
 
 
 class LifeEvent(TimestampMixin, Base):
     """A life event reported for a profile (note encrypted)."""
 
     __tablename__ = "life_events"
+    __table_args__ = (Index("ix_life_events_identity", "profile_id", "type", "event_date"),)
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
     profile_id: Mapped[uuid.UUID] = mapped_column(
@@ -281,6 +299,9 @@ class LifeEvent(TimestampMixin, Base):
     date_precision: Mapped[str] = mapped_column(String(8), default="day")
     note: Mapped[str | None] = mapped_column(EncryptedText("life_events.note"))
     verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    source: Mapped[str] = mapped_column(
+        String(16), default="user", server_default="user", comment="user | astrologer | import"
+    )
 
 
 class PredictionFeedback(TimestampMixin, Base):
@@ -296,6 +317,44 @@ class PredictionFeedback(TimestampMixin, Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     outcome: Mapped[str] = mapped_column(String(16))
     comment: Mapped[str | None] = mapped_column(EncryptedText("prediction_feedback.comment"))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class HoroscopeReaction(TimestampMixin, Base):
+    """Thumbs up/down on a horoscope: engagement only, never an accuracy label."""
+
+    __tablename__ = "horoscope_reactions"
+    __table_args__ = (
+        Index(
+            "uq_horoscope_reactions_identity",
+            "user_id",
+            "scope",
+            "sign",
+            "profile_id",
+            "period",
+            "start_date",
+            unique=True,
+            postgresql_nulls_not_distinct=True,
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    scope: Mapped[str] = mapped_column(String(8), comment="sign | profile")
+    sign: Mapped[int | None] = mapped_column(Integer)
+    profile_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("birth_profiles.id", ondelete="CASCADE")
+    )
+    period: Mapped[str] = mapped_column(String(16))
+    start_date: Mapped[date] = mapped_column(Date)
+    reaction: Mapped[str] = mapped_column(String(8), comment="up | down")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
 
 
 class ModelVersion(TimestampMixin, Base):
@@ -308,6 +367,62 @@ class ModelVersion(TimestampMixin, Base):
     status: Mapped[str] = mapped_column(String(16), default="shadow")
     mlflow_run_id: Mapped[str | None] = mapped_column(String(64))
     metrics: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    # Stage 7: tuned weights (rule weights + horoscope factor weights), the
+    # data snapshot they came from and the promotion decision.
+    params: Mapped[dict[str, Any]] = mapped_column(default=dict, server_default="{}")
+    snapshot_hash: Mapped[str | None] = mapped_column(String(64))
+    promotable: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class AppFlag(Base):
+    """Admin-controlled switches (e.g. ``learning.live``). Changes are audited."""
+
+    __tablename__ = "app_flags"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    updated_by: Mapped[str] = mapped_column(String(128))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class TrainingRun(TimestampMixin, Base):
+    """One nightly export or weekly retraining run (no personal data)."""
+
+    __tablename__ = "training_runs"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    kind: Mapped[str] = mapped_column(String(16), index=True, comment="export | retrain")
+    status: Mapped[str] = mapped_column(String(16), comment="ok | failed")
+    snapshot_hash: Mapped[str | None] = mapped_column(String(64), index=True)
+    snapshot_uri: Mapped[str | None] = mapped_column(Text)
+    model_version: Mapped[str | None] = mapped_column(String(64))
+    mlflow_run_id: Mapped[str | None] = mapped_column(String(64))
+    report: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ReviewItem(TimestampMixin, Base):
+    """Admin review queue: interpretations, event labels and rule candidates
+    (rule discovery never writes rules directly)."""
+
+    __tablename__ = "review_queue_items"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    kind: Mapped[str] = mapped_column(
+        String(24), index=True, comment="interpretation | event_label | rule_candidate"
+    )
+    status: Mapped[str] = mapped_column(
+        String(16), default="pending", index=True, comment="pending | approved | rejected"
+    )
+    payload: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    decided_by: Mapped[str | None] = mapped_column(String(128))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    note: Mapped[str] = mapped_column(Text, default="")
 
 
 class Device(TimestampMixin, Base):
@@ -356,6 +471,11 @@ class TestProfile(TimestampMixin, Base):
     label: Mapped[str] = mapped_column(EncryptedText("test_profiles.label"))
     inputs: Mapped[str] = mapped_column(EncryptedText("test_profiles.inputs"), comment="JSON")
     created_by: Mapped[str] = mapped_column(String(64))
+    # Stage 7: life events, predictions and consent need a birth profile;
+    # created on demand under an internal (non-Firebase) user.
+    birth_profile_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("birth_profiles.id", ondelete="SET NULL"), index=True
+    )
 
 
 class GoldenRun(TimestampMixin, Base):

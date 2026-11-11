@@ -1,0 +1,6 @@
+person_ref,date_of_birth,time_of_birth,place,lat,lng,tz,time_accuracy,rodden_rating,gender,event_type,event_date,event_date_precision,consent_training,source
+P0001,1988-03-14,06:42,"Lucknow, Uttar Pradesh, India",26.8467,80.9462,Asia/Kolkata,birth_certificate,AA,female,first_job,2010-07,month,yes,beta_user
+P0001,1988-03-14,06:42,"Lucknow, Uttar Pradesh, India",26.8467,80.9462,Asia/Kolkata,birth_certificate,AA,female,marriage,2014-11-23,day,yes,beta_user
+P0001,1988-03-14,06:42,"Lucknow, Uttar Pradesh, India",26.8467,80.9462,Asia/Kolkata,birth_certificate,AA,female,childbirth,2017-05-02,day,yes,beta_user
+P0002,1975-09-30,22:15,"Mumbai, Maharashtra, India",19.0760,72.8777,Asia/Kolkata,family_memory,B,male,job_change,2003,year,yes,astrologer_case
+P0002,1975-09-30,22:15,"Mumbai, Maharashtra, India",19.0760,72.8777,Asia/Kolkata,family_memory,B,male,property_purchase,2008-02,month,yes,astrologer_case

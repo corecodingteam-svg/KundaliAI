@@ -1,0 +1,159 @@
+# Learning layer settings (Stage 7, ADR 0008). Versioned data, not code.
+# The ML layer never changes astronomical calculations: it only proposes
+# rule weights and the horoscope factor weights of horoscope/config/scoring_v1.yaml.
+version: learning-1
+
+# Whose birth times are good enough for training (default: documented times
+# only). App users who did not state a time source are excluded unless
+# accept_self_reported_exact is switched on (owner decision, ADR 0008 §2).
+eligibility:
+  rodden_ratings: [AA, A]
+  time_sources: [birth_certificate, hospital_record]
+  accept_self_reported_exact: false
+
+# Event families: the unit Models A and B learn per. Each family maps the
+# fixed life-event taxonomy to life areas (for rule relevance), a polarity
+# (+1 the family is "good news", -1 "bad news") and the ages at which the
+# event is plausible (windows outside are never counted).
+# `surface: false` families are learned internally but never shown to users
+# as predictions (health and bereavement; CLAUDE.md sensitive topics).
+event_families:
+  marriage:
+    types: [marriage, engagement]
+    life_areas: [love_marriage]
+    polarity: 1
+    min_age: 18
+    max_age: 50
+  separation:
+    types: [divorce]
+    life_areas: [love_marriage]
+    polarity: -1
+    min_age: 18
+    max_age: 70
+  childbirth:
+    types: [childbirth]
+    life_areas: [family, love_marriage]
+    polarity: 1
+    min_age: 18
+    max_age: 50
+  career_rise:
+    types: [first_job, job_change, promotion, business_start]
+    life_areas: [career]
+    polarity: 1
+    min_age: 16
+    max_age: 70
+  career_setback:
+    types: [job_loss]
+    life_areas: [career]
+    polarity: -1
+    min_age: 16
+    max_age: 70
+  relocation:
+    types: [relocation, foreign_travel]
+    life_areas: [travel]
+    polarity: 1
+    min_age: 0
+    max_age: 90
+  property:
+    types: [property_purchase, vehicle_purchase]
+    life_areas: [wealth, family]
+    polarity: 1
+    min_age: 18
+    max_age: 90
+  education:
+    types: [education_milestone]
+    life_areas: [education]
+    polarity: 1
+    min_age: 5
+    max_age: 40
+  wealth_gain:
+    types: [financial_gain]
+    life_areas: [wealth]
+    polarity: 1
+    min_age: 16
+    max_age: 90
+  wealth_loss:
+    types: [financial_loss]
+    life_areas: [wealth]
+    polarity: -1
+    min_age: 16
+    max_age: 90
+  legal:
+    types: [legal_case]
+    life_areas: [career, wealth]
+    polarity: -1
+    min_age: 16
+    max_age: 90
+  spiritual:
+    types: [spiritual_initiation]
+    life_areas: [spirituality]
+    polarity: 1
+    min_age: 5
+    max_age: 100
+  health:
+    types: [major_illness, surgery, accident]
+    life_areas: [health]
+    polarity: -1
+    min_age: 0
+    max_age: 100
+    surface: false
+  bereavement:
+    types: [death_of_parent]
+    life_areas: [family]
+    polarity: -1
+    min_age: 0
+    max_age: 100
+    surface: false
+# `other` belongs to no family and is never used for training.
+
+# Model A: Beta-Binomial rule weights per rule x event family.
+rule_weights:
+  prior_strength: 20        # pseudo-observations behind base_weight
+  bound: 0.30               # weight stays within base_weight x (1 +/- bound)
+  min_observations: 50      # windows needed before a learned weight applies
+  window_level: antar       # activation windows counted: antar (Maha-Antar) periods
+  # true  = weight = base_weight x posterior hit rate / family hit rate (lift):
+  #         the prior still centres on base_weight (lift 1). DEFAULT.
+  # false = weight = posterior mean of the raw hit rate (literal reading of
+  #         the spec). Hit rates (~5-30% per window) sit far below base
+  #         weights (0.5-0.8), so every weight is pushed to the -30% floor and
+  #         a planted signal cannot be recovered (tested). Owner to confirm,
+  #         ADR 0008 §5.
+  calibrate_to_base_rate: true
+
+# Horoscope factor weights (scoring_v1.yaml factor_weight), tuned the same way
+# from prediction check-ins (happened / partly / did_not_happen).
+factor_weights:
+  prior_strength: 20
+  bound: 0.30
+  min_observations: 50
+  calibrate_to_base_rate: true   # same reasoning as rule_weights
+
+# Model B: LightGBM per event family on monthly feature rows.
+timing:
+  test_years: 3             # months in the last N years before the snapshot = held out
+  min_positive_train: 20    # positive months needed in train to fit a family
+  min_positive_test: 5
+  precision_at_k: 50
+  calibration_bins: 10
+  lightgbm:
+    n_estimators: 200
+    learning_rate: 0.05
+    num_leaves: 15
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    random_state: 7
+    deterministic: true
+    force_row_wise: true
+    n_jobs: 1
+    verbose: -1
+
+# Promotion gate: beat both baselines on held-out data with a person-level
+# bootstrap 95% confidence interval of the AUC difference above zero.
+evaluation:
+  bootstrap: 1000
+  seed: 7
+  confidence: 0.95

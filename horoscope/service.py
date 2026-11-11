@@ -18,13 +18,13 @@ from engine import __version__ as engine_version
 from engine.models import Chart, Planet
 from engine.varshphal import varsha_containing
 from horoscope.builder import build
-from horoscope.config import load_config
+from horoscope.config import ScoringConfig, load_config
 from horoscope.llm import Rephraser
 from horoscope.lucky import NEW_DELHI, Place
 from horoscope.models import Horoscope, Versions
 from horoscope.periods import IST, Period, PeriodKind, period_for
-from horoscope.scoring import Subject, score_period
-from rules.findings import build_findings, default_library
+from horoscope.scoring import PeriodScore, Subject, score_period
+from rules.findings import Override, build_findings, default_library
 from rules.models import ChartFindings
 
 
@@ -61,13 +61,41 @@ def generic_horoscope(
     lang: str,
     v: Versions,
     rephraser: Rephraser | None = None,
+    cfg: ScoringConfig | None = None,
 ) -> Horoscope:
-    """Horoscope for a Moon sign (1-12)."""
-    ps = score_period(Subject.generic(sign), period_for(kind, on))
+    """Horoscope for a Moon sign (1-12). ``cfg`` carries learned factor
+    weights when the learning flag is live (learning.live); else classical."""
+    ps = score_period(Subject.generic(sign), period_for(kind, on), cfg)
     return build(
         ps, kind="generic", lang=lang, subject=f"sign:{sign}", versions=v, ref_sign=sign,
-        place=NEW_DELHI, rephraser=rephraser,
+        place=NEW_DELHI, rephraser=rephraser, cfg=cfg,
     )  # fmt: skip
+
+
+def personal_scored(
+    chart: Chart,
+    kind: PeriodKind,
+    on: date,
+    lang: str,
+    v: Versions,
+    subject: str,
+    findings: ChartFindings | None = None,
+    rephraser: Rephraser | None = None,
+    cfg: ScoringConfig | None = None,
+    overrides: dict[str, Override] | None = None,
+) -> tuple[Horoscope, PeriodScore]:
+    """Personal horoscope plus its period score (area contributions are kept
+    with stored predictions for learning). ``cfg`` / ``overrides`` carry
+    learned factor and rule weights when learning is live."""
+    f = findings or build_findings(chart, overrides=overrides)
+    ps = score_period(Subject.personal(chart, f), personal_period(kind, on, chart), cfg)
+    b = chart.birth
+    place = Place("place.birth_place", b.latitude, b.longitude, b.tz_name)
+    h = build(
+        ps, kind="personal", lang=lang, subject=subject, versions=v, ref_sign=chart.lagna.sign,
+        place=place, rephraser=rephraser, cfg=cfg,
+    )  # fmt: skip
+    return h, ps
 
 
 def personal_horoscope(
@@ -79,18 +107,15 @@ def personal_horoscope(
     subject: str,
     findings: ChartFindings | None = None,
     rephraser: Rephraser | None = None,
+    cfg: ScoringConfig | None = None,
+    overrides: dict[str, Override] | None = None,
 ) -> Horoscope:
     """Horoscope for a natal chart. ``subject`` is the profile id (or a hash
     of the birth data for unsaved previews); it seeds variants and
     prediction ids. Lucky time uses the birth place."""
-    f = findings or build_findings(chart)
-    ps = score_period(Subject.personal(chart, f), personal_period(kind, on, chart))
-    b = chart.birth
-    place = Place("place.birth_place", b.latitude, b.longitude, b.tz_name)
-    return build(
-        ps, kind="personal", lang=lang, subject=subject, versions=v, ref_sign=chart.lagna.sign,
-        place=place, rephraser=rephraser,
-    )  # fmt: skip
+    return personal_scored(chart, kind, on, lang, v, subject, findings, rephraser, cfg, overrides)[
+        0
+    ]
 
 
 def birth_subject(chart: Chart) -> str:

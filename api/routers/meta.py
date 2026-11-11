@@ -2,9 +2,14 @@
 
 from fastapi import APIRouter
 
-from api.deps import Lang, active_ruleset_version, active_template_version, build_meta
+from api.deps import (
+    Lang,
+    active_model_version,
+    active_ruleset_version,
+    active_template_version,
+    build_meta,
+)
 from api.schemas.responses import Health, HealthResponse, VersionResponse, Versions
-from api.settings import get_settings
 from engine import __version__ as engine_version
 
 router = APIRouter(tags=["meta"])
@@ -19,13 +24,12 @@ def health(lang: Lang) -> HealthResponse:
 @router.get("/v1/version", response_model=VersionResponse)
 def version(lang: Lang) -> VersionResponse:
     """Engine, ruleset, template and model versions."""
-    s = get_settings()
     return VersionResponse(
         data=Versions(
             engine_version=engine_version,
             ruleset_version=active_ruleset_version(),
             template_version=active_template_version(),
-            model_version=s.model_version,
+            model_version=active_model_version(),
         ),
         meta=build_meta(lang),
     )

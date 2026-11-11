@@ -15,6 +15,14 @@ errors:
   birth_outside_range: Birth date must be between 1800 and 2399
   png_unavailable: Chart images in PNG format are temporarily unavailable
   internal_error: Something went wrong on our side
+  event_in_future: The event date is in the future
+  event_before_birth: The event date is before the date of birth
+  duplicate_event: This event is already recorded
+  event_batch_size: Please add between 3 and 5 past events
+  feedback_not_due: You can answer this once its time window has ended
+  unknown_consent_version: This consent notice version is not recognised
+  no_live_model: No promoted model is available to switch on
+  model_not_promotable: This model has not beaten both baselines and cannot be promoted
 disclaimer:
   guidance: >-
     Astrological guidance only. This is not medical, legal or financial advice.

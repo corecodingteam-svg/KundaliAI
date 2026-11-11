@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Protocol
 
+from horoscope.config import ScoringConfig
 from horoscope.models import Horoscope, Versions
 from horoscope.periods import Period
 from horoscope.service import HoroscopeCache, cache_key, generic_horoscope
@@ -54,6 +55,7 @@ def generate_set(
     store: Store,
     now: datetime,
     save: Callable[[Horoscope], object] | None = None,
+    cfg: ScoringConfig | None = None,
 ) -> Report:
     """All 12 signs × ``langs`` for ``period``; skips what is already cached."""
     cache = HoroscopeCache(store)
@@ -65,7 +67,7 @@ def generate_set(
             if store.get(key) is not None:
                 rep.skipped += 1
                 continue
-            h = generic_horoscope(sign, period.kind, period.start, lang, v)
+            h = generic_horoscope(sign, period.kind, period.start, lang, v, cfg=cfg)
             if save is not None:
                 save(h)
             cache.put(key, h, now, encrypted=False)

@@ -59,6 +59,53 @@ rule), `dos`, `donts`, `remedies` + `remedies_disclaimer`, `predictions[]`
 `GET /v1/profiles/{id}/horoscope` and `/charts/{varga}/image` use the same
 builders once profiles are stored (Stage 8).
 
+## Stage 7: life events, check-ins, consent, learning
+
+**For the app (contract only, live in Stage 8).** The drafts are updated:
+- `POST /v1/profiles/{id}/events` (month/year precision: send the first day)
+- `POST /v1/profiles/{id}/events/batch`: onboarding, 3-5 past events, all or
+  nothing
+- `GET /v1/feedback/pending`: items now carry `area` and `kind`
+- `POST /v1/predictions/{id}/feedback`: allowed only after the window ends;
+  409 `feedback_not_due` before
+- `POST /v1/horoscope/reactions`: thumbs up/down, engagement only, never an
+  accuracy label
+- `PUT /v1/me/consent`: `consent_text_version` `2026-11-v1`; the text is the
+  i18n key `consent.training.v1` (en + hi)
+
+Life events now return `source` (`user` / `astrologer` / `import`). New
+error codes:
+- `event_in_future`, `event_before_birth`, `duplicate_event` (409)
+- `event_batch_size`, `feedback_not_due` (409)
+- `unknown_consent_version`
+
+**Live now, internal only (Test Console, tester role).** All under
+`/v1/console/`:
+- `subjects`: enable events for a saved test profile
+- `profiles/{id}/events` (+ `/batch`, `PATCH` verified, `DELETE`)
+- `profiles/{id}/consent`
+- `profiles/{id}/horoscope`: generate and store, with live and shadow
+  scores
+- `profiles/{id}/predictions`
+- `profiles/{id}/feedback/pending`
+- `predictions/{id}/feedback`
+- `profiles/{id}/reactions`
+- `learning`
+
+These endpoints refuse app users' profiles (404).
+
+**Live, admin only.**
+- `GET/PUT /v1/admin/learning`: the `learning.live` flag; 409
+  `no_live_model`
+- `GET /v1/admin/models`, `POST /v1/admin/models/{id}/promote` (409
+  `model_not_promotable`) and `/retire`
+- `GET /v1/admin/reports/learning`
+- `GET /v1/admin/review-queue`, `POST /v1/admin/review-queue/{id}/decision`
+
+`meta.model_version` is `none` while learning is in shadow mode. It becomes
+the promoted model's id only after an admin switches `learning.live` on.
+See `docs/LEARNING.md`.
+
 ## Questions or changes
 
 Propose contract changes before building against a new shape. Draft
