@@ -245,6 +245,23 @@ Read-only:
 
 Promotion is an admin action (`docs/LEARNING.md`).
 
+## Look and birth-details fields
+
+- **Light and dark mode:** menu ⋮ (top right) → Settings → Theme (Light,
+  Dark or System; the browser remembers it). Both modes are designed
+  (`.streamlit/config.toml`).
+- **Accent colour:** sidebar → Appearance → Saffron (default), Indigo,
+  Teal, Maroon, or **Brand colour** (any hex from the colour picker).
+- **Date of birth:** DD/MM/YYYY (type day, month, year, or use the
+  calendar); 1800-2399. All other dates in the console use DD/MM/YYYY too.
+- **Time of birth:** 12-hour with AM/PM, or 24-hour; hour, minute and
+  second pickers; the result is shown both ways ("10:30:00 PM · 22:30:00").
+  "Birth time unknown" uses 12:00 noon and sets the accuracy to unknown.
+- **Manual override:** coordinates with N/E-positive hints, the time zone
+  from a list, and a fixed UTC offset as sign + hours + minutes + seconds.
+- A summary line confirms the full birth before computing; loading a saved
+  profile fills every field.
+
 ## Project info page
 
 **Project info** (last item in the navigation) explains the whole project in

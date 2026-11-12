@@ -53,6 +53,9 @@ for checking that work.
 - This console: birth details in, complete kundali out (charts, planets,
   houses, dasha tree, panchang, transits, Ashtakavarga, raw data), North
   and South Indian charts, English and Hindi.
+- Clean light and dark themes with selectable accent colours (or a brand
+  colour); birth time in 12-hour (AM/PM) or 24-hour with seconds, dates as
+  DD/MM/YYYY, and a summary line that confirms the birth before computing.
 - Accuracy tools: compare with reference software, golden suite, reviewer
   verdicts (correct / incorrect / unsure) and an accuracy dashboard.
 

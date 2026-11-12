@@ -16,6 +16,7 @@ from collections.abc import Sequence
 from datetime import UTC, date, datetime, time
 from pathlib import Path
 from typing import Any
+from zoneinfo import available_timezones
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -34,7 +35,14 @@ from tests.golden.schema import (  # noqa: E402
     save_cases,
     save_panchang_cases,
 )
-from tools.console import firebase_auth, learning_pages, question_pages, store, views  # noqa: E402
+from tools.console import (  # noqa: E402
+    firebase_auth,
+    learning_pages,
+    question_pages,
+    store,
+    theme,
+    views,
+)
 from tools.console.accuracy import (  # noqa: E402
     Diff,
     compare_chart,
@@ -141,9 +149,11 @@ def login(cfg: ConsoleConfig) -> bool:
         return True
     firebase = cfg.auth_mode == "firebase"
     box = st.empty()
-    with box.container():
-        st.title(L("console.title"))
-        st.caption(L("console.login_firebase_hint" if firebase else "console.login_hint"))
+    with box.container(), st.columns([1, 1.3, 1])[1]:
+        theme.login_header(
+            L("console.title"),
+            L("console.login_firebase_hint" if firebase else "console.login_hint"),
+        )
         if st.session_state.get("failures", 0) >= MAX_LOGIN_FAILURES:
             st.error(L("console.login_locked"))
             return False
@@ -151,7 +161,9 @@ def login(cfg: ConsoleConfig) -> bool:
             label = "console.email" if firebase else "console.username"
             name = st.text_input(L(label), key="login_user")
             password = st.text_input(L("console.password"), type="password", key="login_pw")
-            submitted = st.form_submit_button(L("console.login"))
+            submitted = st.form_submit_button(
+                L("console.login"), type="primary", use_container_width=True
+            )
         if not submitted:
             return False
         if firebase:
@@ -187,15 +199,32 @@ def _parse_time(text: str) -> str | None:
     return None
 
 
+def _two(n: int) -> str:
+    return f"{n:02d}"
+
+
+MIN_DAY, MAX_DAY = date(1800, 1, 2), date(2399, 12, 30)  # engine range
+TIME_ZONES = sorted(available_timezones())
+
+
 def place_picker(cfg: ConsoleConfig, prefix: str, defaults: dict[str, Any]) -> dict[str, Any]:
-    """Search + choose a place; returns place dict (name, lat, lng, tz, region)."""
-    q = st.text_input(L("console.place"), value=defaults.get("name", ""), key=f"{prefix}_q")
+    """Search + choose a place; returns place dict (name, lat, lng, tz, region,
+    utc_offset). A new search pick refreshes the manual-override fields."""
+    ss = st.session_state
+    lat_k, lng_k, tz_k = f"{prefix}_lat", f"{prefix}_lng", f"{prefix}_tz"
+    ss.setdefault(lat_k, float(defaults["latitude"]))
+    ss.setdefault(lng_k, float(defaults["longitude"]))
+    ss.setdefault(tz_k, defaults["timezone"] if defaults["timezone"] in TIME_ZONES else "UTC")
+    q = st.text_input(
+        L("console.place"), value=defaults.get("name", ""), key=f"{prefix}_q",
+        placeholder=L("console.place_placeholder"),
+    )  # fmt: skip
     if st.button(L("console.search_place"), key=f"{prefix}_search") and q.strip():
         try:
-            st.session_state[f"{prefix}_results"] = client(cfg).search_places(q)
+            ss[f"{prefix}_results"] = client(cfg).search_places(q)
         except ApiError as exc:
             st.error(L("console.error.api", detail=str(exc)))
-    results = st.session_state.get(f"{prefix}_results", [])
+    results = ss.get(f"{prefix}_results", [])
     place = dict(defaults)
     if results:
         labels = [
@@ -208,7 +237,7 @@ def place_picker(cfg: ConsoleConfig, prefix: str, defaults: dict[str, Any]) -> d
             format_func=lambda k: labels[k],
             key=f"{prefix}_pick",
         )
-        r = results[i]
+        r = results[i if isinstance(i, int) else 0]
         place = {
             "name": f"{r['name']}, {r.get('admin1') or ''}, {r['country']}",
             "latitude": r["latitude"],
@@ -216,31 +245,24 @@ def place_picker(cfg: ConsoleConfig, prefix: str, defaults: dict[str, Any]) -> d
             "timezone": r["timezone"],
             "region": r.get("region"),
         }
+        if ss.get(f"{prefix}_picked") != r.get("geoname_id"):
+            ss[f"{prefix}_picked"] = r.get("geoname_id")
+            ss[lat_k], ss[lng_k] = float(r["latitude"]), float(r["longitude"])
+            ss[tz_k] = r["timezone"] if r["timezone"] in TIME_ZONES else "UTC"
     with st.expander(L("console.manual_override")):
-        place["latitude"] = st.number_input(
-            L("console.latitude"),
-            -90.0,
-            90.0,
-            float(place["latitude"]),
-            format="%.4f",
-            key=f"{prefix}_lat",
+        c = st.columns(2)
+        place["latitude"] = c[0].number_input(
+            L("console.latitude"), -90.0, 90.0, format="%.4f", step=0.0001, key=lat_k,
+            help=L("console.lat_hint"),
+        )  # fmt: skip
+        place["longitude"] = c[1].number_input(
+            L("console.longitude"), -180.0, 180.0, format="%.4f", step=0.0001, key=lng_k,
+            help=L("console.lng_hint"),
+        )  # fmt: skip
+        place["timezone"] = st.selectbox(
+            L("console.timezone"), TIME_ZONES, key=tz_k, help=L("console.timezone_hint")
         )
-        place["longitude"] = st.number_input(
-            L("console.longitude"),
-            -180.0,
-            180.0,
-            float(place["longitude"]),
-            format="%.4f",
-            key=f"{prefix}_lng",
-        )
-        place["timezone"] = st.text_input(
-            L("console.timezone"), place["timezone"], key=f"{prefix}_tz"
-        )
-        place["utc_offset"] = st.text_input(
-            L("console.utc_offset_override"),
-            place.get("utc_offset") or "",
-            key=f"{prefix}_off",
-        )
+        place["utc_offset"] = offset_inputs(prefix)
     st.caption(
         L(
             "console.place_summary",
@@ -251,6 +273,132 @@ def place_picker(cfg: ConsoleConfig, prefix: str, defaults: dict[str, Any]) -> d
         )
     )
     return place
+
+
+def offset_inputs(prefix: str) -> str | None:
+    """Optional fixed UTC offset as sign + hours + minutes + seconds
+    (e.g. pre-1955 Bombay Time +04:51, Calcutta Time +05:53:20)."""
+    ss = st.session_state
+    if not st.checkbox(
+        L("console.offset_on"), key=f"{prefix}_offon", help=L("console.offset_help")
+    ):
+        return None
+    for k, v in (("_offsign", "+"), ("_offh", 5), ("_offm", 30), ("_offs", 0)):
+        ss.setdefault(f"{prefix}{k}", v)
+    c = st.columns(4)
+    sign = c[0].selectbox(L("console.offset_sign"), ["+", "-"], key=f"{prefix}_offsign")
+    hh = c[1].selectbox(L("console.hour"), list(range(15)), format_func=_two, key=f"{prefix}_offh")
+    mm = c[2].selectbox(
+        L("console.minute"), list(range(60)), format_func=_two, key=f"{prefix}_offm"
+    )
+    sec = c[3].selectbox(
+        L("console.second"), list(range(60)), format_func=_two, key=f"{prefix}_offs"
+    )
+    text = f"{sign}{hh:02d}:{mm:02d}" + (f":{sec:02d}" if sec else "")
+    st.caption(L("console.offset_preview", offset=text))
+    return text
+
+
+def _seed_offset(prefix: str, offset: str | None) -> None:
+    ss = st.session_state
+    ss[f"{prefix}_offon"] = bool(offset)
+    if offset:
+        parts = [int(x) for x in offset[1:].split(":")] + [0, 0]
+        ss[f"{prefix}_offsign"] = offset[0]
+        ss[f"{prefix}_offh"], ss[f"{prefix}_offm"], ss[f"{prefix}_offs"] = parts[:3]
+
+
+def _time_labels(tv: time) -> tuple[str, str]:
+    h12 = tv.hour % 12 or 12
+    half = L("console.ampm.pm" if tv.hour >= 12 else "console.ampm.am")
+    return f"{h12:02d}:{tv.minute:02d}:{tv.second:02d} {half}", tv.isoformat()
+
+
+def time_inputs(prefix: str) -> time | None:
+    """Time of birth: 12-hour (with AM/PM) or 24-hour, hours, minutes and
+    seconds; or "time unknown". The canonical value survives a format switch."""
+    ss = st.session_state
+    tv: time = ss.get(f"{prefix}_tval", time(10, 30))
+    if st.checkbox(L("console.time_unknown"), key=f"{prefix}_tunk"):
+        st.caption(L("console.time_unknown_note"))
+        return None
+    fmt = choose(
+        L("console.time_format"), ["h12", "h24"], f"{prefix}_tfmt", "console.time_format_option",
+        radio=True, horizontal=True,
+    )  # fmt: skip
+    ss.setdefault(f"{prefix}_min", tv.minute)
+    ss.setdefault(f"{prefix}_sec", tv.second)
+    if fmt == "h12":
+        ss.setdefault(f"{prefix}_h12", tv.hour % 12 or 12)
+        ss.setdefault(f"{prefix}_ampm__value", "pm" if tv.hour >= 12 else "am")
+        c = st.columns([1, 1, 1, 1.3])
+        h12 = c[0].selectbox(
+            L("console.hour"), list(range(1, 13)), format_func=_two, key=f"{prefix}_h12"
+        )
+        minute = c[1].selectbox(
+            L("console.minute"), list(range(60)), format_func=_two, key=f"{prefix}_min"
+        )
+        sec = c[2].selectbox(
+            L("console.second"), list(range(60)), format_func=_two, key=f"{prefix}_sec"
+        )
+        half = choose(
+            L("console.ampm.label"), ["am", "pm"], f"{prefix}_ampm", "console.ampm", container=c[3]
+        )
+        hour = (h12 % 12) + (12 if half == "pm" else 0)
+    else:
+        ss.setdefault(f"{prefix}_h24", tv.hour)
+        c24 = st.columns(3)
+        hour = c24[0].selectbox(
+            L("console.hour"), list(range(24)), format_func=_two, key=f"{prefix}_h24"
+        )
+        minute = c24[1].selectbox(
+            L("console.minute"), list(range(60)), format_func=_two, key=f"{prefix}_min"
+        )
+        sec = c24[2].selectbox(
+            L("console.second"), list(range(60)), format_func=_two, key=f"{prefix}_sec"
+        )
+    tv = time(int(hour), int(minute), int(sec))
+    ss[f"{prefix}_tval"] = tv
+    if fmt == "h12":
+        ss.pop(f"{prefix}_h24", None)
+    else:
+        ss.pop(f"{prefix}_h12", None)
+        ss.pop(f"{prefix}_ampm__value", None)
+    t12, t24 = _time_labels(tv)
+    st.markdown(
+        f'<span class="kx-pill">{L("console.time_preview", t12=t12, t24=t24)}</span>',
+        unsafe_allow_html=True,
+    )
+    return tv
+
+
+def seed_birth(prefix: str, birth: dict[str, Any]) -> None:
+    """Put a saved birth into the form widgets (before they render)."""
+    ss = st.session_state
+    if birth.get("date"):
+        ss[f"{prefix}_date"] = date.fromisoformat(birth["date"])
+    known = bool(birth.get("time"))
+    ss[f"{prefix}_tunk"] = not known
+    if known:
+        ss[f"{prefix}_tval"] = time.fromisoformat(birth["time"])
+        for k in ("_h12", "_h24", "_min", "_sec", "_ampm__value"):
+            ss.pop(f"{prefix}{k}", None)
+        for code in served_languages():
+            ss.pop(f"{prefix}_ampm_{code}", None)
+    acc = birth.get("time_accuracy")
+    if acc in ACCURACY and acc != "unknown":
+        ss[f"{prefix}_acc__value"] = acc
+        for code in served_languages():
+            ss.pop(f"{prefix}_acc_{code}", None)
+    place = birth.get("place") or {}
+    if place:
+        ss[f"{prefix}_q"] = place.get("name", "")
+        ss.pop(f"{prefix}_results", None)
+        ss.pop(f"{prefix}_picked", None)
+        ss[f"{prefix}_lat"] = float(place["latitude"])
+        ss[f"{prefix}_lng"] = float(place["longitude"])
+        ss[f"{prefix}_tz"] = place.get("timezone") if place.get("timezone") in TIME_ZONES else "UTC"
+    _seed_offset(prefix, birth.get("utc_offset"))
 
 
 DEFAULT_PLACE = {
@@ -265,35 +413,38 @@ DEFAULT_PLACE = {
 def birth_inputs(
     cfg: ConsoleConfig, prefix: str, saved: dict[str, Any] | None = None
 ) -> dict[str, Any] | None:
-    """Date/time/accuracy/place widgets -> API BirthDetails dict (None if invalid)."""
+    """Date / time / accuracy / place widgets -> API BirthDetails dict."""
     saved = saved or {}
-    d0 = date.fromisoformat(saved["date"]) if saved.get("date") else date(1990, 8, 15)
-    picked = st.date_input(
-        L("console.date_of_birth"),
-        d0,
-        min_value=date(1800, 1, 2),
-        max_value=date(2100, 12, 31),
-        key=f"{prefix}_date",
+    ss = st.session_state
+    ss.setdefault(
+        f"{prefix}_date",
+        date.fromisoformat(saved["date"]) if saved.get("date") else date(1990, 8, 15),
     )
-    typed = st.text_input(L("console.date_typed"), "", key=f"{prefix}_date_typed")
-    if typed.strip():
-        parsed = _parse_date(typed)
-        if parsed is None:
-            st.error(L("console.date_invalid"))
-            return None
-        picked = parsed
-    tm = st.text_input(L("console.time_of_birth"), saved.get("time", "10:30"), key=f"{prefix}_time")
-    accuracy = choose(L("console.time_accuracy"), ACCURACY, f"{prefix}_acc", "time_accuracy")
-    time_iso = _parse_time(tm) if tm.strip() else None
-    if tm.strip() and time_iso is None:
-        st.error(L("console.time_invalid"))
-        return None
+    st.subheader(L("console.section.datetime"))
+    picked = st.date_input(
+        L("console.date_of_birth"), min_value=MIN_DAY, max_value=MAX_DAY, format="DD/MM/YYYY",
+        key=f"{prefix}_date", help=L("console.date_hint"),
+    )  # fmt: skip
+    st.markdown(f"**{L('console.time_of_birth')}**")
+    tv = time_inputs(prefix)
+    accuracy = "unknown"
+    if tv is not None:
+        accuracy = choose(
+            L("console.time_accuracy"), [a for a in ACCURACY if a != "unknown"], f"{prefix}_acc",
+            "time_accuracy",
+        )  # fmt: skip
+    st.subheader(L("console.section.place"))
     place = place_picker(cfg, prefix, saved.get("place", DEFAULT_PLACE))
     offset = place.pop("utc_offset", "") or None
+    t12 = _time_labels(tv)[0] if tv is not None else L("console.time_unknown_short")
+    st.markdown(
+        f'<span class="kx-pill">{L("console.birth_summary", date=picked.strftime("%d/%m/%Y"), time=t12, place=place["name"], tz=place["timezone"], offset=offset or L("console.offset_rules"))}</span>',
+        unsafe_allow_html=True,
+    )  # i18n: ignore (markup around translated text)
     birth: dict[str, Any] = {
         "date": picked.isoformat(),
-        "time": time_iso,
-        "time_accuracy": accuracy if time_iso else "unknown",
+        "time": tv.isoformat() if tv is not None else None,
+        "time_accuracy": accuracy,
         "place": {k: v for k, v in place.items() if v is not None},
     }
     if offset:
@@ -301,10 +452,26 @@ def birth_inputs(
     return birth
 
 
+def appearance() -> None:
+    """Accent colour (presets or a brand hex) and the current light/dark mode."""
+    with st.expander(L("console.appearance"), icon=":material/palette:"):
+        accent = choose(
+            L("console.accent"), [*theme.ACCENTS, "custom"], "accent", "console.accent_option",
+            radio=True, horizontal=True,
+        )  # fmt: skip
+        theme.swatches()
+        if accent == "custom":
+            st.session_state.setdefault("accent_hex", "#D9661F")
+            st.color_picker(L("console.accent_custom"), key="accent_hex")
+        mode = "dark" if theme.is_dark() else "light"
+        st.caption(L("console.mode_now", mode=L(f"console.mode_option.{mode}")))
+        st.caption(L("console.mode_hint"))
+
+
 def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
     with st.sidebar:
         st.write(L("console.signed_in_as", user=st.session_state.user))
-        if st.button(L("console.logout")):
+        if st.button(L("console.logout"), icon=":material/logout:"):
             for k in list(st.session_state):
                 del st.session_state[k]
             st.rerun()
@@ -316,11 +483,20 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
             horizontal=True,
             key="lang_pick",
         )
+        appearance()
         st.divider()
         saved = profile_loader(cfg)
+        sig = json.dumps(saved, sort_keys=True) if saved else None
+        if sig and st.session_state.get("loaded_sig") != sig:  # a newly picked profile
+            seed_birth("p1", saved or {})
+            st.session_state["name"] = (saved or {}).get("name", "")
+        st.session_state["loaded_sig"] = sig
+        st.subheader(L("console.section.person"))
+        st.session_state.setdefault("name", "")
         name = st.text_input(
-            L("console.name_optional"), saved.get("name", "") if saved else "", key="name"
-        )
+            L("console.name_optional"), key="name", max_chars=100,
+            placeholder=L("console.name_placeholder"),
+        )  # fmt: skip
         birth = birth_inputs(cfg, "p1", saved)
         st.subheader(L("console.settings"))
         ayanamsa = choose(
@@ -343,7 +519,12 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
             "console.month_option",
         )
         transit = st.date_input(
-            L("console.transit_date"), date.today(), key="transit"  # noqa: DTZ011
+            L("console.transit_date"),
+            date.today(),  # noqa: DTZ011 (console default: today's date on this machine)
+            key="transit",
+            min_value=MIN_DAY,
+            max_value=MAX_DAY,
+            format="DD/MM/YYYY",
         )
         if birth is None:
             return None
@@ -354,8 +535,10 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
             "include_dasha_tree": True,
             "at": datetime.combine(transit, time(6, 30), tzinfo=UTC).isoformat(),
         }
-        c1, c2 = st.columns(2)
-        if c1.button(L("console.compute"), type="primary", key="compute"):
+        if st.button(
+            L("console.compute"), type="primary", key="compute", icon=":material/auto_awesome:",
+            use_container_width=True,
+        ):  # fmt: skip
             compute(cfg, body)
         if st.session_state.get("resp"):
             m = st.session_state.resp["data"]["chart"]["moment"]
@@ -368,7 +551,10 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
                 )
                 + (f" ({', '.join(flags)})" if flags else "")
             )
-        if c2.button(L("console.save_profile"), key="save_profile"):
+        if st.button(
+            L("console.save_profile"), key="save_profile", icon=":material/bookmark_add:",
+            use_container_width=True,
+        ):  # fmt: skip
             try:
                 store.save_profile(
                     cfg.database_url,
@@ -630,7 +816,10 @@ def tab_horoscope(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
     default_day = date.fromisoformat(body["at"][:10])
     c1, c2 = st.columns(2)
     period = choose(L("console.horoscope_period"), PERIODS, "h_period", "period", container=c1)
-    on = c2.date_input(L("console.horoscope_date"), default_day, key="h_date")
+    on = c2.date_input(
+        L("console.horoscope_date"), default_day, key="h_date",
+        min_value=MIN_DAY, max_value=MAX_DAY, format="DD/MM/YYYY",
+    )  # fmt: skip
     if st.button(L("console.horoscope_go"), type="primary", key="h_go"):
         moon = next(p for p in resp["data"]["chart"]["planets"] if p["planet"] == "moon")
         api = client(cfg)
@@ -1058,7 +1247,7 @@ def tab_compare(cfg: ConsoleConfig) -> None:
 
 def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per tab)
     sidebar(cfg)
-    st.title(L("console.title"))
+    st.header(L("console.page.kundali"))
     resp = st.session_state.get("resp")
     if not resp:
         st.info(L("console.start_hint", button=L("console.compute")))
@@ -1262,10 +1451,23 @@ def info_page() -> None:
     st.markdown(path.read_text(encoding="utf-8"))
 
 
+def _accent() -> str:
+    """The chosen accent, read from the widget itself (this run's click),
+    not from the value saved at the end of the previous run."""
+    options = [*theme.ACCENTS, "custom"]
+    shown = str(st.session_state.get(f"accent_{lang()}", ""))
+    labels = {L(f"console.accent_option.{o}"): o for o in options}
+    name = labels.get(shown) or str(st.session_state.get("accent__value", theme.DEFAULT_ACCENT))
+    return theme.accent_hex(name, st.session_state.get("accent_hex"))
+
+
 def main() -> None:
-    st.set_page_config(page_title=t("console.page_title", "en"), layout="wide")
+    st.set_page_config(
+        page_title=t("console.page_title", "en"), page_icon=":material/brightness_7:", layout="wide"
+    )
     cfg = load_config()
     st.session_state.setdefault("lang", "en")
+    theme.inject(_accent())
     if cfg.env not in ALLOWED_ENVS:
         st.error(L("console.env_refused", envs=", ".join(ALLOWED_ENVS), env=cfg.env))
         st.stop()
@@ -1278,36 +1480,53 @@ def main() -> None:
             st.stop()
     if not login(cfg):
         st.stop()
+    theme.banner(
+        L("console.title"),
+        L("console.banner_sub"),
+        [cfg.env.upper(), st.session_state.get("user", ""), catalog().info(lang()).native_name],
+    )
     page = st.navigation(
         [
             st.Page(
                 lambda: kundali_page(cfg),
                 title=L("console.page.kundali"),
+                icon=":material/auto_awesome:",
                 url_path="kundali",
                 default=True,
             ),
-            st.Page(lambda: golden_page(cfg), title=L("console.page.golden"), url_path="golden"),
+            st.Page(
+                lambda: golden_page(cfg),
+                title=L("console.page.golden"),
+                url_path="golden",
+                icon=":material/verified:",
+            ),
             st.Page(
                 lambda: dashboard_page(cfg),
                 title=L("console.page.dashboard"),
+                icon=":material/monitoring:",
                 url_path="dashboard",
             ),
             st.Page(
                 lambda: learning_pages.events_page(cfg, client(cfg)),
                 title=L("console.page.events"),
+                icon=":material/event_note:",
                 url_path="events",
             ),
             st.Page(
                 lambda: learning_pages.learning_page(client(cfg)),
                 title=L("console.page.learning"),
+                icon=":material/model_training:",
                 url_path="learning",
             ),
             st.Page(
                 lambda: question_pages.backtest_page(client(cfg)),
                 title=L("console.page.backtest"),
+                icon=":material/history:",
                 url_path="backtest",
             ),
-            st.Page(info_page, title=L("console.page.info"), url_path="info"),
+            st.Page(
+                info_page, title=L("console.page.info"), url_path="info", icon=":material/info:"
+            ),
         ]
     )
     page.run()

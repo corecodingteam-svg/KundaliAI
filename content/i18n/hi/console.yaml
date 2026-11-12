@@ -13,6 +13,37 @@ console:
   signed_in_as: "**{user}** के रूप में साइन इन"
   env_refused: "कंसोल केवल {envs} में चलता है (KUNDALI_ENV={env})।"
   no_users: कोई टेस्टर खाता सेट नहीं है (KUNDALI_CONSOLE_USERS)।
+  place_placeholder: जैसे Lucknow या लखनऊ
+  name_placeholder: जैसे आशा वर्मा
+  date_hint: DD/MM/YYYY में लिखें (जैसे 15/08/1990) या कैलेंडर से चुनें। 1800-2399।
+  lat_hint: दशमलव अंश; उत्तर धनात्मक, दक्षिण ऋणात्मक (लखनऊ 26.8467)।
+  lng_hint: दशमलव अंश; पूर्व धनात्मक, पश्चिम ऋणात्मक (लखनऊ 80.9462)।
+  timezone_hint: स्थान का IANA समय-क्षेत्र; ऐतिहासिक नियम (जैसे 1955 से पहले का भारत) अपने-आप लगते हैं।
+  offset_on: समय-क्षेत्र नियमों की जगह तय UTC अंतर का उपयोग करें
+  offset_help: केवल तब जब जन्म-रिकॉर्ड में अलग घड़ी लिखी हो, जैसे 1955 से पहले बॉम्बे टाइम +04:51 या कलकत्ता टाइम +05:53:20।
+  offset_sign: चिह्न
+  offset_preview: "UTC अंतर: {offset}"
+  offset_rules: समय-क्षेत्र नियम
+  hour: घंटा
+  minute: मिनट
+  second: सेकंड
+  ampm: {label: AM / PM, am: AM (पूर्वाह्न), pm: PM (अपराह्न)}
+  time_unknown: जन्म समय ज्ञात नहीं
+  time_unknown_note: दोपहर 12:00 बजे का समय लिया जाता है; सटीक समय पर निर्भर परिणाम (लग्न, भाव, वर्ग) कम भरोसेमंद होते हैं।
+  time_unknown_short: समय ज्ञात नहीं
+  time_format: घड़ी
+  time_format_option: {h12: 12-घंटे (AM/PM), h24: 24-घंटे}
+  time_preview: "{t12} · {t24} (24-घंटे)"
+  birth_summary: "जन्म {date}, {time}, {place} · {tz} · {offset}"
+  section: {person: व्यक्ति, datetime: जन्म तिथि और समय, place: जन्म स्थान}
+  appearance: रूप-रंग
+  accent: मुख्य रंग
+  accent_option: {saffron: केसरिया, indigo: नील, teal: हरित-नील, maroon: मैरून, custom: ब्रांड रंग}
+  accent_custom: ब्रांड रंग (कोई भी hex)
+  mode_now: "अभी मोड: {mode}"
+  mode_option: {light: हल्का, dark: गहरा}
+  mode_hint: "हल्का / गहरा बदलें: मेनू ⋮ (ऊपर दाएँ) → Settings → Theme। ब्राउज़र इसे याद रखता है।"
+  banner_sub: वैदिक इंजन · जाँच और सत्यापन
   info:
     fallback: यह पेज अभी अनुवादित नहीं है; अंग्रेज़ी में दिखाया जा रहा है।
   email: ईमेल
@@ -31,13 +62,13 @@ console:
   manual_override: मैन्युअल बदलाव (अक्षांश / देशांतर / समय क्षेत्र / UTC अंतर)
   latitude: अक्षांश
   longitude: देशांतर
-  timezone: IANA समय क्षेत्र
+  timezone: समय-क्षेत्र
   utc_offset_override: UTC अंतर बदलें (जैसे +04:51), खाली = समय क्षेत्र के नियम
   place_summary: "{name} · अक्षांश {lat}, देशांतर {lng}, {tz}"
-  date_of_birth: जन्म तिथि
+  date_of_birth: जन्म तिथि (DD/MM/YYYY)
   date_typed: …या DD-MM-YYYY लिखें
   date_invalid: तिथि DD-MM-YYYY रूप में होनी चाहिए
-  time_of_birth: जन्म समय (HH:MM या HH:MM:SS)
+  time_of_birth: जन्म समय
   time_invalid: समय HH:MM या HH:MM:SS रूप में होना चाहिए
   time_accuracy: जन्म समय की सटीकता
   settings: सेटिंग्स

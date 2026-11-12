@@ -1,0 +1,93 @@
+/* Test & Validation Console: accent colour, fonts and a few branded blocks.
+   Mode colours (light/dark) come from .streamlit/config.toml; this file only
+   adds the accent (--kx-accent, set per run) and layout polish. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap");
+
+:root {
+  --kx-accent: #D9661F;
+  --kx-accent-soft: rgba(217, 102, 31, 0.12);
+  --kx-accent-ink: #ffffff;
+}
+
+/* ---------------------------------------------------------------- accent */
+[data-testid="stBaseButton-primary"],
+[data-testid="stBaseButton-primaryFormSubmit"] {
+  background: var(--kx-accent) !important;
+  border-color: var(--kx-accent) !important;
+  color: var(--kx-accent-ink) !important;
+  font-weight: 600;
+  box-shadow: 0 2px 10px var(--kx-accent-soft);
+}
+[data-testid="stBaseButton-primary"]:hover,
+[data-testid="stBaseButton-primaryFormSubmit"]:hover { filter: brightness(1.06); }
+[data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+  border-color: var(--kx-accent) !important;
+  color: var(--kx-accent) !important;
+}
+[data-testid="stTab"][aria-selected="true"],
+[data-testid="stTab"][aria-selected="true"] p { color: var(--kx-accent) !important; }
+[data-testid="stTab"] .react-aria-SelectionIndicator { background-color: var(--kx-accent) !important; }
+[data-testid="stMarkdownContainer"] a { color: var(--kx-accent); }
+[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child,
+[data-testid="stCheckbox"] label[data-selected="true"] > span + div {
+  background-color: var(--kx-accent) !important;
+  border-color: var(--kx-accent) !important;
+}
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background: var(--kx-accent-soft) !important;
+  border-left: 3px solid var(--kx-accent);
+}
+[data-testid="stSidebarNav"] a[aria-current="page"] span { color: var(--kx-accent) !important; font-weight: 600; }
+
+/* ---------------------------------------------------------------- layout */
+.block-container { padding-top: 3.2rem; max-width: 1400px; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+[data-testid="stMetric"] {
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 0.8rem;
+  padding: 0.8rem 1rem;
+  background: var(--kx-accent-soft);
+}
+[data-testid="stMetricValue"] { font-weight: 700; }
+[data-testid="stExpander"] details { border-radius: 0.7rem; }
+[data-testid="stSidebar"] [data-testid="stHeading"] h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+  margin-top: 0.4rem;
+}
+
+/* ---------------------------------------------------------------- blocks */
+.kx-banner {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem; margin-bottom: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, var(--kx-accent) 0%, color-mix(in srgb, var(--kx-accent) 55%, #3b1d5e) 100%);
+  color: #fff;
+  box-shadow: 0 8px 28px var(--kx-accent-soft);
+}
+.kx-banner .kx-title { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.kx-banner .kx-sub { font-size: 0.9rem; opacity: 0.9; }
+.kx-banner .kx-badges { margin-left: auto; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.kx-badge {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2); color: #fff; white-space: nowrap;
+}
+.kx-mark { width: 44px; height: 44px; flex: none; }
+.kx-login {
+  max-width: 440px; margin: 6vh auto 1rem; text-align: center;
+}
+.kx-login .kx-mark { width: 72px; height: 72px; margin: 0 auto 0.6rem; display: block; }
+.kx-login .kx-title { font-size: 1.6rem; font-weight: 700; }
+.kx-login .kx-sub { opacity: 0.75; margin-top: 0.3rem; }
+.kx-pill {
+  display: inline-block; padding: 0.35rem 0.75rem; border-radius: 0.6rem;
+  background: var(--kx-accent-soft); border: 1px solid var(--kx-accent);
+  font-size: 0.85rem; line-height: 1.4;
+}
+.kx-time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.kx-swatches { display: flex; gap: 0.35rem; margin: 0.2rem 0 0.4rem; }
+.kx-swatch { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(128,128,128,0.3); }

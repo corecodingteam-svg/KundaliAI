@@ -86,7 +86,9 @@ def ask_tab(cfg: ConsoleConfig, api: ApiClient) -> None:
                       _fmt("question.type", "console.ask.type_auto"), "ask_type")  # fmt: skip
         years = c[2].slider(L("console.ask.range"), 1, 15, 5, key="ask_years")
         c2 = st.columns(3)
-        as_of = c2[0].date_input(L("console.ask.as_of"), value=_today(), key="ask_as_of")
+        as_of = c2[0].date_input(
+            L("console.ask.as_of"), value=_today(), key="ask_as_of", format="DD/MM/YYYY"
+        )
         mode = _pick(c2[1], "radio", L("console.ask.karaka_mode"), ["neutral", "traditional"],
                      lambda m: L(f"console.ask.karaka_{m}"), "ask_mode", horizontal=True)  # fmt: skip
         gender = c2[2].selectbox(L("console.ask.gender"), ["", "female", "male"], key="ask_gender")

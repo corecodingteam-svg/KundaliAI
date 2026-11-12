@@ -1,0 +1,39 @@
+# Test & Validation Console theme (Streamlit reads this from the working
+# directory: the repo root locally, /app in the console image).
+# Light and dark are both defined, so Streamlit offers System / Light / Dark
+# and every element (tables, inputs, charts) follows the mode. Accent colours
+# chosen in the sidebar are layered on top by tools/console/theme.py.
+
+[client]
+toolbarMode = "viewer"  # keeps ⋮ → Settings (light/dark), hides developer options
+
+[theme]
+font = "'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif"
+headingFont = "'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif"
+baseRadius = "0.65rem"
+buttonRadius = "0.6rem"
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#D9661F"
+backgroundColor = "#FBF8F3"
+secondaryBackgroundColor = "#F3ECE2"
+textColor = "#1F1A14"
+borderColor = "#E4D9CA"
+linkColor = "#B9520F"
+
+[theme.light.sidebar]
+backgroundColor = "#F6F0E7"
+secondaryBackgroundColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#F28C38"
+backgroundColor = "#13111A"
+secondaryBackgroundColor = "#1E1B27"
+textColor = "#ECE8F3"
+borderColor = "#2F2A3B"
+linkColor = "#F6A65F"
+
+[theme.dark.sidebar]
+backgroundColor = "#18151F"
+secondaryBackgroundColor = "#221E2C"

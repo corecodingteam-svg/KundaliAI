@@ -64,6 +64,17 @@ def _idle(page: object, timeout: int = 60_000) -> None:
         raise AssertionError(f"console still busy: {status.inner_text()!r}") from None
 
 
+def _type_date(page: object, sb: object, label: str, value: str, timeout: int = 60_000) -> None:
+    """Type DD/MM/YYYY into the date field: day, month and year segments
+    (Streamlit 1.6x) that advance on their own, as a user types them."""
+    field = sb.locator('[data-testid="stDateInput"]').filter(has_text=label)  # type: ignore[attr-defined]
+    segments = field.get_by_role("spinbutton")
+    segments.first.click()
+    page.keyboard.type(value.replace("/", ""))  # type: ignore[attr-defined]
+    page.keyboard.press("Enter")  # type: ignore[attr-defined]
+    _idle(page, timeout)
+
+
 def _tab(page: object, key: str, lang: str) -> None:
     _idle(page)
     tab = page.get_by_role("tab", name=t(f"console.tab.{key}", lang), exact=True)  # type: ignore[attr-defined]
@@ -101,8 +112,8 @@ def test_login_lucknow_chart_en_and_hi(browser: object) -> None:  # noqa: PLR091
     sb.get_by_role("button", name=t("console.search_place", "en")).click()
     sb.get_by_text("Lucknow, Uttar Pradesh").first.wait_for()
     _idle(page)
-    enter("console.date_typed", "15-08-1990")
-    enter("console.time_of_birth", "10:30")
+    _type_date(page, sb, t("console.date_of_birth", "en"), "15/08/1990")  # default time 10:30 AM
+    assert "10:30:00 AM" in sb.inner_text() and "10:30:00 (24-hour)" in sb.inner_text()
 
     for lang, lagna in (("en", "Libra"), ("hi", "तुला")):
         if lang == "hi":
@@ -182,8 +193,7 @@ def test_ask_question_for_saved_profile_en_and_hi(  # noqa: PLR0915 (one flow)
     sb.get_by_role("button", name=t("console.search_place", "en")).click()
     sb.get_by_text("Lucknow, Uttar Pradesh").first.wait_for()
     _idle(page, slow)
-    enter(t("console.date_typed", "en"), "15-06-1995")
-    enter(t("console.time_of_birth", "en"), "10:30")
+    _type_date(page, sb, t("console.date_of_birth", "en"), "15/06/1995", slow)  # 10:30 AM
     name = f"Playwright Q {int(_time.time())}"
     enter(t("console.name_optional", "en"), name)
     sb.get_by_role("button", name=t("console.save_profile", "en")).click()

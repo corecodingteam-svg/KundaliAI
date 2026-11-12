@@ -147,7 +147,10 @@ def _events(api: ApiClient, pid: str) -> None:  # noqa: PLR0915 (one widget per 
             L("console_learning.col.type"), EVENT_TYPES, format_func=_fmt("life_event")
         )
         when = c[1].date_input(
-            L("console_learning.col.date"), value=date(2015, 1, 1), min_value=date(1800, 1, 2)
+            L("console_learning.col.date"),
+            value=date(2015, 1, 1),
+            min_value=date(1800, 1, 2),
+            format="DD/MM/YYYY",
         )
         prec = c[2].selectbox(
             L("console_learning.col.precision"),
@@ -195,6 +198,7 @@ def _predictions(api: ApiClient, pid: str) -> None:
     on = c[1].date_input(
         L("console_learning.horoscope_date"),
         value=datetime.now(UTC).astimezone(IST).date() - timedelta(days=14),
+        format="DD/MM/YYYY",
     )
     if c[2].button(L("console_learning.store_horoscope"), key="lp_store"):
         try:

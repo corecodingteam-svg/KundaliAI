@@ -128,6 +128,27 @@ sequenceDiagram
 6. **Push:** `POST /v1/devices` with the FCM token.
 7. **First horoscope:** `GET /v1/profiles/{id}/horoscope?period=daily`.
 
+### Birth details: field rules for the app screens
+
+Ambiguous input is the most common source of wrong charts. Use these rules
+(the Test Console follows them too):
+
+| Field | Show to the user | Send to the API |
+| --- | --- | --- |
+| **Date of birth** | **DD/MM/YYYY**, typed or from a calendar; allowed 01/01/1800 … 31/12/2399. | `birth.date`: ISO `YYYY-MM-DD` (e.g. `1990-08-15`). |
+| **Time of birth** | **12-hour with AM/PM by default**, with a switch to **24-hour** (many certificates use 24-hour). Separate **hour**, **minute** and optional **second** pickers (no free text). Always show the result both ways: "10:30:00 PM = 22:30:00". | `birth.time`: 24-hour local clock time `HH:MM:SS` (e.g. `22:30:00`). **12 AM → `00:xx`, 12 PM → `12:xx`.** |
+| **Time unknown** | A checkbox "I don't know my birth time". Explain that 12:00 noon is used, and that the Lagna, houses and divisional charts are then less reliable. | `birth.time: null` and `birth.time_accuracy: "unknown"`. |
+| **How exact** (only when the time is known) | Exact / within 15 minutes / within 1 hour. | `birth.time_accuracy`: `exact`, `approx_15min`, `approx_1hr`. |
+| **Where the time comes from** | Birth certificate / hospital record / family memory / estimate. | `birth_time_source`. |
+| **Place** | Search box (English or Hindi) with a result list showing city, state and country. | `birth.place` exactly as returned by search: keep `geoname_id`, `latitude`, `longitude`, `timezone` and `region`. |
+| **Coordinates / time zone** (advanced, rarely needed) | Hidden under "Advanced". Decimal degrees: north and east positive. Time zone from a list, never free text. | `birth.place.latitude/longitude/timezone`. |
+| **Fixed UTC offset** (advanced) | Only when the record states a different clock, e.g. Bombay Time before 1955: sign + hours + minutes + seconds pickers. | `birth.utc_offset`: `+04:51`, `+05:53:20`. Omit it otherwise; historical time-zone rules are applied automatically. |
+| **Confirm** | Before saving, one line: "Born 15/08/1990, 10:30:00 PM, Lucknow (Asia/Kolkata)". | — |
+
+Labels in the user's language (all are in the en + hi packs: `console.*`
+keys can be reused); digits stay Latin unless the user chooses native
+numerals.
+
 Family members: `POST /v1/profiles` with `relation` `spouse`, `child`,
 `parent`, `sibling`, `friend` or `other` (max 20 profiles, one `self`).
 Questions about a family member ("When will my son marry?") must be asked on

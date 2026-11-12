@@ -13,6 +13,37 @@ console:
   signed_in_as: "Signed in as **{user}**"
   env_refused: "The console runs only in {envs} (KUNDALI_ENV={env})."
   no_users: No tester accounts configured (KUNDALI_CONSOLE_USERS).
+  place_placeholder: e.g. Lucknow or लखनऊ
+  name_placeholder: e.g. Asha Verma
+  date_hint: Type it as DD/MM/YYYY (e.g. 15/08/1990) or pick it from the calendar. 1800-2399.
+  lat_hint: Decimal degrees; north is positive, south negative (Lucknow 26.8467).
+  lng_hint: Decimal degrees; east is positive, west negative (Lucknow 80.9462).
+  timezone_hint: The place's IANA time zone; historical rules (e.g. India before 1955) are applied automatically.
+  offset_on: Use a fixed UTC offset instead of time-zone rules
+  offset_help: Only when the birth record states a different clock, e.g. Bombay Time +04:51 or Calcutta Time +05:53:20 before 1955.
+  offset_sign: Sign
+  offset_preview: "UTC offset: {offset}"
+  offset_rules: time-zone rules
+  hour: Hour
+  minute: Minute
+  second: Second
+  ampm: {label: AM / PM, am: AM, pm: PM}
+  time_unknown: Birth time unknown
+  time_unknown_note: 12:00 noon is used, and results that depend on the exact time (Lagna, houses, vargas) are less reliable.
+  time_unknown_short: time unknown
+  time_format: Clock
+  time_format_option: {h12: 12-hour (AM/PM), h24: 24-hour}
+  time_preview: "{t12} · {t24} (24-hour)"
+  birth_summary: "Born {date}, {time}, {place} · {tz} · {offset}"
+  section: {person: Person, datetime: Date and time of birth, place: Place of birth}
+  appearance: Appearance
+  accent: Accent colour
+  accent_option: {saffron: Saffron, indigo: Indigo, teal: Teal, maroon: Maroon, custom: Brand colour}
+  accent_custom: Brand colour (any hex)
+  mode_now: "Mode now: {mode}"
+  mode_option: {light: Light, dark: Dark}
+  mode_hint: "Switch light / dark: menu ⋮ (top right) → Settings → Theme. The browser remembers it."
+  banner_sub: Vedic engine · test and validation
   info:
     fallback: This page is not translated yet; showing English.
   email: Email
@@ -32,13 +63,13 @@ console:
   manual_override: Manual override (lat / lng / time zone / UTC offset)
   latitude: Latitude
   longitude: Longitude
-  timezone: IANA time zone
+  timezone: Time zone
   utc_offset_override: UTC offset override (e.g. +04:51), blank = time-zone rules
   place_summary: "{name} · lat {lat}, lng {lng}, {tz}"
-  date_of_birth: Date of birth
+  date_of_birth: Date of birth (DD/MM/YYYY)
   date_typed: …or type DD-MM-YYYY
   date_invalid: Date must be DD-MM-YYYY
-  time_of_birth: Time of birth (HH:MM or HH:MM:SS)
+  time_of_birth: Time of birth
   time_invalid: Time must be HH:MM or HH:MM:SS
   time_accuracy: Birth-time accuracy
   settings: Settings
