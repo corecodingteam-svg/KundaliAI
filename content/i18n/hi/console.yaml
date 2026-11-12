@@ -2,7 +2,7 @@
 console:
   title: कुंडली परीक्षण एवं सत्यापन कंसोल
   page_title: कुंडली कंसोल
-  page: {kundali: कुंडली, golden: गोल्डन सूट, dashboard: सटीकता डैशबोर्ड, events: घटनाएँ और फ़ीडबैक, learning: लर्निंग, backtest: बैकटेस्ट}
+  page: {kundali: कुंडली, golden: गोल्डन सूट, dashboard: सटीकता डैशबोर्ड, events: घटनाएँ और फ़ीडबैक, learning: लर्निंग, backtest: बैकटेस्ट, info: परियोजना जानकारी}
   login: साइन इन करें
   username: उपयोगकर्ता नाम
   password: पासवर्ड
@@ -13,6 +13,8 @@ console:
   signed_in_as: "**{user}** के रूप में साइन इन"
   env_refused: "कंसोल केवल {envs} में चलता है (KUNDALI_ENV={env})।"
   no_users: कोई टेस्टर खाता सेट नहीं है (KUNDALI_CONSOLE_USERS)।
+  info:
+    fallback: यह पेज अभी अनुवादित नहीं है; अंग्रेज़ी में दिखाया जा रहा है।
   email: ईमेल
   login_firebase_hint: आंतरिक टूल। टेस्टर या एडमिन भूमिका वाले Firebase खाते से साइन इन करें।
   login_no_role: इस खाते के पास टेस्टर या एडमिन भूमिका नहीं है (scripts/set_role.py)।

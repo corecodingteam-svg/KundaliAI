@@ -1249,6 +1249,19 @@ def dashboard_page(cfg: ConsoleConfig) -> None:
 # ---------------------------------------------------------------- main
 
 
+INFO_DIR = Path(__file__).resolve().parent / "info"
+
+
+def info_page() -> None:
+    """Project overview: what is built, what is left, customer-experience
+    ideas (tools/console/info/<lang>.md; English when a language has none)."""
+    path = INFO_DIR / f"{lang()}.md"
+    if not path.exists():
+        st.caption(L("console.info.fallback"))
+        path = INFO_DIR / "en.md"
+    st.markdown(path.read_text(encoding="utf-8"))
+
+
 def main() -> None:
     st.set_page_config(page_title=t("console.page_title", "en"), layout="wide")
     cfg = load_config()
@@ -1294,6 +1307,7 @@ def main() -> None:
                 title=L("console.page.backtest"),
                 url_path="backtest",
             ),
+            st.Page(info_page, title=L("console.page.info"), url_path="info"),
         ]
     )
     page.run()

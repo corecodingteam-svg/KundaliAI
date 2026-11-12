@@ -245,6 +245,14 @@ Read-only:
 
 Promotion is an admin action (`docs/LEARNING.md`).
 
+## Project info page
+
+**Project info** (last item in the navigation) explains the whole project in
+English or Hindi: what each stage built, how quality is checked, what is
+waiting on people, what is left (Stage 9 and post-launch) and ideas for a
+better customer experience. Edit `tools/console/info/en.md` and `hi.md`
+(same sections in both; other languages show English with a note).
+
 ## Mark verdicts
 
 Each tab ends with a **Your verdict** box, and every yoga/dosha has its own box:

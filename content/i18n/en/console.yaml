@@ -2,7 +2,7 @@
 console:
   title: Kundali Test & Validation Console
   page_title: Kundali Console
-  page: {kundali: Kundali, golden: Golden suite, dashboard: Accuracy dashboard, events: Events & feedback, learning: Learning, backtest: Backtest}
+  page: {kundali: Kundali, golden: Golden suite, dashboard: Accuracy dashboard, events: Events & feedback, learning: Learning, backtest: Backtest, info: Project info}
   login: Sign in
   username: Username
   password: Password
@@ -13,6 +13,8 @@ console:
   signed_in_as: "Signed in as **{user}**"
   env_refused: "The console runs only in {envs} (KUNDALI_ENV={env})."
   no_users: No tester accounts configured (KUNDALI_CONSOLE_USERS).
+  info:
+    fallback: This page is not translated yet; showing English.
   email: Email
   login_firebase_hint: Internal tool. Sign in with the Firebase account that has the tester or admin role.
   login_no_role: This account does not have the tester or admin role (scripts/set_role.py).
