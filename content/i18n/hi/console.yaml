@@ -237,6 +237,7 @@ console:
   prediction_rules: "आधार: {rules}"
   keydate: {best: अच्छा दिन, challenging: सावधानी का दिन, event: घटना}
   col:
+    current: चालू
     value: मान
     body: ग्रह/लग्न
     sign: राशि

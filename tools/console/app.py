@@ -851,6 +851,7 @@ def tab_dasha(resp: dict[str, Any]) -> None:
     dasha = resp["data"]["dasha"]
     at = datetime.fromisoformat(st.session_state.body["at"])
     st.write(L("console.current_dasha_value", path=views.current_dasha(resp["data"], t, lang(), 5)))
+    hl = theme.row_css("current")  # readable in light and dark mode
     for maha in dasha["vimshottari_tree"] or []:
         current = datetime.fromisoformat(maha["start"]) <= at < datetime.fromisoformat(maha["end"])
         label = ("▶ " if current else "") + L(
@@ -864,11 +865,14 @@ def tab_dasha(resp: dict[str, Any]) -> None:
             df = pd.DataFrame(rows)
             st.dataframe(
                 df.style.apply(
-                    lambda r: ["background-color:#fff2b3" if r["current"] else "" for _ in r],
+                    lambda r: [hl if r["current"] else "" for _ in r],
                     axis=1,
                 ),
                 hide_index=True,
                 use_container_width=True,
+                column_config={
+                    "current": st.column_config.CheckboxColumn(L("console.col.current"))
+                },
             )
     st.subheader(L("console.yogini_dasha"))
     for maha in dasha["yogini_tree"] or []:
@@ -1143,12 +1147,10 @@ def _diff_table(diffs: list[Diff]) -> None:
     df = pd.DataFrame([{**d.__dict__, "ok": passed if d.ok else failed} for d in diffs]).drop(
         columns=["ratio"]
     )
+    ok, bad = theme.row_css("pass"), theme.row_css("fail")
     st.dataframe(
         df.style.apply(
-            lambda r: [
-                "background-color:#d9f2d9" if r["ok"] == passed else "background-color:#f8d0d0"
-                for _ in r
-            ],
+            lambda r: [ok if r["ok"] == passed else bad for _ in r],
             axis=1,
         ),
         hide_index=True,

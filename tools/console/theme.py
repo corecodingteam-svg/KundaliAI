@@ -101,3 +101,17 @@ def swatches() -> None:
         for name in ACCENTS
     )
     st.markdown(f'<div class="kx-swatches">{dots}</div>', unsafe_allow_html=True)
+
+
+# Row highlights for tables: (background, text) per mode, both readable.
+_ROWS: dict[str, dict[bool, tuple[str, str]]] = {
+    "current": {False: ("#FFF1C2", "#2B2010"), True: ("#4A3B12", "#FFF3D1")},
+    "pass": {False: ("#DDF3E2", "#14361F"), True: ("#173A26", "#D7F5E1")},
+    "fail": {False: ("#FADADD", "#4A1219"), True: ("#4A1A21", "#FFDDE2")},
+}
+
+
+def row_css(kind: str) -> str:
+    """CSS for a highlighted table row that stays readable in light and dark."""
+    bg, fg = _ROWS[kind][is_dark()]
+    return f"background-color:{bg};color:{fg};font-weight:600"  # i18n: ignore (CSS)

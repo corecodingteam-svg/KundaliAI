@@ -247,6 +247,7 @@ console:
   prediction_rules: "Based on: {rules}"
   keydate: {best: best day, challenging: challenging day, event: event}
   col:
+    current: Current
     value: Value
     body: Body
     sign: Sign
