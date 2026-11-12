@@ -44,6 +44,20 @@ console:
   mode_option: {light: हल्का, dark: गहरा}
   mode_hint: "हल्का / गहरा बदलें: मेनू ⋮ (ऊपर दाएँ) → Settings → Theme। ब्राउज़र इसे याद रखता है।"
   banner_sub: वैदिक इंजन · जाँच और सत्यापन
+  profile_entry: "{pin}{name} · {when} · {place}{tag}"
+  profile_sample_tag: " (नमूना)"
+  load_profile_help: आपके द्वारा गणना किए गए जन्म-विवरण यहाँ अपने-आप सहेजे जाते हैं (केवल आप देख सकते हैं); नमूने सबके लिए हैं। खोजने के लिए लिखें।
+  manage_profiles: सहेजी प्रोफ़ाइल प्रबंधित करें
+  manage_pick_first: नाम बदलने, पिन करने या हटाने के लिए ऊपर अपनी कोई प्रोफ़ाइल चुनें।
+  sample_readonly: नमूने सभी टेस्टरों के लिए हैं और बदले नहीं जा सकते।
+  rename: नाम
+  rename_btn: नाम बदलें
+  pin: पिन करें
+  unpin: पिन हटाएँ
+  delete_profile: हटाएँ
+  confirm_clear: हाँ, मेरी सभी बिना-पिन वाली प्रोफ़ाइल हटाएँ
+  clear_unpinned: बिना-पिन वाली हटाएँ
+  cleared: "{n} प्रोफ़ाइल हटाई गईं।"
   info:
     fallback: यह पेज अभी अनुवादित नहीं है; अंग्रेज़ी में दिखाया जा रहा है।
   email: ईमेल

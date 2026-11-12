@@ -49,7 +49,7 @@ def _err(exc: ApiError) -> None:
 
 def _pick_subject(cfg: ConsoleConfig, api: ApiClient) -> dict[str, Any] | None:
     try:
-        profiles = store.list_profiles(cfg.database_url)
+        profiles = store.list_profiles(cfg.database_url, st.session_state.get("user"))
         subjects = {s["test_profile_id"]: s for s in api.subjects()}
     except (store.StoreError, ApiError) as exc:
         st.error(str(exc))

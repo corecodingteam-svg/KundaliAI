@@ -59,6 +59,9 @@ h1, h2, h3 { letter-spacing: -0.01em; }
   margin-top: 0.4rem;
 }
 
+/* Wider sidebar: saved-profile entries (name · date time · place) stay readable. */
+[data-testid="stSidebar"][data-collapsed="false"] { min-width: 380px !important; }  /* drag to widen */
+
 /* ---------------------------------------------------------------- blocks */
 .kx-banner {
   display: flex; align-items: center; gap: 1rem;

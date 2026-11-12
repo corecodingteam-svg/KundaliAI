@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -98,7 +99,8 @@ def test_saved_profile_fills_the_form() -> None:
     assert out["time_accuracy"] == "approx_15min" and out["utc_offset"] == "+04:51"
     assert at.selectbox(key="p1_h12").value == 10 and at.selectbox(key="p1_ampm_en").value == "PM"
     assert abs(out["place"]["latitude"] - 19.076) < 1e-6
-    assert at.date_input(key="p1_date").value.isoformat() == "1987-03-21"
+    d = at.date_input(key="p1_date").value
+    assert isinstance(d, date) and d.isoformat() == "1987-03-21"
 
 
 def test_hindi_labels() -> None:

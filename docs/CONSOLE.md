@@ -262,6 +262,25 @@ Promotion is an admin action (`docs/LEARNING.md`).
 - A summary line confirms the full birth before computing; loading a saved
   profile fills every field.
 
+## Saved births (no retyping)
+
+- **Auto-save:** every birth you compute (**Compute chart**, or the partner in
+  **Matching**) is saved to *your* list automatically. Computing the same
+  birth again does not add a copy; giving it a name renames it.
+- **Private per tester:** each login sees only its own saved births. Give
+  every tester their own login (`scripts/console_user.py` locally; Firebase
+  account + `scripts/set_role.py` on staging).
+- **Samples:** nine shared sample births (`tools/console/samples.yaml`,
+  marked "(sample)") are added automatically for everyone: the golden-test
+  births A-E, Bombay Time with a fixed offset, a birth with unknown time and a
+  matching pair. They cannot be renamed or deleted; add more in the YAML file.
+- **Load test profile:** your pinned births, then the most recently used, then
+  the samples; type to search. Picking one fills every field. The Matching
+  tab has the same list for the partner.
+- **Next sign-in** restores the last birth you used.
+- **Manage saved profiles:** rename, pin/unpin or delete the selected birth;
+  "Clear unpinned" removes all of yours that are not pinned (after a tick).
+
 ## Project info page
 
 **Project info** (last item in the navigation) explains the whole project in

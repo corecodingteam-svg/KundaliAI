@@ -550,11 +550,19 @@ class TestProfile(TimestampMixin, Base):
     inputs are encrypted because testers may enter real births."""
 
     __tablename__ = "test_profiles"
+    # One row per birth per tester (birth_key = SHA-256 of the birth details).
+    __table_args__ = (UniqueConstraint("created_by", "birth_key"),)
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
     label: Mapped[str] = mapped_column(EncryptedText("test_profiles.label"))
     inputs: Mapped[str] = mapped_column(EncryptedText("test_profiles.inputs"), comment="JSON")
-    created_by: Mapped[str] = mapped_column(String(64))
+    created_by: Mapped[str] = mapped_column(String(128), comment="Tester login (private)")
+    kind: Mapped[str] = mapped_column(
+        String(8), default="saved", server_default="saved", comment="saved | sample"
+    )
+    pinned: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    birth_key: Mapped[str | None] = mapped_column(String(64))
     # Stage 7: life events, predictions and consent need a birth profile;
     # created on demand under an internal (non-Firebase) user.
     birth_profile_id: Mapped[uuid.UUID | None] = mapped_column(

@@ -7,8 +7,10 @@ import csv
 import io
 import json
 import uuid
+from pathlib import Path
 from typing import Any
 
+import yaml
 from sqlalchemy.exc import SQLAlchemyError
 
 from db.crypto import DecryptionError
@@ -36,11 +38,79 @@ def save_profile(url: str | None, label: str, inputs: dict[str, Any], user: str)
     return str(_run(url, lambda r: r.save_profile(label, inputs, user).id))
 
 
-def list_profiles(url: str | None) -> list[tuple[str, str, str]]:
-    """(id, label, created_by) newest first."""
+def list_profiles(url: str | None, user: str | None = None) -> list[tuple[str, str, str]]:
+    """(id, label, created_by): the tester's own profiles, then the samples
+    (``user=None``: every profile)."""
     return list(
-        _run(url, lambda r: [(str(p.id), p.label, p.created_by) for p in r.list_profiles()])
+        _run(url, lambda r: [(str(p.id), p.label, p.created_by) for p in r.list_profiles(user)])
     )
+
+
+def entries(url: str | None, user: str) -> list[dict[str, Any]]:
+    """The tester's profiles (pinned, then most recently used) and the shared
+    samples, with their birth details for the dropdown."""
+
+    def rows(r: ConsoleRepo) -> list[dict[str, Any]]:
+        return [
+            {
+                "id": str(p.id),
+                "label": p.label,
+                "kind": p.kind,
+                "pinned": p.pinned,
+                "mine": p.created_by == user,
+                "birth": json.loads(p.inputs),
+            }
+            for p in r.list_profiles(user)
+        ]
+
+    return list(_run(url, rows))
+
+
+def remember(
+    url: str | None, user: str, label: str, birth: dict[str, Any], *, mark_used: bool = True
+) -> str:
+    """Auto-save a computed birth for this tester (no duplicates).
+    ``mark_used=False`` (matching partner): saved but not restored at sign-in."""
+    return str(_run(url, lambda r: r.remember(user, label, birth, mark_used=mark_used).id))
+
+
+def touch(url: str | None, user: str, profile_id: str) -> None:
+    _run(url, lambda r: r.touch(user, uuid.UUID(profile_id)))
+
+
+def last_for(url: str | None, user: str) -> str | None:
+    def last(r: ConsoleRepo) -> str | None:
+        row = r.last_for(user)
+        return str(row.id) if row is not None else None
+
+    result: str | None = _run(url, last)
+    return result
+
+
+def rename(url: str | None, user: str, profile_id: str, label: str) -> bool:
+    return bool(_run(url, lambda r: r.rename(user, uuid.UUID(profile_id), label)))
+
+
+def set_pinned(url: str | None, user: str, profile_id: str, pinned: bool) -> bool:
+    return bool(_run(url, lambda r: r.set_pinned(user, uuid.UUID(profile_id), pinned)))
+
+
+def delete_own(url: str | None, user: str, profile_id: str) -> bool:
+    return bool(_run(url, lambda r: r.delete_profile(uuid.UUID(profile_id), user)))
+
+
+def clear_unpinned(url: str | None, user: str) -> int:
+    return int(_run(url, lambda r: r.clear_unpinned(user)))
+
+
+SAMPLES_FILE = Path(__file__).resolve().parent / "samples.yaml"
+
+
+def ensure_samples(url: str | None) -> int:
+    """Add the shared sample births (tools/console/samples.yaml) once."""
+    data = yaml.safe_load(SAMPLES_FILE.read_text(encoding="utf-8")) or {}
+    samples = [(s["label"], dict(s["birth"])) for s in data.get("samples", [])]
+    return int(_run(url, lambda r: r.ensure_samples(samples)))
 
 
 def load_profile(url: str | None, profile_id: str) -> dict[str, Any] | None:

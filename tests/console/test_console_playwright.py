@@ -254,4 +254,14 @@ def test_ask_question_for_saved_profile_en_and_hi(  # noqa: PLR0915 (one flow)
             assert "दशा" in body or "गोचर" in body  # Hindi reasons from the API
             assert "Top windows" not in body
         _no_errors(page)
+    # Clean up: this test's profile must not stay in the tester's own list.
+    sb.get_by_text(t("console.manage_profiles", "hi"), exact=True).click()
+    sb.get_by_role("button", name=t("console.delete_profile", "hi"), exact=True).click()
+    _idle(page, slow)
+    picker_hi = sb.locator('[data-testid="stSelectbox"]').filter(
+        has_text=t("console.load_profile", "hi")
+    )
+    picker_hi.click()
+    assert page.get_by_role("option", name=name).count() == 0
+    page.keyboard.press("Escape")
     page.close()

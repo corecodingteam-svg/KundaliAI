@@ -44,6 +44,20 @@ console:
   mode_option: {light: Light, dark: Dark}
   mode_hint: "Switch light / dark: menu ⋮ (top right) → Settings → Theme. The browser remembers it."
   banner_sub: Vedic engine · test and validation
+  profile_entry: "{pin}{name} · {when} · {place}{tag}"
+  profile_sample_tag: " (sample)"
+  load_profile_help: Births you computed are saved here automatically (only you see them); samples are shared. Type to search.
+  manage_profiles: Manage saved profiles
+  manage_pick_first: Pick one of your profiles above to rename, pin or delete it.
+  sample_readonly: Samples are shared by all testers and cannot be changed.
+  rename: Name
+  rename_btn: Rename
+  pin: Pin
+  unpin: Unpin
+  delete_profile: Delete
+  confirm_clear: Yes, remove all my profiles that are not pinned
+  clear_unpinned: Clear unpinned
+  cleared: "{n} profile(s) removed."
   info:
     fallback: This page is not translated yet; showing English.
   email: Email

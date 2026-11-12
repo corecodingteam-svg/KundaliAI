@@ -1,0 +1,32 @@
+# Shared sample births for the console's "Load test profile" list (visible to
+# every tester, cannot be deleted). Fictional names. A-E are the births of the
+# golden test cases (tests/golden/charts_d1.json); add more here, no code
+# change needed. Times are local clock time (24-hour, HH:MM:SS).
+samples:
+  - label: "Sample A · standard test chart"
+    birth: {name: Sample A, date: "1990-05-15", time: "10:30:00", time_accuracy: exact,
+            place: {name: "Lucknow, Uttar Pradesh, India", latitude: 26.8467, longitude: 80.9462, timezone: Asia/Kolkata, region: IN.36}}
+  - label: "Sample B · late night"
+    birth: {name: Sample B, date: "1975-11-03", time: "23:45:00", time_accuracy: exact,
+            place: {name: "Mumbai, Maharashtra, India", latitude: 19.0728, longitude: 72.8826, timezone: Asia/Kolkata, region: IN.16}}
+  - label: "Sample C · early morning"
+    birth: {name: Sample C, date: "2001-01-26", time: "05:15:00", time_accuracy: exact,
+            place: {name: "Chennai, Tamil Nadu, India", latitude: 13.0878, longitude: 80.2785, timezone: Asia/Kolkata, region: IN.25}}
+  - label: "Sample D · war time 1942 (+06:30)"
+    birth: {name: Sample D, date: "1942-10-15", time: "06:00:00", time_accuracy: exact,
+            place: {name: "Kolkata, West Bengal, India", latitude: 22.5626, longitude: 88.363, timezone: Asia/Kolkata, region: IN.28}}
+  - label: "Sample E · US summer time"
+    birth: {name: Sample E, date: "1985-07-04", time: "14:20:00", time_accuracy: exact,
+            place: {name: "New York, New York, United States", latitude: 40.7143, longitude: -74.006, timezone: America/New_York}}
+  - label: "Sample F · Bombay Time (+04:51)"
+    birth: {name: Sample F, date: "1950-06-10", time: "09:00:00", time_accuracy: exact, utc_offset: "+04:51",
+            place: {name: "Mumbai, Maharashtra, India", latitude: 19.0728, longitude: 72.8826, timezone: Asia/Kolkata, region: IN.16}}
+  - label: "Sample G · birth time unknown"
+    birth: {name: Sample G, date: "1995-02-20", time: null, time_accuracy: unknown,
+            place: {name: "New Delhi, Delhi, India", latitude: 28.6139, longitude: 77.209, timezone: Asia/Kolkata, region: IN.07}}
+  - label: "Sample H · matching bride"
+    birth: {name: Sample H, date: "1992-08-21", time: "07:15:00", time_accuracy: exact,
+            place: {name: "Pune, Maharashtra, India", latitude: 18.5196, longitude: 73.8553, timezone: Asia/Kolkata, region: IN.16}}
+  - label: "Sample I · matching groom"
+    birth: {name: Sample I, date: "1989-12-02", time: "18:40:00", time_accuracy: approx_15min,
+            place: {name: "Jaipur, Rajasthan, India", latitude: 26.9124, longitude: 75.7873, timezone: Asia/Kolkata, region: IN.24}}

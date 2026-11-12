@@ -12,6 +12,7 @@ import threading
 import time
 import uuid
 from collections.abc import Iterator
+from datetime import date
 from functools import partial
 from pathlib import Path
 
@@ -309,7 +310,8 @@ def test_events_and_learning_pages(env: str, lang: str) -> None:
     store.save_profile(
         env,
         label,
-        {"date": "1990-08-15", "time": "10:30:00", "time_accuracy": "exact", "utc_offset": None,
+        {"date": "1990-08-15" if lang == "en" else "1990-08-16",  # one birth per run (no duplicates)
+         "time": "10:30:00", "time_accuracy": "exact", "utc_offset": None,
          "name": label, "place": {"name": "Lucknow", "latitude": 26.8467, "longitude": 80.9462,
                                   "timezone": "Asia/Kolkata"}},
         "tester",
@@ -404,3 +406,38 @@ question_pages.backtest_page(app.client(cfg))
     run = at.session_state["bt"]
     assert run["summary"]["overall"]["n"] == 0 and not run["summary"]["overall"]["reliable"]
     assert any(t("console.backtest.not_reliable", lang, min=30) in w.value for w in at.warning)
+
+
+def test_compute_auto_saves_and_next_sign_in_restores(env: str) -> None:
+    """Births you compute are saved to your private list (no Save click);
+    the next sign-in brings the last one back; samples are offered."""
+    at = _login()
+    at.text_input(key="name").input("")  # a new, unnamed person
+    at.date_input(key="p1_date").set_value(__import__("datetime").date(1991, 2, 3))
+    at.selectbox(key="p1_h12").set_value(9)
+    at.selectbox(key="p1_ampm_en").set_value("PM")
+    at.button(key="compute").click().run()
+    _ok(at)
+    mine = [e for e in store.entries(env, "tester") if e["kind"] == "saved"]
+    saved = next(e for e in mine if e["birth"]["date"] == "1991-02-03")
+    assert saved["birth"]["time"] == "21:30:00" and saved["label"].startswith(
+        "03/02/1991 09:30:00 PM"
+    )
+    # computing the same birth again does not add a copy
+    at.button(key="compute").click().run()
+    assert sum(e["birth"]["date"] == "1991-02-03" for e in store.entries(env, "tester")) == 1
+    # a fresh session (sign in again) restores it
+    again = _login()
+    _ok(again)
+    assert again.selectbox(key="p1_profile_pick_en").value == saved["id"]
+    d = again.date_input(key="p1_date").value
+    assert isinstance(d, date) and d.isoformat() == "1991-02-03"
+    assert again.selectbox(key="p1_ampm_en").value == "PM"
+    # samples are in the list and load into the form
+    options = again.selectbox(key="p1_profile_pick_en").options
+    assert any("Sample A" in o and "(sample)" in o for o in options)
+    sample_a = next(e for e in store.entries(env, "tester") if e["label"].startswith("Sample A"))
+    again.selectbox(key="p1_profile_pick_en").set_value(sample_a["id"]).run()
+    _ok(again)
+    d = again.date_input(key="p1_date").value
+    assert isinstance(d, date) and d.isoformat() == "1990-05-15"

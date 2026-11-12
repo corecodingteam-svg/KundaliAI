@@ -324,29 +324,184 @@ class ConsoleRepo:
         self.s = session
 
     # -- test profiles -----------------------------------------------------------------
+    # Each tester's saved births are private to that tester (created_by = login);
+    # samples (kind="sample", created_by=SAMPLES) are shared by everyone.
+
+    SAMPLES = "samples"
+
+    @staticmethod
+    def birth_key(inputs: Mapping[str, Any]) -> str:
+        """Fingerprint of the birth itself (not the name): same birth, same key."""
+        place = inputs.get("place") or {}
+        canonical = {
+            "date": inputs.get("date"),
+            "time": inputs.get("time"),
+            "acc": inputs.get("time_accuracy"),
+            "lat": round(float(place.get("latitude", 0.0)), 4),
+            "lng": round(float(place.get("longitude", 0.0)), 4),
+            "tz": place.get("timezone"),
+            "off": inputs.get("utc_offset"),
+        }
+        return hashlib.sha256(json.dumps(canonical, sort_keys=True).encode()).hexdigest()
+
+    def _own(self, user: str, profile_id: uuid.UUID) -> TestProfile | None:
+        row = self.s.get(TestProfile, profile_id)
+        return row if row is not None and row.created_by == user else None
 
     def save_profile(self, label: str, inputs: dict[str, Any], created_by: str) -> TestProfile:
-        row = TestProfile(
-            label=label, inputs=json.dumps(inputs, sort_keys=True), created_by=created_by
+        """Save (or update) a tester's named profile; same birth, same row."""
+        return self.remember(created_by, label, inputs, explicit_label=True)
+
+    def remember(
+        self,
+        user: str,
+        label: str,
+        inputs: dict[str, Any],
+        *,
+        explicit_label: bool = False,
+        mark_used: bool = True,
+    ) -> TestProfile:
+        """Auto-save a computed birth for this tester. A birth already saved
+        is only marked as used (and renamed when a name was given)."""
+        key = self.birth_key(inputs)
+        row = self.s.scalar(
+            select(TestProfile).where(TestProfile.created_by == user, TestProfile.birth_key == key)
         )
-        self.s.add(row)
+        now = datetime.now(UTC) if mark_used else None
+        if row is None:
+            row = TestProfile(
+                label=label, inputs=json.dumps(inputs, sort_keys=True), created_by=user,
+                kind="saved", birth_key=key, last_used_at=now,
+            )  # fmt: skip
+            self.s.add(row)
+        else:
+            if now is not None:
+                row.last_used_at = now
+            if explicit_label or inputs.get("name"):
+                row.label = label
+                row.inputs = json.dumps(inputs, sort_keys=True)
         self.s.flush()
         return row
 
-    def list_profiles(self) -> list[TestProfile]:
-        return list(self.s.scalars(select(TestProfile).order_by(TestProfile.created_at.desc())))
+    def touch(self, user: str, profile_id: uuid.UUID) -> None:
+        """A tester loaded one of their profiles (or a sample)."""
+        row = self.s.get(TestProfile, profile_id)
+        if row is not None and row.created_by == user:
+            row.last_used_at = datetime.now(UTC)
+            self.s.flush()
+
+    def list_profiles(self, user: str | None = None) -> list[TestProfile]:
+        """A tester's own profiles (pinned, then most recently used) followed
+        by the shared samples. ``user=None``: every profile (admin/tests)."""
+        q = select(TestProfile)
+        if user is not None:
+            q = q.where((TestProfile.created_by == user) | (TestProfile.kind == "sample"))
+        rows = list(self.s.scalars(q))
+        self._backfill_keys([r for r in rows if r.birth_key is None])
+
+        def order(r: TestProfile) -> tuple[int, int, float]:
+            used = (r.last_used_at or r.created_at).timestamp()
+            return (r.kind == "sample", not r.pinned, -used)
+
+        return sorted(rows, key=order)
+
+    def _backfill_keys(self, rows: list[TestProfile]) -> None:
+        """Fingerprint profiles saved before the history columns existed. When
+        a tester saved the same birth twice back then, only the newest copy
+        gets the fingerprint; older copies stay visible and are left as is."""
+        if not rows:
+            return
+        users = {r.created_by for r in rows}
+        taken = {
+            (u, k)
+            for u, k in self.s.execute(
+                select(TestProfile.created_by, TestProfile.birth_key).where(
+                    TestProfile.created_by.in_(users), TestProfile.birth_key.is_not(None)
+                )
+            ).all()
+        }
+        for r in sorted(rows, key=lambda r: r.created_at, reverse=True):
+            key = self.birth_key(json.loads(r.inputs))
+            if (r.created_by, key) not in taken:
+                r.birth_key = key
+                taken.add((r.created_by, key))
+        self.s.flush()
 
     def load_profile(self, profile_id: uuid.UUID) -> dict[str, Any] | None:
         row = self.s.get(TestProfile, profile_id)
         return None if row is None else dict(json.loads(row.inputs))
 
-    def delete_profile(self, profile_id: uuid.UUID) -> bool:
-        row = self.s.get(TestProfile, profile_id)
+    def last_for(self, user: str) -> TestProfile | None:
+        """The tester's most recently used profile (restored at sign-in)."""
+        return self.s.scalar(
+            select(TestProfile)
+            .where(TestProfile.created_by == user, TestProfile.last_used_at.is_not(None))
+            .order_by(TestProfile.last_used_at.desc())
+            .limit(1)
+        )
+
+    def rename(self, user: str, profile_id: uuid.UUID, label: str) -> bool:
+        row = self._own(user, profile_id)
+        if row is None or not label.strip():
+            return False
+        row.label = label.strip()[:100]
+        self.s.flush()
+        return True
+
+    def set_pinned(self, user: str, profile_id: uuid.UUID, pinned: bool) -> bool:
+        row = self._own(user, profile_id)
         if row is None:
+            return False
+        row.pinned = pinned
+        self.s.flush()
+        return True
+
+    def delete_profile(self, profile_id: uuid.UUID, user: str | None = None) -> bool:
+        """Delete a profile; with ``user``, only that tester's own (never a sample)."""
+        row = self.s.get(TestProfile, profile_id)
+        if row is None or (user is not None and (row.created_by != user or row.kind == "sample")):
             return False
         self.s.delete(row)
         self.s.flush()
         return True
+
+    def clear_unpinned(self, user: str) -> int:
+        rows = list(
+            self.s.scalars(
+                select(TestProfile).where(
+                    TestProfile.created_by == user,
+                    TestProfile.kind == "saved",
+                    TestProfile.pinned.is_(False),
+                )
+            )
+        )
+        for r in rows:
+            self.s.delete(r)
+        self.s.flush()
+        return len(rows)
+
+    def ensure_samples(self, samples: list[tuple[str, dict[str, Any]]]) -> int:
+        """Add the shared sample births once (idempotent); returns how many were added."""
+        added = 0
+        for label, inputs in samples:
+            key = self.birth_key(inputs)
+            row = self.s.scalar(
+                select(TestProfile).where(
+                    TestProfile.created_by == self.SAMPLES, TestProfile.birth_key == key
+                )
+            )
+            if row is None:
+                self.s.add(
+                    TestProfile(
+                        label=label, inputs=json.dumps(inputs, sort_keys=True),
+                        created_by=self.SAMPLES, kind="sample", birth_key=key,
+                    )  # fmt: skip
+                )
+                added += 1
+            elif row.label != label:
+                row.label = label
+        self.s.flush()
+        return added
 
     # -- review notes ------------------------------------------------------------------
 

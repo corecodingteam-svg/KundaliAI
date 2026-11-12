@@ -9,11 +9,13 @@ See docs/CONSOLE.md.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import sys
 import tempfile
 from collections.abc import Sequence
 from datetime import UTC, date, datetime, time
+from functools import partial
 from pathlib import Path
 from typing import Any
 from zoneinfo import available_timezones
@@ -485,12 +487,9 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
         )
         appearance()
         st.divider()
-        saved = profile_loader(cfg)
-        sig = json.dumps(saved, sort_keys=True) if saved else None
-        if sig and st.session_state.get("loaded_sig") != sig:  # a newly picked profile
-            seed_birth("p1", saved or {})
-            st.session_state["name"] = (saved or {}).get("name", "")
-        st.session_state["loaded_sig"] = sig
+        entry = profile_loader(cfg, "p1")
+        saved = entry["birth"] if entry else None
+        manage_profiles(cfg, entry)
         st.subheader(L("console.section.person"))
         st.session_state.setdefault("name", "")
         name = st.text_input(
@@ -535,11 +534,12 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
             "include_dasha_tree": True,
             "at": datetime.combine(transit, time(6, 30), tzinfo=UTC).isoformat(),
         }
-        if st.button(
+        clicked = st.button(
             L("console.compute"), type="primary", key="compute", icon=":material/auto_awesome:",
             use_container_width=True,
-        ):  # fmt: skip
-            compute(cfg, body)
+        )  # fmt: skip
+        if clicked and compute(cfg, body):
+            remember_birth(cfg, "p1", birth, name)  # auto-saved to your profiles
         if st.session_state.get("resp"):
             m = st.session_state.resp["data"]["chart"]["moment"]
             flags = [L(f"console.flag.{k}") for k in views.TIME_FLAGS if m[k]]
@@ -568,44 +568,162 @@ def sidebar(cfg: ConsoleConfig) -> dict[str, Any] | None:
         return body
 
 
-def profile_loader(cfg: ConsoleConfig) -> dict[str, Any] | None:
+def _short_place(name: str) -> str:
+    return name.split(",")[0].strip()
+
+
+def auto_label(birth: dict[str, Any], code: str | None = None) -> str:
+    """'15/08/1990 10:30:00 AM · Lucknow' for a birth without a name."""
+    code = code or lang()
+    day = date.fromisoformat(birth["date"]).strftime("%d/%m/%Y")
+    tm = (
+        _time_text(time.fromisoformat(birth["time"]), code)
+        if birth.get("time")
+        else t("console.time_unknown_short", code)
+    )
+    return f"{day} {tm} · {_short_place(birth['place']['name'])}"  # i18n: ignore (data)
+
+
+def _time_text(tv: time, code: str) -> str:
+    half = t("console.ampm.pm" if tv.hour >= 12 else "console.ampm.am", code)
+    return f"{tv.hour % 12 or 12:02d}:{tv.minute:02d}:{tv.second:02d} {half}"
+
+
+def _entry_label(entry: dict[str, Any] | None, code: str) -> str:
+    if entry is None:
+        return "—"
+    b = entry["birth"]
+    when = auto_label(b, code).rsplit(" · ", 1)[0]
+    place = _short_place(b["place"]["name"])
+    pin = "📌 " if entry["pinned"] else ""
+    tag = t("console.profile_sample_tag", code) if entry["kind"] == "sample" else ""
+    if entry["label"] in {auto_label(b, c) for c in served_languages()}:  # unnamed birth
+        return f"{pin}{when} · {place}{tag}"  # i18n: ignore (data)
+    return t(
+        "console.profile_entry", code, pin=pin, name=entry["label"], when=when, place=place, tag=tag
+    )
+
+
+def _label_for(by_id: dict[str, dict[str, Any]], code: str, key: str) -> str:
+    return _entry_label(by_id.get(key), code)
+
+
+def profile_loader(cfg: ConsoleConfig, prefix: str = "p1") -> dict[str, Any] | None:
+    """Pick a saved birth: the tester's own (pinned, then most recently used)
+    and the shared samples. A newly picked entry fills the form below it."""
+    ss = st.session_state
+    user = ss.get("user", "")
+    keep = f"{prefix}_profile_pick"  # chosen profile id (survives language switches)
+    forced: str | None = None  # a selection made by the console, not the tester
     try:
-        profiles = store.list_profiles(cfg.database_url)
+        items = store.entries(cfg.database_url, user)
+        if prefix == "p1" and not ss.get("restored"):
+            ss["restored"] = True  # first run after sign-in: bring back the last birth
+            forced = store.last_for(cfg.database_url, user)
     except store.StoreError as exc:
         st.caption(L("console.profiles_unavailable", detail=str(exc)))
         return None
-    if not profiles:
+    if not items:
         return None
-    options = ["—"] + [p[0] for p in profiles]
-    labels = {p[0]: L("console.profile_label", name=p[1], tester=p[2]) for p in profiles}
+    by_id = {e["id"]: e for e in items}
+    pending = ss.pop(f"{prefix}_pending", None)  # just auto-saved: select it, no refill
+    if pending in by_id:
+        forced = pending
+        ss[f"{prefix}_loaded"] = pending
+    options = ["—", *by_id]
+    widget = f"{keep}_{lang()}"  # one widget per language: labels are translated
+    if forced in by_id:
+        ss[keep] = forced
+        ss.pop(widget, None)  # show the console's choice, not the old widget value
+    if ss.get(keep) not in by_id:
+        ss[keep] = "—"  # nothing chosen, or the profile was deleted
+    if ss.get(widget) not in options:
+        ss.pop(widget, None)
     pick = st.selectbox(
         L("console.load_profile"),
         options,
-        format_func=lambda k: labels.get(k, "—"),
-        key="profile_pick",
+        index=options.index(ss[keep]),
+        format_func=partial(_label_for, by_id, lang()),  # language bound now
+        key=widget,
+        help=L("console.load_profile_help"),
     )
-    if pick not in labels:
-        # Streamlit 1.6x keeps a selectbox choice by its label: after a
-        # language switch it can return the other language's label. Map any
-        # served language's label back to the profile id.
-        by_label = {
-            t("console.profile_label", code, name=p[1], tester=p[2]): p[0]
-            for p in profiles
-            for code in served_languages()
-        }
-        pick = by_label.get(str(pick), "—")
+    ss[keep] = pick
     if pick == "—":
+        ss[f"{prefix}_loaded"] = None
         return None
-    return store.load_profile(cfg.database_url, pick)
+    entry = by_id[pick]
+    if ss.get(f"{prefix}_loaded") != pick:  # newly picked: fill the form
+        ss[f"{prefix}_loaded"] = pick
+        seed_birth(prefix, entry["birth"])
+        if prefix == "p1":
+            ss["name"] = entry["birth"].get("name") or ""
+        if prefix == "p1":
+            with contextlib.suppress(store.StoreError):
+                store.touch(cfg.database_url, user, pick)
+    return entry
 
 
-def compute(cfg: ConsoleConfig, body: dict[str, Any]) -> None:
+def manage_profiles(cfg: ConsoleConfig, entry: dict[str, Any] | None) -> None:
+    """Rename, pin or delete the selected profile; clear unpinned ones."""
+    ss = st.session_state
+    user, url = ss.get("user", ""), cfg.database_url
+    with st.expander(L("console.manage_profiles"), icon=":material/folder_managed:"):
+        try:
+            if entry is None:
+                st.caption(L("console.manage_pick_first"))
+            elif entry["kind"] == "sample" or not entry["mine"]:
+                st.caption(L("console.sample_readonly"))
+            else:
+                new = st.text_input(L("console.rename"), entry["label"], key=f"ren_{entry['id']}")
+                c = st.columns(3)
+                if c[0].button(L("console.rename_btn"), key="pr_rename", use_container_width=True):
+                    store.rename(url, user, entry["id"], new)
+                    st.rerun()
+                pin_label = "console.unpin" if entry["pinned"] else "console.pin"
+                if c[1].button(L(pin_label), key="pr_pin", use_container_width=True):
+                    store.set_pinned(url, user, entry["id"], not entry["pinned"])
+                    st.rerun()
+                if c[2].button(L("console.delete_profile"), key="pr_del", use_container_width=True):
+                    store.delete_own(url, user, entry["id"])
+                    ss.pop("p1_profile_pick", None)
+                    st.rerun()
+            st.divider()
+            sure = st.checkbox(L("console.confirm_clear"), key="pr_sure")
+            if st.button(L("console.clear_unpinned"), key="pr_clear", disabled=not sure):
+                n = store.clear_unpinned(url, user)
+                ss.pop("p1_profile_pick", None)
+                ss["pr_cleared"] = n
+                st.rerun()
+            if "pr_cleared" in ss:
+                st.caption(L("console.cleared", n=ss.pop("pr_cleared")))
+        except store.StoreError as exc:
+            st.error(L("console.error.store", detail=str(exc)))
+
+
+def remember_birth(cfg: ConsoleConfig, prefix: str, birth: dict[str, Any], name: str = "") -> None:
+    """Auto-save a computed birth to this tester's private list."""
+    try:
+        pid = store.remember(
+            cfg.database_url,
+            st.session_state.get("user", ""),
+            name.strip() or auto_label(birth),
+            {**birth, "name": name.strip()},
+            mark_used=prefix == "p1",  # a matching partner is not "your last birth"
+        )
+        st.session_state[f"{prefix}_pending"] = pid
+    except store.StoreError as exc:
+        st.caption(L("console.error.store", detail=str(exc)))
+
+
+def compute(cfg: ConsoleConfig, body: dict[str, Any]) -> bool:
     try:
         st.session_state.resp = client(cfg).chart_preview(body)
         st.session_state.body = body
     except ApiError as exc:
         st.session_state.resp = None
         st.error(L("console.error.api", detail=str(exc)))
+        return False
+    return True
 
 
 # ---------------------------------------------------------------- verdicts
@@ -1094,6 +1212,7 @@ def tab_matching(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
         horizontal=True,
     )
     st.write(L("console.second_person"))
+    profile_loader(cfg, "p2")  # pick the partner from your profiles or the samples
     other = birth_inputs(cfg, "p2")
     if other is None:
         return
@@ -1104,6 +1223,7 @@ def tab_matching(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
             st.session_state.match = client(cfg).matching_preview(
                 {"bride": bride, "groom": groom, "settings": st.session_state.body["settings"]}
             )
+            remember_birth(cfg, "p2", other)  # the partner is saved too
         except ApiError as exc:
             st.error(L("console.error.api", detail=str(exc)))
     m = st.session_state.get("match")
@@ -1453,6 +1573,16 @@ def info_page() -> None:
     st.markdown(path.read_text(encoding="utf-8"))
 
 
+@st.cache_resource(show_spinner=False)
+def _ensure_samples(url: str | None) -> int:
+    """Add the shared sample births once per console process."""
+    try:
+        return store.ensure_samples(url)
+    except store.StoreError:
+        _ensure_samples.clear()  # retry on the next run (database not ready yet)
+        return 0
+
+
 def _accent() -> str:
     """The chosen accent, read from the widget itself (this run's click),
     not from the value saved at the end of the previous run."""
@@ -1482,6 +1612,7 @@ def main() -> None:
             st.stop()
     if not login(cfg):
         st.stop()
+    _ensure_samples(cfg.database_url)
     theme.banner(
         L("console.title"),
         L("console.banner_sub"),

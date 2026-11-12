@@ -96,10 +96,15 @@ def client(db_url: str, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]
 
 
 def _subject(client: TestClient, db_url: str, label: str = "C0001", **time: Any) -> str:
+    import zlib
+
     from db.session import session_scope
 
+    # One distinct birth per subject (the console keeps one profile per birth):
+    # same day and minute, seconds from the label.
+    birth = {**BIRTH, "time": f"10:30:{zlib.crc32(label.encode()) % 60:02d}", "name": label}
     with session_scope(db_url) as s:
-        tp = ConsoleRepo(s).save_profile(label, {**BIRTH, "name": label}, "tester")
+        tp = ConsoleRepo(s).save_profile(label, birth, "tester")
     r = client.post(f"/v1/console/subjects/{tp.id}", json=time, headers=TESTER)
     assert r.status_code == 201, r.text
     return str(r.json()["data"]["profile_id"])
