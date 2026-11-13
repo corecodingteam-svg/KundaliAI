@@ -131,8 +131,67 @@ def _run(detail: bool) -> dict[str, Any]:
     return run
 
 
+PAST_TEXT = {
+    "en": "When did I get married?",
+    "hi": "मेरी शादी कब हुई थी?",
+}  # i18n: ignore (example)
+PAST_EVENT = date(2016, 2, 14)
+EVENT_ID = "b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d"
+
+
+@lru_cache(maxsize=1)
+def _validations() -> dict[str, dict[str, Any]]:
+    """A computed blind check: marriage on 14 Feb 2016, predicted as of 2
+    years before from the sample birth only."""
+    from api.deps import horoscope_versions
+    from api.question_services import _matched_window
+    from api.services import chart_or_error
+    from engine.models import ChartSettings
+    from horoscope.questions import backtest as bt
+    from horoscope.questions.answer import answer
+    from horoscope.questions.intake import from_user
+    from learning.live import CLASSICAL_STATE, STATE_CACHE
+    from rules.findings import build_findings
+
+    out: dict[str, dict[str, Any]] = {}
+    with STATE_CACHE.forced(CLASSICAL_STATE):
+        chart = chart_or_error(SAMPLE_BIRTH, ChartSettings(), "birth")
+        findings = build_findings(chart)
+        v = horoscope_versions()
+        versions = {"engine_version": v.engine_version, "model_version": v.model_version}
+        row = bt.run_case(bt.Case(EVENT_ID, chart, findings, "marriage", PAST_EVENT, "female"),
+                          2, versions=versions)  # fmt: skip
+        assert row is not None  # noqa: S101 (example data)
+        for lang in LANGS:
+            intake = from_user("marriage", "when", row.range_months, PAST_TEXT[lang], row.as_of)
+            res = answer(intake, chart=chart, findings=findings, as_of=row.as_of, lang=lang,
+                         subject=PROFILE_ID, versions=v, text=PAST_TEXT[lang],
+                         gender="female")  # fmt: skip
+            result = {
+                "topic": row.topic, "event_type": "marriage",
+                "event_month": row.event_month.isoformat(), "as_of": row.as_of.isoformat(),
+                "years_before": 2, "range_months": row.range_months, "rank": row.rank,
+                "in_top1": row.in_top1, "in_top3": row.in_top3,
+                "matched_window": _matched_window(row, res), "distance": row.distance,
+                "window_months": row.window_months, "random_hit": row.random_hit,
+                "age_hit": row.age_hit, "group": "documented",
+            }  # fmt: skip
+            out[lang] = {
+                "answer": _trim(_json(res.answer)),
+                "result": result,
+                "event": {
+                    "id": EVENT_ID, "profile_id": PROFILE_ID, "type": "marriage",
+                    "date": "2016-02-01", "date_precision": "month", "note": None,
+                    "source": "user", "verified": False, "created_at": GENERATED_AT,
+                },  # fmt: skip
+                "run_id": RUN_ID,
+            }
+    return out
+
+
 def question_examples() -> dict[str, OpExamples]:
     a = _answers()
+    val = _validations()
     preview_req = {
         lang: {
             "birth": _json(SAMPLE_BIRTH if lang == "en" else SAMPLE_BIRTH_HI),
@@ -166,6 +225,24 @@ def question_examples() -> dict[str, OpExamples]:
             200, {lang: {"items": [_run(False)]} for lang in LANGS}
         ),
         "get_console_backtest": OpExamples(200, {lang: _run(True) for lang in LANGS}),
+        "validate_console_past_event": OpExamples(
+            201,
+            val,
+            request={
+                lang: {"event_type": "marriage", "event_date": "2016-02-01",
+                       "date_precision": "month", "years_before": 2, "text": PAST_TEXT[lang],
+                       "birth_time_source": "birth_certificate"}  # fmt: skip
+                for lang in LANGS
+            },
+        ),
+        "list_console_validations": OpExamples(
+            200,
+            {
+                lang: {"items": [val[lang]["result"]], "top3_hits": int(val[lang]["result"]["in_top3"]),
+                       "total": 1}  # fmt: skip
+                for lang in LANGS
+            },
+        ),
     }
 
 

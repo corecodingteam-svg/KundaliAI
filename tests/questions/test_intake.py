@@ -156,3 +156,24 @@ def test_other_person_only_on_a_family_profile(lang: str) -> None:
 def test_examples_are_marked_self_written() -> None:
     head = (Path(__file__).parent / "questions_en_hi.yaml").read_text(encoding="utf-8")[:600]
     assert "SELF-WRITTEN" in head
+
+
+@pytest.mark.parametrize(
+    ("text", "past"),
+    [
+        ("When did I get married?", True),
+        ("Did I get a job in 2015?", True),
+        ("In which year did we buy the house?", True),
+        ("मेरी शादी कब हुई थी?", True),
+        ("When will I get married?", False),
+        ("Will I go abroad?", False),
+        ("मेरी शादी कब होगी?", False),
+    ],
+)
+def test_past_questions_are_flagged(text: str, past: bool) -> None:
+    """Step 1 of the accuracy programme: questions about the past are
+    flagged, so the console can offer a blind check against the real date."""
+    from horoscope.questions.intake import is_past
+
+    assert is_past(text) is past
+    assert classify(text, AS_OF).past is past

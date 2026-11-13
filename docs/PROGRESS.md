@@ -17,6 +17,41 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 8 | 14–15: API v1, security, privacy | 🟡 Built and tested; **owner inputs pending** (service-account path, console web API key, grievance contact, lawyer review) | 2026-11-11 |
 | 9 | 16–18: testing, deployment, handover | Not started | |
 
+
+---
+
+## Accuracy programme, Step 1: blind checks on past events (2026-11-13)
+
+**Built and tested.** Owner decisions recorded in ADR 0009 (addendum):
+data from friends/family, astrologer cases and beta users (100+ people);
+train on documented birth times only, measure documented and family-memory
+times separately; first topics marriage, job, childbirth, relocation,
+property; benchmarks A–D.
+
+### Built
+
+- `POST` / `GET /v1/console/profiles/{id}/validations` (tester role): the
+  engine predicts blind as of 2 or 5 years before a past event, then the
+  real month is scored (rank, hit in top 3, distance, random and age
+  baselines, birth-time group). The event is saved as a life event, and the
+  check as a validation result. Errors: `event_not_timeable`,
+  `event_too_early` (en + hi).
+- Intake **intake-2**: past-tense questions are flagged (`intake.past`).
+- Console Ask tab: **Check a past event (blind)** mode with the result, the
+  real month marked on the timeline and the person's history (en + hi).
+- Training export: a person's validations are added to their latest batch
+  backtest results (a single check no longer hides them).
+- `scripts/i18n_check.py` now fails when a translation file has a YAML
+  error. Before this, the file was skipped silently and the check passed.
+  Found while adding this step: two error titles needed quoting.
+
+### Next steps of the programme
+
+- Step 2: data-collection tools (participant form/link, bulk entry).
+- Step 3: accuracy scorecard with benchmarks A–C by topic and birth-time
+  group.
+- Step 4: blind astrologer comparison (benchmark D).
+
 ---
 
 ## Stage 8: API v1, authentication, security and privacy (2026-11-12)

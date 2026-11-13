@@ -1,6 +1,6 @@
 # Kundali Engine: project overview
 
-*Status on 12 November 2026 · Launch 10 December 2026 · Code freeze 7 December 2026*
+*Status on 13 November 2026 · Launch 10 December 2026 · Code freeze 7 December 2026*
 
 The Kundali Engine is the backend of our Astro app (Android, iOS, web). It
 calculates Vedic birth charts, interprets them with a rule library,
@@ -118,6 +118,10 @@ for checking that work.
   answered on that member's saved profile.
 - Backtesting against real past events, compared with random and age-based
   guessing.
+- **Blind check of a past event**: enter what happened and when; the
+  engine predicts as of 2 or 5 years earlier without seeing the date, then
+  the real month is scored and saved (birth times from documents and from
+  family memory are measured separately).
 
 ### Stage 8 · API v1, security and privacy 🟡
 - **78 live API operations** for the app: profiles, charts, dashas,
@@ -139,13 +143,13 @@ for checking that work.
 
 | Check | Result |
 | --- | --- |
-| Automated tests | 1,374 on the Mac and 1,212 on Linux, all passing |
+| Automated tests | 1,412 on the Mac, all passing (Linux last run: 1,212 at Stage 8) |
 | Browser tests of this console | passing (English and Hindi) |
 | Contract test of the API (about 6,200 generated requests) | passing: no server errors |
 | User A can never see user B's data | tested on every endpoint |
 | Personal data in logs | none found |
 | Dependency and container security scans | no known issues in the API's libraries; no critical or fixable high issues in the images |
-| Languages | 1,550 of 1,550 texts in English and Hindi |
+| Languages | 1,645 of 1,645 texts in English and Hindi |
 
 ---
 

@@ -50,6 +50,11 @@ class IntakeOut(_Out):
     source: Literal["keywords", "llm", "user"]
     needs_topic: bool
     matched: list[str] = Field(description="Keywords that matched")
+    past: bool = Field(
+        default=False,
+        description="The question asks about something that already happened "
+        "(use the past-event validation flow)",
+    )
 
 
 class ReasonOut(_Out):

@@ -387,6 +387,41 @@ def test_ask_question_tab(env: str, lang: str, question: str) -> None:
 
 
 @pytest.mark.parametrize("lang", ["en", "hi"])
+def test_ask_tab_past_event_blind_check(env: str, lang: str) -> None:
+    """Step 1 of the accuracy programme: check a past event blind in the Ask
+    tab; the result, the real month on the timeline and the history show."""
+    import datetime as dt
+
+    at = _login()
+    at.radio(key="lang_pick").set_value(lang).run()
+    at.button(key="compute").click().run()  # auto-saves: the birth becomes a saved profile
+    _ok(at)
+    at.radio(key=f"ask_kind_{lang}").set_value(t("console.ask.mode_past", lang)).run()
+    _ok(at)
+    assert at.session_state["p1_profile_pick"] not in (None, "—")
+    at.selectbox(key=f"past_event_{lang}").set_value(t("life_event.marriage", lang))
+    at.date_input(key="past_date").set_value(dt.date(2016, 2, 14))
+    at.selectbox(key=f"past_source_{lang}").set_value(
+        t("console_learning.time_source_name.birth_certificate", lang)
+    )
+    next(b for b in at.button if b.form_id == "past_form").click().run()
+    _ok(at)
+    res = at.session_state["past_result"]["result"]
+    assert res["event_month"] == "2016-02-01" and res["group"] == "documented"
+    key = "console.ask.past.result_hit" if res["matched_window"] else "console.ask.past.result_miss"
+    banner = at.success if res["matched_window"] else at.warning
+    assert any(t(key, lang, month="2016-02", n=res["matched_window"], d=res["distance"]) in b.value
+               for b in banner)  # fmt: skip
+    assert at.get("vega_lite_chart") or at.get("arrow_vega_lite_chart"), "timeline chart"
+    assert at.dataframe  # this person's past checks
+    assert any(t("console.ask.past.history", lang) in m.value for m in at.markdown)
+    if lang == "hi":
+        from content.i18n import catalog
+
+        assert catalog().missing.report().get("hi", []) == []
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
 def test_backtest_page(env: str, lang: str) -> None:
     script = f"""
 import sys

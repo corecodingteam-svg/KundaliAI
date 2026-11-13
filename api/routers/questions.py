@@ -14,12 +14,14 @@ from api import question_services as qs
 from api.deps import DbSession, Lang, Role, build_meta, require_role
 from api.problems import ApiError
 from api.schemas.insights import ConsoleQuestionIn, QuestionPage
-from api.schemas.questions import BacktestRunIn, BacktestRunPage
+from api.schemas.questions import BacktestRunIn, BacktestRunPage, ValidationIn
 from api.schemas.responses import (
     BacktestRunPageResponse,
     BacktestRunResponse,
     QuestionAnswerResponse,
     QuestionPageResponse,
+    ValidationPageResponse,
+    ValidationResponse,
 )
 from db.repositories import BacktestRepo
 
@@ -53,6 +55,35 @@ def list_console_questions(
     return QuestionPageResponse(
         data=QuestionPage(items=qs.questions_for(session, p)), meta=build_meta(lang)
     )
+
+
+@router.post(
+    "/v1/console/profiles/{profile_id}/validations",
+    response_model=ValidationResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def validate_console_past_event(
+    profile_id: ProfileId, body: ValidationIn, session: DbSession, lang: Lang
+) -> ValidationResponse:
+    """Blind check on a past event ("When did I get married?"). The event is
+    recorded as a life event; the engine predicts as of 2 or 5 years before
+    it from the birth chart only (the real date is never an input) and the
+    real month is scored: rank, inside window #1-3, months away, and the
+    chance random windows of the same length would hit. Stored as a
+    single-case backtest with its birth-time quality group. Tester role."""
+    p = qs.subject_profile(session, profile_id)
+    out = qs.validate_past(session, p, body, lang, qs.CONSOLE_ACTOR)
+    return ValidationResponse(data=out, meta=build_meta(lang))
+
+
+@router.get("/v1/console/profiles/{profile_id}/validations", response_model=ValidationPageResponse)
+def list_console_validations(
+    profile_id: ProfileId, session: DbSession, lang: Lang
+) -> ValidationPageResponse:
+    """A console subject's past-event validations, newest first, with the
+    number inside the top-3 windows. Tester role."""
+    p = qs.subject_profile(session, profile_id)
+    return ValidationPageResponse(data=qs.validations_for(session, p), meta=build_meta(lang))
 
 
 @router.post(

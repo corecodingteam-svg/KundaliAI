@@ -178,7 +178,7 @@ def test_answer_fields(chart: Chart, findings: ChartFindings) -> None:
     ranks = {m.window for m in a.monthly_scores if m.window}
     assert ranks == {w.rank for w in a.windows}
     v = a.versions
-    assert v.timing_version == "timing-1" and v.topics_version and v.intake_version == "intake-1"
+    assert v.timing_version == "timing-1" and v.topics_version and v.intake_version == "intake-2"
     assert a.working is not None and a.working.significators and a.working.dasha_periods
     assert {w.rank for w in a.working.windows} == ranks
     # ids differ per subject and window, but are stable

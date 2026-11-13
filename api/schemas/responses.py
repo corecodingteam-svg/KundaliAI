@@ -44,7 +44,7 @@ from api.schemas.learning import (
     SubjectPage,
 )
 from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
-from api.schemas.questions import BacktestRunOut, BacktestRunPage
+from api.schemas.questions import BacktestRunOut, BacktestRunPage, ValidationOut, ValidationPage
 from engine.models import Ashtakavarga, Chart, Panchang, PlaceResult, TransitReport, VargaChart
 from horoscope.models import Horoscope
 from horoscope.questions.models import Answer
@@ -160,3 +160,11 @@ class NoticesResponse(Envelope):
 
 class DevicePageResponse(Envelope):
     data: DevicePage
+
+
+class ValidationResponse(Envelope):
+    data: ValidationOut
+
+
+class ValidationPageResponse(Envelope):
+    data: ValidationPage

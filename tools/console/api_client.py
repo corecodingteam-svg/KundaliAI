@@ -202,6 +202,15 @@ class ApiClient:
     def question_preview(self, body: dict[str, Any]) -> dict[str, Any]:
         return self._send("POST", "/v1/questions/preview", json=body)
 
+    def validate_past(self, profile_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        """Blind check on a past event (Step 1 of the accuracy programme)."""
+        path = f"/v1/console/profiles/{profile_id}/validations"
+        return dict(self._send("POST", path, json=body)["data"])
+
+    def validations(self, profile_id: str) -> dict[str, Any]:
+        path = f"/v1/console/profiles/{profile_id}/validations"
+        return dict(self._send("GET", path)["data"])
+
     def ask_subject(self, profile_id: str, body: dict[str, Any]) -> dict[str, Any]:
         return self._send("POST", f"/v1/console/profiles/{profile_id}/questions", json=body)
 

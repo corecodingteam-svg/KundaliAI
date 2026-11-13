@@ -22,6 +22,12 @@ from tools.console.config import ConsoleConfig
 QTYPES = ("when", "will", "period_outlook")
 VERDICTS = ("agree", "disagree", "unsure")
 FACTORS = ("dasha", "double_transit", "bindus", "rules", "prior")
+# Step 1 of the accuracy programme: past events the engine can time, the
+# owner's first topics (marriage, job, childbirth, relocation, property) first.
+PAST_EVENTS = ("marriage", "engagement", "first_job", "job_change", "promotion", "childbirth",
+               "relocation", "foreign_travel", "property_purchase", "vehicle_purchase",
+               "business_start", "education_milestone", "financial_gain", "legal_case")  # fmt: skip
+TIME_SOURCES = ("birth_certificate", "hospital_record", "family_memory", "estimate")
 BT_TOPICS = ("marriage", "career_job", "business", "finance_wealth", "property_vehicle",
              "foreign_travel_settlement", "education", "childbirth", "legal_matters")  # fmt: skip
 
@@ -55,7 +61,7 @@ def _today() -> date:
 
 def _subject_for_loaded_profile(api: ApiClient) -> str | None:
     """Birth profile id when the loaded saved profile is a console subject."""
-    pick = st.session_state.get("profile_pick")
+    pick = st.session_state.get("p1_profile_pick")
     if not pick or pick == "—":
         return None
     try:
@@ -75,6 +81,11 @@ def ask_tab(cfg: ConsoleConfig, api: ApiClient) -> None:
     if not body:
         return
     st.subheader(L("console.ask.header"))
+    mode = _pick(st, "radio", L("console.ask.mode"), ["future", "past"],
+                 lambda m: L(f"console.ask.mode_{m}"), "ask_kind", horizontal=True)  # fmt: skip
+    if mode == "past":
+        past_view(cfg, api)
+        return
     with st.form("ask_form"):
         text = st.text_input(
             L("console.ask.text"), placeholder=L("console.ask.placeholder"), key="ask_text"
@@ -147,7 +158,145 @@ def _preview_body(
     }
 
 
-def _answer_view(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
+# ---------------------------------------------------------------- past events (blind check)
+
+
+def past_view(cfg: ConsoleConfig, api: ApiClient) -> None:
+    """Step 1 of the accuracy programme: the engine predicts blind (as of
+    2 or 5 years before, from the birth chart only), then the real date is
+    scored. The event is saved as a life event and a backtest result."""
+    ss = st.session_state
+    pick = ss.get("p1_profile_pick")
+    if not pick or pick == "—":
+        st.info(L("console.ask.past.need_profile"))
+        return
+    st.caption(L("console.ask.past.help"))
+    try:
+        subject = next((s for s in api.subjects() if s["test_profile_id"] == pick), None)
+    except ApiError as exc:
+        st.error(L("console.error.api", detail=str(exc)))
+        return
+    current = (subject or {}).get("birth_time_source") or ""
+    with st.form("past_form"):
+        c = st.columns(3)
+        event = _pick(c[0], "selectbox", L("console.ask.past.event_type"), list(PAST_EVENTS),
+                      lambda e: t(f"life_event.{e}", _lang()), "past_event")  # fmt: skip
+        when = c[1].date_input(
+            L("console.ask.past.event_date"),
+            value=None,
+            min_value=date(1900, 1, 1),
+            max_value=_today(),
+            key="past_date",
+            format="DD/MM/YYYY",
+        )
+        precision = _pick(c[2], "radio", L("console.ask.past.precision"), ["month", "day"],
+                          lambda p: t(f"date_precision.{p}", _lang()), "past_precision")  # fmt: skip
+        c2 = st.columns(2)
+        years = _pick(c2[0], "radio", L("console.ask.past.years_before"), ["2", "5"],
+                      lambda n: L("console.ask.past.years_option", n=n), "past_years",
+                      horizontal=True)  # fmt: skip
+        sources = (
+            [current, *(x for x in TIME_SOURCES if x != current)]
+            if current
+            else ["", *TIME_SOURCES]
+        )
+        source = _pick(c2[1], "selectbox", L("console.ask.past.time_source"), sources,
+                       _fmt("console_learning.time_source_name", "console.ask.past.time_source_none"),
+                       "past_source")  # fmt: skip
+        text = st.text_input(L("console.ask.past.text"), placeholder=L("console.ask.placeholder"),
+                             key="past_text")  # fmt: skip
+        note = st.text_input(L("console.ask.past.note"), key="past_note")
+        submitted = st.form_submit_button(L("console.ask.past.submit"), type="primary")
+    if submitted:
+        if when is None:
+            st.warning(L("console.ask.past.need_date"))
+        else:
+            body: dict[str, Any] = {
+                "event_type": event,
+                "event_date": when.isoformat(),
+                "date_precision": precision,
+                "years_before": int(years),
+                "text": text.strip() if len(text.strip()) >= 3 else None,
+                "note": note.strip() or None,
+                "birth_time_source": source or None,
+            }
+            try:
+                subject = api.create_subject(pick, {"birth_time_source": source or None})
+                ss.past_result = {"pick": pick, **api.validate_past(subject["profile_id"], body)}
+            except ApiError as exc:
+                st.error(L("console.error.api", detail=str(exc)))
+    shown = ss.get("past_result")
+    if shown and shown.get("pick") == pick:
+        _past_result(cfg, shown)
+    if subject and subject.get("profile_id"):
+        _past_history(api, str(subject["profile_id"]))
+
+
+def _past_result(cfg: ConsoleConfig, out: dict[str, Any]) -> None:
+    r = out["result"]
+    month = r["event_month"][:7]
+    if r["matched_window"]:
+        st.success(L("console.ask.past.result_hit", month=month, n=r["matched_window"]))
+    else:
+        st.warning(L("console.ask.past.result_miss", month=month, d=r["distance"]))
+    st.markdown(
+        "\n".join(
+            f"- {x}"
+            for x in (
+                L("console.ask.past.as_of", date=r["as_of"], months=r["range_months"]),
+                L("console.ask.past.rank", rank=r["rank"], total=r["range_months"]),
+                L("console.ask.past.random", pct=f"{r['random_hit'] * 100:.0f}%"),
+                L(
+                    "console.ask.past.age",
+                    hit=t("common." + ("yes" if r["age_hit"] else "no"), _lang()),
+                ),
+                L(f"console.ask.past.group.{r['group']}"),
+                L("console.ask.past.saved"),
+            )
+        )
+    )
+    _answer_view(cfg, {"data": out["answer"]}, event_month=month)
+
+
+def _past_history(api: ApiClient, profile_id: str) -> None:
+    st.markdown(f"#### {L('console.ask.past.history')}")
+    try:
+        page = api.validations(profile_id)
+    except ApiError as exc:
+        st.error(L("console.error.api", detail=str(exc)))
+        return
+    if not page["items"]:
+        st.caption(L("console.ask.past.none_yet"))
+        return
+    st.caption(L("console.ask.past.history_score", hits=page["top3_hits"], total=page["total"]))
+    c = "console.backtest.col."
+    yes, no = t("common.yes", _lang()), t("common.no", _lang())
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    L(c + "topic"): t(f"question.topic.{x['topic']}", _lang()),
+                    L("console.ask.past.event_type"): t(f"life_event.{x['event_type']}", _lang()),
+                    L(c + "event_month"): x["event_month"][:7],
+                    L(c + "as_of"): x["as_of"],
+                    L(c + "rank"): x["rank"],
+                    L(c + "in_top3"): yes if x["in_top3"] else no,
+                    L(c + "distance"): x["distance"],
+                    L("console.ask.past.col_group"): L(
+                        f"console.ask.past.group_short.{x['group']}"
+                    ),
+                }  # fmt: skip
+                for x in page["items"]
+            ]
+        ),
+        hide_index=True,
+        use_container_width=True,
+    )
+
+
+def _answer_view(cfg: ConsoleConfig, resp: dict[str, Any], event_month: str | None = None) -> None:
+    """Windows, timeline, delays. ``event_month`` (YYYY-MM) marks the real
+    month of a past event on the timeline (blind check)."""
     a = resp["data"]
     it = a["intake"]
     st.markdown(
@@ -164,6 +313,8 @@ def _answer_view(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
         st.warning(f"**{L('console.ask.refused')}** — {a['refusal']}")
         st.caption(a["disclaimer"])
         return
+    if it.get("past") and event_month is None:
+        st.info(L("console.ask.past_hint"))
     if it["needs_topic"]:
         st.info(a["summary"])
         st.caption(L("console.ask.choose_topic"))
@@ -199,13 +350,25 @@ def _answer_view(cfg: ConsoleConfig, resp: dict[str, Any]) -> None:
             color=alt.Color(
                 "window:N",
                 title=L("console.ask.col.window"),
-                scale=alt.Scale(domain=["#1", "#2", "#3", "—"],
-                                range=["#2f9e44", "#1c7ed6", "#f08c00", "#ced4da"]),  # fmt: skip
+                scale=alt.Scale(
+                    domain=["#1", "#2", "#3", "—"],
+                    range=["#2f9e44", "#1c7ed6", "#f08c00", "#ced4da"],
+                ),  # fmt: skip
             ),
             tooltip=["month:T", "score:Q", "window:N"],
         )
         .properties(height=240)
     )
+    if event_month:
+        real = pd.DataFrame([{"month": pd.to_datetime(event_month + "-01"),
+                              "label": L("console.ask.past.real_month")}])  # fmt: skip
+        rule = alt.Chart(real).mark_rule(color="#e03131", strokeWidth=2, strokeDash=[4, 3])
+        text = alt.Chart(real).mark_text(align="left", dx=4, dy=-6, color="#e03131")
+        chart = alt.layer(
+            chart,
+            rule.encode(x="month:T"),
+            text.encode(x="month:T", y=alt.value(8), text="label:N"),
+        )
     st.altair_chart(chart, use_container_width=True)
     st.markdown(f"#### {L('console.ask.delays')}")
     if a["delaying_factors"]:
@@ -356,8 +519,11 @@ def backtest_page(api: ApiClient) -> None:
         with st.spinner(L("console.backtest.running")):
             try:
                 st.session_state.bt = api.run_backtest(
-                    {"years_before": years, "topic": topic or None,
-                     "include_undocumented_times": undocumented}  # fmt: skip
+                    {
+                        "years_before": years,
+                        "topic": topic or None,
+                        "include_undocumented_times": undocumented,
+                    }  # fmt: skip
                 )
             except ApiError as exc:
                 st.error(L("console.error.api", detail=str(exc)))
@@ -414,14 +580,21 @@ def _run_view(run: dict[str, Any]) -> None:
             [
                 {"topic": t(f"question.topic.{k}", lang), "series": name, "hit": g[key] or 0.0}
                 for k, g in s["by_topic"].items()
-                for name, key in (("engine", "hit3"), (L("console.backtest.col.random"), "random_hit3"),
-                                  (L("console.backtest.col.age"), "age_hit3"))  # fmt: skip
+                for name, key in (
+                    ("engine", "hit3"),
+                    (L("console.backtest.col.random"), "random_hit3"),
+                    (L("console.backtest.col.age"), "age_hit3"),
+                )  # fmt: skip
             ]
         )
         st.altair_chart(
-            alt.Chart(bars).mark_bar().encode(
-                x=alt.X("series:N", title=None), y=alt.Y("hit:Q", axis=alt.Axis(format="%")),
-                color="series:N", column=alt.Column("topic:N", title=None),
+            alt.Chart(bars)
+            .mark_bar()
+            .encode(
+                x=alt.X("series:N", title=None),
+                y=alt.Y("hit:Q", axis=alt.Axis(format="%")),
+                color="series:N",
+                column=alt.Column("topic:N", title=None),
             ),  # fmt: skip
         )
     st.markdown(f"**{L('console.backtest.by_version')}**")

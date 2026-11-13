@@ -75,6 +75,40 @@ def _type_date(page: object, sb: object, label: str, value: str, timeout: int = 
     _idle(page, timeout)
 
 
+def _choose(page: object, sb: object, label: str, option: str, exact: bool = True) -> None:
+    """Pick ``option`` in the sidebar selectbox labelled ``label``: open it
+    (a click on the box, not the input), type to filter, press Enter. An
+    animated option list is not reliably clickable."""
+    combo = page.get_by_role("combobox", name=label, exact=True)  # type: ignore[attr-defined]
+    box = sb.locator('[data-testid="stSelectbox"]').filter(has=combo)  # type: ignore[attr-defined]
+    wanted = page.get_by_role("option", name=option, exact=exact).first  # type: ignore[attr-defined]
+    for attempt in range(5):  # a rerun can close the list while it opens (Streamlit 1.6x)
+        _idle(page)
+        box.click()
+        page.keyboard.press("ControlOrMeta+a")  # type: ignore[attr-defined]
+        page.keyboard.type(option)  # type: ignore[attr-defined]
+        try:
+            wanted.wait_for(timeout=15_000)
+            break
+        except playwright.TimeoutError:
+            page.keyboard.press("Escape")  # type: ignore[attr-defined]
+            if attempt == 4:
+                raise
+    page.keyboard.press("Enter")  # type: ignore[attr-defined]
+    _idle(page)
+
+
+def _set_time(page: object, sb: object, hour: str, minute: str, second: str, half: str) -> None:
+    """Enter a 12-hour birth time. Sign-in restores the tester's last birth
+    (with its own time), so a test never relies on the default time."""
+    sb.get_by_text(t("console.time_format_option.h12", "en"), exact=True).click()  # type: ignore[attr-defined]
+    _idle(page)
+    _choose(page, sb, t("console.hour", "en"), hour)
+    _choose(page, sb, t("console.minute", "en"), minute)
+    _choose(page, sb, t("console.second", "en"), second)
+    _choose(page, sb, t("console.ampm.label", "en"), half)
+
+
 def _tab(page: object, key: str, lang: str) -> None:
     _idle(page)
     tab = page.get_by_role("tab", name=t(f"console.tab.{key}", lang), exact=True)  # type: ignore[attr-defined]
@@ -112,7 +146,9 @@ def test_login_lucknow_chart_en_and_hi(browser: object) -> None:  # noqa: PLR091
     sb.get_by_role("button", name=t("console.search_place", "en")).click()
     sb.get_by_text("Lucknow, Uttar Pradesh").first.wait_for()
     _idle(page)
-    _type_date(page, sb, t("console.date_of_birth", "en"), "15/08/1990")  # default time 10:30 AM
+    _type_date(page, sb, t("console.date_of_birth", "en"), "15/08/1990")
+    _set_time(page, sb, "10", "30", "00", "AM")
+    enter("console.name_optional", "")  # not the restored person's name
     assert "10:30:00 AM" in sb.inner_text() and "10:30:00 (24-hour)" in sb.inner_text()
 
     for lang, lagna in (("en", "Libra"), ("hi", "तुला")):
@@ -193,8 +229,12 @@ def test_ask_question_for_saved_profile_en_and_hi(  # noqa: PLR0915 (one flow)
     sb.get_by_role("button", name=t("console.search_place", "en")).click()
     sb.get_by_text("Lucknow, Uttar Pradesh").first.wait_for()
     _idle(page, slow)
-    _type_date(page, sb, t("console.date_of_birth", "en"), "15/06/1995", slow)  # 10:30 AM
-    name = f"Playwright Q {int(_time.time())}"
+    _type_date(page, sb, t("console.date_of_birth", "en"), "15/06/1995", slow)
+    # One birth per run: the console keeps one profile per birth, so a fixed
+    # birth left by an earlier, failed run would keep its old name.
+    stamp = int(_time.time())
+    _set_time(page, sb, "10", f"{stamp // 60 % 60:02d}", f"{stamp % 60:02d}", "AM")
+    name = f"Playwright Q {stamp}"
     enter(t("console.name_optional", "en"), name)
     sb.get_by_role("button", name=t("console.save_profile", "en")).click()
     _idle(page, slow)
@@ -204,22 +244,8 @@ def test_ask_question_for_saved_profile_en_and_hi(  # noqa: PLR0915 (one flow)
     picker = sb.locator('[data-testid="stSelectbox"]').filter(
         has_text=t("console.load_profile", "en")
     )
-    option = page.get_by_role("option", name=name).first
     try:
-        # A rerun can close the open list (Streamlit 1.6x): reopen until the
-        # saved profile is offered, within the generous overall timeout.
-        deadline = _time.monotonic() + slow / 1000
-        while True:
-            picker.click()
-            try:
-                option.wait_for(state="visible", timeout=15_000)
-                break
-            except playwright.TimeoutError:
-                if _time.monotonic() > deadline:
-                    raise
-                page.keyboard.press("Escape")
-                _idle(page, slow)
-        option.click(timeout=slow)
+        _choose(page, sb, t("console.load_profile", "en"), name, exact=False)
     except playwright.TimeoutError:
         shots = os.environ.get("KUNDALI_CONSOLE_SHOTS")
         if shots:

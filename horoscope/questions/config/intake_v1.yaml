@@ -3,7 +3,7 @@
 # Each keyword match adds its weight to the topic; a confident answer needs
 # a best score >= min_score and a lead of >= min_margin over the next topic,
 # else the API/console asks the user to pick the topic.
-version: intake-1
+version: intake-2
 min_score: 1.0
 min_margin: 0.5
 
@@ -101,3 +101,11 @@ other_person:
   exempt:
     en: '\bwith\s+my\s+'
     hi: '\s+के\s+साथ'
+
+# Past-tense questions ("When did I get married?"): the console's past-event
+# validation mode (Stage 8 follow-up). Timings are still never taken from the
+# text: the engine predicts as of a date before the event and is scored.
+past_markers:
+  en: ["when did", "did i", "did my", "was i", "were we", "when was", "when were", "had i", "have i already", "in which year did", "what year did", "what month did"]
+  hi: ["कब हुई थी", "कब हुआ था", "कब हुए थे", "कब मिली थी", "कब मिला था", "कब लिया था", "कब ली थी", "कब खरीदा था", "कब खरीदी थी", "कब गया था", "कब गई थी", "कब हुई?", "कब हुई", "कब हुआ", "हो चुकी", "हो चुका", "पिछले साल", "थी?", "था?"]
+

@@ -397,3 +397,15 @@ def test_i18n_check_script_passes() -> None:
         check=False,
     )
     assert out.returncode == 0, out.stdout[-2000:]
+    assert "unreadable" not in out.stdout
+
+
+def test_unreadable_pack_is_skipped_and_reported(tmp_path: Path) -> None:
+    """A YAML error in one pack never breaks rendering (English fallback),
+    but the catalog records it so scripts/i18n_check.py fails."""
+    (tmp_path / "en").mkdir()
+    (tmp_path / "en" / "a.yaml").write_text("greeting: Hello\n", encoding="utf-8")
+    (tmp_path / "en" / "b.yaml").write_text("bad: one: two\n", encoding="utf-8")
+    cat = Catalog(tmp_path)
+    assert cat.pack("en") == {"greeting": "Hello"}
+    assert cat.unreadable == ["en/b.yaml"]

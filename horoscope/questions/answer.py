@@ -194,6 +194,7 @@ def answer(
         source=intake.source,
         needs_topic=intake.needs_topic,
         matched=list(intake.matched),
+        past=intake.past,
     )
     base: dict[str, Any] = {
         "question_id": qid,

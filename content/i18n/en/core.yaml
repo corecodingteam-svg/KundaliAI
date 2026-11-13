@@ -35,6 +35,8 @@ errors:
   date_out_of_range: This date is outside the supported range
   no_sunrise: There is no sunrise at this place on this date
   database_unavailable: The service is busy, please try again in a moment
+  event_not_timeable: This event type cannot be validated (no timing topic)
+  event_too_early: "The prediction date would fall before birth: choose a later event or 2 years before"
   unknown_notice_version: This notice version is not recognised
 guard:
   withheld: This part of the reading is not available right now.

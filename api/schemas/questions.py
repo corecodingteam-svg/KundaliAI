@@ -8,8 +8,10 @@ from uuid import UUID
 
 from pydantic import Field
 
+from api.schemas.account import EventType, LifeEvent
 from api.schemas.common import ApiModel
-from horoscope.questions.models import TopicKey
+from api.schemas.profiles import BirthTimeSource
+from horoscope.questions.models import Answer, TopicKey
 
 
 class BacktestRunIn(ApiModel):
@@ -88,3 +90,60 @@ class BacktestRunOut(ApiModel):
 
 class BacktestRunPage(ApiModel):
     items: list[BacktestRunOut]
+
+
+# ---------------------------------------------------------------- past-event validation
+
+
+class ValidationIn(ApiModel):
+    """Validate the engine on a past event, blind: the engine predicts as of
+    ``years_before`` years before the event from the birth chart only, then
+    the real date is scored. The event is also recorded as a life event."""
+
+    event_type: EventType = Field(description="Decides the topic (e.g. marriage, first_job)")
+    event_date: dt.date = Field(description="When it really happened")
+    date_precision: Literal["day", "month"] = Field(
+        default="month", description="Year-only dates cannot be scored month by month"
+    )
+    years_before: Literal[2, 5] = 2
+    text: str | None = Field(default=None, min_length=3, max_length=500)
+    note: str | None = Field(default=None, max_length=500)
+    birth_time_source: BirthTimeSource | None = Field(
+        default=None, description="Updates the subject's birth-time source when given"
+    )
+
+
+class ValidationResult(ApiModel):
+    """Where the real event fell against the blind prediction."""
+
+    topic: str
+    event_type: str
+    event_month: dt.date
+    as_of: dt.date
+    years_before: int
+    range_months: int
+    rank: int = Field(description="Rank of the real month among all months (1 = best)")
+    in_top1: bool
+    in_top3: bool
+    matched_window: int | None = Field(description="1-3 when the real month is inside a window")
+    distance: int = Field(description="Months from the nearest of the top-3 windows (0 = inside)")
+    window_months: int
+    random_hit: float = Field(description="Chance that random windows of the same length hit")
+    age_hit: bool
+    group: Literal["documented", "family_memory", "not_measured"] = Field(
+        description="Birth-time quality group: training uses documented only; accuracy is "
+        "reported for documented and family memory separately; estimates are not measured"
+    )
+
+
+class ValidationOut(ApiModel):
+    answer: Answer
+    result: ValidationResult
+    event: LifeEvent
+    run_id: UUID
+
+
+class ValidationPage(ApiModel):
+    items: list[ValidationResult]
+    top3_hits: int
+    total: int

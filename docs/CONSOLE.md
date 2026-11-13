@@ -172,6 +172,42 @@ browser session is locked until it is reloaded.
    `review_notes` (tab `question`, finding `question.<topic>`). Agree counts
    as correct on the accuracy dashboard.
 
+### Check a past event (blind)
+
+Step 1 of the accuracy programme. Switch the Ask tab to **Check a past
+event (blind)**:
+
+1. The birth must be a saved profile. Computed births are saved
+   automatically, so compute or load one first.
+2. Choose **what happened** (marriage, engagement, first job, job change,
+   promotion, childbirth, relocation, foreign travel, property or vehicle
+   purchase, business start, education milestone, financial gain, legal
+   case) and **when**. The date can be exact or month only; a year-only
+   date cannot be scored month by month.
+3. Choose **Predict as of** 2 or 5 years before the event, and where the
+   **birth time** comes from. That decides the group:
+   - birth certificate / hospital record: **documented**, counts for
+     accuracy and training
+   - family memory: accuracy reported **separately**, not used for training
+   - estimate or not known: stored, **not measured**
+4. **Predict blind, then score**. The engine answers "when?" from the birth
+   chart only, as of that earlier date; the real date is not an input. Then:
+   - **Hit** (inside window #n) or **Miss** (months from the nearest of the
+     top 3 windows)
+   - the rank of the real month, the chance that random windows of the same
+     length would hit, and whether an age-based guess would have hit
+   - the blind answer (windows, reasons, timeline) with the **real month
+     marked in red**
+5. The event is saved on this person as a life event (unverified, not
+   duplicated if it is already there), and the check is stored as a
+   validation result. **Past checks for this person** lists every check
+   and the top-3 hit count.
+
+Validation results are kept out of the batch backtest list, and the
+training export uses them only for people with documented birth times and
+training consent. If the question text is about the past ("When did I get
+married?"), the normal Ask mode suggests this check instead.
+
 ## Backtest page (Stage 7A)
 
 Measures timing accuracy on **verified past events of consented people**

@@ -248,3 +248,36 @@ Each month is sampled on days 5, 15 and 25 at 12:00 IST.
    self-written.
 
 Versions: topics **1.1.0**, template set **1.3.0**.
+
+## Addendum (2026-11-13): past-event validation (accuracy programme, Step 1)
+
+Owner decisions:
+
+- **Data sources**: friends and family (40–60 people), astrologer case
+  files (30–50) and beta users (50+), more where possible. Entry by the
+  team in the console and, later, by participants through a form.
+- **Birth-time rule**: train on **documented** birth times only (birth
+  certificate, hospital record). Measure accuracy for documented and for
+  **family-memory** times **separately**. Estimates are stored but not
+  measured.
+- **First topics**: marriage, job, childbirth, relocation, property.
+- **Benchmarks**: A (random windows), B (age-based windows), C (classical
+  rules of thumb), D (blind astrologer); E/F optional.
+
+Method (`POST /v1/console/profiles/{id}/validations`):
+
+- The engine answers "when?" as of `years_before` (2 or 5) years before the
+  event month, minus one month, from the birth chart only. The real date is
+  never an input to the prediction. Scoring is the backtest scoring
+  (`horoscope/questions/backtest.py`): rank, top-1/top-3, distance,
+  random-window and age baselines.
+- Only day- or month-precision dates are accepted; a year-only date cannot
+  be scored by month.
+- The event is stored as a user-entered, unverified life event (no
+  duplicates). The result is stored as a backtest run with
+  `params.mode = validation`, kept out of the batch backtest list. The
+  training export adds a person's validations to their latest batch
+  results; the usual consent and birth-time eligibility rules apply.
+- Intake **intake-2** flags past-tense questions (`past_markers`, en + hi)
+  so the console can offer the blind check.
+

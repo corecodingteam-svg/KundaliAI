@@ -94,6 +94,41 @@ console:
     verdict: {agree: Agree, disagree: Disagree, unsure: Unsure}
     col: {planet: Planet, score: Score, strength: Strength, roles: Roles, maha: Maha, antar: Antar, start: Start, end: End, month: Month, ref: From, house: House, window: Window, factor: Factor, reasons: Reasons}
     factor: {dasha: Dasha, double_transit: Double transit, bindus: Ashtakavarga bindus, rules: Yogas and doshas, prior: Age prior}
+    mode: What do you want to check?
+    mode_future: Ask about the future
+    mode_past: Check a past event (blind)
+    past_hint: "This looks like a question about the past. Choose “Check a past event” to test the engine blind against the real date."
+    past:
+      help: "The engine predicts from the birth chart only, as of 2 or 5 years before the event, without seeing the real date. Then the real month is scored. The event is saved on this person as a life event and as a backtest result."
+      need_profile: Compute or load a saved birth first. Past checks are stored on that person.
+      event_type: What happened?
+      event_date: When did it happen?
+      need_date: Enter the date of the event.
+      precision: How exact is the date?
+      years_before: Predict as of
+      years_option: "{n} years before"
+      time_source: Where does the birth time come from?
+      time_source_none: Not known yet
+      text: The question, as the person would ask it (optional)
+      note: Note (optional)
+      submit: Predict blind, then score
+      result_hit: "Hit: the real month ({month}) is inside window #{n}."
+      result_miss: "Miss: the real month ({month}) is {d} months from the nearest of the top 3 windows."
+      as_of: "Predicted as of {date}, looking {months} months ahead"
+      rank: "Rank of the real month: {rank} of {total} months"
+      random: "Random windows of the same length would hit {pct} of the time"
+      age: "Age-based guess would have hit: {hit}"
+      group:
+        documented: "Birth time documented: counts for accuracy and training"
+        family_memory: "Birth time from family memory: accuracy reported separately, not used for training"
+        not_measured: "Birth time estimated or unknown: stored, but not measured"
+      group_short: {documented: Documented, family_memory: Family memory, not_measured: Not measured}
+      col_group: Birth time
+      saved: Saved as a life event and a backtest result.
+      real_month: Real month
+      history: Past checks for this person
+      history_score: "{hits} of {total} inside the top 3 windows"
+      none_yet: No past checks yet.
   backtest:
     title: Backtest
     help: "Runs the timing engine as of a date before each verified past event of a consented console or imported person, and checks where the real event month fell. Compared with random windows of the same total length and with age-based windows."

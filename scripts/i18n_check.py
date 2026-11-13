@@ -74,6 +74,9 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"    - {item}")
                 if limit and len(items) > limit:
                     print(f"    ... {len(items) - limit} more (use --lang {lang})")
+    if cat.unreadable:  # the runtime skips a broken file; the check must not
+        failed = True
+        print("  unreadable packs (YAML errors): " + ", ".join(sorted(set(cat.unreadable))))
     if args.json:
         args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("FAILED" if failed else "OK")

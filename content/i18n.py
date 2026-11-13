@@ -111,6 +111,7 @@ class Catalog:
         self.root = root
         self._packs: dict[str, dict[str, str]] = {}
         self._lock = threading.Lock()
+        self.unreadable: list[str] = []  # "lang/file.yaml" packs that failed to parse
         self.missing = MissingTranslations()
         self._meta = self._load_meta()
 
@@ -159,6 +160,7 @@ class Catalog:
                     data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
                 except (yaml.YAMLError, UnicodeDecodeError) as exc:
                     logger.error("i18n pack %s unreadable, skipped: %s", f.name, exc)
+                    self.unreadable.append(f"{lang}/{f.name}")
                     continue
                 if isinstance(data, Mapping):
                     _flatten(data, "", out, f"{lang}/{f.name}")

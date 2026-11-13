@@ -15,7 +15,16 @@ from sqlalchemy.orm import Session
 from api.problems import ApiError
 from api.schemas.insights import ConsoleQuestionIn, QuestionIn, QuestionPreviewIn, StoredQuestion
 from api.schemas.profiles import BirthDetails
-from api.schemas.questions import BacktestCase, BacktestRunIn, BacktestRunOut, BacktestSummary
+from api.schemas.questions import (
+    BacktestCase,
+    BacktestRunIn,
+    BacktestRunOut,
+    BacktestSummary,
+    ValidationIn,
+    ValidationOut,
+    ValidationPage,
+    ValidationResult,
+)
 from db import models as m
 from db.repositories import BacktestRepo, QuestionRepo, SubjectRepo
 from engine.models import Chart, ChartSettings
@@ -270,3 +279,125 @@ def subject_profile(session: Session, profile_id: uuid.UUID) -> m.BirthProfile:
     if p is None:
         raise ApiError(404, "not_found")
     return p
+
+
+# ---------------------------------------------------------------- past-event validation
+
+DOCUMENTED = ("birth_certificate", "hospital_record")
+
+
+def time_group(source: str | None, has_time: bool) -> str:
+    """Birth-time quality group (owner decision 2026-11-13): documented times
+    train and are measured; family-memory times are measured separately;
+    estimates and unknown times are not measured."""
+    if not has_time:
+        return "not_measured"
+    if source in DOCUMENTED:
+        return "documented"
+    if source == "family_memory":
+        return "family_memory"
+    return "not_measured"
+
+
+def _matched_window(row: bt.CaseResult, res: Result) -> int | None:
+    if res.timing is None:
+        return None
+    idx = 12 * row.years_before
+    for i, w in enumerate(res.timing.windows[:3], start=1):
+        if w.months[0] <= idx <= w.months[-1]:
+            return i
+    return None
+
+
+def validation_out(row: m.BacktestResult, run: m.BacktestRun) -> ValidationResult:
+    return ValidationResult(
+        topic=row.topic,
+        event_type=row.event_type,
+        event_month=row.event_month,
+        as_of=row.as_of,
+        years_before=row.years_before,
+        range_months=row.range_months,
+        rank=row.rank,
+        in_top1=row.in_top1,
+        in_top3=row.in_top3,
+        matched_window=run.params.get("matched_window"),
+        distance=row.distance,
+        window_months=row.window_months,
+        random_hit=row.random_hit,
+        age_hit=row.age_hit,
+        group=run.params.get("group", "not_measured"),
+    )
+
+
+def validate_past(
+    session: Session, profile: m.BirthProfile, body: ValidationIn, lang: str, run_by: str
+) -> ValidationOut:
+    """Blind check on a past event: record it, predict as of ``years_before``
+    years earlier from the birth chart only (the real date is never an
+    input), then score where the real month fell."""
+    from api.deps import horoscope_versions
+    from api.learning_services import add_events, birth_details, event_out
+    from api.services import chart_or_error
+    from db.repositories import EventRepo
+    from horoscope.questions.intake import from_user
+
+    topic = bt.topic_for_event(body.event_type.value)
+    if topic is None:
+        raise ApiError(422, "event_not_timeable", body.event_type.value)
+    if body.birth_time_source is not None:
+        profile.birth_time_source = body.birth_time_source
+        session.flush()
+    fields = {"type": body.event_type.value, "event_date": body.event_date,
+              "date_precision": body.date_precision, "note": body.note,
+              "source": "user", "verified": False}  # fmt: skip
+    norm = EventRepo.normalise(dict(fields))
+    event = EventRepo(session).duplicate(profile.id, norm["type"], norm["event_date"])
+    if event is None:
+        (out_event,) = add_events(session, profile, [fields], batch=False)
+        event = EventRepo(session).get(profile.id, out_event.id)
+    assert event is not None  # noqa: S101 (just stored)
+    chart = chart_or_error(birth_details(profile), ChartSettings(), "profile.birth")
+    findings = build_findings(chart)
+    gender = profile.gender if profile.gender in ("male", "female") else None
+    case = bt.Case(str(event.id), chart, findings, event.type, event.event_date, gender)
+    v = horoscope_versions()
+    versions = {"engine_version": v.engine_version, "model_version": v.model_version,
+                "ruleset_version": v.ruleset_version}  # fmt: skip
+    row = bt.run_case(case, body.years_before, versions=versions)
+    if row is None:
+        raise ApiError(422, "event_too_early", "the prediction date would fall before birth")
+    intake = from_user(topic, "when", row.range_months, body.text, row.as_of, family=False)
+    res = answer(
+        intake, chart=chart, findings=findings, as_of=row.as_of, lang=lang,
+        subject=str(profile.id), versions=v, text=body.text, gender=gender,
+        karaka_mode=None, working=False, family=profile.relation != "self",
+    )  # fmt: skip
+    group = time_group(profile.birth_time_source, profile.birth_time is not None)
+    matched = _matched_window(row, res)
+    d = row.as_dict()
+    d.pop("key")
+    d.pop("n_months")
+    from horoscope.questions.config import load_timing
+
+    stored = BacktestRepo(session).save_run(
+        run_by=run_by,
+        params={"mode": BacktestRepo.VALIDATION, "years_before": body.years_before,
+                "topic": topic, "group": group, "matched_window": matched,
+                "include_undocumented_times": group != "documented", "skipped": {}},  # fmt: skip
+        summary=bt.summarise([row]),
+        versions={**versions, "timing_version": load_timing().version,
+                  "topics_version": load_topics().version},  # fmt: skip
+        results=[{**d, "profile_id": profile.id, "event_id": event.id}],
+    )
+    result_row = BacktestRepo(session).results(stored.id)[0]
+    return ValidationOut(
+        answer=res.answer,
+        result=validation_out(result_row, stored),
+        event=event_out(event),
+        run_id=stored.id,
+    )
+
+
+def validations_for(session: Session, profile: m.BirthProfile) -> ValidationPage:
+    items = [validation_out(x, r) for r, x in BacktestRepo(session).validations(profile.id)]
+    return ValidationPage(items=items, top3_hits=sum(i.in_top3 for i in items), total=len(items))

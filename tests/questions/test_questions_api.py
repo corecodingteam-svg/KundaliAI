@@ -221,3 +221,70 @@ def test_backtest_consent_and_export(client: TestClient, db_url: str) -> None:
     assert all(c["profile_id"] != pid for c in after["cases"])
     with session_scope(db_url) as s:
         assert pid not in {str(x.profile.id) for x in TrainingRepo(s).consented()}
+
+
+@needs_db
+@pytest.mark.db
+def test_past_event_validation(client: TestClient, db_url: str) -> None:
+    """Step 1 of the accuracy programme: a blind check on a past event is
+    scored, stored as a life event and a validation result, kept out of the
+    batch backtest list, and grouped by birth-time quality."""
+    pid = _subject(client, db_url, "V0001", birth_time_source="birth_certificate")
+    url = f"/v1/console/profiles/{pid}/validations"
+    body = {"event_type": "marriage", "event_date": "2016-02-14", "years_before": 2,
+            "text": "When did I get married?"}  # fmt: skip
+    r = client.post(url, json=body, headers={**TESTER, "Accept-Language": "hi"})
+    assert r.status_code == 201, r.text
+    out = r.json()["data"]
+    res = out["result"]
+    assert res["topic"] == "marriage" and res["event_month"] == "2016-02-01"
+    assert res["as_of"] == "2014-01-01" and res["years_before"] == 2
+    assert res["group"] == "documented"
+    assert (res["matched_window"] is not None) == res["in_top3"]
+    assert (res["distance"] == 0) == res["in_top3"]
+    assert 0 < res["random_hit"] < 1
+    # the blind answer starts at the prediction date and never sees the event
+    answer = out["answer"]
+    assert answer["language"] == "hi" and answer["intake"]["past"] is True
+    months = [m["month"] for m in answer["monthly_scores"]]
+    assert months[0] == "2014-02" and months[24] == "2016-02"  # starts after as_of
+    assert out["event"]["type"] == "marriage" and out["event"]["verified"] is False
+    # same event again: no duplicate life event; both checks are listed
+    assert client.post(url, json={**body, "years_before": 5}, headers=TESTER).status_code == 201
+    events = client.get(f"/v1/console/profiles/{pid}/events", headers=TESTER).json()["data"]
+    assert [e["type"] for e in events["items"]].count("marriage") == 1
+    page = client.get(url, headers=TESTER).json()["data"]
+    assert page["total"] == 2 and [x["years_before"] for x in page["items"]] == [5, 2]
+    assert page["top3_hits"] == sum(x["in_top3"] for x in page["items"])
+    # validations are not batch backtest runs
+    runs = client.get("/v1/console/backtests", headers=TESTER).json()["data"]["items"]
+    assert all(run.get("params", {}).get("mode") != "validation" for run in runs)
+    assert str(out["run_id"]) not in {run["id"] for run in runs}
+    # birth-time groups: family memory measured separately; estimates not measured
+    for label, source, group in (("V0002", "family_memory", "family_memory"),
+                                 ("V0003", "estimate", "not_measured")):  # fmt: skip
+        other = _subject(client, db_url, label)
+        r = client.post(f"/v1/console/profiles/{other}/validations",
+                        json={**body, "birth_time_source": source}, headers=TESTER)  # fmt: skip
+        assert r.status_code == 201, r.text
+        assert r.json()["data"]["result"]["group"] == group
+
+
+@needs_db
+@pytest.mark.db
+def test_past_event_validation_errors(client: TestClient, db_url: str) -> None:
+    pid = _subject(client, db_url, "V0004")
+    url = f"/v1/console/profiles/{pid}/validations"
+    base = {"event_type": "marriage", "event_date": "2016-02-14"}
+    r = client.post(url, json={**base, "event_type": "divorce"}, headers=TESTER)
+    assert r.status_code == 422 and r.json()["code"] == "event_not_timeable"
+    r = client.post(
+        url, json={**base, "event_date": "1993-01-10", "years_before": 5}, headers=TESTER
+    )  # fmt: skip  (born 1990: the prediction date is before birth)
+    assert r.status_code == 422 and r.json()["code"] == "event_too_early"
+    r = client.post(url, json={**base, "date_precision": "year"}, headers=TESTER)
+    assert r.status_code == 422  # a year-only date cannot be scored by month
+    r = client.post(url, json={**base, "years_before": 3}, headers=TESTER)
+    assert r.status_code == 422
+    assert client.post(url, json=base).status_code == 401  # tester role only
+    assert client.get(url).status_code == 401

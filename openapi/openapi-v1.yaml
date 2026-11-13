@@ -7563,7 +7563,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: d066ccfd-a50c-58db-b854-12a8444d4213
+                      question_id: 66854895-d01b-57df-a3cd-6f77016e4005
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -7578,6 +7578,7 @@ paths:
                         needs_topic: false
                         matched:
                         - married
+                        past: false
                       topic_choices: []
                       refused: false
                       refusal_key: null
@@ -7609,7 +7610,7 @@ paths:
                         - key: reason.double_transit
                           text: Both Jupiter and Saturn touch your 2nd house from your Lagna, a classical
                             timing signal.
-                        prediction_id: cc1b4196-d7af-58f6-92e9-6a03a479d0b6
+                        prediction_id: 1a31aa40-1e8a-549d-90b9-9d32fe7999f7
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -7629,7 +7630,7 @@ paths:
                         - key: reason.double_transit
                           text: Both Jupiter and Saturn touch your 11th house from your Lagna, a classical
                             timing signal.
-                        prediction_id: 2be17cd6-1060-511f-adfa-f1414207f0b2
+                        prediction_id: 546dcca7-c86d-5f67-85b5-e2659dba2971
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -7651,7 +7652,7 @@ paths:
                         - key: reason.dasha
                           text: You will be in the Jupiter–Jupiter dasha, and Jupiter is natural significator
                             (karaka) of this topic.
-                        prediction_id: b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
+                        prediction_id: 142406e0-19eb-5f4e-a835-eebeb6e28282
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Your 7th lord Saturn shares its sign with a malefic, so progress may be
@@ -7698,9 +7699,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - cc1b4196-d7af-58f6-92e9-6a03a479d0b6
-                      - 2be17cd6-1060-511f-adfa-f1414207f0b2
-                      - b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
+                      - 1a31aa40-1e8a-549d-90b9-9d32fe7999f7
+                      - 546dcca7-c86d-5f67-85b5-e2659dba2971
+                      - 142406e0-19eb-5f4e-a835-eebeb6e28282
                       working:
                         karakas:
                         - venus
@@ -7968,7 +7969,7 @@ paths:
                         model_version: none
                         timing_version: timing-1
                         topics_version: 1.1.0
-                        intake_version: intake-1
+                        intake_version: intake-2
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                       about: self
@@ -7983,7 +7984,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: 270b85c3-19eb-5d7a-99fb-4bfd599e7969
+                      question_id: 5ed690df-6d76-5188-b6c9-a82b436c73ab
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -7998,6 +7999,7 @@ paths:
                         needs_topic: false
                         matched:
                         - शादी
+                        past: false
                       topic_choices: []
                       refused: false
                       refusal_key: null
@@ -8029,7 +8031,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को छूते हैं, जो समय निर्धारण
                             का शास्त्रीय संकेत है।
-                        prediction_id: cc1b4196-d7af-58f6-92e9-6a03a479d0b6
+                        prediction_id: 1a31aa40-1e8a-549d-90b9-9d32fe7999f7
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -8049,7 +8051,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को छूते हैं, जो समय निर्धारण
                             का शास्त्रीय संकेत है।
-                        prediction_id: 2be17cd6-1060-511f-adfa-f1414207f0b2
+                        prediction_id: 546dcca7-c86d-5f67-85b5-e2659dba2971
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -8069,7 +8071,7 @@ paths:
                             का शास्त्रीय संकेत है।
                         - key: reason.dasha
                           text: आप गुरु–गुरु दशा में होंगे, और गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
+                        prediction_id: 142406e0-19eb-5f4e-a835-eebeb6e28282
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -8116,9 +8118,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - cc1b4196-d7af-58f6-92e9-6a03a479d0b6
-                      - 2be17cd6-1060-511f-adfa-f1414207f0b2
-                      - b6f5d2ee-7f7b-5ac4-af64-5ab749f6fbf2
+                      - 1a31aa40-1e8a-549d-90b9-9d32fe7999f7
+                      - 546dcca7-c86d-5f67-85b5-e2659dba2971
+                      - 142406e0-19eb-5f4e-a835-eebeb6e28282
                       working:
                         karakas:
                         - venus
@@ -8386,7 +8388,7 @@ paths:
                         model_version: none
                         timing_version: timing-1
                         topics_version: 1.1.0
-                        intake_version: intake-1
+                        intake_version: intake-2
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                       about: self
@@ -17953,7 +17955,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                      question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -17968,6 +17970,7 @@ paths:
                         needs_topic: false
                         matched:
                         - married
+                        past: false
                       topic_choices: []
                       refused: false
                       refusal_key: null
@@ -18000,7 +18003,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 2nd house, counted from your Lagna
                             (double transit).
-                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                        prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -18020,7 +18023,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 11th house, counted from your Lagna
                             (double transit).
-                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                        prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -18042,7 +18045,7 @@ paths:
                         - key: reason.dasha
                           text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                             of this topic.'
-                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                        prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Saturn, lord of your 7th house, is with a malefic planet; results may take
@@ -18089,9 +18092,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                      - fd1039ce-e48a-5114-b877-a744d684f8d3
+                      - 32c27fb9-d963-5d8d-8909-641b188993c7
+                      - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                      - 465e96da-96e7-53cb-b172-9f12c77d4461
                       working: null
                       versions:
                         engine_version: 0.4.0
@@ -18100,7 +18103,7 @@ paths:
                         model_version: none
                         timing_version: timing-1
                         topics_version: 1.1.0
-                        intake_version: intake-1
+                        intake_version: intake-2
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                       about: self
@@ -18115,7 +18118,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                      question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -18130,6 +18133,7 @@ paths:
                         needs_topic: false
                         matched:
                         - शादी
+                        past: false
                       topic_choices: []
                       refused: false
                       refusal_key: null
@@ -18162,7 +18166,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                             गोचर)।
-                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                        prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -18181,7 +18185,7 @@ paths:
                           text: आपकी कुंडली का मालव्य योग (चंद्र से) इस अवधि में सक्रिय है।
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा गोचर)।
-                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                        prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -18202,7 +18206,7 @@ paths:
                             गोचर)।
                         - key: reason.dasha
                           text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                        prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -18249,9 +18253,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                      - fd1039ce-e48a-5114-b877-a744d684f8d3
+                      - 32c27fb9-d963-5d8d-8909-641b188993c7
+                      - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                      - 465e96da-96e7-53cb-b172-9f12c77d4461
                       working: null
                       versions:
                         engine_version: 0.4.0
@@ -18260,7 +18264,7 @@ paths:
                         model_version: none
                         timing_version: timing-1
                         topics_version: 1.1.0
-                        intake_version: intake-1
+                        intake_version: intake-2
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                       about: self
@@ -18340,10 +18344,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                      - question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                          question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -18358,6 +18362,7 @@ paths:
                             needs_topic: false
                             matched:
                             - married
+                            past: false
                           topic_choices: []
                           refused: false
                           refusal_key: null
@@ -18390,7 +18395,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -18410,7 +18415,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -18432,7 +18437,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -18479,9 +18484,9 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                          - fd1039ce-e48a-5114-b877-a744d684f8d3
+                          - 32c27fb9-d963-5d8d-8909-641b188993c7
+                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                          - 465e96da-96e7-53cb-b172-9f12c77d4461
                           working: null
                           versions:
                             engine_version: 0.4.0
@@ -18490,7 +18495,7 @@ paths:
                             model_version: none
                             timing_version: timing-1
                             topics_version: 1.1.0
-                            intake_version: intake-1
+                            intake_version: intake-2
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
                             advice.
                           about: self
@@ -18507,10 +18512,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                      - question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                          question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -18525,6 +18530,7 @@ paths:
                             needs_topic: false
                             matched:
                             - शादी
+                            past: false
                           topic_choices: []
                           refused: false
                           refusal_key: null
@@ -18557,7 +18563,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -18577,7 +18583,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -18598,7 +18604,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -18645,9 +18651,9 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                          - fd1039ce-e48a-5114-b877-a744d684f8d3
+                          - 32c27fb9-d963-5d8d-8909-641b188993c7
+                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                          - 465e96da-96e7-53cb-b172-9f12c77d4461
                           working: null
                           versions:
                             engine_version: 0.4.0
@@ -18656,7 +18662,7 @@ paths:
                             model_version: none
                             timing_version: timing-1
                             topics_version: 1.1.0
-                            intake_version: intake-1
+                            intake_version: intake-2
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                             है।
                           about: self
@@ -21411,10 +21417,10 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
-                      - question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                      - question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                          question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -21429,6 +21435,7 @@ paths:
                             needs_topic: false
                             matched:
                             - married
+                            past: false
                           topic_choices: []
                           refused: false
                           refusal_key: null
@@ -21461,7 +21468,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -21481,7 +21488,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -21503,7 +21510,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -21550,9 +21557,9 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                          - fd1039ce-e48a-5114-b877-a744d684f8d3
+                          - 32c27fb9-d963-5d8d-8909-641b188993c7
+                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                          - 465e96da-96e7-53cb-b172-9f12c77d4461
                           working: null
                           versions:
                             engine_version: 0.4.0
@@ -21561,7 +21568,7 @@ paths:
                             model_version: none
                             timing_version: timing-1
                             topics_version: 1.1.0
-                            intake_version: intake-1
+                            intake_version: intake-2
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
                             advice.
                           about: self
@@ -21656,10 +21663,10 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
-                      - question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                      - question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                          question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -21674,6 +21681,7 @@ paths:
                             needs_topic: false
                             matched:
                             - शादी
+                            past: false
                           topic_choices: []
                           refused: false
                           refusal_key: null
@@ -21706,7 +21714,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -21726,7 +21734,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -21747,7 +21755,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -21794,9 +21802,9 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                          - fd1039ce-e48a-5114-b877-a744d684f8d3
+                          - 32c27fb9-d963-5d8d-8909-641b188993c7
+                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                          - 465e96da-96e7-53cb-b172-9f12c77d4461
                           working: null
                           versions:
                             engine_version: 0.4.0
@@ -21805,7 +21813,7 @@ paths:
                             model_version: none
                             timing_version: timing-1
                             topics_version: 1.1.0
-                            intake_version: intake-1
+                            intake_version: intake-2
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                             है।
                           about: self
@@ -25125,7 +25133,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                      question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -25140,6 +25148,7 @@ paths:
                         needs_topic: false
                         matched:
                         - married
+                        past: false
                       topic_choices: []
                       refused: false
                       refusal_key: null
@@ -25172,7 +25181,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 2nd house, counted from your Lagna
                             (double transit).
-                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                        prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -25192,7 +25201,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 11th house, counted from your Lagna
                             (double transit).
-                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                        prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -25214,7 +25223,7 @@ paths:
                         - key: reason.dasha
                           text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                             of this topic.'
-                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                        prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Saturn, lord of your 7th house, is with a malefic planet; results may take
@@ -25261,9 +25270,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                      - fd1039ce-e48a-5114-b877-a744d684f8d3
+                      - 32c27fb9-d963-5d8d-8909-641b188993c7
+                      - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                      - 465e96da-96e7-53cb-b172-9f12c77d4461
                       working: null
                       versions:
                         engine_version: 0.4.0
@@ -25272,7 +25281,7 @@ paths:
                         model_version: none
                         timing_version: timing-1
                         topics_version: 1.1.0
-                        intake_version: intake-1
+                        intake_version: intake-2
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                       about: self
@@ -25287,7 +25296,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                      question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -25302,6 +25311,7 @@ paths:
                         needs_topic: false
                         matched:
                         - शादी
+                        past: false
                       topic_choices: []
                       refused: false
                       refusal_key: null
@@ -25334,7 +25344,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                             गोचर)।
-                        prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                        prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -25353,7 +25363,7 @@ paths:
                           text: आपकी कुंडली का मालव्य योग (चंद्र से) इस अवधि में सक्रिय है।
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा गोचर)।
-                        prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                        prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -25374,7 +25384,7 @@ paths:
                             गोचर)।
                         - key: reason.dasha
                           text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                        prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -25421,9 +25431,9 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                      - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                      - fd1039ce-e48a-5114-b877-a744d684f8d3
+                      - 32c27fb9-d963-5d8d-8909-641b188993c7
+                      - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                      - 465e96da-96e7-53cb-b172-9f12c77d4461
                       working: null
                       versions:
                         engine_version: 0.4.0
@@ -25432,7 +25442,7 @@ paths:
                         model_version: none
                         timing_version: timing-1
                         topics_version: 1.1.0
-                        intake_version: intake-1
+                        intake_version: intake-2
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                       about: self
@@ -25496,10 +25506,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                      - question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: e1f84848-5a14-5178-92d2-579213db7cf0
+                          question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -25514,6 +25524,7 @@ paths:
                             needs_topic: false
                             matched:
                             - married
+                            past: false
                           topic_choices: []
                           refused: false
                           refusal_key: null
@@ -25546,7 +25557,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -25566,7 +25577,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -25588,7 +25599,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -25635,9 +25646,9 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                          - fd1039ce-e48a-5114-b877-a744d684f8d3
+                          - 32c27fb9-d963-5d8d-8909-641b188993c7
+                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                          - 465e96da-96e7-53cb-b172-9f12c77d4461
                           working: null
                           versions:
                             engine_version: 0.4.0
@@ -25646,7 +25657,7 @@ paths:
                             model_version: none
                             timing_version: timing-1
                             topics_version: 1.1.0
-                            intake_version: intake-1
+                            intake_version: intake-2
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
                             advice.
                           about: self
@@ -25663,10 +25674,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                      - question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 6d986614-349f-5afe-9537-44cdc004de98
+                          question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -25681,6 +25692,7 @@ paths:
                             needs_topic: false
                             matched:
                             - शादी
+                            past: false
                           topic_choices: []
                           refused: false
                           refusal_key: null
@@ -25713,7 +25725,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
+                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -25733,7 +25745,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
+                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -25754,7 +25766,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: fd1039ce-e48a-5114-b877-a744d684f8d3
+                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -25801,9 +25813,9 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 4c9a98fa-0939-5c53-8305-4cdc7677aa8b
-                          - 044b79ad-ed27-5d6e-b069-a283b7ccd4fd
-                          - fd1039ce-e48a-5114-b877-a744d684f8d3
+                          - 32c27fb9-d963-5d8d-8909-641b188993c7
+                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
+                          - 465e96da-96e7-53cb-b172-9f12c77d4461
                           working: null
                           versions:
                             engine_version: 0.4.0
@@ -25812,11 +25824,573 @@ paths:
                             model_version: none
                             timing_version: timing-1
                             topics_version: 1.1.0
-                            intake_version: intake-1
+                            intake_version: intake-2
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                             है।
                           about: self
                       next_cursor: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/profiles/{profile_id}/validations:
+    post:
+      tags:
+      - internal
+      summary: Validate Console Past Event
+      description: |-
+        Blind check on a past event ("When did I get married?"). The event is
+        recorded as a life event; the engine predicts as of 2 or 5 years before
+        it from the birth chart only (the real date is never an input) and the
+        real month is scored: rank, inside window #1-3, months away, and the
+        chance random windows of the same length would hit. Stored as a
+        single-case backtest with its birth-time quality group. Tester role.
+      operationId: validate_console_past_event
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidationIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  event_type: marriage
+                  event_date: '2016-02-01'
+                  date_precision: month
+                  years_before: 2
+                  text: When did I get married?
+                  birth_time_source: birth_certificate
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  event_type: marriage
+                  event_date: '2016-02-01'
+                  date_precision: month
+                  years_before: 2
+                  text: मेरी शादी कब हुई थी?
+                  birth_time_source: birth_certificate
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      answer:
+                        question_id: c9d960b6-1890-5a58-9271-325da6ce22e1
+                        text: When did I get married?
+                        language: en
+                        as_of: '2014-01-01'
+                        intake:
+                          topic: marriage
+                          topic_name: Marriage
+                          question_type: when
+                          question_type_name: When will it happen?
+                          time_range_months: 48
+                          confidence: high
+                          source: user
+                          needs_topic: false
+                          matched: []
+                          past: true
+                        topic_choices: []
+                        refused: false
+                        refusal_key: null
+                        refusal: null
+                        range_start: '2014-02-01'
+                        range_end: '2018-01-31'
+                        summary: January 2017 stands out as the most supportive time for marriage; the
+                          reasons are shown with each window.
+                        likelihood:
+                          label: strong
+                          text: Strong supporting indicators
+                        windows:
+                        - rank: 1
+                          start: '2017-01-01'
+                          end: '2017-01-31'
+                          start_month: 2017-01
+                          end_month: 2017-01
+                          period: January 2017
+                          score: 80
+                          confidence: strong
+                          confidence_label: Strong indicators
+                          reasons:
+                          - key: reason.age
+                            text: The timing fits the usual age for marriage.
+                          - key: reason.double_transit
+                            text: Both Jupiter and Saturn touch your 7th house from your Lagna, a classical
+                              timing signal.
+                          - key: reason.dasha
+                            text: You will be in the Rahu–Saturn dasha, and Saturn is placed in your 7th
+                              house.
+                          - key: reason.rule
+                            text: Gaja Kesari Yoga in your chart is active in this period.
+                          prediction_id: 76acabcd-4470-5f51-99cc-61b761b8ead3
+                        - rank: 2
+                          start: '2017-06-01'
+                          end: '2017-08-31'
+                          start_month: 2017-06
+                          end_month: 2017-08
+                          period: June 2017 – August 2017
+                          score: 75
+                          confidence: moderate
+                          confidence_label: Moderate indicators
+                          reasons:
+                          - key: reason.dasha
+                            text: You will be in the Rahu–Saturn dasha, and Saturn is placed in your 7th
+                              house.
+                          - key: reason.age
+                            text: The timing fits the usual age for marriage.
+                          - key: reason.double_transit
+                            text: Both Jupiter and Saturn touch your 7th house from your Lagna, a classical
+                              timing signal.
+                          prediction_id: a0558a75-7f74-5b75-8437-9d17e6633f9c
+                        - rank: 3
+                          start: '2014-12-01'
+                          end: '2015-04-30'
+                          start_month: 2014-12
+                          end_month: 2015-04
+                          period: December 2014 – April 2015
+                          score: 73
+                          confidence: moderate
+                          confidence_label: Moderate indicators
+                          reasons:
+                          - key: reason.age
+                            text: The timing fits the usual age for marriage.
+                          - key: reason.double_transit
+                            text: Both Jupiter and Saturn touch your 7th house from your Lagna, a classical
+                              timing signal.
+                          - key: reason.rule
+                            text: Gaja Kesari Yoga in your chart is active in this period.
+                          - key: reason.dasha
+                            text: You will be in the Rahu–Jupiter dasha, and Rahu is placed in your 7th
+                              house.
+                          prediction_id: 20763057-b388-5fc7-9a8c-9b4ec14afb1f
+                        delaying_factors:
+                        - key: delay.lord_afflicted
+                          text: Saturn, lord of your 7th house, is with a malefic planet; results may
+                            take longer.
+                        - key: delay.node_on_house
+                          text: The placement of Rahu in your 7th house can bring delays.
+                        - key: delay.obstructing_rule
+                          text: Shrapit Dosha is present and may delay results here.
+                        - key: delay.dasha_later
+                          text: The supporting dasha periods arrive later; the first strong window starts
+                            in January 2017.
+                        monthly_scores:
+                        - month: 2014-02
+                          score: 53
+                          window: null
+                        - month: 2014-03
+                          score: 54
+                          window: null
+                        - month: 2014-04
+                          score: 45
+                          window: null
+                        - month: 2014-05
+                          score: 45
+                          window: null
+                        - month: 2014-06
+                          score: 47
+                          window: null
+                        - month: 2014-07
+                          score: 52
+                          window: null
+                        - month: 2014-08
+                          score: 56
+                          window: null
+                        - month: 2014-09
+                          score: 51
+                          window: null
+                        - month: 2014-10
+                          score: 51
+                          window: null
+                        - month: 2014-11
+                          score: 67
+                          window: null
+                        - month: 2014-12
+                          score: 69
+                          window: 3
+                        - month: 2015-01
+                          score: 73
+                          window: 3
+                        prediction_ids:
+                        - 76acabcd-4470-5f51-99cc-61b761b8ead3
+                        - a0558a75-7f74-5b75-8437-9d17e6633f9c
+                        - 20763057-b388-5fc7-9a8c-9b4ec14afb1f
+                        working: null
+                        versions:
+                          engine_version: 0.4.0
+                          ruleset_version: 1.1.0
+                          template_version: 1.3.0
+                          model_version: none
+                          timing_version: timing-1
+                          topics_version: 1.1.0
+                          intake_version: intake-2
+                        disclaimer: Astrological guidance only. This is not medical, legal or financial
+                          advice.
+                        about: self
+                      result:
+                        topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      event:
+                        id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-01'
+                        date_precision: month
+                        note: null
+                        source: user
+                        verified: false
+                        created_at: '2026-11-10T06:00:00Z'
+                      run_id: 5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f70819
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      answer:
+                        question_id: d7027133-d80e-5fb1-a9e4-29a7240bb53c
+                        text: मेरी शादी कब हुई थी?
+                        language: hi
+                        as_of: '2014-01-01'
+                        intake:
+                          topic: marriage
+                          topic_name: विवाह
+                          question_type: when
+                          question_type_name: यह कब होगा?
+                          time_range_months: 48
+                          confidence: high
+                          source: user
+                          needs_topic: false
+                          matched: []
+                          past: true
+                        topic_choices: []
+                        refused: false
+                        refusal_key: null
+                        refusal: null
+                        range_start: '2014-02-01'
+                        range_end: '2018-01-31'
+                        summary: विवाह के लिए सबसे मज़बूत संकेत जनवरी 2017 में हैं। यह सहयोग की अवधि है,
+                          वादा नहीं; प्रयास और परिस्थितियाँ भी मायने रखती हैं।
+                        likelihood:
+                          label: strong
+                          text: मज़बूत सहायक संकेत
+                        windows:
+                        - rank: 1
+                          start: '2017-01-01'
+                          end: '2017-01-31'
+                          start_month: 2017-01
+                          end_month: 2017-01
+                          period: जनवरी 2017
+                          score: 80
+                          confidence: strong
+                          confidence_label: मज़बूत संकेत
+                          reasons:
+                          - key: reason.age
+                            text: विवाह के लिए यह सामान्य आयु है।
+                          - key: reason.double_transit
+                            text: 'दोहरा गोचर: गुरु और शनि मिलकर आपके लग्न से सप्तम भाव को सक्रिय करते
+                              हैं।'
+                          - key: reason.dasha
+                            text: राहु–शनि की दशा चलेगी; शनि आपके सप्तम भाव में स्थित है।
+                          - key: reason.rule
+                            text: गजकेसरी योग इस अवधि में अपना फल देता है।
+                          prediction_id: 76acabcd-4470-5f51-99cc-61b761b8ead3
+                        - rank: 2
+                          start: '2017-06-01'
+                          end: '2017-08-31'
+                          start_month: 2017-06
+                          end_month: 2017-08
+                          period: जून 2017 – अगस्त 2017
+                          score: 75
+                          confidence: moderate
+                          confidence_label: मध्यम संकेत
+                          reasons:
+                          - key: reason.dasha
+                            text: राहु–शनि की दशा चलेगी; शनि आपके सप्तम भाव में स्थित है।
+                          - key: reason.age
+                            text: विवाह के लिए यह सामान्य आयु है।
+                          - key: reason.double_transit
+                            text: 'दोहरा गोचर: गुरु और शनि मिलकर आपके लग्न से सप्तम भाव को सक्रिय करते
+                              हैं।'
+                          prediction_id: a0558a75-7f74-5b75-8437-9d17e6633f9c
+                        - rank: 3
+                          start: '2014-12-01'
+                          end: '2015-04-30'
+                          start_month: 2014-12
+                          end_month: 2015-04
+                          period: दिसंबर 2014 – अप्रैल 2015
+                          score: 73
+                          confidence: moderate
+                          confidence_label: मध्यम संकेत
+                          reasons:
+                          - key: reason.age
+                            text: विवाह के लिए यह सामान्य आयु है।
+                          - key: reason.double_transit
+                            text: 'दोहरा गोचर: गुरु और शनि मिलकर आपके लग्न से सप्तम भाव को सक्रिय करते
+                              हैं।'
+                          - key: reason.rule
+                            text: गजकेसरी योग इस अवधि में अपना फल देता है।
+                          - key: reason.dasha
+                            text: राहु–गुरु की दशा चलेगी; राहु आपके सप्तम भाव में स्थित है।
+                          prediction_id: 20763057-b388-5fc7-9a8c-9b4ec14afb1f
+                        delaying_factors:
+                        - key: delay.lord_afflicted
+                          text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
+                            है।
+                        - key: delay.node_on_house
+                          text: राहु आपके सप्तम भाव में है, जिससे अप्रत्याशित मोड़ या देरी हो सकती है।
+                        - key: delay.obstructing_rule
+                          text: श्रापित दोष उपस्थित है और यहाँ परिणाम में देरी कर सकता है।
+                        - key: delay.dasha_later
+                          text: इस विषय के लिए दशा का सहयोग बाद में, जनवरी 2017 से आता है।
+                        monthly_scores:
+                        - month: 2014-02
+                          score: 53
+                          window: null
+                        - month: 2014-03
+                          score: 54
+                          window: null
+                        - month: 2014-04
+                          score: 45
+                          window: null
+                        - month: 2014-05
+                          score: 45
+                          window: null
+                        - month: 2014-06
+                          score: 47
+                          window: null
+                        - month: 2014-07
+                          score: 52
+                          window: null
+                        - month: 2014-08
+                          score: 56
+                          window: null
+                        - month: 2014-09
+                          score: 51
+                          window: null
+                        - month: 2014-10
+                          score: 51
+                          window: null
+                        - month: 2014-11
+                          score: 67
+                          window: null
+                        - month: 2014-12
+                          score: 69
+                          window: 3
+                        - month: 2015-01
+                          score: 73
+                          window: 3
+                        prediction_ids:
+                        - 76acabcd-4470-5f51-99cc-61b761b8ead3
+                        - a0558a75-7f74-5b75-8437-9d17e6633f9c
+                        - 20763057-b388-5fc7-9a8c-9b4ec14afb1f
+                        working: null
+                        versions:
+                          engine_version: 0.4.0
+                          ruleset_version: 1.1.0
+                          template_version: 1.3.0
+                          model_version: none
+                          timing_version: timing-1
+                          topics_version: 1.1.0
+                          intake_version: intake-2
+                        disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
+                          है।
+                        about: self
+                      result:
+                        topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      event:
+                        id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        type: marriage
+                        date: '2016-02-01'
+                        date_precision: month
+                        note: null
+                        source: user
+                        verified: false
+                        created_at: '2026-11-10T06:00:00Z'
+                      run_id: 5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f70819
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+    get:
+      tags:
+      - internal
+      summary: List Console Validations
+      description: |-
+        A console subject's past-event validations, newest first, with the
+        number inside the top-3 windows. Tester role.
+      operationId: list_console_validations
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Birth profile id of a console subject
+          title: Profile Id
+        description: Birth profile id of a console subject
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationPageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      top3_hits: 0
+                      total: 1
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      top3_hits: 0
+                      total: 1
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.1.0
@@ -29359,6 +29933,12 @@ components:
           type: array
           title: Matched
           description: Keywords that matched
+        past:
+          type: boolean
+          title: Past
+          description: The question asks about something that already happened (use the past-event validation
+            flow)
+          default: false
       additionalProperties: false
       type: object
       required:
@@ -33099,6 +33679,210 @@ components:
       - meta
       - data
       title: TransitsResponse
+    ValidationIn:
+      properties:
+        event_type:
+          $ref: '#/components/schemas/EventType'
+          description: Decides the topic (e.g. marriage, first_job)
+        event_date:
+          type: string
+          format: date
+          title: Event Date
+          description: When it really happened
+        date_precision:
+          type: string
+          enum:
+          - day
+          - month
+          title: Date Precision
+          description: Year-only dates cannot be scored month by month
+          default: month
+        years_before:
+          type: integer
+          enum:
+          - 2
+          - 5
+          title: Years Before
+          default: 2
+        text:
+          anyOf:
+          - type: string
+            maxLength: 500
+            minLength: 3
+          - type: 'null'
+          title: Text
+        note:
+          anyOf:
+          - type: string
+            maxLength: 500
+          - type: 'null'
+          title: Note
+        birth_time_source:
+          anyOf:
+          - type: string
+            enum:
+            - birth_certificate
+            - hospital_record
+            - family_memory
+            - estimate
+          - type: 'null'
+          title: Birth Time Source
+          description: Updates the subject's birth-time source when given
+      additionalProperties: false
+      type: object
+      required:
+      - event_type
+      - event_date
+      title: ValidationIn
+      description: |-
+        Validate the engine on a past event, blind: the engine predicts as of
+        ``years_before`` years before the event from the birth chart only, then
+        the real date is scored. The event is also recorded as a life event.
+    ValidationOut:
+      properties:
+        answer:
+          $ref: '#/components/schemas/Answer'
+        result:
+          $ref: '#/components/schemas/ValidationResult'
+        event:
+          $ref: '#/components/schemas/LifeEvent'
+        run_id:
+          type: string
+          format: uuid
+          title: Run Id
+      additionalProperties: false
+      type: object
+      required:
+      - answer
+      - result
+      - event
+      - run_id
+      title: ValidationOut
+    ValidationPage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ValidationResult'
+          type: array
+          title: Items
+        top3_hits:
+          type: integer
+          title: Top3 Hits
+        total:
+          type: integer
+          title: Total
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      - top3_hits
+      - total
+      title: ValidationPage
+    ValidationPageResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ValidationPage'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ValidationPageResponse
+    ValidationResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ValidationOut'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ValidationResponse
+    ValidationResult:
+      properties:
+        topic:
+          type: string
+          title: Topic
+        event_type:
+          type: string
+          title: Event Type
+        event_month:
+          type: string
+          format: date
+          title: Event Month
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        years_before:
+          type: integer
+          title: Years Before
+        range_months:
+          type: integer
+          title: Range Months
+        rank:
+          type: integer
+          title: Rank
+          description: Rank of the real month among all months (1 = best)
+        in_top1:
+          type: boolean
+          title: In Top1
+        in_top3:
+          type: boolean
+          title: In Top3
+        matched_window:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Matched Window
+          description: 1-3 when the real month is inside a window
+        distance:
+          type: integer
+          title: Distance
+          description: Months from the nearest of the top-3 windows (0 = inside)
+        window_months:
+          type: integer
+          title: Window Months
+        random_hit:
+          type: number
+          title: Random Hit
+          description: Chance that random windows of the same length hit
+        age_hit:
+          type: boolean
+          title: Age Hit
+        group:
+          type: string
+          enum:
+          - documented
+          - family_memory
+          - not_measured
+          title: Group
+          description: 'Birth-time quality group: training uses documented only; accuracy is reported
+            for documented and family memory separately; estimates are not measured'
+      additionalProperties: false
+      type: object
+      required:
+      - topic
+      - event_type
+      - event_month
+      - as_of
+      - years_before
+      - range_months
+      - rank
+      - in_top1
+      - in_top3
+      - matched_window
+      - distance
+      - window_months
+      - random_hit
+      - age_hit
+      - group
+      title: ValidationResult
+      description: Where the real event fell against the blind prediction.
     VargaChart:
       properties:
         division:

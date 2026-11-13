@@ -22,6 +22,7 @@ class IntakeOut {
     required this.source_,
     required this.needsTopic,
     this.matched = const [],
+    this.past = false,
   });
 
   IntakeOutTopicEnum? topic;
@@ -46,6 +47,9 @@ class IntakeOut {
   /// Keywords that matched
   List<String> matched;
 
+  /// The question asks about something that already happened (use the past-event validation flow)
+  bool past;
+
   @override
   bool operator ==(Object other) => identical(this, other) || other is IntakeOut &&
     other.topic == topic &&
@@ -56,7 +60,8 @@ class IntakeOut {
     other.confidence == confidence &&
     other.source_ == source_ &&
     other.needsTopic == needsTopic &&
-    _deepEquality.equals(other.matched, matched);
+    _deepEquality.equals(other.matched, matched) &&
+    other.past == past;
 
   @override
   int get hashCode =>
@@ -69,10 +74,11 @@ class IntakeOut {
     (confidence.hashCode) +
     (source_.hashCode) +
     (needsTopic.hashCode) +
-    (matched.hashCode);
+    (matched.hashCode) +
+    (past.hashCode);
 
   @override
-  String toString() => 'IntakeOut[topic=$topic, topicName=$topicName, questionType=$questionType, questionTypeName=$questionTypeName, timeRangeMonths=$timeRangeMonths, confidence=$confidence, source_=$source_, needsTopic=$needsTopic, matched=$matched]';
+  String toString() => 'IntakeOut[topic=$topic, topicName=$topicName, questionType=$questionType, questionTypeName=$questionTypeName, timeRangeMonths=$timeRangeMonths, confidence=$confidence, source_=$source_, needsTopic=$needsTopic, matched=$matched, past=$past]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -93,6 +99,7 @@ class IntakeOut {
       json[r'source'] = this.source_;
       json[r'needs_topic'] = this.needsTopic;
       json[r'matched'] = this.matched;
+      json[r'past'] = this.past;
     return json;
   }
 
@@ -126,6 +133,7 @@ class IntakeOut {
         matched: json[r'matched'] is Iterable
             ? (json[r'matched'] as Iterable).cast<String>().toList(growable: false)
             : const [],
+        past: mapValueOfType<bool>(json, r'past') ?? false,
       );
     }
     return null;

@@ -58,6 +58,7 @@ class Intake:
     source: Source
     refused: bool = False
     refusal: str | None = None  # one of REFUSAL_KINDS
+    past: bool = False  # asks about something that already happened (validation)
     matched: tuple[str, ...] = ()
     scores: dict[str, float] = field(default_factory=dict)
 
@@ -78,6 +79,7 @@ class _Rules:
     sensitive: dict[str, dict[str, list[str]]]
     other_person: dict[str, re.Pattern[str]]
     other_exempt: dict[str, re.Pattern[str]]
+    past: dict[str, list[str]] = field(default_factory=dict)
 
 
 @lru_cache(maxsize=2)
@@ -108,6 +110,9 @@ def load_rules(path: str | None = None) -> _Rules:
         },
         other_person={lang: re.compile(op[lang]) for lang in ("en", "hi")},
         other_exempt={lang: re.compile(p) for lang, p in op.get("exempt", {}).items()},
+        past={
+            lang: [normalise(p) for p in ps] for lang, ps in data.get("past_markers", {}).items()
+        },
     )
 
 
@@ -228,9 +233,10 @@ def classify(
     """Classify a free-text question (any of en/hi; mixed is fine).
     ``family``: asked on a saved family profile (see refusal_kind)."""
     r = rules or load_rules()
+    past = is_past(text, r)
     kind = refusal_kind(text, r, family=family)
     if kind is not None:
-        return Intake(None, "when", None, "high", "keywords", refused=True, refusal=kind)
+        return Intake(None, "when", None, "high", "keywords", refused=True, refusal=kind, past=past)
     scores, matched = topic_scores(text, r)
     ranked = sorted(scores.items(), key=lambda kv: (-kv[1], TOPICS.index(kv[0])))
     # The general outlook is a fallback: its cues ("next year", "future")
@@ -253,7 +259,7 @@ def classify(
             topic, qt, rng = guess
             return Intake(
                 topic, qt, rng if rng is not None else months, "high", "llm",
-                matched=tuple(matched), scores=scores,
+                matched=tuple(matched), scores=scores, past=past,
             )  # fmt: skip
     return Intake(
         best,
@@ -263,6 +269,7 @@ def classify(
         "keywords",
         matched=tuple(matched),
         scores={k: round(v, 3) for k, v in sorted(scores.items())},
+        past=past,
     )
 
 
@@ -277,16 +284,32 @@ def from_user(
 ) -> Intake:
     """The user picked the topic (and maybe the type/range) from the list.
     Free text, if any, still goes through the refusal check."""
+    past = is_past(text)
     if text:
         kind = refusal_kind(text, family=family)
         if kind is not None:
-            return Intake(None, "when", None, "high", "user", refused=True, refusal=kind)
+            return Intake(None, "when", None, "high", "user", refused=True, refusal=kind, past=past)
     qt = qtype or (question_type(text, topic) if text else None)
     if qt is None:
         r = load_rules()
         qt = r.default_type.get(topic, r.default_type["_other"])
     rng = months if months is not None else (time_range(text, as_of) if text else None)
-    return Intake(topic, qt, rng, "high", "user")
+    return Intake(topic, qt, rng, "high", "user", past=past)
+
+
+def is_past(text: str | None, rules: _Rules | None = None) -> bool:
+    """Whether the question asks about something that already happened
+    ("When did I get married?", "मेरी शादी कब हुई थी?")."""
+    if not text:
+        return False
+    r = rules or load_rules()
+    norm = normalise(text)
+    raw = nfc(text).lower()
+    for phrases in r.past.values():
+        for p in phrases:
+            if _has(norm, p) or (not p.isascii() and p in raw):
+                return True
+    return False
 
 
 # ---------------------------------------------------------------- optional LLM

@@ -1311,14 +1311,32 @@ class BacktestRepo:
         self.s.flush()
         return run
 
+    VALIDATION = "validation"  # params["mode"] of single past-event validations
+
     def runs(self, limit: int = 20) -> list[BacktestRun]:
+        """Backtest runs (single past-event validations are listed separately)."""
+        mode = BacktestRun.params["mode"].astext
         return list(
             self.s.scalars(
                 select(BacktestRun)
+                .where(mode.is_(None) | (mode != self.VALIDATION))
                 .order_by(BacktestRun.created_at.desc(), BacktestRun.id)
                 .limit(limit)
             )
         )
+
+    def validations(self, profile_id: uuid.UUID) -> list[tuple[BacktestRun, BacktestResult]]:
+        """Past-event validations of one person, newest first."""
+        q = (
+            select(BacktestRun, BacktestResult)
+            .join(BacktestResult, BacktestResult.run_id == BacktestRun.id)
+            .where(
+                BacktestResult.profile_id == profile_id,
+                BacktestRun.params["mode"].astext == self.VALIDATION,
+            )
+            .order_by(BacktestRun.created_at.desc())
+        )
+        return [(r, x) for r, x in self.s.execute(q).all()]
 
     def results(self, run_id: uuid.UUID) -> list[BacktestResult]:
         return list(
@@ -1330,23 +1348,28 @@ class BacktestRepo:
         )
 
     def latest_for_profile(self, profile_id: uuid.UUID) -> list[BacktestResult]:
-        """Results of the newest run that included this profile."""
+        """Results of the newest backtest run that included this profile, plus
+        every past-event validation of this profile (one result each, so a new
+        validation never hides the batch results)."""
+        mode = BacktestRun.params["mode"].astext
+        batch = mode.is_(None) | (mode != self.VALIDATION)
         run_id = self.s.scalar(
             select(BacktestResult.run_id)
             .join(BacktestRun, BacktestRun.id == BacktestResult.run_id)
-            .where(BacktestResult.profile_id == profile_id)
+            .where(BacktestResult.profile_id == profile_id, batch)
             .order_by(BacktestRun.created_at.desc())
             .limit(1)
         )
-        if run_id is None:
-            return []
-        return list(
-            self.s.scalars(
-                select(BacktestResult)
-                .where(BacktestResult.run_id == run_id, BacktestResult.profile_id == profile_id)
-                .order_by(BacktestResult.id)
+        out: list[BacktestResult] = []
+        if run_id is not None:
+            out = list(
+                self.s.scalars(
+                    select(BacktestResult)
+                    .where(BacktestResult.run_id == run_id, BacktestResult.profile_id == profile_id)
+                    .order_by(BacktestResult.id)
+                )
             )
-        )
+        return out + [x for _, x in reversed(self.validations(profile_id))]
 
 
 class DeviceRepo:
