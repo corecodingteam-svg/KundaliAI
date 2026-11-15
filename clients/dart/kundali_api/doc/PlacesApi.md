@@ -30,7 +30,7 @@ import 'package:kundali_api/api.dart';
 //defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = PlacesApi();
-final q = q_example; // String | Name or prefix, any script
+final q = Mumbai; // String | Name or prefix, any script
 final lang = lang_example; // String | Display language (default: Accept-Language)
 final limit = 56; // int | 
 final acceptLanguage = hi; // String | Response language: en or hi (fallback en)

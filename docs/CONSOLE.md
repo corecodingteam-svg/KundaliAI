@@ -208,6 +208,47 @@ training export uses them only for people with documented birth times and
 training consent. If the question text is about the past ("When did I get
 married?"), the normal Ask mode suggests this check instead.
 
+## Data collection page (accuracy programme, Step 2)
+
+Collects people and their past life events for measuring accuracy. Owner
+decisions (2026-11-15): people enter their own details through a one-time
+link served by our API (no outside service), or the team enters them;
+team entries count at once, participant entries wait for review.
+
+- **Progress**: people with past events against the 100-person target,
+  with training consent, waiting for review; by source (friends and family,
+  astrologer case, beta user), by birth-time group (documented / family
+  memory / not measured) and by topic (★ = the first topics: marriage, job,
+  childbirth, relocation, property); invite-link counts. Team-wide counts
+  only, no personal data.
+- **Quick entry**: compute or load the person's birth on the Kundali page
+  first. Add the private id or name, source, where the birth time comes
+  from, gender, consent, and up to five past events. **Save and check
+  blind** saves to your own list (one entry per birth), marks the events as
+  counting, and checks each timeable one blind (2 or 5 years before). Events
+  the engine cannot time, too close to birth, or with a year-only date are
+  saved and listed as not checked.
+- **Import a sheet**: download the template (one row per past event), fill
+  it in Excel or Google Sheets, upload the CSV, **Check the sheet** (every
+  problem as row, column and message, in the console language), then
+  **Import**. A row with a problem blocks the import unless you tick
+  "import the people whose rows are all valid". Rows with consent `no` are
+  not imported. Imported events count at once; run the Backtest page for
+  the accuracy over everyone.
+- **Invite links**: one link per person: who it is for (only you see it),
+  source, page language (English / हिन्दी), days open (default 14). The
+  link is shown **once**: copy it and send it. The person enters their
+  birth date and time, where the time comes from, place (then picks the
+  right one from a list), gender (optional) and up to five past events,
+  reads the privacy and training-consent notices and ticks both. They see
+  no predictions. Open links can be withdrawn. Until the staging server is
+  deployed (Stage 9) links work only on this computer or network.
+- **Review** (count shown on the tab): each participant entry with its
+  birth details, birth-time source and group, and events. **Approve**: the
+  events count from now on and are checked blind. **Reject and delete**
+  (confirm first): everything the person sent is deleted. Entries appear
+  only for the tester who created the link.
+
 ## Backtest page (Stage 7A)
 
 Measures timing accuracy on **verified past events of consented people**

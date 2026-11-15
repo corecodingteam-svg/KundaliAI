@@ -568,6 +568,36 @@ class TestProfile(TimestampMixin, Base):
     birth_profile_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("birth_profiles.id", ondelete="SET NULL"), index=True
     )
+    # Accuracy programme, Step 2: where a person's data came from, and the
+    # review state of a participant's own submission (null = team-entered,
+    # counts at once; pending = waits in the review queue; approved).
+    source: Mapped[str | None] = mapped_column(
+        String(16), comment="friends_family | astrologer_case | beta_user | other"
+    )
+    review_status: Mapped[str | None] = mapped_column(
+        String(8), index=True, comment="pending | approved (null: team-entered)"
+    )
+
+
+class ParticipantInvite(TimestampMixin, Base):
+    """A one-time link for a person to enter their own birth details and past
+    life events (accuracy programme, Step 2). Only the SHA-256 of the token
+    is stored; the label (the team's note on who it is for) is encrypted."""
+
+    __tablename__ = "participant_invites"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    label: Mapped[str] = mapped_column(EncryptedText("participant_invites.label"))
+    source: Mapped[str] = mapped_column(String(16))
+    created_by: Mapped[str] = mapped_column(String(128), index=True, comment="Tester login")
+    language: Mapped[str] = mapped_column(String(8), default="en")
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    test_profile_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("test_profiles.id", ondelete="SET NULL")
+    )
 
 
 class GoldenRun(TimestampMixin, Base):

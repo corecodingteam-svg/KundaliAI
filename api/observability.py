@@ -66,6 +66,10 @@ OWN_LOGGERS = ("api", "db", "engine", "rules", "content", "horoscope", "learning
                "render", "admin", "tools", "scripts")  # fmt: skip
 
 
+# Participant links carry a secret token in the path (/p/<token>).
+_PARTICIPANT_PATH = re.compile(r"(/p/)[^/?#]+")
+
+
 def _sensitive(key: str) -> bool:
     k = key.lower()
     return k in SENSITIVE_KEYS or k.endswith(_SUFFIXES)
@@ -230,7 +234,7 @@ def sentry_before_send(event: dict[str, Any], hint: Any = None) -> dict[str, Any
         keep = {"content-type", "accept-language", "user-agent", "content-length"}
         req["headers"] = {k: v for k, v in headers.items() if k.lower() in keep}
         if isinstance(req.get("url"), str):
-            req["url"] = req["url"].split("?", 1)[0]
+            req["url"] = _PARTICIPANT_PATH.sub(r"\1{token}", req["url"].split("?", 1)[0])
     if "user" in event:
         event["user"] = {}
     for frame_holder in _frames(event):

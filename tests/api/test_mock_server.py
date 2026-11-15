@@ -7,6 +7,7 @@ override the URL with KUNDALI_MOCK_URL.
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -40,8 +41,13 @@ def _call(method: str, path: str, op: dict[str, Any], lang: str) -> tuple[int, s
     for p in op.get("parameters", []):
         if p.get("in") == "path":
             url = url.replace("{" + p["name"] + "}", str(p["example"]))
-    if op["operationId"] == "search_places":
-        url += "?q=Mumbai"
+    query = [
+        f"{p['name']}={urllib.parse.quote(str(p['example']))}"
+        for p in op.get("parameters", [])
+        if p.get("in") == "query" and p.get("required")
+    ]
+    if query:
+        url += "?" + "&".join(query)
     data = None
     headers = {"Authorization": "Bearer mock-token", "Prefer": f"example={lang}"}
     if "requestBody" in op:

@@ -476,3 +476,71 @@ def test_compute_auto_saves_and_next_sign_in_restores(env: str) -> None:
     _ok(again)
     d = again.date_input(key="p1_date").value
     assert isinstance(d, date) and d.isoformat() == "1990-05-15"
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_data_collection_page(env: str, api_url: str, lang: str) -> None:
+    """Step 2: progress, an invite link a participant fills in (through the
+    real page), review and approval, and a quick entry, in English and Hindi."""
+    import datetime as dt
+    from urllib.parse import urlparse
+
+    import httpx
+
+    script = f"""
+import sys
+sys.path.insert(0, {str(ROOT)!r})
+import streamlit as st
+from tools.console import app, collect_pages
+from tools.console.config import load_config
+st.session_state.user = "collector_{lang}"
+st.session_state.lang = {lang!r}
+st.session_state.setdefault("body", {{"birth": {{
+    "date": "1987-0{'4' if lang == 'en' else '5'}-11", "time": "08:15:00", "time_accuracy": "exact",
+    "place": {{"name": "Lucknow, Uttar Pradesh, India", "latitude": 26.8467,
+               "longitude": 80.9462, "timezone": "Asia/Kolkata"}}, "utc_offset": None}}}})
+cfg = load_config()
+collect_pages.collection_page(app.client(cfg))
+"""
+    at = AppTest.from_string(script, default_timeout=300).run()
+    _ok(at)
+    assert at.metric[0].label == t("console_collect.people", lang)
+    # invite link
+    at.text_input(key="inv_label").input(f"Cousin {lang}")
+    next(b for b in at.button if b.form_id == "inv_form").click().run()
+    _ok(at)
+    url = at.session_state["inv_new"]["url"]
+    assert any(c.value == url for c in at.code)
+    # the participant fills in the page (served by the API)
+    page = api_url + urlparse(url).path
+    fields = {
+        "lang": lang, "dob": "1990-05-15", "time_known": "yes", "tob": "10:30:00",
+        "time_source": "family_memory", "place": "Lucknow", "gender": "female",
+        "ev0_type": "marriage", "ev0_month": "2016-02", "ev0_day": "",
+        "step": "confirm", "place_id": "1264733", "privacy": "on", "consent": "on",
+    }  # fmt: skip
+    r = httpx.post(page, data=fields, timeout=120)
+    assert r.status_code == 200 and t("participant.done.title", lang) in r.text
+    # review: the submission is listed; approve it
+    at.run()
+    _ok(at)
+    (sub,) = [b for b in at.button if b.key and b.key.startswith("rv_ok_")]
+    sub.click().run()
+    _ok(at)
+    assert any(t("console_collect.approved_msg", lang, n=1) in s.value for s in at.success)
+    assert not [b for b in at.button if b.key and b.key.startswith("rv_ok_")]
+    # quick entry on the birth from the Kundali page
+    at.text_input(key="qe_label").input(f"Q{lang}001")
+    at.selectbox(key=f"qe_type0_{lang}").set_value(t("life_event.childbirth", lang))
+    at.date_input(key="qe_date0").set_value(dt.date(2015, 8, 1))
+    at.checkbox(key="qe_consent").check()
+    next(b for b in at.button if b.form_id == "qe_form").click().run()
+    _ok(at)
+    out = at.session_state["qe_result"]
+    assert out["created"] and out["events_added"] == 1
+    assert [c["event_type"] for c in out["checks"]] == ["childbirth"]
+    assert at.dataframe  # blind-check table
+    if lang == "hi":
+        from content.i18n import catalog
+
+        assert catalog().missing.report().get("hi", []) == []

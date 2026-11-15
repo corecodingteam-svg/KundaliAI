@@ -32,26 +32,9 @@ sys.path.insert(0, str(ROOT))
 
 
 def _resolver() -> object:
-    """Top place-search hit -> (lat, lng, tz), or None without the index."""
-    try:
-        from engine.geo import load_place_index
+    from learning.importer import index_resolver
 
-        index = load_place_index()
-    except (FileNotFoundError, OSError):
-        return None
-
-    def resolve(name: str) -> tuple[float, float, str] | None:
-        hits = []
-        for q in (name, name.split(",")[0].strip()):
-            hits = index.search(q, "en", limit=1) or index.search(q, "hi", limit=1)
-            if hits:
-                break
-        if not hits:
-            return None
-        h = hits[0]
-        return h.latitude, h.longitude, h.timezone
-
-    return resolve
+    return index_resolver()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -65,6 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--skip-invalid", action="store_true", help="import the valid people anyway")
     ap.add_argument("--database-url", default=None)
     ap.add_argument("--created-by", default="import", help="shown as the console profile owner")
+    ap.add_argument(
+        "--verified", action="store_true", help="the team checked the sheet: events count at once"
+    )
     args = ap.parse_args(argv)
 
     today = datetime.now(UTC).astimezone(IST).date()
@@ -98,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
     from db.session import session_scope
 
     with session_scope(args.database_url) as session:
-        s = apply_plan(session, plan, args.created_by, today)
+        s = apply_plan(session, plan, args.created_by, today, verified=args.verified)
     print(
         f"\nimported: {s.people_created} new people, {s.people_existing} already present, "
         f"{s.events_created} new events, {s.events_existing} already present, "

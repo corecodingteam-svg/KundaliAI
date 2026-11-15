@@ -16,7 +16,7 @@ from fastapi import FastAPI
 from fastapi.openapi.utils import get_openapi
 
 from api.deps import active_ruleset_version, active_template_version
-from api.examples import GENERATED_AT, PARAM_EXAMPLES, operation_examples
+from api.examples import GENERATED_AT, PARAM_EXAMPLES, QUERY_EXAMPLES, operation_examples
 from api.i18n import t
 from api.problems import PROBLEM_MEDIA_TYPE, PROBLEM_TYPE_BASE
 from api.schemas.common import Problem
@@ -260,6 +260,8 @@ def _operation(path: str, op: dict[str, Any], examples: dict[str, Any]) -> None:
     for p in params:
         if p.get("in") == "path" and p["name"] in PARAM_EXAMPLES:
             p["example"] = PARAM_EXAMPLES[p["name"]]
+        elif p.get("in") == "query" and p.get("required") and p["name"] in QUERY_EXAMPLES:
+            p["example"] = QUERY_EXAMPLES[p["name"]]  # the mock server needs a value
     params.append({"$ref": "#/components/parameters/AcceptLanguage"})
 
     op["security"] = [] if oid in PUBLIC_OPERATIONS else [{"firebase": []}]

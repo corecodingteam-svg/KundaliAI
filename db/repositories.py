@@ -31,6 +31,7 @@ from db.models import (
     HoroscopeReaction,
     LifeEvent,
     ModelVersion,
+    ParticipantInvite,
     Prediction,
     PredictionFeedback,
     Question,
@@ -1126,6 +1127,18 @@ class ExportPerson:
     backtests: list[BacktestResult] = field(default_factory=list)
 
 
+def pending_profile_ids(session: Session) -> set[uuid.UUID]:
+    """Birth profiles of participant submissions still waiting for review:
+    never used for training or backtests until a team member approves them."""
+    return set(
+        session.scalars(
+            select(TestProfile.birth_profile_id).where(
+                TestProfile.review_status == "pending", TestProfile.birth_profile_id.is_not(None)
+            )
+        )
+    )
+
+
 class TrainingRepo:
     """Read-only queries for the nightly training export."""
 
@@ -1144,11 +1157,14 @@ class TrainingRepo:
             )
         )
         out: list[ExportPerson] = []
+        pending = pending_profile_ids(self.s)
         for u in users:
             profiles = self.s.scalars(
                 select(BirthProfile).where(BirthProfile.user_id == u.id).order_by(BirthProfile.id)
             )
             for p in profiles:
+                if p.id in pending:
+                    continue  # participant submission not reviewed yet
                 out.append(
                     ExportPerson(
                         profile=p,
@@ -1291,7 +1307,8 @@ class BacktestRepo:
             )
             .order_by(BirthProfile.id, LifeEvent.event_date, LifeEvent.id)
         )
-        return [BacktestCase(p, e) for p, e in self.s.execute(q).all()]
+        pending = pending_profile_ids(self.s)
+        return [BacktestCase(p, e) for p, e in self.s.execute(q).all() if p.id not in pending]
 
     def save_run(
         self,
@@ -1418,3 +1435,109 @@ class DeviceRepo:
         self.s.delete(row)
         self.s.flush()
         return True
+
+
+# ---------------------------------------------------------------- data collection (Step 2)
+
+INVITE_SOURCES = ("friends_family", "astrologer_case", "beta_user", "other")
+
+
+def invite_token_hash(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+class InviteRepo:
+    """One-time participant links. The token is returned once at creation;
+    only its SHA-256 is stored."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def create(
+        self, *, label: str, source: str, created_by: str, language: str, expires_at: datetime
+    ) -> tuple[ParticipantInvite, str]:
+        import secrets
+
+        token = secrets.token_urlsafe(24)
+        row = ParticipantInvite(
+            token_hash=invite_token_hash(token), label=label, source=source,
+            created_by=created_by, language=language, expires_at=expires_at,
+        )  # fmt: skip
+        self.s.add(row)
+        self.s.flush()
+        return row, token
+
+    def by_token(self, token: str) -> ParticipantInvite | None:
+        if not token or len(token) > 128:
+            return None
+        return self.s.scalar(
+            select(ParticipantInvite).where(
+                ParticipantInvite.token_hash == invite_token_hash(token)
+            )
+        )
+
+    def for_tester(self, created_by: str, limit: int = 200) -> list[ParticipantInvite]:
+        return list(
+            self.s.scalars(
+                select(ParticipantInvite)
+                .where(ParticipantInvite.created_by == created_by)
+                .order_by(ParticipantInvite.created_at.desc(), ParticipantInvite.id)
+                .limit(limit)
+            )
+        )
+
+    def get(self, invite_id: uuid.UUID, created_by: str) -> ParticipantInvite | None:
+        row = self.s.get(ParticipantInvite, invite_id)
+        return row if row is not None and row.created_by == created_by else None
+
+    @staticmethod
+    def status(row: ParticipantInvite, now: datetime) -> str:
+        if row.used_at is not None:
+            return "used"
+        if row.revoked_at is not None:
+            return "revoked"
+        return "expired" if row.expires_at <= now else "open"
+
+
+class CollectRepo:
+    """People collected for the accuracy programme: the review queue and the
+    progress counts."""
+
+    def __init__(self, session: Session) -> None:
+        self.s = session
+
+    def pending(self, created_by: str | None = None) -> list[TestProfile]:
+        q = select(TestProfile).where(TestProfile.review_status == "pending")
+        if created_by is not None:
+            q = q.where(TestProfile.created_by == created_by)
+        return list(self.s.scalars(q.order_by(TestProfile.created_at, TestProfile.id)))
+
+    def people(self) -> list[tuple[TestProfile, BirthProfile, User]]:
+        """Every console person with a birth profile (all testers)."""
+        q = (
+            select(TestProfile, BirthProfile, User)
+            .join(BirthProfile, BirthProfile.id == TestProfile.birth_profile_id)
+            .join(User, User.id == BirthProfile.user_id)
+            .where(TestProfile.kind == "saved")
+            .order_by(TestProfile.id)
+        )
+        return [(tp, bp, u) for tp, bp, u in self.s.execute(q).all()]
+
+    def delete_person(self, tp: TestProfile) -> None:
+        """Remove a rejected submission completely: test profile, birth
+        profile (events, predictions cascade) and its internal user."""
+        bp = self.s.get(BirthProfile, tp.birth_profile_id) if tp.birth_profile_id else None
+        user = self.s.get(User, bp.user_id) if bp is not None else None
+        self.s.execute(
+            update(ParticipantInvite)
+            .where(ParticipantInvite.test_profile_id == tp.id)
+            .values(test_profile_id=None)
+        )
+        self.s.delete(tp)
+        if bp is not None:
+            self.s.delete(bp)
+        if user is not None and user.firebase_uid.startswith(
+            (CONSOLE_UID_PREFIX, IMPORT_UID_PREFIX)
+        ):
+            self.s.delete(user)
+        self.s.flush()

@@ -28,6 +28,7 @@ from api.schemas.account import (
     RuleSummary,
     TemplatePage,
 )
+from api.schemas.collect import ImportOut, Invite, InvitePage, PersonOut, Progress, SubmissionPage
 from api.schemas.common import ApiModel, Envelope
 from api.schemas.insights import (
     DoshaList,
@@ -168,3 +169,30 @@ class ValidationResponse(Envelope):
 
 class ValidationPageResponse(Envelope):
     data: ValidationPage
+
+
+# ---- data collection (accuracy programme, Step 2)
+
+
+class PersonResponse(Envelope):
+    data: PersonOut
+
+
+class ImportResponse(Envelope):
+    data: ImportOut
+
+
+class InviteResponse(Envelope):
+    data: Invite
+
+
+class InvitePageResponse(Envelope):
+    data: InvitePage
+
+
+class SubmissionPageResponse(Envelope):
+    data: SubmissionPage
+
+
+class ProgressResponse(Envelope):
+    data: Progress

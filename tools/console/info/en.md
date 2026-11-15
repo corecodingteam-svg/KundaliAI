@@ -122,6 +122,10 @@ for checking that work.
   engine predicts as of 2 or 5 years earlier without seeing the date, then
   the real month is scored and saved (birth times from documents and from
   family memory are measured separately).
+- **Data collection page**: progress against the 100-person target, quick
+  entry by the team, sheet import, one-time invite links for people to enter
+  their own details (English or Hindi, no predictions shown), and a review
+  step before their entries count.
 
 ### Stage 8 · API v1, security and privacy 🟡
 - **78 live API operations** for the app: profiles, charts, dashas,

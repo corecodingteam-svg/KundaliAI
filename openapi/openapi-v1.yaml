@@ -164,6 +164,7 @@ paths:
           description: Name or prefix, any script
           title: Q
         description: Name or prefix, any script
+        example: Mumbai
       - name: lang
         in: query
         required: false
@@ -27438,6 +27439,996 @@ paths:
       - firebase: []
       x-status: live
       x-internal: true
+  /v1/console/people:
+    post:
+      tags:
+      - internal
+      summary: Add Console Person
+      description: |-
+        Quick entry by the team: one person with birth details, birth-time
+        source, consent and 1-10 past events. Saved to the tester's private list
+        (same birth, same entry); the events count at once and each timeable
+        one is checked blind (2 or 5 years before, birth chart only).
+      operationId: add_console_person
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  tester: tester
+                  label: P0001
+                  birth:
+                    date: '1990-05-15'
+                    time: '10:30:00'
+                    time_accuracy: exact
+                    place:
+                      geoname_id: 1264733
+                      name: Lucknow, Uttar Pradesh, India
+                      latitude: 26.8467
+                      longitude: 80.9462
+                      timezone: Asia/Kolkata
+                      region: IN.36
+                    utc_offset: null
+                  gender: female
+                  birth_time_source: birth_certificate
+                  source: friends_family
+                  training_consent: true
+                  events:
+                  - type: marriage
+                    date: '2016-02-14'
+                    date_precision: day
+                  - type: divorce
+                    date: '2021-06-01'
+                    date_precision: month
+                  years_before: 2
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  tester: tester
+                  label: P0001
+                  birth:
+                    date: '1990-05-15'
+                    time: '10:30:00'
+                    time_accuracy: exact
+                    place:
+                      geoname_id: 1264733
+                      name: लखनऊ, उत्तर प्रदेश, भारत
+                      latitude: 26.8467
+                      longitude: 80.9462
+                      timezone: Asia/Kolkata
+                      region: IN.36
+                    utc_offset: null
+                  gender: female
+                  birth_time_source: birth_certificate
+                  source: friends_family
+                  training_consent: true
+                  events:
+                  - type: marriage
+                    date: '2016-02-14'
+                    date_precision: day
+                  - type: divorce
+                    date: '2021-06-01'
+                    date_precision: month
+                  years_before: 2
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      created: true
+                      events_added: 2
+                      events_existing: 0
+                      group: documented
+                      checks:
+                      - topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      not_checked:
+                      - type: divorce
+                        date: '2021-06-01'
+                        reason: not_timeable
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      created: true
+                      events_added: 2
+                      events_existing: 0
+                      group: documented
+                      checks:
+                      - topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      not_checked:
+                      - type: divorce
+                        date: '2021-06-01'
+                        reason: not_timeable
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/imports:
+    post:
+      tags:
+      - internal
+      summary: Import Console Sheet
+      description: |-
+        Check (``dry_run``) or import a filled template sheet: one row per
+        past event. Every problem is reported as row + column + message. Nothing
+        is written when a row has an error unless ``skip_invalid``. People whose
+        rows say consent ``no`` are not imported. Imported events count at once.
+      operationId: import_console_sheet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImportIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  tester: tester
+                  csv: |
+                    person_ref,date_of_birth,time_of_birth,place,lat,lng,tz,time_accuracy,rodden_rating,gender,event_type,event_date,event_date_precision,consent_training,source
+                    P0001,1988-03-14,06:42,Lucknow,,,,birth_certificate,AA,female,marriage,2014-11-23,day,yes,friends_family
+                    P0002,1975-09-30,22:15,Nowhereville,,,,family_memory,B,male,job_change,2003-05,month,yes,beta_user
+                  dry_run: true
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  tester: tester
+                  csv: |
+                    person_ref,date_of_birth,time_of_birth,place,lat,lng,tz,time_accuracy,rodden_rating,gender,event_type,event_date,event_date_precision,consent_training,source
+                    P0001,1988-03-14,06:42,Lucknow,,,,birth_certificate,AA,female,marriage,2014-11-23,day,yes,friends_family
+                    P0002,1975-09-30,22:15,Nowhereville,,,,family_memory,B,male,job_change,2003-05,month,yes,beta_user
+                  dry_run: true
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      rows: 2
+                      people: 1
+                      errors:
+                      - row: 3
+                        column: place
+                        code: place_not_found
+                        message: could not find this place; add lat, lng and tz
+                      warnings: []
+                      imported: false
+                      summary: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      rows: 2
+                      people: 1
+                      errors:
+                      - row: 3
+                        column: place
+                        code: place_not_found
+                        message: यह स्थान नहीं मिला; lat, lng और tz जोड़ें
+                      warnings: []
+                      imported: false
+                      summary: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/invites:
+    post:
+      tags:
+      - internal
+      summary: Create Console Invite
+      description: |-
+        A one-time link for one person to enter their own birth details and
+        past events (English or Hindi page). The link is in this response only;
+        the token is stored as a hash.
+      operationId: create_console_invite
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InviteIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  tester: tester
+                  label: Cousin R
+                  source: friends_family
+                  language: en
+                  days_valid: 14
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  tester: tester
+                  label: चचेरी बहन आर
+                  source: friends_family
+                  language: hi
+                  days_valid: 14
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InviteResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      id: 3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+                      label: Cousin R
+                      source: friends_family
+                      language: en
+                      status: open
+                      created_at: '2026-11-10T06:00:00Z'
+                      expires_at: '2026-11-30T09:00:00Z'
+                      used_at: null
+                      test_profile_id: null
+                      url: https://staging.example.invalid/p/q2Vd8nW0bX3rL5tY7uZ9aC1eG4iK6mO8
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      id: 3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+                      label: चचेरी बहन आर
+                      source: friends_family
+                      language: hi
+                      status: open
+                      created_at: '2026-11-10T06:00:00Z'
+                      expires_at: '2026-11-30T09:00:00Z'
+                      used_at: null
+                      test_profile_id: null
+                      url: https://staging.example.invalid/p/q2Vd8nW0bX3rL5tY7uZ9aC1eG4iK6mO8
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+    get:
+      tags:
+      - internal
+      summary: List Console Invites
+      description: This tester's invite links, newest first, with their status.
+      operationId: list_console_invites
+      parameters:
+      - name: tester
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: 'Console login: whose private list'
+          title: Tester
+        description: 'Console login: whose private list'
+        example: tester
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvitePageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - id: 3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+                        label: Cousin R
+                        source: friends_family
+                        language: en
+                        status: open
+                        created_at: '2026-11-10T06:00:00Z'
+                        expires_at: '2026-11-30T09:00:00Z'
+                        used_at: null
+                        test_profile_id: null
+                        url: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - id: 3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+                        label: चचेरी बहन आर
+                        source: friends_family
+                        language: hi
+                        status: open
+                        created_at: '2026-11-10T06:00:00Z'
+                        expires_at: '2026-11-30T09:00:00Z'
+                        used_at: null
+                        test_profile_id: null
+                        url: null
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/invites/{invite_id}:
+    delete:
+      tags:
+      - internal
+      summary: Revoke Console Invite
+      description: Revoke an unused link (it stops working at once).
+      operationId: revoke_console_invite
+      parameters:
+      - name: invite_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Participant invite id
+          title: Invite Id
+        description: Participant invite id
+        example: 3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+      - name: tester
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: 'Console login: whose private list'
+          title: Tester
+        description: 'Console login: whose private list'
+        example: tester
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/submissions:
+    get:
+      tags:
+      - internal
+      summary: List Console Submissions
+      description: Participant submissions waiting for this tester's review, oldest first.
+      operationId: list_console_submissions
+      parameters:
+      - name: tester
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: 'Console login: whose private list'
+          title: Tester
+        description: 'Console login: whose private list'
+        example: tester
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmissionPageResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      items:
+                      - test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        label: Cousin R
+                        source: friends_family
+                        submitted_at: '2026-11-10T06:00:00Z'
+                        birth:
+                          date: '1990-05-15'
+                          time: '10:30:00'
+                          time_accuracy: exact
+                          place:
+                            geoname_id: 1264733
+                            name: Lucknow, Uttar Pradesh, India
+                            latitude: 26.8467
+                            longitude: 80.9462
+                            timezone: Asia/Kolkata
+                            region: IN.36
+                          utc_offset: null
+                        gender: female
+                        birth_time_source: birth_certificate
+                        group: documented
+                        events:
+                        - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                          profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                          type: first_job
+                          date: '2012-07-01'
+                          date_precision: month
+                          note: Joined a bank in Pune
+                          source: user
+                          verified: false
+                          created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      items:
+                      - test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                        profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                        label: चचेरी बहन आर
+                        source: friends_family
+                        submitted_at: '2026-11-10T06:00:00Z'
+                        birth:
+                          date: '1990-05-15'
+                          time: '10:30:00'
+                          time_accuracy: exact
+                          place:
+                            geoname_id: 1264733
+                            name: लखनऊ, उत्तर प्रदेश, भारत
+                            latitude: 26.8467
+                            longitude: 80.9462
+                            timezone: Asia/Kolkata
+                            region: IN.36
+                          utc_offset: null
+                        gender: female
+                        birth_time_source: birth_certificate
+                        group: documented
+                        events:
+                        - id: b4c5d6e7-f809-4a1b-9c2d-3e4f5a6b7c8d
+                          profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                          type: first_job
+                          date: '2012-07-01'
+                          date_precision: month
+                          note: पुणे में एक बैंक में नौकरी शुरू की
+                          source: user
+                          verified: false
+                          created_at: '2026-11-01T09:20:00Z'
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/submissions/{test_profile_id}/approve:
+    post:
+      tags:
+      - internal
+      summary: Approve Console Submission
+      description: |-
+        Approve a submission: its events count from now on (verified) and are
+        checked blind.
+      operationId: approve_console_submission
+      parameters:
+      - name: test_profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Console test profile id of a submission
+          title: Test Profile Id
+        description: Console test profile id of a submission
+        example: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+      - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  tester: tester
+                  years_before: 2
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  tester: tester
+                  years_before: 2
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      created: false
+                      events_added: 0
+                      events_existing: 2
+                      group: documented
+                      checks:
+                      - topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      not_checked:
+                      - type: divorce
+                        date: '2021-06-01'
+                        reason: not_timeable
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      test_profile_id: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+                      profile_id: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+                      created: false
+                      events_added: 0
+                      events_existing: 2
+                      group: documented
+                      checks:
+                      - topic: marriage
+                        event_type: marriage
+                        event_month: '2016-02-01'
+                        as_of: '2014-01-01'
+                        years_before: 2
+                        range_months: 48
+                        rank: 23
+                        in_top1: false
+                        in_top3: false
+                        matched_window: null
+                        distance: 10
+                        window_months: 9
+                        random_hit: 0.1875
+                        age_hit: false
+                        group: documented
+                      not_checked:
+                      - type: divorce
+                        date: '2021-06-01'
+                        reason: not_timeable
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/submissions/{test_profile_id}:
+    delete:
+      tags:
+      - internal
+      summary: Reject Console Submission
+      description: 'Reject a submission: everything the person sent is deleted.'
+      operationId: reject_console_submission
+      parameters:
+      - name: test_profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Console test profile id of a submission
+          title: Test Profile Id
+        description: Console test profile id of a submission
+        example: 0b1c2d3e-4f50-4a6b-8c7d-9e0f1a2b3c4d
+      - name: tester
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: 'Console login: whose private list'
+          title: Tester
+        description: 'Console login: whose private list'
+        example: tester
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
+  /v1/console/collection:
+    get:
+      tags:
+      - internal
+      summary: Get Console Collection Progress
+      description: |-
+        Collection progress for the whole team (counts only): people with past
+        events against the 100-person target, by source and birth-time group;
+        events by topic, the owner's first topics first; review queue; links.
+      operationId: get_console_collection_progress
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgressResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      target_people: 100
+                      people: 42
+                      people_consented: 40
+                      pending_review: 3
+                      by_source:
+                        friends_family: 25
+                        astrologer_case: 12
+                        beta_user: 5
+                      by_group:
+                        documented: 18
+                        family_memory: 19
+                        not_measured: 5
+                      events: 151
+                      events_verified: 151
+                      topics:
+                      - topic: marriage
+                        name: Marriage
+                        focus: true
+                        events: 38
+                        people: 36
+                      - topic: career_job
+                        name: Job and career
+                        focus: true
+                        events: 61
+                        people: 39
+                      - topic: childbirth
+                        name: Children
+                        focus: true
+                        events: 22
+                        people: 15
+                      invites:
+                        open: 6
+                        used: 9
+                        expired: 1
+                        revoked: 0
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      target_people: 100
+                      people: 42
+                      people_consented: 40
+                      pending_review: 3
+                      by_source:
+                        friends_family: 25
+                        astrologer_case: 12
+                        beta_user: 5
+                      by_group:
+                        documented: 18
+                        family_memory: 19
+                        not_measured: 5
+                      events: 151
+                      events_verified: 151
+                      topics:
+                      - topic: marriage
+                        name: विवाह
+                        focus: true
+                        events: 38
+                        people: 36
+                      - topic: career_job
+                        name: नौकरी और करियर
+                        focus: true
+                        events: 61
+                        people: 39
+                      - topic: childbirth
+                        name: संतान
+                        focus: true
+                        events: 22
+                        people: 15
+                      invites:
+                        open: 6
+                        used: 9
+                        expired: 1
+                        revoked: 0
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.1.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '403':
+          $ref: '#/components/responses/Problem403'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - firebase: []
+      x-status: live
+      x-internal: true
 components:
   schemas:
     AccountDeleted:
@@ -29870,6 +30861,142 @@ components:
       - sripati
       title: HouseSystem
       description: Supported house systems.
+    ImportIn:
+      properties:
+        tester:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Tester
+          description: 'Console login: whose private list'
+        csv:
+          type: string
+          maxLength: 2000000
+          minLength: 1
+          title: Csv
+        dry_run:
+          type: boolean
+          title: Dry Run
+          default: true
+        skip_invalid:
+          type: boolean
+          title: Skip Invalid
+          description: Import the people whose rows are all valid
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - tester
+      - csv
+      title: ImportIn
+      description: A filled template sheet (CSV text). ``dry_run`` only checks it.
+    ImportOut:
+      properties:
+        rows:
+          type: integer
+          title: Rows
+        people:
+          type: integer
+          title: People
+          description: Valid people in the sheet
+        errors:
+          items:
+            $ref: '#/components/schemas/ImportProblem'
+          type: array
+          title: Errors
+        warnings:
+          items:
+            $ref: '#/components/schemas/ImportProblem'
+          type: array
+          title: Warnings
+        imported:
+          type: boolean
+          title: Imported
+        summary:
+          anyOf:
+          - $ref: '#/components/schemas/ImportSummary'
+          - type: 'null'
+      additionalProperties: false
+      type: object
+      required:
+      - rows
+      - people
+      - errors
+      - warnings
+      - imported
+      title: ImportOut
+    ImportProblem:
+      properties:
+        row:
+          type: integer
+          title: Row
+          description: Sheet row (header = 1)
+        column:
+          type: string
+          title: Column
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+          description: In the request language
+      additionalProperties: false
+      type: object
+      required:
+      - row
+      - column
+      - code
+      - message
+      title: ImportProblem
+    ImportResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ImportOut'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ImportResponse
+    ImportSummary:
+      properties:
+        people_created:
+          type: integer
+          title: People Created
+        people_existing:
+          type: integer
+          title: People Existing
+        consent_withdrawn:
+          type: integer
+          title: Consent Withdrawn
+        events_created:
+          type: integer
+          title: Events Created
+        events_existing:
+          type: integer
+          title: Events Existing
+        training_eligible:
+          type: integer
+          title: Training Eligible
+        not_eligible:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Not Eligible
+      additionalProperties: false
+      type: object
+      required:
+      - people_created
+      - people_existing
+      - consent_withdrawn
+      - events_created
+      - events_existing
+      - training_eligible
+      - not_eligible
+      title: ImportSummary
     IntakeOut:
       properties:
         topic:
@@ -29953,6 +31080,149 @@ components:
       - matched
       title: IntakeOut
       description: How the question was understood.
+    Invite:
+      properties:
+        id:
+          type: string
+          format: uuid
+          title: Id
+        label:
+          type: string
+          title: Label
+        source:
+          type: string
+          enum:
+          - friends_family
+          - astrologer_case
+          - beta_user
+          - other
+          title: Source
+        language:
+          type: string
+          title: Language
+        status:
+          type: string
+          enum:
+          - open
+          - used
+          - expired
+          - revoked
+          title: Status
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        expires_at:
+          type: string
+          format: date-time
+          title: Expires At
+        used_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Used At
+        test_profile_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Test Profile Id
+        url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Url
+          description: 'Only in the create response: the link is shown once'
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - label
+      - source
+      - language
+      - status
+      - created_at
+      - expires_at
+      title: Invite
+    InviteIn:
+      properties:
+        tester:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Tester
+          description: 'Console login: whose private list'
+        label:
+          type: string
+          maxLength: 80
+          minLength: 1
+          title: Label
+          description: 'Team note: who it is for (encrypted)'
+        source:
+          type: string
+          enum:
+          - friends_family
+          - astrologer_case
+          - beta_user
+          - other
+          title: Source
+          default: friends_family
+        language:
+          type: string
+          pattern: ^[a-z]{2,3}$
+          title: Language
+          description: Page language
+          default: en
+        days_valid:
+          type: integer
+          maximum: 60.0
+          minimum: 1.0
+          title: Days Valid
+          default: 14
+      additionalProperties: false
+      type: object
+      required:
+      - tester
+      - label
+      title: InviteIn
+      description: A one-time link for one person to enter their own details.
+    InvitePage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/Invite'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: InvitePage
+    InvitePageResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/InvitePage'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: InvitePageResponse
+    InviteResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/Invite'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: InviteResponse
     KeyDateOut:
       properties:
         date:
@@ -31471,6 +32741,30 @@ components:
       - 'true'
       title: NodeType
       description: Lunar node calculation.
+    NotChecked:
+      properties:
+        type:
+          type: string
+          title: Type
+        date:
+          type: string
+          format: date
+          title: Date
+        reason:
+          type: string
+          enum:
+          - not_timeable
+          - too_early
+          - year_only
+          title: Reason
+      additionalProperties: false
+      type: object
+      required:
+      - type
+      - date
+      - reason
+      title: NotChecked
+      description: An event that was saved but not checked blind, and why.
     Notice:
       properties:
         version:
@@ -31818,6 +33112,173 @@ components:
       - meta
       - data
       title: PendingFeedbackPageResponse
+    PersonEventIn:
+      properties:
+        type:
+          $ref: '#/components/schemas/EventType'
+        date:
+          type: string
+          format: date
+          title: Date
+          description: With precision month or year, any day in it
+        date_precision:
+          type: string
+          enum:
+          - day
+          - month
+          - year
+          title: Date Precision
+          default: month
+        note:
+          anyOf:
+          - type: string
+            maxLength: 500
+          - type: 'null'
+          title: Note
+          description: Encrypted at rest
+      additionalProperties: false
+      type: object
+      required:
+      - type
+      - date
+      title: PersonEventIn
+      description: A past life event of the person.
+    PersonIn:
+      properties:
+        tester:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Tester
+          description: 'Console login: whose private list'
+        label:
+          type: string
+          maxLength: 80
+          minLength: 1
+          title: Label
+          description: Private id or name
+        birth:
+          $ref: '#/components/schemas/BirthDetails'
+        gender:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - undisclosed
+          title: Gender
+          default: undisclosed
+        birth_time_source:
+          anyOf:
+          - type: string
+            enum:
+            - birth_certificate
+            - hospital_record
+            - family_memory
+            - estimate
+          - type: 'null'
+          title: Birth Time Source
+        source:
+          type: string
+          enum:
+          - friends_family
+          - astrologer_case
+          - beta_user
+          - other
+          title: Source
+        training_consent:
+          type: boolean
+          title: Training Consent
+          description: The person agreed (on paper or in a message)
+        events:
+          items:
+            $ref: '#/components/schemas/PersonEventIn'
+          type: array
+          maxItems: 10
+          minItems: 1
+          title: Events
+        years_before:
+          type: integer
+          enum:
+          - 2
+          - 5
+          title: Years Before
+          default: 2
+      additionalProperties: false
+      type: object
+      required:
+      - tester
+      - label
+      - birth
+      - source
+      - training_consent
+      - events
+      title: PersonIn
+      description: |-
+        One person entered by the team (counts at once): birth details,
+        where the birth time comes from, consent and 1-10 past events. Each
+        timeable event is checked blind (as on the Ask tab).
+    PersonOut:
+      properties:
+        test_profile_id:
+          type: string
+          format: uuid
+          title: Test Profile Id
+        profile_id:
+          type: string
+          format: uuid
+          title: Profile Id
+        created:
+          type: boolean
+          title: Created
+          description: False when this birth was already in the tester's list
+        events_added:
+          type: integer
+          title: Events Added
+        events_existing:
+          type: integer
+          title: Events Existing
+        group:
+          type: string
+          enum:
+          - documented
+          - family_memory
+          - not_measured
+          title: Group
+        checks:
+          items:
+            $ref: '#/components/schemas/ValidationResult'
+          type: array
+          title: Checks
+        not_checked:
+          items:
+            $ref: '#/components/schemas/NotChecked'
+          type: array
+          title: Not Checked
+      additionalProperties: false
+      type: object
+      required:
+      - test_profile_id
+      - profile_id
+      - created
+      - events_added
+      - events_existing
+      - group
+      - checks
+      - not_checked
+      title: PersonOut
+    PersonResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/PersonOut'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: PersonResponse
     PlaceList:
       properties:
         items:
@@ -32270,6 +33731,73 @@ components:
       - meta
       - data
       title: ProfileResponse
+    Progress:
+      properties:
+        target_people:
+          type: integer
+          title: Target People
+        people:
+          type: integer
+          title: People
+        people_consented:
+          type: integer
+          title: People Consented
+        pending_review:
+          type: integer
+          title: Pending Review
+        by_source:
+          additionalProperties:
+            type: integer
+          type: object
+          title: By Source
+        by_group:
+          additionalProperties:
+            type: integer
+          type: object
+          title: By Group
+        events:
+          type: integer
+          title: Events
+        events_verified:
+          type: integer
+          title: Events Verified
+        topics:
+          items:
+            $ref: '#/components/schemas/TopicProgress'
+          type: array
+          title: Topics
+        invites:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Invites
+      additionalProperties: false
+      type: object
+      required:
+      - target_people
+      - people
+      - people_consented
+      - pending_review
+      - by_source
+      - by_group
+      - events
+      - events_verified
+      - topics
+      - invites
+      title: Progress
+      description: Collection progress against the target (100+ people).
+    ProgressResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/Progress'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: ProgressResponse
     QuestionAnswerResponse:
       properties:
         meta:
@@ -32674,6 +34202,26 @@ components:
       description: |-
         Approve or reject a review item. Approving a rule candidate never adds
         a rule: an astrologer writes it into rules/library.
+    ReviewIn:
+      properties:
+        tester:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Tester
+          description: 'Console login: whose private list'
+        years_before:
+          type: integer
+          enum:
+          - 2
+          - 5
+          title: Years Before
+          default: 2
+      additionalProperties: false
+      type: object
+      required:
+      - tester
+      title: ReviewIn
     ReviewItem:
       properties:
         id:
@@ -33516,6 +35064,99 @@ components:
       type: object
       title: SubjectTimeIn
       description: Optional birth-time provenance when creating a subject's profile.
+    Submission:
+      properties:
+        test_profile_id:
+          type: string
+          format: uuid
+          title: Test Profile Id
+        profile_id:
+          type: string
+          format: uuid
+          title: Profile Id
+        label:
+          type: string
+          title: Label
+        source:
+          anyOf:
+          - type: string
+            enum:
+            - friends_family
+            - astrologer_case
+            - beta_user
+            - other
+          - type: 'null'
+          title: Source
+        submitted_at:
+          type: string
+          format: date-time
+          title: Submitted At
+        birth:
+          $ref: '#/components/schemas/BirthDetails'
+        gender:
+          type: string
+          title: Gender
+        birth_time_source:
+          anyOf:
+          - type: string
+            enum:
+            - birth_certificate
+            - hospital_record
+            - family_memory
+            - estimate
+          - type: 'null'
+          title: Birth Time Source
+        group:
+          type: string
+          enum:
+          - documented
+          - family_memory
+          - not_measured
+          title: Group
+        events:
+          items:
+            $ref: '#/components/schemas/LifeEvent'
+          type: array
+          title: Events
+      additionalProperties: false
+      type: object
+      required:
+      - test_profile_id
+      - profile_id
+      - label
+      - source
+      - submitted_at
+      - birth
+      - gender
+      - birth_time_source
+      - group
+      - events
+      title: Submission
+      description: A participant's own entry, waiting for review.
+    SubmissionPage:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/Submission'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - items
+      title: SubmissionPage
+    SubmissionPageResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/SubmissionPage'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: SubmissionPageResponse
     TemplatePage:
       properties:
         next_cursor:
@@ -33643,6 +35284,33 @@ components:
       - topic
       - name
       title: TopicChoice
+    TopicProgress:
+      properties:
+        topic:
+          type: string
+          title: Topic
+        name:
+          type: string
+          title: Name
+        focus:
+          type: boolean
+          title: Focus
+          description: One of the owner's first topics
+        events:
+          type: integer
+          title: Events
+        people:
+          type: integer
+          title: People
+      additionalProperties: false
+      type: object
+      required:
+      - topic
+      - name
+      - focus
+      - events
+      - people
+      title: TopicProgress
     TransitReport:
       properties:
         at:

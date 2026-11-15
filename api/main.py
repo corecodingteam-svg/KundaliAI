@@ -14,7 +14,18 @@ from api import middleware
 from api.openapi import API_VERSION, install_openapi
 from api.output_guard import OutputGuard
 from api.problems import install_handlers
-from api.routers import account, charts, learning, meta, places, profiles, public, questions
+from api.routers import (
+    account,
+    charts,
+    collect,
+    learning,
+    meta,
+    participant,
+    places,
+    profiles,
+    public,
+    questions,
+)
 
 
 def _operation_id(route: APIRoute) -> str:
@@ -73,6 +84,8 @@ def create_app() -> FastAPI:
         learning.console,
         learning.admin,
         questions.router,
+        collect.router,
+        participant.router,
     ):
         app.include_router(router)
     app.add_middleware(OutputGuard)  # innermost: sees the uncompressed JSON

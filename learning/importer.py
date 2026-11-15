@@ -53,7 +53,7 @@ PERSON_FIELDS = (
     "consent_training",
     "source",
 )
-SOURCES = ("beta_user", "astrologer_case", "other")
+SOURCES = ("friends_family", "astrologer_case", "beta_user", "other")
 GENDERS = ("male", "female", "other", "undisclosed")
 PERSON_REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{1,63}$")
 # Engine birth-time accuracy for each documented time source (ADR 0008 §3).
@@ -64,16 +64,30 @@ ACCURACY = {
     "estimate": "approx_1hr",
 }
 # Life-event source stored for each sheet source.
-EVENT_SOURCE = {"beta_user": "import", "astrologer_case": "astrologer", "other": "import"}
+EVENT_SOURCE = {"friends_family": "import", "beta_user": "import",
+                "astrologer_case": "astrologer", "other": "import"}  # fmt: skip
 IMPORT_CONSENT_VERSION = "import-2026-11-v1"
 MIN_BIRTH, MAX_BIRTH = date(1800, 1, 2), date(2399, 12, 30)
 
 
 @dataclass(frozen=True)
 class RowError:
+    """One problem in one cell. ``code`` + ``args`` are translated through
+    i18n keys ``import_error.<code>`` (the console shows them in Hindi too)."""
+
     row: int  # spreadsheet row number (header = row 1)
     column: str
-    problem: str
+    code: str
+    args: tuple[tuple[str, str], ...] = ()
+
+    def message(self, lang: str = "en") -> str:
+        from content.i18n import t
+
+        return t(f"import_error.{self.code}", lang, **dict(self.args))
+
+    @property
+    def problem(self) -> str:
+        return self.message("en")
 
     def __str__(self) -> str:
         return f"row {self.row}, column {self.column}: {self.problem}"
@@ -137,6 +151,28 @@ class Plan:
 Resolver = Callable[[str], tuple[float, float, str] | None]
 
 
+def index_resolver() -> Resolver | None:
+    """Top offline place-search hit -> (lat, lng, tz); None without the index."""
+    from engine.geo import search_places
+
+    def resolve(name: str) -> tuple[float, float, str] | None:
+        hits = []
+        for q in (name, name.split(",")[0].strip()):
+            hits = search_places(q, lang="en", limit=1) or search_places(q, lang="hi", limit=1)
+            if hits:
+                break
+        if not hits:
+            return None
+        h = hits[0]
+        return h.latitude, h.longitude, h.timezone
+
+    try:
+        search_places("Delhi", lang="en", limit=1)
+    except (FileNotFoundError, OSError):
+        return None
+    return resolve
+
+
 def _date(text: str) -> date:
     return date.fromisoformat(text)
 
@@ -167,9 +203,9 @@ def parse(  # noqa: PLR0912, PLR0915 (one check per column reads best inline)
     missing = [c for c in COLUMNS if c not in header]
     extra = [c for c in header if c not in COLUMNS]
     for c in missing:
-        plan.errors.append(RowError(1, c, "column missing from the header"))
+        plan.errors.append(RowError(1, c, "column_missing"))
     for c in extra:
-        plan.errors.append(RowError(1, c, "unknown column"))
+        plan.errors.append(RowError(1, c, "unknown_column"))
     if missing:
         return plan
     seen_events: set[tuple[str, str, tuple[int, ...]]] = set()
@@ -179,103 +215,101 @@ def parse(  # noqa: PLR0912, PLR0915 (one check per column reads best inline)
         r = {k.strip(): (v or "").strip() for k, v in raw.items() if k is not None}
         errs: list[RowError] = []
 
-        def bad(col: str, problem: str, row: int = i, out: list[RowError] = errs) -> None:
-            out.append(RowError(row, col, problem))
+        def bad(
+            col: str, code: str, row: int = i, out: list[RowError] = errs, **args: object
+        ) -> None:
+            out.append(RowError(row, col, code, tuple((k, str(v)) for k, v in args.items())))
 
         for c in COLUMNS:
             if c not in OPTIONAL and not r.get(c):
                 bad(c, "required")
         ref = r.get("person_ref", "")
         if ref and (not PERSON_REF.match(ref) or not any(ch.isdigit() for ch in ref)):
-            bad(
-                "person_ref",
-                "must be a private id such as P0001 (letters, digits, - or _, at least one "
-                "digit; never a name)",
-            )
+            bad("person_ref", "person_ref")
         birth: date | None = None
         if r.get("date_of_birth"):
             try:
                 birth = _date(r["date_of_birth"])
                 if not MIN_BIRTH <= birth <= min(MAX_BIRTH, today):
-                    bad("date_of_birth", f"must be between {MIN_BIRTH} and today")
+                    bad("date_of_birth", "birth_range", min=MIN_BIRTH.isoformat())
                     birth = None
             except ValueError:
-                bad("date_of_birth", "expected YYYY-MM-DD")
+                bad("date_of_birth", "date_format")
         btime: time | None = None
         if r.get("time_of_birth"):
             try:
                 btime = time.fromisoformat(r["time_of_birth"])
             except ValueError:
-                bad("time_of_birth", "expected HH:MM or HH:MM:SS (24-hour local time)")
+                bad("time_of_birth", "time_format")
         lat = lng = None
         tz = r.get("tz") or None
         given = [bool(r.get(c)) for c in ("lat", "lng", "tz")]
         if any(given) and not all(given):
-            bad("lat", "give lat, lng and tz together, or leave all three empty")
+            bad("lat", "latlng_together")
         elif all(given):
             try:
                 lat = float(r["lat"])
                 if not -90 <= lat <= 90:
                     raise ValueError
             except ValueError:
-                bad("lat", "expected a number between -90 and 90")
+                bad("lat", "lat_range")
             try:
                 lng = float(r["lng"])
                 if not -180 <= lng <= 180:
                     raise ValueError
             except ValueError:
-                bad("lng", "expected a number between -180 and 180")
+                bad("lng", "lng_range")
             try:
                 ZoneInfo(tz or "")
             except (ZoneInfoNotFoundError, ValueError):
-                bad("tz", "unknown IANA time zone (e.g. Asia/Kolkata)")
+                bad("tz", "tz_unknown")
         elif r.get("place"):
             hit = resolve_place(r["place"]) if resolve_place else None
             if hit is None:
-                bad("place", "could not find this place; add lat, lng and tz")
+                bad("place", "place_not_found")
             else:
                 lat, lng, tz = hit
         ta = r.get("time_accuracy", "")
         if ta and ta not in TIME_SOURCES:
-            bad("time_accuracy", f"must be one of {', '.join(TIME_SOURCES)}")
+            bad("time_accuracy", "one_of", values=", ".join(TIME_SOURCES))
         rod = r.get("rodden_rating") or None
         if rod and rod not in RODDEN_RATINGS:
-            bad("rodden_rating", f"must be one of {', '.join(RODDEN_RATINGS)} or empty")
+            bad("rodden_rating", "one_of_or_empty", values=", ".join(RODDEN_RATINGS))
         gender = (r.get("gender") or "undisclosed").lower()
         if gender not in GENDERS:
-            bad("gender", f"must be one of {', '.join(GENDERS)} or empty")
+            bad("gender", "one_of_or_empty", values=", ".join(GENDERS))
         et = r.get("event_type", "")
         if et and et not in EVENT_TYPES:
-            bad("event_type", "unknown event type (see the life-event taxonomy)")
+            bad("event_type", "event_type_unknown")
         prec = r.get("event_date_precision", "")
         if prec and prec not in ("day", "month", "year"):
-            bad("event_date_precision", "must be day, month or year")
+            bad("event_date_precision", "one_of", values="day, month, year")
         when: date | None = None
         if r.get("event_date") and prec in ("day", "month", "year"):
             try:
                 when = _event_date(r["event_date"], prec)
             except ValueError:
                 fmt = {"day": "YYYY-MM-DD", "month": "YYYY-MM", "year": "YYYY"}[prec]
-                bad("event_date", f"expected {fmt} for precision {prec}")
+                bad("event_date", "event_date_format", format=fmt, precision=prec)
             if when is not None and _key(when, prec) > _key(today, prec):
-                bad("event_date", "is in the future")
+                bad("event_date", "future")
                 when = None
             if when is not None and birth is not None and _key(when, prec) < _key(birth, prec):
-                bad("event_date", "is before the date of birth")
+                bad("event_date", "before_birth")
                 when = None
         consent = r.get("consent_training", "").lower()
         if consent and consent not in ("yes", "no"):
-            bad("consent_training", "must be yes or no")
+            bad("consent_training", "one_of", values="yes, no")
         src = r.get("source", "")
         if src and src not in SOURCES:
-            bad("source", f"must be one of {', '.join(SOURCES)}")
+            bad("source", "one_of", values=", ".join(SOURCES))
         # Same person, same birth details on every row.
         if ref and not errs:
             person_vals = {c: r.get(c, "") for c in PERSON_FIELDS}
             first = first_values.setdefault(ref, (i, person_vals))
             for c in PERSON_FIELDS:
                 if first[1][c] != person_vals[c]:
-                    bad(c, f"differs from row {first[0]} for the same person_ref")
+                    bad(c, "differs", first=first[0])
         if errs:
             plan.errors += errs
             continue
@@ -304,7 +338,7 @@ def parse(  # noqa: PLR0912, PLR0915 (one check per column reads best inline)
         ek = (ref, et, _key(when, prec))
         if ek in seen_events:
             plan.duplicate_rows += 1
-            plan.warnings.append(RowError(i, "event_date", "duplicate event row (skipped)"))
+            plan.warnings.append(RowError(i, "event_date", "duplicate_event"))
             continue
         seen_events.add(ek)
         person.events.append(Event(i, et, when, prec))
@@ -360,15 +394,21 @@ class Summary:
     not_eligible: dict[str, int] = field(default_factory=dict)
 
 
-def apply_plan(session: Any, plan: Plan, created_by: str, today: date) -> Summary:
+def apply_plan(
+    session: Any, plan: Plan, created_by: str, today: date, *, verified: bool = False
+) -> Summary:
     """Create console test profiles, their birth profiles and events, and
     record training consent. Idempotent: re-importing the same sheet adds
     nothing. People whose rows say consent ``no`` are not imported; if they
-    were imported before, their consent is withdrawn."""
+    were imported before, their consent is withdrawn.
+
+    ``verified``: the team has checked the sheet, so its events count at once
+    (console import, owner decision 2026-11-15); the command line leaves them
+    for a reviewer unless ``--verified`` is given."""
     from sqlalchemy import select
 
     from db.models import BirthProfile, TestProfile, User
-    from db.repositories import EventRepo, SubjectRepo, UserRepo
+    from db.repositories import ConsoleRepo, EventRepo, SubjectRepo, UserRepo
 
     out = Summary()
     users = UserRepo(session)
@@ -386,11 +426,19 @@ def apply_plan(session: Any, plan: Plan, created_by: str, today: date) -> Summar
         if profile is None:
             inputs = console_inputs(p)
             profile = SubjectRepo(session).create_profile(user, label=p.ref, inputs=inputs)
+            key = ConsoleRepo.birth_key(inputs)
+            taken = session.scalar(
+                select(TestProfile.id).where(
+                    TestProfile.created_by == created_by, TestProfile.birth_key == key
+                )
+            )
             tp = TestProfile(
                 label=p.ref,
                 inputs=json.dumps(inputs, sort_keys=True),
                 created_by=created_by,
                 birth_profile_id=profile.id,
+                birth_key=None if taken else key,  # one entry per birth in the tester's list
+                source=p.source,
             )
             session.add(tp)
             out.people_created += 1
@@ -416,7 +464,7 @@ def apply_plan(session: Any, plan: Plan, created_by: str, today: date) -> Summar
                 date_precision=e.precision,
                 note=None,
                 source=EVENT_SOURCE[p.source],
-                verified=False,  # set by a reviewer in the console
+                verified=verified,  # otherwise set by a reviewer in the console
             )
             out.events_created += 1
     session.flush()

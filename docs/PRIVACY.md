@@ -21,11 +21,27 @@
 | Push tokens | `devices.token` | Encrypted; a SHA-256 is kept to find re-registrations. |
 | Consent and notice acceptance | `users` + `audit_log` | Versions and timestamps; changes audit-logged. |
 | Cached charts and personal horoscopes | Redis | Encrypted with the field cipher; keys are hashes; removed on profile edit/deletion, otherwise expire (≤ period end). |
+| Participant invite links (accuracy programme) | `participant_invites` | Only the SHA-256 of the link token is stored; the team's note ("who it is for") is encrypted. The token is kept out of request logs (route templates only) and Sentry (path masked). One use; expires (default 14 days); can be withdrawn. |
+| Participant submissions (birth details, past events, consent) | `test_profiles` + `birth_profiles` + `life_events` under an internal `console:` user | Encrypted like every console person. Wait for review (`review_status = pending`): excluded from training exports and backtests until a team member approves; rejection deletes everything the person sent. Consent to the privacy notice and training use is recorded with notice versions. |
 | Training snapshots | `data/training/snapshots/` (S3 in Stage 9) | Pseudonymised (no names, place rounded to district); consented users only; pruned after 30 days. |
 
 Encryption keys: AWS KMS envelope encryption in staging/prod (a KMS-wrapped
 data key decrypted in memory at start-up; `scripts/kms_data_key.py`), a
 local key only in development. Data stays in AWS Mumbai (ap-south-1).
+
+### Participant page (accuracy programme, Step 2)
+
+People invited by the team enter their own birth details and past events
+at `/p/<link>` (English or Hindi). Before sending:
+
+- the page shows the current privacy notice and training-consent text and
+  needs both boxes ticked; the **grievance contact in the privacy notice is
+  still the placeholder** (`KUNDALI_GRIEVANCE_CONTACT`) and must be set
+  before links go to anyone outside the team;
+- the page shows no predictions, asks no name (the team's note identifies
+  the invite) and loads nothing from outside services;
+- until the staging deployment (Stage 9) links work only on the local
+  machine or network.
 
 ## DPDP readiness checklist
 

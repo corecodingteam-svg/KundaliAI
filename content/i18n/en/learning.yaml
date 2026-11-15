@@ -84,3 +84,169 @@ console_learning:
   no_models: No models yet. The weekly retraining job registers them.
   runs: Recent runs
   no_runs: No export or retraining runs yet.
+# Accuracy programme, Step 2: problems in an imported sheet (one per cell).
+import_error:
+  column_missing: column missing from the header
+  unknown_column: unknown column
+  required: required
+  person_ref: "must be a private id such as P0001 (letters, digits, - or _, at least one digit; never a name)"
+  birth_range: must be between {min} and today
+  date_format: expected YYYY-MM-DD
+  time_format: expected HH:MM or HH:MM:SS (24-hour local time)
+  latlng_together: give lat, lng and tz together, or leave all three empty
+  lat_range: expected a number between -90 and 90
+  lng_range: expected a number between -180 and 180
+  tz_unknown: unknown IANA time zone (e.g. Asia/Kolkata)
+  place_not_found: could not find this place; add lat, lng and tz
+  one_of: must be one of {values}
+  one_of_or_empty: must be one of {values} or empty
+  event_type_unknown: unknown event type (see the life-event taxonomy)
+  event_date_format: expected {format} for precision {precision}
+  future: is in the future
+  before_birth: is before the date of birth
+  differs: differs from row {first} for the same person_ref
+  duplicate_event: duplicate event row (skipped)
+# Accuracy programme, Step 2: the participant page (/p/<link>).
+participant:
+  title: Help us check our predictions
+  intro: "Please enter your birth details and a few important past events (marriage, a new job, a child's birth, moving home…). We use them only to test how well our calculations match real life. You will not see any predictions here."
+  language: Language
+  choose: Choose…
+  next: "Next: check my details"
+  send: Send my details
+  back: Change my details
+  footer: Your details are stored securely and are never shared. This page does not give predictions or advice.
+  birth:
+    heading: Your birth
+    date: Date of birth
+    time_known: Do you know your time of birth?
+    time_known_yes: "Yes"
+    time_known_no: No, I don't know it
+    time: Time of birth
+    time_hint: As on the birth certificate, if you have one (local time where you were born).
+    time_source: Where does this time come from?
+    time_source_hint: A time from a certificate or hospital record helps us most, but every answer helps.
+    place: Place of birth
+    place_hint: Town or city, e.g. Lucknow
+    gender: Gender (optional)
+  gender: {female: Female, male: Male, other: Other, undisclosed: Prefer not to say}
+  events:
+    heading: Past events
+    intro: Add up to 5 events that have already happened, with the month and year (and the day if you know it). 3 or more help us most.
+    what: Event {n}
+    month: Month and year
+    day: Day (optional)
+  check:
+    intro: Please check your details and choose your place of birth from the list.
+    heading: Your details
+    place: Which place is it?
+    consent_heading: Your consent
+    privacy: I have read the privacy notice and agree to it.
+    training: I agree that my details and events may be used to test and improve the predictions.
+  error:
+    dob: Enter your date of birth.
+    dob_range: The date of birth must be between 1900 and today.
+    tob: Enter your time of birth, or choose "No, I don't know it".
+    time_source: Tell us where your time of birth comes from.
+    place: Enter your place of birth.
+    place_not_found: We could not find this place. Try the nearest town or city.
+    place_choose: Choose your place of birth from the list.
+    event_type: Choose what happened.
+    event_date: Enter the month and year (and a valid day, if you give one).
+    event_future: This date is in the future. Please add only events that have already happened.
+    event_before_birth: This date is before the date of birth.
+    no_events: Add at least one past event.
+    consent: Please tick both boxes to send your details.
+  closed:
+    title: This link is no longer open
+    text: The link has already been used, has expired or was withdrawn. Please ask the person who sent it for a new one.
+  done:
+    title: Thank you!
+    text: Your details have been received. A member of our team will check them before they are used. You can close this page.
+# Accuracy programme, Step 2: the console's Data collection page.
+console_collect:
+  title: Data collection
+  help: "People and their past life events for checking accuracy. Team entries count at once; a participant's own entry waits in Review until a team member approves it."
+  tab: {progress: Progress, quick: Quick entry, import: Import a sheet, invites: Invite links, review: Review}
+  people: People with past events
+  consented: With training consent
+  pending: Waiting for review
+  events: Past events
+  by_source: By source
+  by_group: By birth-time group
+  by_topic: By topic
+  group_note: Documented times are used for training; family-memory times are measured separately; estimates are stored but not measured.
+  focus_note: ★ = the first topics (marriage, job, childbirth, relocation, property).
+  invite_counts: "Invite links: {open} open, {used} used, {expired} expired, {revoked} revoked."
+  backtest_hint: Run the Backtest page to measure accuracy over everyone collected so far.
+  source: {friends_family: Friends and family, astrologer_case: Astrologer case, beta_user: Beta user, other: Other, not_set: Not set}
+  col: {source: Source, people: People, group: Birth time, topic: Topic, events: Events, result: Result, row: Row, column: Column, problem: Problem, status: Status, created: Created, expires: Expires, used: Used}
+  need_birth: Compute or load the person's birth on the Kundali page first; quick entry adds the past events to that birth.
+  person: "Person: **{when}** · {place}"
+  time_unknown: time unknown
+  quick_help: Saved to your own list (the same birth is never saved twice). The events count at once and each one the engine can time is checked blind.
+  label: Private id or name
+  label_help: A private id such as P0042 is best; a name is encrypted at rest.
+  source_label: Where did this person come from?
+  gender: Gender
+  consent: The person agreed to training use
+  consent_help: Tick only when the person agreed (on paper or in a message). Without it, their data is kept out of training and backtests.
+  events_heading: Past events
+  event_n: Event {n}
+  event_date: Date
+  precision: How exact
+  save_person: Save and check blind
+  need_label: Give a private id or name.
+  need_events: Add at least one past event with a date.
+  saved_new: "Saved: {added} new events ({existing} were already there)."
+  saved_existing: "This birth was already in your list: {added} new events added ({existing} were already there)."
+  checks: Blind checks
+  hit: "Hit: inside window #{n}"
+  miss: "Miss: {d} months away"
+  not_checked:
+    not_timeable: "{event} ({date}): saved, but the timing engine has no topic for it."
+    too_early: "{event} ({date}): saved, but too soon after birth to predict from years before."
+    year_only: "{event} ({date}): saved; a year-only date cannot be checked month by month."
+  import_help: "Fill the template (one row per past event; a person with several events has several rows), then check it. Every problem is shown as row, column and message. Imported events count at once."
+  template: Download the template
+  columns: What goes in each column
+  columns_text: |
+    - **person_ref**: a private id such as P0042 (never a name)
+    - **date_of_birth**: YYYY-MM-DD · **time_of_birth**: HH:MM (24-hour, local), empty if unknown
+    - **place**: town or city; or give **lat**, **lng** and **tz** (e.g. Asia/Kolkata) instead
+    - **time_accuracy**: where the time comes from: birth_certificate, hospital_record, family_memory or estimate
+    - **rodden_rating**: AA, A, B, C, DD or empty · **gender**: female, male, other or empty
+    - **event_type**: marriage, engagement, first_job, job_change, promotion, childbirth, relocation, foreign_travel, property_purchase, vehicle_purchase, …
+    - **event_date** + **event_date_precision**: 2016-02-14 + day, 2016-02 + month, or 2016 + year
+    - **consent_training**: yes or no (no = not imported) · **source**: friends_family, astrologer_case, beta_user or other
+  upload: Filled sheet (CSV)
+  skip_invalid: Import the people whose rows are all valid, even if other rows have problems
+  check: Check the sheet
+  import: Import
+  sheet: "{rows} rows · {people} valid people · {errors} problems"
+  has_errors: Fix these problems and check again (or tick the box above to import only the valid people).
+  warnings: "Notes (not errors):"
+  ready: No problems found. Press Import to add these people.
+  imported: "Imported: {people} new people ({existing} already there), {events} events; {eligible} with documented birth times."
+  invite_help: "Create one link per person and send it to them (message or email). They enter their own birth details and 3-5 past events in English or Hindi; they never see predictions. Their entry waits in Review. Until the staging server is deployed, links work only on this computer or network."
+  invite_label: Who is it for?
+  invite_label_help: Only you see this (stored encrypted), e.g. "Cousin R".
+  page_language: Page language
+  days_valid: Days the link stays open
+  create_link: Create link
+  link_ready: "Link for {label}:"
+  link_once: Copy it now; it is shown only once. It works for one submission.
+  no_links: No links yet.
+  status: {open: Open, used: Used, expired: Expired, revoked: Withdrawn}
+  revoke_pick: Withdraw an open link
+  revoke: Withdraw
+  review_help: "Check each entry: does the birth look right, and do the events make sense? Approve to count it (its events are then checked blind); reject to delete everything the person sent."
+  no_submissions: Nothing waiting for review.
+  submission: "{label} · sent {when}"
+  sub_birth: "Birth: {date} {time} · {place}"
+  sub_time_source: "Birth time from: {source}"
+  sub_source: "Source: {source}"
+  approved_msg: "Approved: its {n} events count now."
+  approve: Approve
+  reject: Reject and delete
+  reject_sure: Yes, delete it

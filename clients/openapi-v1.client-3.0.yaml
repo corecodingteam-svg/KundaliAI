@@ -155,6 +155,7 @@ paths:
           description: Name or prefix, any script
           title: Q
         description: Name or prefix, any script
+        example: Mumbai
       - name: lang
         in: query
         required: false

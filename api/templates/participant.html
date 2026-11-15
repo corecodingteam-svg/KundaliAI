@@ -1,0 +1,126 @@
+{% extends "participant_base.html" %}
+{% macro err(name) %}{% if form.errors.get(name) %}<p class="error" role="alert">{{ t(form.errors[name]) }}</p>{% endif %}{% endmacro %}
+{% macro hidden() %}
+  {% for k, v in form.values.items() if k not in ("step", "place_id", "privacy", "consent", "lang") %}
+  <input type="hidden" name="{{ k }}" value="{{ v }}">
+  {% endfor %}
+{% endmacro %}
+{% block body %}
+<header>
+  <h1>{{ t("participant.title") }}</h1>
+  {% if step == "details" %}
+  <nav class="langs" aria-label="{{ t('participant.language') }}">
+    <a href="?lang=en" {% if lang == "en" %}aria-current="true"{% endif %} lang="en">English</a>
+    <a href="?lang=hi" {% if lang == "hi" %}aria-current="true"{% endif %} lang="hi">हिन्दी</a>
+  </nav>
+  {% endif %}
+</header>
+{% if step == "details" %}
+<p class="lead">{{ t("participant.intro") }}</p>
+<form method="post" action="" novalidate>
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <input type="hidden" name="step" value="check">
+  <div class="card">
+    <h2>{{ t("participant.birth.heading") }}</h2>
+    <label for="dob">{{ t("participant.birth.date") }}</label>
+    <input id="dob" name="dob" type="date" required min="1900-01-01" max="{{ max_date }}" value="{{ form.get('dob') }}">
+    {{ err("dob") }}
+    <label for="time_known">{{ t("participant.birth.time_known") }}</label>
+    <select id="time_known" name="time_known">
+      <option value="yes" {% if form.get('time_known') != 'no' %}selected{% endif %}>{{ t("participant.birth.time_known_yes") }}</option>
+      <option value="no" {% if form.get('time_known') == 'no' %}selected{% endif %}>{{ t("participant.birth.time_known_no") }}</option>
+    </select>
+    <label for="tob">{{ t("participant.birth.time") }}</label>
+    <input id="tob" name="tob" type="time" step="1" value="{{ form.get('tob') }}">
+    <p class="hint">{{ t("participant.birth.time_hint") }}</p>
+    {{ err("tob") }}
+    <label for="time_source">{{ t("participant.birth.time_source") }}</label>
+    <select id="time_source" name="time_source">
+      <option value="">{{ t("participant.choose") }}</option>
+      {% for s in time_sources %}
+      <option value="{{ s }}" {% if form.get('time_source') == s %}selected{% endif %}>{{ t("console_learning.time_source_name." ~ s) }}</option>
+      {% endfor %}
+    </select>
+    <p class="hint">{{ t("participant.birth.time_source_hint") }}</p>
+    {{ err("time_source") }}
+    <label for="place">{{ t("participant.birth.place") }}</label>
+    <input id="place" name="place" type="text" maxlength="120" autocomplete="off" placeholder="{{ t('participant.birth.place_hint') }}" value="{{ form.get('place') }}">
+    {{ err("place") }}
+    <label for="gender">{{ t("participant.birth.gender") }}</label>
+    <select id="gender" name="gender">
+      {% for g in genders %}
+      <option value="{{ g }}" {% if form.get('gender') == g or (not form.get('gender') and g == 'undisclosed') %}selected{% endif %}>{{ t("participant.gender." ~ g) }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="card">
+    <h2>{{ t("participant.events.heading") }}</h2>
+    <p class="lead">{{ t("participant.events.intro") }}</p>
+    {% for i in rows %}
+    <div class="row">
+      <div>
+        <label for="ev{{ i }}_type">{{ t("participant.events.what", n=i + 1) }}</label>
+        <select id="ev{{ i }}_type" name="ev{{ i }}_type">
+          <option value="">{{ t("participant.choose") }}</option>
+          {% for e in event_types %}
+          <option value="{{ e }}" {% if form.get('ev' ~ i ~ '_type') == e %}selected{% endif %}>{{ t("life_event." ~ e) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="ev{{ i }}_month">{{ t("participant.events.month") }}</label>
+        <input id="ev{{ i }}_month" name="ev{{ i }}_month" type="month" min="1900-01" max="{{ max_month }}" placeholder="YYYY-MM" value="{{ form.get('ev' ~ i ~ '_month') }}">
+      </div>
+      <div class="day">
+        <label for="ev{{ i }}_day">{{ t("participant.events.day") }}</label>
+        <input id="ev{{ i }}_day" name="ev{{ i }}_day" type="number" min="1" max="31" inputmode="numeric" value="{{ form.get('ev' ~ i ~ '_day') }}">
+      </div>
+    </div>
+    {{ err("ev" ~ i) }}
+    {% endfor %}
+    {{ err("events") }}
+  </div>
+  <button type="submit">{{ t("participant.next") }}</button>
+</form>
+{% else %}
+<p class="lead">{{ t("participant.check.intro") }}</p>
+<form method="post" action="" novalidate>
+  {{ hidden() }}
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <input type="hidden" name="step" value="confirm">
+  <div class="card summary">
+    <h2>{{ t("participant.check.heading") }}</h2>
+    <dl>
+      <dt>{{ t("participant.birth.date") }}</dt><dd>{{ parsed.birth_date.strftime("%d/%m/%Y") }}</dd>
+      <dt>{{ t("participant.birth.time") }}</dt>
+      <dd>{% if parsed.birth_time %}{{ parsed.birth_time.strftime("%H:%M:%S") }}{% else %}{{ t("participant.birth.time_known_no") }}{% endif %}</dd>
+      {% if parsed.time_source %}<dt>{{ t("participant.birth.time_source") }}</dt><dd>{{ t("console_learning.time_source_name." ~ parsed.time_source) }}</dd>{% endif %}
+      <dt>{{ t("participant.events.heading") }}</dt>
+      <dd>{% for e in parsed.events %}{{ t("life_event." ~ e.type.value) }} · {% if e.date_precision == "day" %}{{ e.date.strftime("%d/%m/%Y") }}{% else %}{{ e.date.strftime("%m/%Y") }}{% endif %}<br>{% endfor %}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h2>{{ t("participant.check.place") }}</h2>
+    {% for p in places %}
+    <label class="choice"><input type="radio" name="place_id" value="{{ p.geoname_id }}" {% if form.get('place_id') == p.geoname_id|string or (not form.get('place_id') and loop.first) %}checked{% endif %}> {{ place_label(p) }}</label>
+    {% endfor %}
+    {{ err("place_id") }}
+  </div>
+  <div class="card">
+    <h2>{{ t("participant.check.consent_heading") }}</h2>
+    <div class="notice">{{ notices.privacy }}</div>
+    <label class="choice"><input type="checkbox" name="privacy" {% if form.get('privacy') == 'on' %}checked{% endif %}> {{ t("participant.check.privacy") }}</label>
+    <div class="notice">{{ notices.training }}</div>
+    <label class="choice"><input type="checkbox" name="consent" {% if form.get('consent') == 'on' %}checked{% endif %}> {{ t("participant.check.training") }}</label>
+    {{ err("consent") }}
+  </div>
+  <button type="submit">{{ t("participant.send") }}</button>
+</form>
+<form method="post" action="">
+  {{ hidden() }}
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <input type="hidden" name="step" value="edit">
+  <button type="submit" class="secondary">{{ t("participant.back") }}</button>
+</form>
+{% endif %}
+{% endblock %}

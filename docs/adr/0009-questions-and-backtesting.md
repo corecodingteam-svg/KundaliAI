@@ -281,3 +281,36 @@ Method (`POST /v1/console/profiles/{id}/validations`):
 - Intake **intake-2** flags past-tense questions (`past_markers`, en + hi)
   so the console can offer the blind check.
 
+## Addendum (2026-11-15): data collection (accuracy programme, Step 2)
+
+Owner decisions:
+
+- **Participants**: our own one-time link page, served by the API
+  (`/p/<token>`), no outside service (a Google Form was declined: personal
+  data would sit outside our India-only storage). Until the staging
+  deployment, friends and family fill the template sheet and the team
+  imports it.
+- **Review first**: participant submissions wait for a team member's
+  approval before they count for accuracy or training; team entries (quick
+  entry, sheet import) count at once.
+
+Method:
+
+- People are console test profiles in the creating tester's private list
+  (one per birth), backed by a birth profile under an internal `console:`
+  user, with `source` (friends_family / astrologer_case / beta_user /
+  other) and `review_status` (null = team entry, `pending`, `approved`).
+- "Counts" means the events are `verified` (backtests use verified events)
+  and the person is not pending (`pending_profile_ids` excludes pending
+  people from the training export and from backtests, whatever their
+  events say). Approval verifies the events and runs the blind checks;
+  rejection deletes the person.
+- Quick entry and approval run the Step 1 blind check for every timeable
+  event (default 2 years before). Sheet imports do not (hundreds of
+  events); the batch Backtest page covers them.
+- Training consent: participants tick it on the page (notice versions
+  recorded); for team entries the tester confirms the person agreed
+  (`team-2026-11-v1`); sheet rows carry `consent_training`.
+- Importer errors are codes with English and Hindi messages
+  (`import_error.*`); the command line prints the English.
+

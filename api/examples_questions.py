@@ -256,3 +256,8 @@ def unclear_example(lang: str) -> dict[str, Any]:
 
 def stored_item(lang: str) -> dict[str, Any]:
     return _stored_item(lang)
+
+
+def validation_example() -> dict[str, dict[str, Any]]:
+    """The computed blind-check result, per language (data collection)."""
+    return {lang: dict(_validations()[lang]["result"]) for lang in LANGS}

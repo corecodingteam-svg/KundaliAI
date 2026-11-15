@@ -77,6 +77,10 @@ class Settings(BaseSettings):
     # ---- privacy ----
     grievance_contact: str = "grievance@example.invalid"  # owner to set (DPDP)
     deletion_backup_days: int = 30
+    # ---- data collection (accuracy programme, Step 2) ----
+    # Where participants open their one-time link: this API's public address
+    # (local now; the staging address once Stage 9 deploys it).
+    participant_base_url: str = "http://127.0.0.1:8000"
 
     # Version fields carried on every result (CLAUDE.md Part 3, rule 4).
     # None = the version of the loaded rules/library (see api.deps.active_ruleset_version).

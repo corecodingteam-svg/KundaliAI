@@ -45,6 +45,27 @@ hardening (TLS, WAF, network, backups, alerting) lands in Stage 9.
 | Naive local times/offsets did not match RFC 3339 formats in the spec | Schemathesis | Spec uses `partial-time` and patterns for local times and signed offsets. |
 | `404` for foreign profile ids in request bodies undocumented | Schemathesis | Documented for matching and reactions. |
 
+## Participant page (accuracy programme, Step 2)
+
+`/p/<token>` is the only page served without sign-in that accepts personal
+data. Controls:
+
+- **Token**: 32 random URL-safe characters (`secrets.token_urlsafe(24)`),
+  stored as SHA-256 only; one submission; expires (1–60 days, default 14);
+  withdrawable. Unknown, used, expired and withdrawn links all answer the
+  same 404 page.
+- **No token leaks**: request logs carry the route template, never the path;
+  Sentry URLs are masked (`/p/{token}`); `Referrer-Policy: no-referrer`.
+- **Page**: server-rendered (Jinja2, autoescaped), no JavaScript, no outside
+  resources; `Content-Security-Policy: default-src 'none'; style-src
+  'nonce-…'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`;
+  `Cache-Control: no-store`; `noindex`.
+- **Abuse**: per-IP rate limit (Redis), 20 KB body limit, every field
+  validated server-side; the final step locks the invite row
+  (`SELECT … FOR UPDATE`) so a double submit cannot save twice.
+- **Review**: submissions never reach training or backtests until a team
+  member approves them (`review_status`).
+
 ## Dependency and container scans
 
 Run before each release (CI from Stage 9):

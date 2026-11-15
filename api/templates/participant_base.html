@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ t("participant.title") }}</title>
+<style nonce="{{ nonce }}">
+:root { --bg:#faf7f2; --card:#ffffff; --ink:#1f1d1a; --muted:#6b645b; --line:#e4ddd2;
+        --accent:#c2571a; --accent-ink:#ffffff; --bad:#b42318; --bad-bg:#fdecea; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#16140f; --card:#211e18; --ink:#f1ece4; --muted:#b3aa9c; --line:#3a352c;
+          --accent:#e0803f; --accent-ink:#1a120b; --bad:#ff8a80; --bad-bg:#3a1c19; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font: 16px/1.5 "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
+h1 { font-size: 1.45rem; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+.langs a { color: var(--accent); margin-left: 10px; text-decoration: none; font-weight: 600; }
+.langs a[aria-current="true"] { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 16px 0; }
+.lead { color: var(--muted); margin: 6px 0 0; }
+label { display:block; font-weight: 600; margin: 14px 0 6px; }
+.hint { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+                border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row { display: grid; grid-template-columns: 1.4fr 1fr .7fr; gap: 8px; align-items: end; }
+.row label { font-weight: 500; font-size: .9rem; margin-top: 10px; }
+.choice { display:flex; gap: 10px; align-items: flex-start; font-weight: 500; margin: 10px 0; }
+.choice input { width: auto; margin-top: 5px; }
+.error { color: var(--bad); background: var(--bad-bg); border-radius: 8px; padding: 6px 10px; margin: 6px 0 0; font-size: .92rem; }
+.summary dt { color: var(--muted); font-size: .9rem; }
+.summary dd { margin: 0 0 10px; font-weight: 600; }
+.notice { font-size: .9rem; color: var(--muted); white-space: pre-line; max-height: 220px; overflow: auto;
+          border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 18px; cursor: pointer;
+         background: var(--accent); color: var(--accent-ink); width: 100%; margin-top: 18px; }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+footer { color: var(--muted); font-size: .85rem; margin-top: 24px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1.6fr 1fr; } .row > div:first-child { grid-column: span 2; } }
+</style>
+</head>
+<body>
+<main>
+{% block body %}{% endblock %}
+<footer>{{ t("participant.footer") }}</footer>
+</main>
+</body>
+</html>

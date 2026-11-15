@@ -18,6 +18,40 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 | 9 | 16–18: testing, deployment, handover | Not started | |
 
 
+
+---
+
+## Accuracy programme, Step 2: data collection (2026-11-16)
+
+**Built and tested.** Owner decisions (ADR 0009, Step 2 addendum): our own
+participant link page (no outside service); participant entries are
+reviewed before they count; team entries count at once.
+
+### Built
+
+- Console **Data collection** page (en + hi): Progress, Quick entry, Import
+  a sheet, Invite links, Review.
+- 9 new console operations (`/v1/console/people`, `/imports`, `/invites`,
+  `/submissions`, `/collection`) with en + hi examples; Dart SDK and Bruno
+  regenerated.
+- Participant page `/p/<token>` (en + hi): no JavaScript, no outside
+  resources, strict CSP, one-time hashed tokens kept out of logs and Sentry,
+  rate-limited; place chosen from a list; privacy and training consent with
+  notice versions.
+- Pending submissions are excluded from training exports and backtests;
+  approval verifies and checks blind; rejection deletes.
+- Importer: friends-and-family source, translatable row errors,
+  `--verified` on the command line, birth key and source on imported people.
+- Migration `a1b2c3d4e5f6` (`participant_invites`; `test_profiles.source`,
+  `review_status`).
+
+### Before sending links to people outside the team
+
+- Set the **grievance contact** shown in the privacy notice
+  (`KUNDALI_GRIEVANCE_CONTACT`; still the placeholder).
+- Links work only on this computer or network until the staging server is
+  deployed (Stage 9); set `KUNDALI_PARTICIPANT_BASE_URL` then.
+
 ---
 
 ## Accuracy programme, Step 1: blind checks on past events (2026-11-13)

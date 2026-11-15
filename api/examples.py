@@ -61,7 +61,11 @@ PARAM_EXAMPLES: dict[str, Any] = {
     "item_id": REVIEW_ID,
     "run_id": "5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f70819",  # api.examples_questions.RUN_ID
     "device_id": DEVICE_ID,
+    "invite_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",  # api.examples_collect.INVITE_ID
 }
+
+# Required query parameters (examples for the mock server and tests).
+QUERY_EXAMPLES: dict[str, Any] = {"q": "Mumbai", "tester": "tester"}
 
 SAMPLE_BIRTH = BirthDetails(
     date=date(1990, 5, 15),
@@ -613,9 +617,11 @@ def operation_examples() -> dict[str, OpExamples]:
             ),
         ),
     }
+    from api.examples_collect import collect_examples
     from api.examples_learning import learning_examples
     from api.examples_questions import question_examples
 
     ex.update(learning_examples(c))
     ex.update(question_examples())
+    ex.update(collect_examples())
     return ex

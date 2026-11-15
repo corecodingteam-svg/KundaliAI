@@ -226,3 +226,47 @@ class ApiClient:
 
     def backtest(self, run_id: str) -> dict[str, Any]:
         return dict(self._send("GET", f"/v1/console/backtests/{run_id}")["data"])
+
+    # ---- data collection (accuracy programme, Step 2)
+
+    def _delete(self, path: str, params: dict[str, Any]) -> None:
+        try:
+            r = self.http.request(
+                "DELETE", f"{self.base_url}{path}", headers=self._headers(), params=params
+            )
+        except httpx.HTTPError as exc:
+            raise ApiError(
+                0, "api_unreachable", "Could not reach the API", type(exc).__name__
+            ) from exc
+        if r.status_code >= 400:
+            self._check(r)
+
+    def add_person(self, body: dict[str, Any]) -> dict[str, Any]:
+        return dict(self._send("POST", "/v1/console/people", json=body)["data"])
+
+    def import_sheet(self, body: dict[str, Any]) -> dict[str, Any]:
+        return dict(self._send("POST", "/v1/console/imports", json=body)["data"])
+
+    def create_invite(self, body: dict[str, Any]) -> dict[str, Any]:
+        return dict(self._send("POST", "/v1/console/invites", json=body)["data"])
+
+    def invites(self, tester: str) -> list[dict[str, Any]]:
+        r = self._send("GET", "/v1/console/invites", params={"tester": tester})
+        return list(r["data"]["items"])
+
+    def revoke_invite(self, invite_id: str, tester: str) -> None:
+        self._delete(f"/v1/console/invites/{invite_id}", {"tester": tester})
+
+    def submissions(self, tester: str) -> list[dict[str, Any]]:
+        r = self._send("GET", "/v1/console/submissions", params={"tester": tester})
+        return list(r["data"]["items"])
+
+    def approve_submission(self, test_profile_id: str, tester: str) -> dict[str, Any]:
+        path = f"/v1/console/submissions/{test_profile_id}/approve"
+        return dict(self._send("POST", path, json={"tester": tester})["data"])
+
+    def reject_submission(self, test_profile_id: str, tester: str) -> None:
+        self._delete(f"/v1/console/submissions/{test_profile_id}", {"tester": tester})
+
+    def collection(self) -> dict[str, Any]:
+        return dict(self._send("GET", "/v1/console/collection")["data"])

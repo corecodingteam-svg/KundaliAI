@@ -38,6 +38,7 @@ from tests.golden.schema import (  # noqa: E402
     save_panchang_cases,
 )
 from tools.console import (  # noqa: E402
+    collect_pages,
     firebase_auth,
     learning_pages,
     question_pages,
@@ -1650,6 +1651,12 @@ def main() -> None:
                 title=L("console.page.learning"),
                 icon=":material/model_training:",
                 url_path="learning",
+            ),
+            st.Page(
+                lambda: collect_pages.collection_page(client(cfg)),
+                title=L("console.page.collect"),
+                icon=":material/group_add:",
+                url_path="collect",
             ),
             st.Page(
                 lambda: question_pages.backtest_page(client(cfg)),
