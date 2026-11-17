@@ -19,6 +19,36 @@ Launch: **10 December 2026** · Code freeze: 7 December 2026 · Stage map: `CLAU
 
 
 
+
+---
+
+## Next: 4-day accuracy plan, then Stage 9 (agreed 2026-11-17)
+
+Owner approved, before real people and astrologer input. Framed as
+**measurement, not a promised improvement**: no accuracy percentage is
+quoted until it is measured.
+
+1. **Days 1-2, prediction checks without ground truth**
+   - birth-time stability (shift the time ±5/15/60 min; how far windows move)
+     and use it in the confidence label
+   - 10,000 random births: age-prior dominance, how often "strong" appears,
+     top-3 window coverage
+   - how often each rule fires vs classical expectations; flag loose rules
+   - factor ablation (dasha, double transit, bindus, rules, prior);
+     horoscope variety and determinism
+2. **Days 3-4, public data and the scorecard (Step 3)**
+   - Wikidata (CC0) import: birth date/place + dated events (no birth
+     time, so the "not measured" group); Astro-Databank only with
+     Astrodienst's permission (owner may ask); no scraping; case books only
+     with permission
+   - Benchmark C: classical rules of thumb as a baseline
+   - frozen held-out test set and fixed metrics (top-3 hit rate, distance,
+     95% CIs, lift over random / age / classical) before any tuning
+3. **Stage 9** starting by about 2026-11-23 (code freeze 2026-12-07).
+4. Then real people (sheet, invite links) and the astrologer, measured
+   with the same scorecard. Step 4 (blind astrologer) after launch unless
+   time allows.
+
 ---
 
 ## Accuracy programme, Step 2: data collection (2026-11-16)
