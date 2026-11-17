@@ -23,6 +23,7 @@
 | Cached charts and personal horoscopes | Redis | Encrypted with the field cipher; keys are hashes; removed on profile edit/deletion, otherwise expire (≤ period end). |
 | Participant invite links (accuracy programme) | `participant_invites` | Only the SHA-256 of the link token is stored; the team's note ("who it is for") is encrypted. The token is kept out of request logs (route templates only) and Sentry (path masked). One use; expires (default 14 days); can be withdrawn. |
 | Participant submissions (birth details, past events, consent) | `test_profiles` + `birth_profiles` + `life_events` under an internal `console:` user | Encrypted like every console person. Wait for review (`review_status = pending`): excluded from training exports and backtests until a team member approves; rejection deletes everything the person sent. Consent to the privacy notice and training use is recorded with notice versions. |
+| Public research cases (Wikidata, CC0) | `data/public/wikidata_cases.jsonl` (git-ignored, local only) | Public figures' birth dates and dated public events, used offline for the accuracy scorecard. Only the Wikidata id, dates, birthplace coordinates and time zone are kept: no names. Never loaded into the app database or used for any user. |
 | Training snapshots | `data/training/snapshots/` (S3 in Stage 9) | Pseudonymised (no names, place rounded to district); consented users only; pruned after 30 days. |
 
 Encryption keys: AWS KMS envelope encryption in staging/prod (a KMS-wrapped

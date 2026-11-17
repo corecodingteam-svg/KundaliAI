@@ -334,3 +334,31 @@ timing-2 keeps every timing-1 weight and changes only the labels:
 - No yoga definitions changed; prevalence questions are listed for the
   astrologer (classical sources disagree; CLAUDE.md rule 2).
 
+## Addendum (2026-11-18): accuracy scorecard (Step 3) and public cases
+
+- **Benchmark C, classical rules of thumb** (`classical_v1.yaml`): a month
+  supports the event when its Maha or Antar lord is the topic-house lord, a
+  planet in that house, or the topic karaka, and when Jupiter transits or
+  aspects the house (from the Lagna). No strengths, vargas, Ashtakavarga,
+  yogas or age prior. Its windows take the engine's top-3 lengths; ties are
+  broken at random per case (dasha periods share one value).
+- **Two protocols.** *Event-centred* (2 or 5 years before; the existing
+  backtest): the event always sits mid-range, which handicaps the age
+  baseline (it is pulled toward typical ages, away from the middle).
+  *From age* (`years_before = 0`, `run_from_age`): asked from the topic's
+  age-prior minimum, 15 years searched, the event wherever it falls (events
+  outside the range are skipped). "From age" is the fair comparison for B
+  and matches how users ask.
+- **Dev / test split** by a hash of the person (30% test). Tuning looks at
+  dev only; `--test` reports the test split and appends to
+  `docs/reports/scorecard-test-runs.log`.
+- **Sanity checks** run with every scorecard: a planted signal must be
+  found, pure noise must show no gain.
+- **Public cases**: Wikidata (CC0), first marriage and first child, dated
+  to the month or day, for people with an exact date of birth and a
+  birthplace with coordinates (`scripts/fetch_wikidata_cases.py`). No birth
+  times: noon charts, accuracy "unknown", group "not measured". These test
+  the method and the date-level factors; they cannot show accuracy with
+  documented birth times. Astro-Databank (documented times) only with
+  Astrodienst's permission.
+

@@ -1,0 +1,22 @@
+# Benchmark C: simple classical rules of thumb for timing (accuracy plan,
+# days 3-4). Not the engine: a baseline the engine must beat.
+#
+# A month supports the event when its Maha or Antar dasha lord is a "basic
+# significator" of the topic (lord of the topic house, a planet in it, or the
+# topic's natural karaka), and when Jupiter transits or aspects the topic
+# house from the Lagna. These are the rules most taught in introductory
+# Parashari texts (e.g. "marriage in the dasha of the 7th lord or Venus,
+# when Jupiter blesses the 7th"; BPHS dasha-phala chapters). No strengths,
+# vargas, Ashtakavarga, yogas or age prior.
+version: classical-1
+weights: {antar: 1.0, maha: 0.5, jupiter: 0.5}
+topics:
+  marriage: {house: 7, karakas: [venus]}
+  childbirth: {house: 5, karakas: [jupiter]}
+  career_job: {house: 10, karakas: [sun, saturn]}
+  foreign_travel_settlement: {house: 12, karakas: [rahu]}
+  property_vehicle: {house: 4, karakas: [mars, venus]}
+  business: {house: 7, karakas: [mercury]}
+  finance_wealth: {house: 11, karakas: [jupiter]}
+  education: {house: 4, karakas: [mercury, jupiter]}
+  legal_matters: {house: 6, karakas: [saturn]}

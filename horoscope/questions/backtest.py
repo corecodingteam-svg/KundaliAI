@@ -38,7 +38,7 @@ from typing import Any
 
 from engine.models import Chart
 from horoscope.questions.config import TimingConfig, Topic, load_timing, load_topics
-from horoscope.questions.timing import month_add, time_question
+from horoscope.questions.timing import TimingResult, month_add, time_question
 from rules.models import ChartFindings
 
 Z95 = 1.959963984540054
@@ -161,22 +161,60 @@ def run_case(
 ) -> CaseResult | None:
     """Backtest one event; None when the event has no topic or the as-of
     date would fall before birth."""
+    out = run_case_full(case, years_before, versions=versions, cfg=cfg)
+    return out[0] if out else None
+
+
+def run_case_full(
+    case: Case, years_before: int, *, versions: dict[str, str], cfg: TimingConfig | None = None
+) -> tuple[CaseResult, TimingResult] | None:
+    """:func:`run_case` plus the engine's timing result (for extra baselines)."""
     cfg = cfg or load_timing()
     topic = topic_for_event(case.event_type)
     if topic is None:
         return None
-    tp = load_topics().get(topic)
     event_month = case.event_date.replace(day=1)
     start = month_add(event_month, -12 * years_before)
-    as_of = month_add(start, -1)  # the search starts with the month after as_of
-    birth = case.chart.birth.local_date
-    if as_of <= birth:
+    if month_add(start, -1) <= case.chart.birth.local_date:
         return None
     months = min(round(cfg.backtest.range_factor * years_before * 12), cfg.range_months["max"])
+    return _score(case, topic, start, months, 12 * years_before, years_before, versions, cfg)
+
+
+def run_from_age(
+    case: Case, *, versions: dict[str, str], months: int = 180, cfg: TimingConfig | None = None
+) -> tuple[CaseResult, TimingResult] | None:
+    """The question as a user asks it: "when?" from the start of the topic's
+    plausible ages (age prior minimum), over ``months`` months; the event
+    falls wherever it falls (no position is given away). None when the event
+    is outside the range. Reported with ``years_before = 0``."""
+    cfg = cfg or load_timing()
+    topic = topic_for_event(case.event_type)
+    if topic is None:
+        return None
+    prior = load_topics().get(topic).age_prior
+    birth_month = case.chart.birth.local_date.replace(day=1)
+    start = month_add(birth_month, round((prior.min if prior else 18.0) * 12))
+    event_month = case.event_date.replace(day=1)
+    idx = (event_month.year - start.year) * 12 + event_month.month - start.month
+    months = min(months, cfg.range_months["max"])
+    if not 0 <= idx < months:
+        return None
+    return _score(case, topic, start, months, idx, 0, versions, cfg)
+
+
+def _score(
+    case: Case, topic: str, start: date, months: int, idx: int, years_before: int,
+    versions: dict[str, str], cfg: TimingConfig,
+) -> tuple[CaseResult, TimingResult]:  # fmt: skip
+    """Engine and baselines for an event at month ``idx`` of the range."""
+    tp = load_topics().get(topic)
+    event_month = case.event_date.replace(day=1)
+    as_of = month_add(start, -1)  # the search starts with the month after as_of
+    birth = case.chart.birth.local_date
     res = time_question(
         case.chart, case.findings, topic, as_of, months, gender=case.gender, cfg=cfg
     )
-    idx = 12 * years_before
     order = sorted(range(len(res.months)), key=lambda i: (-res.months[i].score, i))
     rank = order.index(idx) + 1
     spans = [(w.months[0], w.months[-1]) for w in res.windows]
@@ -187,7 +225,7 @@ def run_case(
     rng = random.Random(f"{case.key}|{years_before}|{cfg.backtest.seed}")  # noqa: S311 (simulation)
     ages = [((month_add(start, i) - birth).days + 14) / 365.25 for i in range(months)]
     age_spans = _place([_age_density(tp, a) for a in ages], lengths[:3])
-    return CaseResult(
+    row = CaseResult(
         key=case.key,
         topic=topic,
         event_type=case.event_type,
@@ -210,6 +248,7 @@ def run_case(
         topics_version=res.topics_version,
         model_version=versions.get("model_version", "none"),
     )
+    return row, res
 
 
 def run(

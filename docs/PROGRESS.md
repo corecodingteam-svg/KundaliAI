@@ -50,6 +50,35 @@ quoted until it is measured.
    time allows.
 
 
+
+---
+
+## Accuracy plan, days 3-4: scorecard and public cases (2026-11-17)
+
+**Done.** Findings: `docs/reports/scorecard-findings.md`.
+
+- `scripts/scorecard.py` + `horoscope/questions/scorecard.py`: engine vs
+  A random, B age, C classical rules of thumb (`classical_v1.yaml`), by
+  topic and birth-time group, 95% bootstrap intervals; fixed 70/30 dev/test
+  split by person (test runs logged); planted-signal and pure-noise sanity
+  checks; `--db` for collected people.
+- Method flaw found and fixed: the event-centred backtest always puts the
+  event mid-range, which handicaps the age baseline. New fair protocol
+  `run_from_age` (asked from the start of plausible ages, 15 years).
+- `scripts/fetch_wikidata_cases.py`: 50,802 public events (first marriage,
+  first child; 46 countries; CC0; no names kept; local only).
+- **Result** (no birth times): engine 8% vs random 7%, age guess 10%,
+  classical 7%. At chance and below the age guess; test split agrees.
+  Sanity checks pass. Accuracy with documented birth times is still
+  unmeasured. Nothing tuned.
+- Tests: 1,470 passed.
+
+### Next
+
+Stage 9 (deployment) from 2026-11-23. Owner decisions pending: whether to
+give the age prior more weight (dev split only, confirm once on test), and
+asking Astrodienst for Astro-Databank access (documented birth times).
+
 ---
 
 ## Accuracy plan, days 1-2: prediction audit and timing-2 (2026-11-17)
