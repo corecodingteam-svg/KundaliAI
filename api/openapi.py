@@ -55,6 +55,7 @@ INTERNAL_OPERATIONS = frozenset(
         "preview_generic_horoscope",
         "preview_personal_horoscope",
         "preview_chart_image",
+        "preview_birth_report",
     }
 )
 

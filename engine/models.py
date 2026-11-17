@@ -638,3 +638,62 @@ class MatchingResult(_Frozen):
     flags: tuple[str, ...] = Field(
         description="Always present for an uncancelled Nadi or Bhakoot dosha, whatever the total"
     )
+
+
+# ---------------------------------------------------------------- lifetime (birth-chart reports)
+
+
+class SadeSatiCycle(_Frozen):
+    """One Sade Sati (Saturn in the 12th, 1st and 2nd from the natal Moon)."""
+
+    number: int = Field(ge=1, description="1 = first cycle after birth")
+    start: datetime
+    end: datetime
+    phases: tuple[SaturnPhase, ...] = Field(description="Phases 1-3 (they can overlap at stations)")
+    age_start: float
+    age_end: float
+
+
+class DhaiyaPeriod(_Frozen):
+    """Kantaka (Saturn 4th from the Moon) or Ashtama (8th) Shani."""
+
+    kind: Literal["kantaka", "ashtama"]
+    start: datetime
+    end: datetime
+    age_start: float
+    age_end: float
+
+
+class KeyEvent(_Frozen):
+    """A major astrological event in a life (dasha changes, returns, transits
+    over natal points, eclipses on natal points)."""
+
+    kind: Literal[
+        "maha_dasha", "antar_dasha", "sade_sati_start", "saturn_return", "jupiter_return",
+        "nodes_return", "jupiter_over_moon", "jupiter_over_lagna", "saturn_over_lagna",
+        "eclipse_on_point",
+    ]  # fmt: skip
+    start: datetime
+    end: datetime | None = None
+    planets: tuple[str, ...]
+    ref: Literal["lagna", "moon", "sun"] | None = None
+    sign: int | None = Field(default=None, ge=1, le=12)
+    path: tuple[str, ...] = Field(default=(), description="Dasha lords, Maha first")
+    eclipse_type: str | None = None
+    intensity: Literal["major", "moderate", "minor"]
+    age: float
+
+
+class Lifetime(_Frozen):
+    """Sade Sati cycles and Dhaiya from birth to ``years``, and key events
+    (dasha changes, returns and Sade Sati starts over the whole life; Antar
+    dashas, Jupiter/Saturn over natal points and eclipses within ``window``
+    years of ``as_of``)."""
+
+    as_of: datetime
+    years: int
+    window_years: int
+    sade_sati: tuple[SadeSatiCycle, ...]
+    current_sade_sati: int | None = Field(description="Cycle number running at as_of")
+    dhaiya: tuple[DhaiyaPeriod, ...]
+    events: tuple[KeyEvent, ...]

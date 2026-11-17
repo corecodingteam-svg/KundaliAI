@@ -223,9 +223,19 @@ versions in `X-Engine-Version` etc. headers.
 curl -H "Authorization: Bearer $T" -H 'Accept-Language: hi' https://$HOST/v1/profiles/$P/findings
 curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/yogas
 curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/doshas
+curl -H "Authorization: Bearer $T" -H 'Accept-Language: hi' https://$HOST/v1/profiles/$P/report
 curl -H "Authorization: Bearer $T" https://$HOST/v1/profiles/$P/ashtakavarga
 curl -H "Authorization: Bearer $T" 'https://$HOST/v1/profiles/$P/transits?date=2026-11-10'
 ```
+
+**Birth-chart report** (`/report`, ADR 0011): one call for a "Reports"
+screen. `summary` (counts, Sade Sati sentence, next event), `doshas` (every
+dosha with `status` present / mild / cancelled / absent, `status_text`,
+`details`, `rules`, `note`, `remedies`), `yogas` (groups, strongest first,
+`notable` flag), `sade_sati` (every cycle with phases, `current`, `past`),
+`dhaiya`, and `key_events` (title, text, date, age, intensity, past). All
+text is in the request language; show `disclaimer` and, with remedies,
+`remedies_disclaimer`. Cache for an hour (ETag).
 
 ### Horoscopes
 

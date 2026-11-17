@@ -26,6 +26,7 @@ from api.schemas.insights import (
 from api.schemas.profiles import DashaTimeline, ProfileIn, ProfilePage
 from api.schemas.responses import (
     AshtakavargaResponse,
+    BirthReportResponse,
     ChartResponse,
     CurrentDashaResponse,
     DashaTimelineResponse,
@@ -323,6 +324,30 @@ def get_yogas(
     )
     out = YogaListResponse(data=data, meta=build_meta(lang))
     conditional(request, response, out, max_age=CHART_MAX_AGE)
+    return out
+
+
+@router.get(
+    "/v1/profiles/{profile_id}/report", response_model=BirthReportResponse,
+    tags=["interpretation"],
+)  # fmt: skip
+def get_profile_report(
+    profile_id: ProfileId,
+    session: DbSession,
+    user: CurrentUser,
+    lang: Lang,
+    request: Request,
+    response: Response,
+) -> BirthReportResponse:
+    """The birth-chart report: every dosha (present, mild, cancelled or not
+    present, with reasons, notes and optional traditional remedies), yogas
+    grouped by type with the notable ones first, every Sade Sati cycle and
+    Dhaiya period, and the key events of the life (dasha changes, returns,
+    transits and eclipses on natal points). Guidance only; see the
+    disclaimer."""
+    p = svc.owned_profile(session, user, profile_id)
+    out = BirthReportResponse(data=svc.report(p, lang, datetime.now(UTC)), meta=build_meta(lang))
+    conditional(request, response, out, max_age=3600)
     return out
 
 

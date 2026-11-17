@@ -42,6 +42,7 @@ from tools.console import (  # noqa: E402
     firebase_auth,
     learning_pages,
     question_pages,
+    report_pages,
     store,
     theme,
     views,
@@ -1376,7 +1377,8 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
         st.info(L("console.start_hint", button=L("console.compute")))
         return
     names = ["summary", "charts", "planets", "houses", "dasha", "panchang", "transits",
-             "ashtakavarga", "findings", "matching", "raw", "compare", "horoscope", "question"]  # fmt: skip
+             "ashtakavarga", "findings", "reports", "matching", "raw", "compare", "horoscope",
+             "question"]  # fmt: skip
     tabs = dict(zip(names, st.tabs([L(f"console.tab.{n}") for n in names]), strict=True))
     lg = lang()
     chart = resp["data"]["chart"]
@@ -1418,6 +1420,9 @@ def kundali_page(cfg: ConsoleConfig) -> None:  # noqa: PLR0915 (one block per ta
     with tabs["findings"]:
         tab_findings(cfg, resp)
         verdict_box(cfg, "findings")
+    with tabs["reports"]:
+        report_pages.reports_tab(cfg, client(cfg))
+        verdict_box(cfg, "reports")
     with tabs["matching"]:
         tab_matching(cfg, resp)
         if st.session_state.get("match"):

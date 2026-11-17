@@ -116,6 +116,7 @@ Class | Method | HTTP request | Description
 *InterpretationApi* | [**getAshtakavarga**](doc//InterpretationApi.md#getashtakavarga) | **GET** /v1/profiles/{profile_id}/ashtakavarga | Get Ashtakavarga
 *InterpretationApi* | [**getDoshas**](doc//InterpretationApi.md#getdoshas) | **GET** /v1/profiles/{profile_id}/doshas | Get Doshas
 *InterpretationApi* | [**getFindings**](doc//InterpretationApi.md#getfindings) | **GET** /v1/profiles/{profile_id}/findings | Get Findings
+*InterpretationApi* | [**getProfileReport**](doc//InterpretationApi.md#getprofilereport) | **GET** /v1/profiles/{profile_id}/report | Get Profile Report
 *InterpretationApi* | [**getYogas**](doc//InterpretationApi.md#getyogas) | **GET** /v1/profiles/{profile_id}/yogas | Get Yogas
 *MatchingApi* | [**matchProfiles**](doc//MatchingApi.md#matchprofiles) | **POST** /v1/matching | Match Profiles
 *MetaApi* | [**health**](doc//MetaApi.md#health) | **GET** /v1/health | Health
@@ -148,6 +149,8 @@ Class | Method | HTTP request | Description
  - [BirthInput](doc//BirthInput.md)
  - [BirthMoment](doc//BirthMoment.md)
  - [BirthPlace](doc//BirthPlace.md)
+ - [BirthReport](doc//BirthReport.md)
+ - [BirthReportResponse](doc//BirthReportResponse.md)
  - [BirthTimeAccuracy](doc//BirthTimeAccuracy.md)
  - [Chart](doc//Chart.md)
  - [ChartResponse](doc//ChartResponse.md)
@@ -174,9 +177,11 @@ Class | Method | HTTP request | Description
  - [DevicePage](doc//DevicePage.md)
  - [DevicePageResponse](doc//DevicePageResponse.md)
  - [DeviceResponse](doc//DeviceResponse.md)
+ - [DhaiyaOut](doc//DhaiyaOut.md)
  - [Dignity](doc//Dignity.md)
  - [DoshaList](doc//DoshaList.md)
  - [DoshaListResponse](doc//DoshaListResponse.md)
+ - [DoshaSection](doc//DoshaSection.md)
  - [DoubleTransitOut](doc//DoubleTransitOut.md)
  - [EventOut](doc//EventOut.md)
  - [EventSource](doc//EventSource.md)
@@ -201,6 +206,7 @@ Class | Method | HTTP request | Description
  - [HouseSystem](doc//HouseSystem.md)
  - [IntakeOut](doc//IntakeOut.md)
  - [KeyDateOut](doc//KeyDateOut.md)
+ - [KeyEventOut](doc//KeyEventOut.md)
  - [KootaResult](doc//KootaResult.md)
  - [LifeAreaSummary](doc//LifeAreaSummary.md)
  - [LifeEvent](doc//LifeEvent.md)
@@ -271,8 +277,12 @@ Class | Method | HTTP request | Description
  - [Relation](doc//Relation.md)
  - [Relationship](doc//Relationship.md)
  - [RemedyOut](doc//RemedyOut.md)
+ - [ReportRule](doc//ReportRule.md)
+ - [ReportSummary](doc//ReportSummary.md)
  - [RoleOut](doc//RoleOut.md)
  - [RuleSettings](doc//RuleSettings.md)
+ - [SadeSatiOut](doc//SadeSatiOut.md)
+ - [SadeSatiPhaseOut](doc//SadeSatiPhaseOut.md)
  - [SaturnPhase](doc//SaturnPhase.md)
  - [SaturnSegment](doc//SaturnSegment.md)
  - [SaturnStatus](doc//SaturnStatus.md)
@@ -295,6 +305,7 @@ Class | Method | HTTP request | Description
  - [Working](doc//Working.md)
  - [YogaList](doc//YogaList.md)
  - [YogaListResponse](doc//YogaListResponse.md)
+ - [YogaSection](doc//YogaSection.md)
 
 
 ## Documentation For Authorization

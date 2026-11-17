@@ -330,3 +330,13 @@ def chart_image_preview(body: ChartImagePreviewIn, lang: str) -> tuple[bytes, st
         return chart_png(chart, varga, body.scale, **opts), "image/png"
     except PngUnavailableError as exc:
         raise ApiError(503, "png_unavailable") from exc
+
+
+def report_preview(body: Any, at: datetime, lang: str) -> Any:
+    """Birth-chart report (doshas, yogas, Sade Sati, key events) for unsaved
+    birth details. Nothing is stored."""
+    from content.reports.birth import birth_report
+
+    chart = chart_or_error(body.birth, body.settings, "body.birth")
+    findings = build_findings(chart, overrides=live_weights()[1])
+    return birth_report(chart, findings, lang, seed=birth_subject(chart), at=at)

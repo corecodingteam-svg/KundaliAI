@@ -940,6 +940,95 @@ class KaalSarp(Node):
         return M("d.kaal_sarp")
 
 
+@predicate("nakshatra_in", "planet", "nakshatras", "padas")
+@dataclass(frozen=True)
+class NakshatraIn(Node):
+    """A planet in one of the listed nakshatras (1-27), optionally only in
+    the listed padas (e.g. Gandmool: the Moon in a nakshatra at a junction
+    of water and fire signs)."""
+
+    planet: str
+    nakshatras: frozenset[int]
+    padas: frozenset[int] | None
+
+    @classmethod
+    def parse(cls, a: _Args) -> Node:
+        ns = a.raw.get("nakshatras")
+        if not (
+            isinstance(ns, list) and ns and all(isinstance(n, int) and 1 <= n <= 27 for n in ns)
+        ):
+            raise RuleError(f"{a.path}.nakshatras: a list of nakshatra numbers 1-27")
+        padas = a.raw.get("padas")
+        if padas is not None and not (
+            isinstance(padas, list) and all(isinstance(n, int) and 1 <= n <= 4 for n in padas)
+        ):
+            raise RuleError(f"{a.path}.padas: a list of padas 1-4")
+        return cls(a.planet() or "", frozenset(ns), frozenset(padas) if padas else None)
+
+    def evaluate(self, ctx: Context) -> Match:
+        p = ctx.resolve(self.planet)
+        pp = ctx.chart.planet(p)
+        if pp.nakshatra not in self.nakshatras:
+            return Match.no()
+        if self.padas is not None and pp.pada not in self.padas:
+            return Match.no()
+        return Match(
+            True,
+            frozenset({p}),
+            (M("nakshatra_in", planet=p.value, nakshatra=pp.nakshatra, pada=pp.pada),),
+        )
+
+    def describe(self) -> Msg:
+        return M("d.nakshatra_in", ref_planet=self.planet, nakshatras=sorted(self.nakshatras))
+
+
+PARIVARTANA_KINDS = ("maha", "khala", "dainya")
+
+
+def parivartana_kind(h1: int, h2: int) -> str:
+    """Phaladeepika 6: Dainya when a 6th, 8th or 12th lord is involved;
+    otherwise Khala when a 3rd lord is involved; otherwise Maha."""
+    if {h1, h2} & {6, 8, 12}:
+        return "dainya"
+    if 3 in (h1, h2):
+        return "khala"
+    return "maha"
+
+
+@predicate("parivartana", "kind")
+@dataclass(frozen=True)
+class Parivartana(Node):
+    """Two of the seven planets in each other's signs (sign exchange), of
+    the given kind by the houses involved (from the Lagna)."""
+
+    kind: str
+
+    @classmethod
+    def parse(cls, a: _Args) -> Node:
+        return cls(a.choice("kind", PARIVARTANA_KINDS, "maha"))
+
+    def evaluate(self, ctx: Context) -> Match:
+        found = []
+        for i, p in enumerate(SEVEN):
+            for q in SEVEN[i + 1 :]:
+                if not _exchange(ctx, p, q):
+                    continue
+                h1, h2 = ctx.house_of(p), ctx.house_of(q)
+                if parivartana_kind(h1, h2) == self.kind:
+                    found.append((p, q, h1, h2))
+        if not found:
+            return Match.no()
+        msgs = tuple(
+            M("parivartana", planet=p.value, planet2=q.value, house=h1, house2=h2,
+              pkind=self.kind)  # fmt: skip
+            for p, q, h1, h2 in found
+        )
+        return Match(True, frozenset(x for p, q, _a, _b in found for x in (p, q)), msgs)
+
+    def describe(self) -> Msg:
+        return M("d.parivartana", pkind=self.kind)
+
+
 _DUSTHANAS = (6, 8, 12)
 
 

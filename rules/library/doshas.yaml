@@ -111,3 +111,69 @@ rules:
     source: {text: Popular tradition (Guru Chandal yoga), chapter: Jupiter with Rahu}
     base_weight: 0.4
     version: "1"
+
+  # Added 2026-11-18 (birth-chart reports; ADR 0011). Popular traditions are
+  # labelled as such; Paap Kartari is a classical Kartari yoga.
+  - id: dosha.angarak
+    family: dosha
+    name_key: rule.dosha.angarak.name
+    condition: {conjunct: {planets: [mars, rahu]}}
+    remedies: [remedy.planet.mars.mantra, remedy.planet.mars.fasting]
+    life_areas: [health, family]
+    nature: malefic
+    activation: {planets: [mars, rahu], level: maha_antar}
+    source: {text: Popular tradition (Angarak yoga), chapter: Mars with Rahu}
+    base_weight: 0.4
+    version: "1"
+
+  - id: dosha.vish
+    family: dosha
+    name_key: rule.dosha.vish.name
+    condition: {conjunct: {planets: [saturn, moon]}}
+    remedies: [remedy.planet.saturn.mantra, remedy.planet.moon.mantra]
+    life_areas: [health, family]
+    nature: malefic
+    activation: {planets: [saturn, moon], level: maha_antar}
+    source: {text: Popular tradition (Vish yoga), chapter: Saturn with the Moon}
+    base_weight: 0.4
+    version: "1"
+
+  # Moon in Ashwini (1), Ashlesha (9), Magha (10), Jyeshtha (18), Mula (19),
+  # Revati (27): the nakshatras at the junctions of water and fire signs.
+  # The junction padas (gandanta) are reported as stronger (ADR 0011).
+  - id: dosha.gandmool
+    family: dosha
+    name_key: rule.dosha.gandmool.name
+    condition: {nakshatra_in: {planet: moon, nakshatras: [1, 9, 10, 18, 19, 27]}}
+    remedies: [remedy.gandmool.shanti]
+    life_areas: [family, health]
+    nature: malefic
+    source: {text: Muhurta tradition (Gandmool nakshatras), chapter: Gandanta}
+    base_weight: 0.3
+    version: "1"
+
+  - id: dosha.paap_kartari.lagna
+    family: dosha
+    name_key: rule.dosha.paap_kartari.lagna.name
+    condition:
+      all:
+        - house_occupied: {house: 12, by: [sun, mars, saturn, rahu, ketu]}
+        - house_occupied: {house: 2, by: [sun, mars, saturn, rahu, ketu]}
+    life_areas: [health, career]
+    nature: malefic
+    source: {text: Phaladeepika, chapter: Kartari yogas (Papa Kartari)}
+    base_weight: 0.4
+    version: "1"
+
+  - id: dosha.paap_kartari.moon
+    family: dosha
+    name_key: rule.dosha.paap_kartari.moon.name
+    condition:
+      all:
+        - house_occupied: {house: 12, from: moon, by: [sun, mars, saturn, rahu, ketu]}
+        - house_occupied: {house: 2, from: moon, by: [sun, mars, saturn, rahu, ketu]}
+    life_areas: [health, family]
+    nature: malefic
+    source: {text: Phaladeepika, chapter: Kartari yogas (Papa Kartari)}
+    base_weight: 0.35
+    version: "1"

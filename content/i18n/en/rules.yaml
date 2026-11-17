@@ -26,6 +26,10 @@ rule:
     malavya_from_moon: {name: Malavya Yoga (from Moon)}
     sasa_from_moon: {name: Sasa Yoga (from Moon)}
     adhi_partial: {name: Adhi Yoga (partial)}
+    parivartana:
+      maha: {name: Maha Parivartana Yoga}
+      khala: {name: Khala Yoga (Parivartana)}
+      dainya: {name: Dainya Yoga (Parivartana)}
   raja_yoga:
     kendra_trikona: {name: Raja Yoga (kendra and trikona lords)}
     dharma_karmadhipati: {name: Dharma-Karmadhipati Raja Yoga}
@@ -41,6 +45,12 @@ rule:
     shrapit: {name: Shrapit Dosha}
     guru_chandal: {name: Guru Chandal Yoga}
     kaal_amrit: {name: Kaal Amrit Yoga}
+    angarak: {name: Angarak Yoga}
+    vish: {name: Vish Yoga}
+    gandmool: {name: Gandmool Dosha}
+    paap_kartari:
+      lagna: {name: Paap Kartari (Lagna)}
+      moon: {name: Paap Kartari (Moon)}
     kaal_sarp:
       anant: {name: Anant Kaal Sarp}
       kulik: {name: Kulik Kaal Sarp}
@@ -86,6 +96,8 @@ reason:
   aspects_house: "{planet} aspects the {house} house ({sign})"
   aspects_planet: "{planet} aspects {planet2} ({sign})"
   mutual_exchange: "{planet} and {planet2} exchange signs (parivartana)"
+  nakshatra_in: "{planet} is in {nakshatra} nakshatra (pada {pada})"
+  parivartana: "{planet} (in the {house} house) and {planet2} (in the {house2} house) exchange signs: {pkind}"
   lords_conjunct: the {house} lord {planet} and the {house2} lord {planet2} are together in {sign}
   lords_exchange: the {house} lord {planet} and the {house2} lord {planet2} exchange signs
   lords_placement_aspect: the {house} lord {planet} sits in {sign}, a sign of the {house2} lord {planet2}, which aspects it
@@ -132,6 +144,8 @@ reason:
     aspects_house: "{ref_planet} aspects the {house} house"
     aspects_planet: "{ref_planet} aspects {ref_target}"
     mutual_exchange: "{ref_a} and {ref_b} exchange signs"
+    nakshatra_in: "{ref_planet} in {nakshatras} nakshatra"
+    parivartana: "a {pkind} sign exchange"
     lords_related: the {house} and {house2} lords related ({relations})
     dignity_is: "{ref_planet} is {dignities}"
     not_combust: "{ref_planet} is not combust"
@@ -158,6 +172,8 @@ rule_setting:
   pitra_wide: wide Pitra dosha
 # Remedies: traditional suggestions, always shown with the guidance disclaimer.
 remedy:
+  gandmool:
+    shanti: A Gandmool Shanti puja, traditionally done when the Moon returns to the birth nakshatra, is traditionally suggested.
   manglik:
     mantra: Reciting the Hanuman Chalisa or the Mangal mantra on Tuesdays is traditionally suggested.
     fasting: A simple Tuesday fast is a traditional practice for Mars.
@@ -193,3 +209,68 @@ remedy_link:
   planet: "for {planet} ({affliction})"
 affliction: {debilitated: debilitated, combust: combust}
 remedy_kind: {gemstone: Gemstone, mantra: Mantra, charity: Charity, fasting: Fasting}
+parivartana_kind: {maha: Maha Parivartana, khala: Khala Parivartana, dainya: Dainya Parivartana}
+# Birth-chart report (ADR 0011).
+report:
+  dosha:
+    manglik: Mangal Dosha (Manglik)
+    kaal_sarp: Kaal Sarp Dosha
+    kaal_amrit: Kaal Amrit Yoga
+    pitra: Pitra Dosha
+    grahan: Grahan Dosha
+    shrapit: Shrapit Dosha
+    guru_chandal: Guru Chandal Yoga
+    angarak: Angarak Yoga
+    vish: Vish Yoga
+    gandmool: Gandmool Dosha
+    paap_kartari: Paap Kartari Yoga
+    kemadruma: Kemadruma Yoga
+  yoga:
+    raja: Raja Yogas
+    mahapurusha: Pancha Mahapurusha Yogas
+    dhana: Dhana (wealth) Yogas
+    viparita: Viparita Raja Yogas
+    neecha_bhanga: Neecha Bhanga Raja Yogas
+    parivartana: Parivartana (sign exchange) Yogas
+    lunar: Moon-based Yogas
+    other: Other Yogas
+  status: {present: Present, mild: Present (mild), cancelled: Present but cancelled, absent: Not present}
+  note:
+    manglik: "Counted from the Lagna, Moon and Venus in the classical houses 1, 4, 7, 8 and 12. Manglik matters mainly for marriage matching, and it is commonly balanced when both partners have it."
+    kaal_sarp: "A popular modern tradition, not described in the major classical texts (BPHS, Phaladeepika, Saravali). Counted only when all seven planets lie between Rahu and Ketu."
+    popular: A popular tradition rather than a classical yoga; read it as guidance.
+    gandmool: "Based on the Moon's nakshatra at birth. Tradition suggests a Shanti ritual; it is a custom, not a cause for worry."
+  manglik:
+    flagged: "From {ref}: Mars is in the {house} house (a Manglik house)"
+    clear: "From {ref}: Mars is in the {house} house (not a Manglik house)"
+    second_house: "Only the 2nd house makes it Manglik here. The 2nd house is counted in South Indian practice, so this is shown as mild."
+  gandmool:
+    where: "The Moon is in {nakshatra} nakshatra, pada {pada}."
+    junction: This pada is at the exact junction of signs (gandanta), which tradition treats as the stronger case.
+    not_junction: This pada is not at the exact junction of signs, so tradition treats it as mild.
+  kaal_sarp:
+    type: "Type: {name}"
+  ref: {lagna: the Lagna, moon: the natal Moon, sun: the natal Sun}
+  eclipse:
+    solar_total: a total solar eclipse
+    solar_annular: an annular solar eclipse
+    solar_hybrid: a hybrid solar eclipse
+    solar_partial: a partial solar eclipse
+    lunar_total: a total lunar eclipse
+    lunar_partial: a partial lunar eclipse
+    lunar_penumbral: a penumbral lunar eclipse
+  event:
+    maha_dasha: {title: "{planet} Maha dasha begins", text: "A new main dasha period of {planet} begins, setting the tone for the years ahead."}
+    antar_dasha: {title: "{lords} Antar dasha begins", text: "A sub-period of {planet} begins within the main dasha."}
+    sade_sati_start: {title: Sade Sati begins, text: "Saturn enters the sign before the natal Moon ({sign}), the start of a seven-and-a-half-year period of effort and growth."}
+    saturn_return: {title: Saturn return, text: "Saturn returns to its birth sign ({sign}), traditionally a time of taking stock and responsibility."}
+    jupiter_return: {title: Jupiter return, text: "Jupiter returns to its birth sign ({sign}), traditionally a time of renewal and learning."}
+    nodes_return: {title: Rahu-Ketu return, text: "Rahu returns to its birth sign ({sign}), traditionally a turning point in direction."}
+    jupiter_over_moon: {title: Jupiter over the natal Moon, text: "Jupiter enters the Moon sign ({sign}), traditionally supportive for the mind and family."}
+    jupiter_over_lagna: {title: Jupiter over the Lagna, text: "Jupiter enters the Lagna sign ({sign}), traditionally supportive for health and confidence."}
+    saturn_over_lagna: {title: Saturn over the Lagna, text: "Saturn enters the Lagna sign ({sign}), traditionally a time for discipline and steady work."}
+    eclipse_on_point: {title: "Eclipse on {ref}", text: "{eclipse} falls close to {ref}; tradition advises calm and care around this date."}
+  sade_sati:
+    now: "Sade Sati is running now, until {end}."
+    next: "No Sade Sati now; the next one begins on {start} (age {age})."
+    none: No Sade Sati in the years covered.

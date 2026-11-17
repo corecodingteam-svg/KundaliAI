@@ -121,6 +121,7 @@ console:
     transits: Transits
     ashtakavarga: Ashtakavarga
     findings: Yogas & Doshas
+    reports: Reports
     matching: Matching
     raw: Raw JSON
     compare: Compare with reference
@@ -323,3 +324,51 @@ console:
     text: Text
     date: Date
     worst: Worst
+  report:
+    doshas_present: Doshas present
+    doshas_help: "Also {mild} mild and {cancelled} cancelled."
+    yogas_notable: Notable yogas
+    yogas_help: "{n} yogas present in all; the stronger ones are notable."
+    sade_sati: Sade Sati
+    sade_sati_now: Running now
+    sade_sati_not: Not now
+    events: Key events
+    next_event: Next
+    tab: {doshas: Doshas, yogas: Yogas, sade_sati: Sade Sati & Dhaiya, events: Key events}
+    cancelled_by: Cancelled by
+    source: Source
+    no_doshas: None of the listed doshas is present.
+    remedies: Optional traditional remedies
+    not_present: Not present
+    level: {strong: Strong, moderate: Moderate, weak: Mild, cancelled: Cancelled}
+    secondary: From the Moon (secondary)
+    notable: Notable yogas
+    no_notable: No yoga is strong enough to be notable; see all yogas below.
+    all_yogas: All yogas by type
+    all_yogas_help: Most charts have some Raja or Dhana yoga; strength and dasha timing decide how much they show.
+    group_count: "{name} ({n} present)"
+    none_in_group: None in this chart.
+    cycle: "Sade Sati {n}"
+    phase: "Phase {n}"
+    no_sade_sati: No Sade Sati or Dhaiya in the years covered.
+    today_marker: The dashed red line marks today.
+    col: {cycle: Cycle, start: Start, end: End, age: Age, status: Status, kind: Period}
+    status: {now: Running now, past: Past, future: Ahead}
+    dhaiya: Dhaiya (Kantaka and Ashtama Shani)
+    kind:
+      maha_dasha: Maha dasha changes
+      antar_dasha: Antar dasha changes
+      sade_sati_start: Sade Sati starts
+      saturn_return: Saturn returns
+      jupiter_return: Jupiter returns
+      nodes_return: Rahu-Ketu returns
+      jupiter_over_moon: Jupiter over the Moon
+      jupiter_over_lagna: Jupiter over the Lagna
+      saturn_over_lagna: Saturn over the Lagna
+      eclipse_on_point: Eclipses on natal points
+    filter: Show events
+    show_past: Show past events
+    no_events: No events match the filter.
+    events_help: Dasha changes, returns and Sade Sati over the whole life; Antar dashas, transits and eclipses within 10 years of today. Past events are grey.
+    intensity: {major: Major, moderate: Moderate, minor: Minor}
+    age: "age {age}"

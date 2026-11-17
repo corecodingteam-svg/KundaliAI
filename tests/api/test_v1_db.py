@@ -215,6 +215,10 @@ def test_chart_endpoints(client: TestClient, firebase: Tokens) -> None:
         assert y["disclaimer"] and all(i["family"] for i in y["items"])
         d = _ok(client.get(f"{base}/doshas", headers=h))
         assert "remedies" in d and d["disclaimer"]
+        rep = _ok(client.get(f"{base}/report", headers=h))
+        assert len(rep["doshas"]) == 12 and rep["sade_sati"] and rep["key_events"]
+        assert rep["language"] == lang and rep["disclaimer"]
+        assert {d["status"] for d in rep["doshas"]} <= {"present", "mild", "cancelled", "absent"}
     av = _ok(client.get(f"{base}/ashtakavarga", headers=a))
     assert sum(av["sarvashtakavarga"]) == av["total"] == 337
     tr = _ok(client.get(f"{base}/transits", params={"date": "2026-11-10"}, headers=a))

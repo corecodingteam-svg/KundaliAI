@@ -16,6 +16,7 @@ from api.schemas.insights import (
 )
 from api.schemas.profiles import ChartImagePreviewIn, ChartPreviewIn
 from api.schemas.responses import (
+    BirthReportResponse,
     ChartPreviewResponse,
     HoroscopeResponse,
     MatchingResponse,
@@ -28,6 +29,7 @@ from api.services import (
     generic_horoscope_preview,
     matching_preview,
     personal_horoscope_preview,
+    report_preview,
 )
 from horoscope.periods import IST
 
@@ -45,6 +47,19 @@ def preview_chart(body: ChartPreviewIn, lang: Lang) -> ChartPreviewResponse:
     Ashtakavarga out. **Nothing is stored.** Tester/admin role only."""
     at = body.at or datetime.now(UTC)
     return ChartPreviewResponse(data=chart_preview(body, at, lang), meta=build_meta(lang))
+
+
+@router.post(
+    "/v1/charts/preview/report",
+    response_model=BirthReportResponse,
+    dependencies=[require_role(Role.TESTER)],
+)
+def preview_birth_report(body: ChartPreviewIn, lang: Lang) -> BirthReportResponse:
+    """The birth-chart report (doshas, yogas, Sade Sati, key events) for
+    birth details, as of ``at`` (default now). **Nothing is stored.**
+    Tester/admin role only."""
+    at = body.at or datetime.now(UTC)
+    return BirthReportResponse(data=report_preview(body, at, lang), meta=build_meta(lang))
 
 
 @router.post(

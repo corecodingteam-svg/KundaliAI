@@ -17,6 +17,7 @@ remedies:
   - {id: remedy.guru_chandal.mantra, kind: mantra}
   - {id: remedy.guru_chandal.fasting, kind: fasting}
   - {id: remedy.kemadruma.mantra, kind: mantra}
+  - {id: remedy.gandmool.shanti, kind: mantra}
   - {id: remedy.planet.sun.mantra, kind: mantra, planet: sun}
   - {id: remedy.planet.sun.charity, kind: charity, planet: sun}
   - {id: remedy.planet.sun.gemstone, kind: gemstone, planet: sun}

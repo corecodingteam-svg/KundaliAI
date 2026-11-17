@@ -95,6 +95,12 @@ def _arg(name: str, value: Any, lang: str) -> Any:  # noqa: PLR0911, PLR0912 (on
         return format_list([t(f"relation.{x}", lang) for x in value], lang, "and")
     if name == "setting":
         return t(f"rule_setting.{value}", lang)
+    if name == "nakshatras":
+        return format_list([i18n.nakshatra(int(x), lang) for x in value], lang, "or")
+    if name.startswith("nakshatra"):
+        return i18n.nakshatra(int(value), lang)
+    if name == "pkind":
+        return t(f"parivartana_kind.{value}", lang)
     return value
 
 

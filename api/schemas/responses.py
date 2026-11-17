@@ -46,6 +46,7 @@ from api.schemas.learning import (
 )
 from api.schemas.profiles import ChartPreview, CurrentDasha, DashaTimeline, Profile, ProfilePage
 from api.schemas.questions import BacktestRunOut, BacktestRunPage, ValidationOut, ValidationPage
+from content.reports.birth import BirthReport
 from engine.models import Ashtakavarga, Chart, Panchang, PlaceResult, TransitReport, VargaChart
 from horoscope.models import Horoscope
 from horoscope.questions.models import Answer
@@ -196,3 +197,10 @@ class SubmissionPageResponse(Envelope):
 
 class ProgressResponse(Envelope):
     data: Progress
+
+
+# ---- birth-chart report (ADR 0011)
+
+
+class BirthReportResponse(Envelope):
+    data: BirthReport

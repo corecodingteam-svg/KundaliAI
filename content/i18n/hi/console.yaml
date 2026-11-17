@@ -119,6 +119,7 @@ console:
     transits: गोचर
     ashtakavarga: अष्टकवर्ग
     findings: योग और दोष
+    reports: रिपोर्ट
     matching: मिलान
     raw: रॉ JSON
     compare: संदर्भ से तुलना
@@ -313,3 +314,51 @@ console:
     text: विवरण
     date: तिथि
     worst: सबसे बड़ा अंतर
+  report:
+    doshas_present: उपस्थित दोष
+    doshas_help: "इसके अलावा {mild} हल्के और {cancelled} भंग।"
+    yogas_notable: उल्लेखनीय योग
+    yogas_help: "कुल {n} योग उपस्थित; अधिक प्रबल योग उल्लेखनीय हैं।"
+    sade_sati: साढ़े साती
+    sade_sati_now: अभी चल रही है
+    sade_sati_not: अभी नहीं
+    events: मुख्य घटनाएँ
+    next_event: अगली
+    tab: {doshas: दोष, yogas: योग, sade_sati: साढ़े साती और ढैय्या, events: मुख्य घटनाएँ}
+    cancelled_by: भंग करने वाले कारण
+    source: स्रोत
+    no_doshas: सूची का कोई भी दोष उपस्थित नहीं है।
+    remedies: वैकल्पिक पारंपरिक उपाय
+    not_present: उपस्थित नहीं
+    level: {strong: प्रबल, moderate: मध्यम, weak: हल्का, cancelled: भंग}
+    secondary: चंद्र से (गौण)
+    notable: उल्लेखनीय योग
+    no_notable: कोई योग उल्लेखनीय होने जितना प्रबल नहीं है; नीचे सभी योग देखें।
+    all_yogas: प्रकार के अनुसार सभी योग
+    all_yogas_help: अधिकतर कुंडलियों में कोई न कोई राज या धन योग होता है; उसका फल उसकी शक्ति और दशा से तय होता है।
+    group_count: "{name} ({n} उपस्थित)"
+    none_in_group: इस कुंडली में कोई नहीं।
+    cycle: "साढ़े साती {n}"
+    phase: "चरण {n}"
+    no_sade_sati: इस अवधि में कोई साढ़े साती या ढैय्या नहीं।
+    today_marker: लाल धराशायी रेखा आज का दिन दिखाती है।
+    col: {cycle: चक्र, start: आरंभ, end: समाप्ति, age: आयु, status: स्थिति, kind: अवधि}
+    status: {now: अभी चल रही है, past: बीत चुकी, future: आगे}
+    dhaiya: ढैय्या (कंटक और अष्टम शनि)
+    kind:
+      maha_dasha: महादशा परिवर्तन
+      antar_dasha: अंतर्दशा परिवर्तन
+      sade_sati_start: साढ़े साती आरंभ
+      saturn_return: शनि की वापसी
+      jupiter_return: गुरु की वापसी
+      nodes_return: राहु-केतु की वापसी
+      jupiter_over_moon: चंद्र पर गुरु
+      jupiter_over_lagna: लग्न पर गुरु
+      saturn_over_lagna: लग्न पर शनि
+      eclipse_on_point: जन्म बिंदुओं पर ग्रहण
+    filter: घटनाएँ दिखाएँ
+    show_past: बीती घटनाएँ दिखाएँ
+    no_events: फ़िल्टर से कोई घटना मेल नहीं खाती।
+    events_help: महादशा परिवर्तन, वापसियाँ और साढ़े साती पूरे जीवन की; अंतर्दशा, गोचर और ग्रहण आज से 10 वर्ष के भीतर। बीती घटनाएँ धूसर हैं।
+    intensity: {major: प्रमुख, moderate: मध्यम, minor: सामान्य}
+    age: "आयु {age}"

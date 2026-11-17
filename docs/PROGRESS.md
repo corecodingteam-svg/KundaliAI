@@ -51,6 +51,27 @@ quoted until it is measured.
 
 
 
+
+---
+
+## Birth-chart reports (2026-11-18)
+
+**Done.** Owner request: reports under the birth chart (7B part 1, in the
+current system). ADR 0011 records the standards chosen.
+
+- Rules 1.2.0 (329): Angarak, Vish, Gandmool, Paap Kartari (Lagna, Moon),
+  Parivartana (Maha, Khala, Dainya); new rule conditions `nakshatra_in`,
+  `parivartana`; texts and templates in en + hi.
+- `engine/lifetime.py`: every Sade Sati cycle and phase, Dhaiya, and key
+  events (dasha changes, returns, transits and eclipses on natal points).
+- `content/reports/birth.py`: the report; `GET /v1/profiles/{id}/report`,
+  `POST /v1/charts/preview/report` (tester); spec, Dart SDK, Bruno.
+- Console: Kundali → **Reports** tab (Doshas, Yogas, Sade Sati & Dhaiya,
+  Key events), en + hi.
+- Tests: 1,502 passed (new rule, lifetime, report, API and console tests).
+- For the astrologer: the new rules, the "notable" threshold and the
+  choices in ADR 0011.
+
 ---
 
 ## Accuracy plan, days 3-4: scorecard and public cases (2026-11-17)

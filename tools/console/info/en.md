@@ -92,6 +92,10 @@ for checking that work.
   disclaimer.
 - Optional AI rephrasing that can never add facts (checked; off by
   default).
+- **Birth-chart report:** every dosha (Mangal, Kaal Sarp, Pitra, Angarak,
+  Gandmool and more) as present, mild, cancelled or not present with the
+  reasons; yogas grouped with the notable ones first; Sade Sati across the
+  whole life; and a key-events timeline.
 - North and South Indian chart images (SVG, optional PNG), light and dark,
   labels in English or Hindi.
 

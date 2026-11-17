@@ -1,0 +1,30 @@
+meta {
+  name: Get Profile Report (English)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/v1/profiles/{{profileId}}/report
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{idToken}}
+}
+
+docs {
+  The birth-chart report: every dosha (present, mild, cancelled or not
+  present, with reasons, notes and optional traditional remedies), yogas
+  grouped by type with the notable ones first, every Sade Sati cycle and
+  Dhaiya period, and the key events of the life (dasha changes, returns,
+  transits and eclipses on natal points). Guidance only; see the
+  disclaimer.
+}

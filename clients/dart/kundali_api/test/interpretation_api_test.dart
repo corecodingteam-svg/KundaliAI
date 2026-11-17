@@ -44,6 +44,15 @@ void main() {
       // TODO
     });
 
+    // Get Profile Report
+    //
+    // The birth-chart report: every dosha (present, mild, cancelled or not present, with reasons, notes and optional traditional remedies), yogas grouped by type with the notable ones first, every Sade Sati cycle and Dhaiya period, and the key events of the life (dasha changes, returns, transits and eclipses on natal points). Guidance only; see the disclaimer.
+    //
+    //Future<BirthReportResponse> getProfileReport(String profileId, { String acceptLanguage }) async
+    test('test getProfileReport', () async {
+      // TODO
+    });
+
     // Get Yogas
     //
     // Yogas present (uncancelled) in the chart.

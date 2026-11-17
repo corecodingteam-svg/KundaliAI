@@ -166,6 +166,11 @@ def _trim_preview(p: dict[str, Any]) -> dict[str, Any]:
     return {**p, "findings": _trim_findings(p["findings"])}
 
 
+def _trim_report(r: dict[str, Any]) -> dict[str, Any]:
+    """Keep the example readable: the first key events and Dhaiya periods."""
+    return {**r, "key_events": r["key_events"][:6], "dhaiya": r["dhaiya"][:2]}
+
+
 @lru_cache(maxsize=1)
 def _computed() -> dict[str, Any]:
     """Engine-computed examples, always with classical weights (the spec must
@@ -191,7 +196,14 @@ def _compute() -> dict[str, Any]:
         )
         for lang in ("en", "hi")
     }
+    from api.services import report_preview
+
+    report = {
+        lang: _trim_report(_json(report_preview(ChartPreviewIn(birth=b, at=AT), AT, lang)))
+        for lang, b in (("en", SAMPLE_BIRTH), ("hi", SAMPLE_BIRTH_HI))
+    }
     return {
+        "report": report,
         "chart": _json(chart),
         "d9": _json(varga_chart(chart, 9)),
         "preview": {"en": _trim_preview(_json(preview)), "hi": _trim_preview(_json(preview_hi))},
@@ -348,6 +360,12 @@ def operation_examples() -> dict[str, OpExamples]:
         ),
         "search_places": OpExamples(
             200, {lang: {"items": items} for lang, items in _places().items()}
+        ),
+        "get_profile_report": OpExamples(200, c["report"]),
+        "preview_birth_report": OpExamples(
+            200,
+            c["report"],
+            request={"en": _json(preview_req), "hi": _json(preview_req_hi)},
         ),
         "preview_chart": OpExamples(
             200,

@@ -197,3 +197,43 @@ dosha.guru_chandal:
     - "Jupiter is with Rahu, which tradition reads as unconventional views on learning and belief."
     - "This placement asks you to choose teachers and advice carefully."
     - "Original thinking is a strength here; staying grounded in good values keeps it positive."
+dosha.angarak:
+  meaning:
+    - "Mars and Rahu are together, which tradition links with strong drive that needs a calm outlet."
+    - "This placement asks for patience with anger and haste; steady routines help."
+    - "Tradition reads this as intense energy; channelled into work or sport, it becomes strength."
+dosha.vish:
+  meaning:
+    - "Saturn and the Moon are together, which tradition links with a serious, reflective mood."
+    - "This placement asks for rest and kindness to yourself; emotional steadiness grows with time."
+    - "Tradition reads this as emotional lessons that build patience and depth."
+dosha.gandmool:
+  meaning:
+    - "The Moon is in a Gandmool nakshatra, at a junction of signs; tradition marks this birth for a simple Shanti ritual."
+    - "Tradition treats a Gandmool birth as needing a blessing ceremony; it is a custom, not a cause for worry."
+    - "A Moon at a junction of signs is traditionally honoured with a Shanti puja for peace in the family."
+dosha.paap_kartari.lagna:
+  meaning:
+    - "Natural malefics sit on both sides of the Lagna, which tradition reads as pressure from both sides; patience brings relief."
+    - "This placement asks you to protect your energy and health; good routines help."
+    - "Tradition sees this as challenges that build resilience over time."
+dosha.paap_kartari.moon:
+  meaning:
+    - "Natural malefics sit on both sides of the Moon, which tradition reads as an anxious or burdened mind at times."
+    - "This placement asks for rest, support and calm routines for the mind."
+    - "Tradition suggests sharing worries with family and friends; the mind grows steadier with care."
+yoga.parivartana.maha:
+  meaning:
+    - "Two planets exchange signs between good houses (Maha Parivartana), which tradition links with support for growth and status."
+    - "This exchange ties the matters of two good houses together; their dasha periods can bring progress."
+    - "Tradition counts this sign exchange among the helpful yogas, especially in the dashas of the planets involved."
+yoga.parivartana.khala:
+  meaning:
+    - "A sign exchange involving the 3rd house (Khala yoga), which tradition links with ups and downs before success."
+    - "This exchange asks for consistent effort; results come after some changes of direction."
+    - "Tradition reads this as courage tested and then rewarded."
+yoga.parivartana.dainya:
+  meaning:
+    - "A sign exchange involving the 6th, 8th or 12th house (Dainya yoga), which tradition links with periods of effort and expense."
+    - "This exchange asks for care with health, debts and spending during the dashas of the planets involved."
+    - "Tradition reads this as challenges that teach resourcefulness."

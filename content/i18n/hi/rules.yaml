@@ -25,6 +25,10 @@ rule:
     malavya_from_moon: {name: मालव्य योग (चंद्र से)}
     sasa_from_moon: {name: शश योग (चंद्र से)}
     adhi_partial: {name: अधि योग (आंशिक)}
+    parivartana:
+      maha: {name: महा परिवर्तन योग}
+      khala: {name: खल योग (परिवर्तन)}
+      dainya: {name: दैन्य योग (परिवर्तन)}
   raja_yoga:
     kendra_trikona: {name: राज योग (केंद्र और त्रिकोण के स्वामी)}
     dharma_karmadhipati: {name: धर्म-कर्माधिपति राज योग}
@@ -40,6 +44,12 @@ rule:
     shrapit: {name: श्रापित दोष}
     guru_chandal: {name: गुरु चांडाल योग}
     kaal_amrit: {name: काल अमृत योग}
+    angarak: {name: अंगारक योग}
+    vish: {name: विष योग}
+    gandmool: {name: गंडमूल दोष}
+    paap_kartari:
+      lagna: {name: पाप कर्तरी (लग्न)}
+      moon: {name: पाप कर्तरी (चंद्र)}
     kaal_sarp:
       anant: {name: अनंत काल सर्प}
       kulik: {name: कुलिक काल सर्प}
@@ -84,6 +94,8 @@ reason:
   aspects_house: "{planet} की दृष्टि {house} भाव पर है ({sign})"
   aspects_planet: "{planet} की दृष्टि {planet2} पर है ({sign})"
   mutual_exchange: "{planet} और {planet2} में राशि परिवर्तन (परिवर्तन योग) है"
+  nakshatra_in: "{planet} {nakshatra} नक्षत्र (चरण {pada}) में है"
+  parivartana: "{planet} ({house} भाव में) और {planet2} ({house2} भाव में) में राशि परिवर्तन: {pkind}"
   lords_conjunct: "{lord} {planet} और {lord2} {planet2} {sign} राशि में साथ हैं"
   lords_exchange: "{lord} {planet} और {lord2} {planet2} में राशि परिवर्तन है"
   lords_placement_aspect: "{lord} {planet}, {lord2} {planet2} की राशि {sign} में है, और {planet2} की उस पर दृष्टि है"
@@ -129,6 +141,8 @@ reason:
     aspects_house: "{ref_planet} की दृष्टि {house} भाव पर"
     aspects_planet: "{ref_planet} की दृष्टि {ref_target} पर"
     mutual_exchange: "{ref_a} और {ref_b} में राशि परिवर्तन"
+    nakshatra_in: "{ref_planet} {nakshatras} नक्षत्र में"
+    parivartana: "{pkind} राशि परिवर्तन"
     lords_related: "{lord} और {lord2} में संबंध ({relations})"
     dignity_is: "{ref_planet} {dignities} है"
     not_combust: "{ref_planet} अस्त नहीं है"
@@ -154,6 +168,8 @@ rule_setting:
   moon_benefic: शुभ चंद्र
   pitra_wide: पितृ दोष की विस्तृत परिभाषा
 remedy:
+  gandmool:
+    shanti: परंपरा के अनुसार, चंद्रमा के जन्म नक्षत्र में लौटने पर गंडमूल शांति पूजा का सुझाव दिया जाता है।
   manglik:
     mantra: मंगलवार को हनुमान चालीसा या मंगल मंत्र का पाठ परंपरागत रूप से सुझाया जाता है।
     fasting: मंगलवार का सरल व्रत मंगल के लिए एक पारंपरिक उपाय है।
@@ -189,3 +205,68 @@ remedy_link:
   planet: "{planet} ({affliction}) के लिए"
 affliction: {debilitated: नीच, combust: अस्त}
 remedy_kind: {gemstone: रत्न, mantra: मंत्र, charity: दान, fasting: व्रत}
+parivartana_kind: {maha: महा परिवर्तन, khala: खल परिवर्तन, dainya: दैन्य परिवर्तन}
+# Birth-chart report (ADR 0011).
+report:
+  dosha:
+    manglik: मंगल दोष (मांगलिक)
+    kaal_sarp: काल सर्प दोष
+    kaal_amrit: काल अमृत योग
+    pitra: पितृ दोष
+    grahan: ग्रहण दोष
+    shrapit: श्रापित दोष
+    guru_chandal: गुरु चांडाल योग
+    angarak: अंगारक योग
+    vish: विष योग
+    gandmool: गंडमूल दोष
+    paap_kartari: पाप कर्तरी योग
+    kemadruma: केमद्रुम योग
+  yoga:
+    raja: राज योग
+    mahapurusha: पंच महापुरुष योग
+    dhana: धन योग
+    viparita: विपरीत राज योग
+    neecha_bhanga: नीचभंग राज योग
+    parivartana: परिवर्तन (राशि परिवर्तन) योग
+    lunar: चंद्र आधारित योग
+    other: अन्य योग
+  status: {present: उपस्थित, mild: उपस्थित (हल्का), cancelled: उपस्थित पर भंग, absent: उपस्थित नहीं}
+  note:
+    manglik: "लग्न, चंद्र और शुक्र से शास्त्रीय भावों 1, 4, 7, 8 और 12 में गिना गया। मांगलिक मुख्य रूप से विवाह मिलान में महत्व रखता है, और दोनों साथियों में होने पर सामान्यतः संतुलित माना जाता है।"
+    kaal_sarp: "एक लोकप्रिय आधुनिक परंपरा, प्रमुख शास्त्रीय ग्रंथों (बृहत् पाराशर होरा शास्त्र, फलदीपिका, सारावली) में वर्णित नहीं। केवल तब गिना जाता है जब सातों ग्रह राहु और केतु के बीच हों।"
+    popular: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में पढ़ें।
+    gandmool: "जन्म के समय चंद्रमा के नक्षत्र पर आधारित। परंपरा शांति अनुष्ठान का सुझाव देती है; यह एक रीति है, चिंता का कारण नहीं।"
+  manglik:
+    flagged: "{ref} से: मंगल {house} भाव में है (मांगलिक भाव)"
+    clear: "{ref} से: मंगल {house} भाव में है (मांगलिक भाव नहीं)"
+    second_house: "यहाँ केवल द्वितीय भाव से मांगलिक बनता है। द्वितीय भाव दक्षिण भारतीय परंपरा में गिना जाता है, इसलिए इसे हल्का दिखाया गया है।"
+  gandmool:
+    where: "चंद्रमा {nakshatra} नक्षत्र, चरण {pada} में है।"
+    junction: यह चरण राशियों के ठीक संधि स्थान (गंडांत) पर है, जिसे परंपरा प्रबल स्थिति मानती है।
+    not_junction: यह चरण राशियों के ठीक संधि स्थान पर नहीं है, इसलिए परंपरा इसे हल्का मानती है।
+  kaal_sarp:
+    type: "प्रकार: {name}"
+  ref: {lagna: लग्न, moon: जन्म चंद्र, sun: जन्म सूर्य}
+  eclipse:
+    solar_total: पूर्ण सूर्य ग्रहण
+    solar_annular: वलयाकार सूर्य ग्रहण
+    solar_hybrid: संकर सूर्य ग्रहण
+    solar_partial: आंशिक सूर्य ग्रहण
+    lunar_total: पूर्ण चंद्र ग्रहण
+    lunar_partial: आंशिक चंद्र ग्रहण
+    lunar_penumbral: उपच्छाया चंद्र ग्रहण
+  event:
+    maha_dasha: {title: "{planet} महादशा आरंभ", text: "{planet} की नई महादशा आरंभ होती है, जो आने वाले वर्षों की दिशा तय करती है।"}
+    antar_dasha: {title: "{lords} अंतर्दशा आरंभ", text: "महादशा के भीतर {planet} की अंतर्दशा आरंभ होती है।"}
+    sade_sati_start: {title: साढ़े साती आरंभ, text: "शनि जन्म चंद्र से पहले वाली राशि ({sign}) में प्रवेश करता है, साढ़े सात वर्ष के परिश्रम और विकास के समय का आरंभ।"}
+    saturn_return: {title: शनि की वापसी, text: "शनि अपनी जन्म राशि ({sign}) में लौटता है, परंपरा अनुसार आत्मावलोकन और ज़िम्मेदारी का समय।"}
+    jupiter_return: {title: गुरु की वापसी, text: "गुरु अपनी जन्म राशि ({sign}) में लौटता है, परंपरा अनुसार नवीनीकरण और सीखने का समय।"}
+    nodes_return: {title: राहु-केतु की वापसी, text: "राहु अपनी जन्म राशि ({sign}) में लौटता है, परंपरा अनुसार दिशा में एक मोड़।"}
+    jupiter_over_moon: {title: जन्म चंद्र पर गुरु, text: "गुरु चंद्र राशि ({sign}) में प्रवेश करता है, परंपरा अनुसार मन और परिवार के लिए सहायक।"}
+    jupiter_over_lagna: {title: लग्न पर गुरु, text: "गुरु लग्न राशि ({sign}) में प्रवेश करता है, परंपरा अनुसार स्वास्थ्य और आत्मविश्वास के लिए सहायक।"}
+    saturn_over_lagna: {title: लग्न पर शनि, text: "शनि लग्न राशि ({sign}) में प्रवेश करता है, परंपरा अनुसार अनुशासन और स्थिर परिश्रम का समय।"}
+    eclipse_on_point: {title: "{ref} पर ग्रहण", text: "{eclipse} {ref} के निकट पड़ता है; परंपरा इस तिथि के आसपास शांति और सावधानी की सलाह देती है।"}
+  sade_sati:
+    now: "साढ़े साती अभी चल रही है, {end} तक।"
+    next: "अभी साढ़े साती नहीं है; अगली {start} को आरंभ होगी (आयु {age})।"
+    none: इस अवधि में कोई साढ़े साती नहीं।

@@ -1,0 +1,45 @@
+# Birth-chart report layout (ADR 0011): which rules make up each dosha and
+# yoga section, notes shown with them, and what counts as "notable". Data,
+# not code: an astrologer's changes need no code change.
+version: report-1
+
+# Every dosha section is always listed (present, mild, cancelled or not present).
+doshas:
+  - {group: manglik, rules: [dosha.manglik], note: report.note.manglik}
+  - {group: kaal_sarp, prefix: dosha.kaal_sarp., note: report.note.kaal_sarp}
+  - {group: kaal_amrit, rules: [dosha.kaal_amrit], note: report.note.popular}
+  - {group: pitra, rules: [dosha.pitra], note: report.note.popular}
+  - {group: grahan, rules: [dosha.grahan], note: report.note.popular}
+  - {group: shrapit, rules: [dosha.shrapit], note: report.note.popular}
+  - {group: guru_chandal, rules: [dosha.guru_chandal], note: report.note.popular}
+  - {group: angarak, rules: [dosha.angarak], note: report.note.popular}
+  - {group: vish, rules: [dosha.vish], note: report.note.popular}
+  - {group: gandmool, rules: [dosha.gandmool], note: report.note.gandmool}
+  - {group: paap_kartari, prefix: dosha.paap_kartari.}
+  - {group: kemadruma, rules: [yoga.kemadruma]}
+
+# Yoga sections, in this order. `secondary` rules are shown but never
+# "notable" (Pancha Mahapurusha counted from the Moon: BPHS counts them from
+# the Lagna).
+yogas:
+  - {group: raja, prefix: raja_yoga.}
+  - {group: mahapurusha, rules: [yoga.ruchaka, yoga.bhadra, yoga.hamsa, yoga.malavya, yoga.sasa,
+      yoga.ruchaka_from_moon, yoga.bhadra_from_moon, yoga.hamsa_from_moon, yoga.malavya_from_moon,
+      yoga.sasa_from_moon],
+     secondary: [yoga.ruchaka_from_moon, yoga.bhadra_from_moon, yoga.hamsa_from_moon,
+      yoga.malavya_from_moon, yoga.sasa_from_moon]}
+  - {group: dhana, prefix: dhana_yoga.}
+  - {group: viparita, prefix: viparita_raja_yoga.}
+  - {group: neecha_bhanga, prefix: yoga.neecha_bhanga.}
+  - {group: parivartana, prefix: yoga.parivartana.}
+  - {group: lunar, rules: [yoga.gaja_kesari, yoga.chandra_mangal, yoga.adhi, yoga.adhi_partial,
+      yoga.amala, yoga.sunapha, yoga.anapha, yoga.durudhara]}
+  - {group: other, rules: [yoga.budha_aditya, yoga.saraswati, yoga.lakshmi, yoga.shakata]}
+
+# A yoga is "notable" at this strength or above (and not cancelled, not
+# secondary). Most charts have some Raja or Dhana yoga (audit 2026-11-17),
+# so only the stronger ones are shown first.
+notable_min_strength: 0.66
+
+# Gandmool: the junction padas (gandanta) are reported as stronger.
+gandanta_padas: {1: 1, 9: 4, 10: 1, 18: 4, 19: 1, 27: 4}

@@ -18,6 +18,8 @@ doc/BirthDetails.md
 doc/BirthInput.md
 doc/BirthMoment.md
 doc/BirthPlace.md
+doc/BirthReport.md
+doc/BirthReportResponse.md
 doc/BirthTimeAccuracy.md
 doc/Chart.md
 doc/ChartResponse.md
@@ -47,9 +49,11 @@ doc/DevicePage.md
 doc/DevicePageResponse.md
 doc/DeviceResponse.md
 doc/DevicesApi.md
+doc/DhaiyaOut.md
 doc/Dignity.md
 doc/DoshaList.md
 doc/DoshaListResponse.md
+doc/DoshaSection.md
 doc/DoubleTransitOut.md
 doc/EventOut.md
 doc/EventSource.md
@@ -78,6 +82,7 @@ doc/HouseSystem.md
 doc/IntakeOut.md
 doc/InterpretationApi.md
 doc/KeyDateOut.md
+doc/KeyEventOut.md
 doc/KootaResult.md
 doc/LifeAreaSummary.md
 doc/LifeEvent.md
@@ -154,8 +159,12 @@ doc/ReasonOut.md
 doc/Relation.md
 doc/Relationship.md
 doc/RemedyOut.md
+doc/ReportRule.md
+doc/ReportSummary.md
 doc/RoleOut.md
 doc/RuleSettings.md
+doc/SadeSatiOut.md
+doc/SadeSatiPhaseOut.md
 doc/SaturnPhase.md
 doc/SaturnSegment.md
 doc/SaturnStatus.md
@@ -179,6 +188,7 @@ doc/WindowWorking.md
 doc/Working.md
 doc/YogaList.md
 doc/YogaListResponse.md
+doc/YogaSection.md
 git_push.sh
 lib/api.dart
 lib/api/account_api.dart
@@ -218,6 +228,8 @@ lib/model/birth_details.dart
 lib/model/birth_input.dart
 lib/model/birth_moment.dart
 lib/model/birth_place.dart
+lib/model/birth_report.dart
+lib/model/birth_report_response.dart
 lib/model/birth_time_accuracy.dart
 lib/model/chart.dart
 lib/model/chart_response.dart
@@ -244,9 +256,11 @@ lib/model/device_in.dart
 lib/model/device_page.dart
 lib/model/device_page_response.dart
 lib/model/device_response.dart
+lib/model/dhaiya_out.dart
 lib/model/dignity.dart
 lib/model/dosha_list.dart
 lib/model/dosha_list_response.dart
+lib/model/dosha_section.dart
 lib/model/double_transit_out.dart
 lib/model/event_out.dart
 lib/model/event_source.dart
@@ -271,6 +285,7 @@ lib/model/house.dart
 lib/model/house_system.dart
 lib/model/intake_out.dart
 lib/model/key_date_out.dart
+lib/model/key_event_out.dart
 lib/model/koota_result.dart
 lib/model/life_area_summary.dart
 lib/model/life_event.dart
@@ -341,8 +356,12 @@ lib/model/reason_out.dart
 lib/model/relation.dart
 lib/model/relationship.dart
 lib/model/remedy_out.dart
+lib/model/report_rule.dart
+lib/model/report_summary.dart
 lib/model/role_out.dart
 lib/model/rule_settings.dart
+lib/model/sade_sati_out.dart
+lib/model/sade_sati_phase_out.dart
 lib/model/saturn_phase.dart
 lib/model/saturn_segment.dart
 lib/model/saturn_status.dart
@@ -365,6 +384,7 @@ lib/model/window_working.dart
 lib/model/working.dart
 lib/model/yoga_list.dart
 lib/model/yoga_list_response.dart
+lib/model/yoga_section.dart
 pubspec.yaml
 test/account_api_test.dart
 test/account_deleted_test.dart
@@ -381,6 +401,8 @@ test/birth_details_test.dart
 test/birth_input_test.dart
 test/birth_moment_test.dart
 test/birth_place_test.dart
+test/birth_report_response_test.dart
+test/birth_report_test.dart
 test/birth_time_accuracy_test.dart
 test/chart_response_test.dart
 test/chart_settings_test.dart
@@ -410,9 +432,11 @@ test/device_page_test.dart
 test/device_response_test.dart
 test/device_test.dart
 test/devices_api_test.dart
+test/dhaiya_out_test.dart
 test/dignity_test.dart
 test/dosha_list_response_test.dart
 test/dosha_list_test.dart
+test/dosha_section_test.dart
 test/double_transit_out_test.dart
 test/event_out_test.dart
 test/event_source_test.dart
@@ -441,6 +465,7 @@ test/house_test.dart
 test/intake_out_test.dart
 test/interpretation_api_test.dart
 test/key_date_out_test.dart
+test/key_event_out_test.dart
 test/koota_result_test.dart
 test/life_area_summary_test.dart
 test/life_event_batch_in_test.dart
@@ -517,8 +542,12 @@ test/reason_out_test.dart
 test/relation_test.dart
 test/relationship_test.dart
 test/remedy_out_test.dart
+test/report_rule_test.dart
+test/report_summary_test.dart
 test/role_out_test.dart
 test/rule_settings_test.dart
+test/sade_sati_out_test.dart
+test/sade_sati_phase_out_test.dart
 test/saturn_phase_test.dart
 test/saturn_segment_test.dart
 test/saturn_status_test.dart
@@ -542,3 +571,4 @@ test/window_working_test.dart
 test/working_test.dart
 test/yoga_list_response_test.dart
 test/yoga_list_test.dart
+test/yoga_section_test.dart

@@ -12,6 +12,7 @@ from api.routers import places
 from api.settings import Settings
 from engine import __version__ as engine_version
 from engine.geo import PlaceIndex, search_places
+from rules.findings import default_library
 from tests.settings_patch import use_settings
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "places_sample.jsonl.gz"
@@ -298,7 +299,7 @@ def test_preview_includes_findings() -> None:
     f = data["findings"]
     ids = {a["rule_id"] for a in f["active"]}
     assert {"yoga.sasa", "yoga.gaja_kesari", "raja_yoga.lords_10_5"} <= ids
-    assert f["ruleset_version"] == "1.1.0"
+    assert f["ruleset_version"] == default_library().version
     assert set(f["life_area_scores"]) == {
         "career", "wealth", "love_marriage", "health", "family", "education", "travel", "spirituality",
     }  # fmt: skip

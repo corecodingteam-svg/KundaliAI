@@ -154,7 +154,7 @@ def test_login_and_full_kundali(env: str, lang: str, lagna: str) -> None:
     assert at.session_state["resp"]["meta"]["language"] == lang
     summary = at.table[0].value
     assert summary.iloc[0, 0].startswith(lagna)
-    assert len(at.tabs) == 14
+    assert len(at.tabs) == 19  # 15 tabs + 4 report sub-tabs
     assert any(t("dasha.maha", lang) in e.label for e in at.expander)
     assert len(at.dataframe) > 10
     if lang == "hi":
@@ -540,6 +540,28 @@ collect_pages.collection_page(app.client(cfg))
     assert out["created"] and out["events_added"] == 1
     assert [c["event_type"] for c in out["checks"]] == ["childbirth"]
     assert at.dataframe  # blind-check table
+    if lang == "hi":
+        from content.i18n import catalog
+
+        assert catalog().missing.report().get("hi", []) == []
+
+
+@pytest.mark.parametrize("lang", ["en", "hi"])
+def test_reports_tab(env: str, lang: str) -> None:
+    """Birth-chart report (ADR 0011): doshas, yogas, Sade Sati and key events
+    render from the API in the console language."""
+    at = _login()
+    at.radio(key="lang_pick").set_value(lang).run()
+    at.button(key="compute").click().run()
+    _ok(at)
+    (report,) = at.session_state["report_cache"].values()
+    assert report["language"] == lang and len(report["doshas"]) == 12
+    text = " ".join(m.value for m in at.markdown)
+    assert t("report.dosha.manglik", lang) in text or any(
+        t("report.dosha.manglik", lang) in c.value for c in at.caption
+    )
+    assert any(m.label == t("console.report.doshas_present", lang) for m in at.metric)
+    assert at.get("vega_lite_chart") or at.get("arrow_vega_lite_chart"), "Sade Sati timeline"
     if lang == "hi":
         from content.i18n import catalog
 

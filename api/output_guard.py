@@ -31,6 +31,7 @@ GUARDED_PREFIXES = (
     "/v1/profiles/{profile_id}/findings",
     "/v1/profiles/{profile_id}/yogas",
     "/v1/profiles/{profile_id}/doshas",
+    "/v1/profiles/{profile_id}/report",
     "/v1/profiles/{profile_id}/questions",
     "/v1/matching",
     "/v1/charts/preview",

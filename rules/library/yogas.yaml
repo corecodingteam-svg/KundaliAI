@@ -430,3 +430,39 @@ rules:
     source: {text: Phaladeepika, chapter: Yogas (Shakata and its cancellation)}
     base_weight: 0.45
     version: "1"
+
+  # Parivartana (sign exchange) yogas, Phaladeepika ch. 6: Dainya when a lord
+  # of the 6th, 8th or 12th is involved; else Khala when a 3rd lord is
+  # involved; else Maha. Added 2026-11-18 (ADR 0011).
+  - id: yoga.parivartana.maha
+    family: yoga
+    name_key: rule.yoga.parivartana.maha.name
+    condition: {parivartana: {kind: maha}}
+    life_areas: [career, wealth]
+    nature: benefic
+    activation: {level: maha_antar}
+    source: {text: Phaladeepika, chapter: "6 (Maha Parivartana yoga)"}
+    base_weight: 0.6
+    version: "1"
+
+  - id: yoga.parivartana.khala
+    family: yoga
+    name_key: rule.yoga.parivartana.khala.name
+    condition: {parivartana: {kind: khala}}
+    life_areas: [career]
+    nature: mixed
+    activation: {level: maha_antar}
+    source: {text: Phaladeepika, chapter: "6 (Khala yoga)"}
+    base_weight: 0.4
+    version: "1"
+
+  - id: yoga.parivartana.dainya
+    family: yoga
+    name_key: rule.yoga.parivartana.dainya.name
+    condition: {parivartana: {kind: dainya}}
+    life_areas: [health, wealth]
+    nature: malefic
+    activation: {level: maha_antar}
+    source: {text: Phaladeepika, chapter: "6 (Dainya yoga)"}
+    base_weight: 0.4
+    version: "1"

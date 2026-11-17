@@ -210,6 +210,10 @@ class ApiClient {
           return BirthMoment.fromJson(value);
         case 'BirthPlace':
           return BirthPlace.fromJson(value);
+        case 'BirthReport':
+          return BirthReport.fromJson(value);
+        case 'BirthReportResponse':
+          return BirthReportResponse.fromJson(value);
         case 'BirthTimeAccuracy':
           return BirthTimeAccuracyTypeTransformer().decode(value);
         case 'Chart':
@@ -262,12 +266,16 @@ class ApiClient {
           return DevicePageResponse.fromJson(value);
         case 'DeviceResponse':
           return DeviceResponse.fromJson(value);
+        case 'DhaiyaOut':
+          return DhaiyaOut.fromJson(value);
         case 'Dignity':
           return DignityTypeTransformer().decode(value);
         case 'DoshaList':
           return DoshaList.fromJson(value);
         case 'DoshaListResponse':
           return DoshaListResponse.fromJson(value);
+        case 'DoshaSection':
+          return DoshaSection.fromJson(value);
         case 'DoubleTransitOut':
           return DoubleTransitOut.fromJson(value);
         case 'EventOut':
@@ -316,6 +324,8 @@ class ApiClient {
           return IntakeOut.fromJson(value);
         case 'KeyDateOut':
           return KeyDateOut.fromJson(value);
+        case 'KeyEventOut':
+          return KeyEventOut.fromJson(value);
         case 'KootaResult':
           return KootaResult.fromJson(value);
         case 'LifeAreaSummary':
@@ -456,10 +466,18 @@ class ApiClient {
           return RelationshipTypeTransformer().decode(value);
         case 'RemedyOut':
           return RemedyOut.fromJson(value);
+        case 'ReportRule':
+          return ReportRule.fromJson(value);
+        case 'ReportSummary':
+          return ReportSummary.fromJson(value);
         case 'RoleOut':
           return RoleOut.fromJson(value);
         case 'RuleSettings':
           return RuleSettings.fromJson(value);
+        case 'SadeSatiOut':
+          return SadeSatiOut.fromJson(value);
+        case 'SadeSatiPhaseOut':
+          return SadeSatiPhaseOut.fromJson(value);
         case 'SaturnPhase':
           return SaturnPhase.fromJson(value);
         case 'SaturnSegment':
@@ -504,6 +522,8 @@ class ApiClient {
           return YogaList.fromJson(value);
         case 'YogaListResponse':
           return YogaListResponse.fromJson(value);
+        case 'YogaSection':
+          return YogaSection.fromJson(value);
         default:
           dynamic match;
           if (value is List && (match = _regList.firstMatch(targetType)?.group(1)) != null) {

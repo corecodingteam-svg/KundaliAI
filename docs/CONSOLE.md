@@ -131,6 +131,25 @@ browser session is locked until it is reloaded.
 | Horoscope | Pick a period and date, press **Generate horoscopes**: generic (Moon sign) and personal side by side: overall score, life-area chart and texts, key dates, lucky factors, do's and don'ts, remedies, predictions (each with a verdict box), versions and raw JSON; a verdict box for each horoscope |
 | Ask a Question | See below (Stage 7A) |
 
+## Reports tab (birth-chart report, ADR 0011)
+
+On the Kundali page, after computing a birth. The top row counts doshas
+present, notable yogas, the Sade Sati status and the key events, with the
+next event below. Sub-tabs:
+
+- **Doshas:** each present, mild or cancelled dosha as a card: a status
+  badge, the facts (for Mangal Dosha, Mars's house from the Lagna, Moon and
+  Venus), the reasons and cancellations, when it is most likely to show
+  (dasha), the source, a note, and optional remedies with the disclaimer.
+  Doshas not present are listed in one line.
+- **Yogas:** notable yogas first, then all yogas by type in collapsed
+  groups, strongest first; Moon-based Mahapurusha yogas are marked
+  secondary.
+- **Sade Sati & Dhaiya:** a lifetime timeline (birth to 100) with each
+  cycle's three phases and the Dhaiya periods, a dashed line for today, and
+  tables with dates and ages.
+- **Key events:** grouped by year, filterable by type; past events grey.
+
 ## Ask a Question tab (Stage 7A)
 
 1. Compute a chart (or load a saved profile), open **Ask a Question**.

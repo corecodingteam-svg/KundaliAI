@@ -344,6 +344,16 @@ def findings(p: m.BirthProfile, lang: str, now: datetime) -> LocalizedFindings:
     )
 
 
+def report(p: m.BirthProfile, lang: str, now: datetime) -> Any:
+    """The birth-chart report for a saved profile, as of ``now``."""
+    from content.reports.birth import birth_report
+    from rules.findings import build_findings
+
+    chart = profile_chart(p)
+    findings = build_findings(chart, overrides=live_weights()[1])
+    return birth_report(chart, findings, lang, seed=str(p.id), at=now)
+
+
 def findings_out(f: LocalizedFindings) -> FindingsOut:
     return FindingsOut.model_validate(f.model_dump())
 

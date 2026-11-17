@@ -223,6 +223,75 @@ class InterpretationApi {
     return null;
   }
 
+  /// Get Profile Report
+  ///
+  /// The birth-chart report: every dosha (present, mild, cancelled or not present, with reasons, notes and optional traditional remedies), yogas grouped by type with the notable ones first, every Sade Sati cycle and Dhaiya period, and the key events of the life (dasha changes, returns, transits and eclipses on natal points). Guidance only; see the disclaimer.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] profileId (required):
+  ///   Profile id (yours; others answer 404)
+  ///
+  /// * [String] acceptLanguage:
+  ///   Response language: en or hi (fallback en)
+  Future<Response> getProfileReportWithHttpInfo(String profileId, { String? acceptLanguage, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/profiles/{profile_id}/report'
+      .replaceAll('{profile_id}', profileId);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    if (acceptLanguage != null) {
+      headerParams[r'Accept-Language'] = parameterToString(acceptLanguage);
+    }
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+    );
+  }
+
+  /// Get Profile Report
+  ///
+  /// The birth-chart report: every dosha (present, mild, cancelled or not present, with reasons, notes and optional traditional remedies), yogas grouped by type with the notable ones first, every Sade Sati cycle and Dhaiya period, and the key events of the life (dasha changes, returns, transits and eclipses on natal points). Guidance only; see the disclaimer.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] profileId (required):
+  ///   Profile id (yours; others answer 404)
+  ///
+  /// * [String] acceptLanguage:
+  ///   Response language: en or hi (fallback en)
+  Future<BirthReportResponse?> getProfileReport(String profileId, { String? acceptLanguage, }) async {
+    final response = await getProfileReportWithHttpInfo(profileId,  acceptLanguage: acceptLanguage, );
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'BirthReportResponse',) as BirthReportResponse;
+    
+    }
+    return null;
+  }
+
   /// Get Yogas
   ///
   /// Yogas present (uncancelled) in the chart.

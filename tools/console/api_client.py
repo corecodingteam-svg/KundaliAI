@@ -97,6 +97,10 @@ class ApiClient:
         """Full response {data, meta}."""
         return self._send("POST", "/v1/charts/preview", json=body)
 
+    def report_preview(self, body: dict[str, Any]) -> dict[str, Any]:
+        """Birth-chart report: doshas, yogas, Sade Sati, key events."""
+        return dict(self._send("POST", "/v1/charts/preview/report", json=body)["data"])
+
     def matching_preview(self, body: dict[str, Any]) -> dict[str, Any]:
         return self._send("POST", "/v1/matching/preview", json=body)
 

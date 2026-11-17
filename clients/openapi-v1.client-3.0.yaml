@@ -49,7 +49,7 @@ paths:
                       status: ok
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -61,7 +61,7 @@ paths:
                       status: ok
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -96,12 +96,12 @@ paths:
                   value:
                     data:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -111,12 +111,12 @@ paths:
                   value:
                     data:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -224,7 +224,7 @@ paths:
                         population: 195373
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -269,7 +269,7 @@ paths:
                         population: 195373
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -406,7 +406,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -446,7 +446,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -543,7 +543,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -585,7 +585,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -665,7 +665,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -705,7 +705,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -851,7 +851,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -891,7 +891,7 @@ paths:
                       updated_at: '2026-11-01T09:15:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -1534,7 +1534,7 @@ paths:
                         compound: great_friend
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -2069,7 +2069,7 @@ paths:
                         compound: great_friend
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -2185,7 +2185,7 @@ paths:
                         vargottama: false
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -2249,7 +2249,7 @@ paths:
                         vargottama: false
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -2573,7 +2573,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -2623,7 +2623,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -2758,7 +2758,7 @@ paths:
                         end: '2026-11-10T10:45:22.463838Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -2822,7 +2822,7 @@ paths:
                         end: '2026-11-10T10:45:22.463838Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -2878,7 +2878,7 @@ paths:
                   value:
                     data:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       settings:
                         kaal_sarp_partial: false
                         guru_chandal_include_ketu: false
@@ -3907,7 +3907,7 @@ paths:
                       template_version: 1.3.0
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -3917,7 +3917,7 @@ paths:
                   value:
                     data:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       settings:
                         kaal_sarp_partial: false
                         guru_chandal_include_ketu: false
@@ -4936,7 +4936,7 @@ paths:
                       template_version: 1.3.0
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -5733,12 +5733,12 @@ paths:
                         - the 6th lord Jupiter is in the 12th house from the Lagna
                         - 'strength reduced by 0.25: Jupiter is aspected by Moon'
                         cancellation_texts: []
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -6488,12 +6488,1110 @@ paths:
                         - षष्ठेश गुरु, लग्न से द्वादश भाव में है
                         - 'बल 0.25 कम हुआ: गुरु पर चंद्र की दृष्टि है'
                         cancellation_texts: []
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '404':
+          $ref: '#/components/responses/Problem404'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      security:
+      - firebase: []
+      x-status: live
+  /v1/profiles/{profile_id}/report:
+    get:
+      tags:
+      - interpretation
+      summary: Get Profile Report
+      description: 'The birth-chart report: every dosha (present, mild, cancelled or not
+
+        present, with reasons, notes and optional traditional remedies), yogas
+
+        grouped by type with the notable ones first, every Sade Sati cycle and
+
+        Dhaiya period, and the key events of the life (dasha changes, returns,
+
+        transits and eclipses on natal points). Guidance only; see the
+
+        disclaimer.'
+      operationId: get_profile_report
+      parameters:
+      - name: profile_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          description: Profile id (yours; others answer 404)
+          title: Profile Id
+        description: Profile id (yours; others answer 404)
+        example: 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01
+      - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BirthReportResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      report_version: report-1
+                      language: en
+                      as_of: '2026-11-10'
+                      summary:
+                        doshas_present: 1
+                        doshas_mild: 0
+                        doshas_cancelled: 1
+                        yogas_present: 9
+                        yogas_notable: 2
+                        sade_sati_now: false
+                        sade_sati_text: No Sade Sati now; the next one begins on 11 December 2043 (age
+                          54).
+                        next_event: Rahu-Ketu return · 5 December 2026
+                      doshas:
+                      - group: manglik
+                        name: Mangal Dosha (Manglik)
+                        status: cancelled
+                        status_text: Present but cancelled
+                        details:
+                        - 'From Lagna: Mars is in the 8th house (a Manglik house)'
+                        - 'From Moon: Mars is in the 3rd house (not a Manglik house)'
+                        - 'From Venus: Mars is in the 12th house (a Manglik house)'
+                        rules:
+                        - rule_id: dosha.manglik
+                          name: Manglik (Mars placement)
+                          strength: 0.65
+                          strength_level: cancelled
+                          cancelled: true
+                          notable: false
+                          secondary: false
+                          planets:
+                          - mars
+                          reasons:
+                          - 'Mars is in a Manglik house from: Lagna (house 8) and Venus (house 12)'
+                          cancellations:
+                          - Mars is in Leo or Aquarius.
+                          - Jupiter is with Mars or aspects it.
+                          interpretation: Your chart has a Manglik placement that is cancelled (Mars is
+                            in Leo or Aquarius and Jupiter is with Mars or aspects it). It needs no special
+                            concern in matching.
+                          timing: This is most likely to show results during the Rahu–Mars Antardasha,
+                            from 20 November 2028 to 9 December 2029.
+                          source: Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important
+                            Combinations · Kuja dosha
+                        note: Counted from the Lagna, Moon and Venus in the classical houses 1, 4, 7,
+                          8 and 12. Manglik matters mainly for marriage matching, and it is commonly balanced
+                          when both partners have it.
+                        remedies: []
+                      - group: kaal_sarp
+                        name: Kaal Sarp Dosha
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: A popular modern tradition, not described in the major classical texts (BPHS,
+                          Phaladeepika, Saravali). Counted only when all seven planets lie between Rahu
+                          and Ketu.
+                        remedies: []
+                      - group: kaal_amrit
+                        name: Kaal Amrit Yoga
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: A popular tradition rather than a classical yoga; read it as guidance.
+                        remedies: []
+                      - group: pitra
+                        name: Pitra Dosha
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: A popular tradition rather than a classical yoga; read it as guidance.
+                        remedies: []
+                      - group: grahan
+                        name: Grahan Dosha
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: A popular tradition rather than a classical yoga; read it as guidance.
+                        remedies: []
+                      - group: shrapit
+                        name: Shrapit Dosha
+                        status: present
+                        status_text: Present
+                        details: []
+                        rules:
+                        - rule_id: dosha.shrapit
+                          name: Shrapit Dosha
+                          strength: 0.725
+                          strength_level: strong
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - rahu
+                          - saturn
+                          reasons:
+                          - Saturn and Rahu are together in Capricorn
+                          cancellations: []
+                          interpretation: Shrapit Dosha is prominent here. Saturn and Rahu are together,
+                            which tradition links with delays that reward patience. Many people with this
+                            placement live full, happy lives by working with it consciously.
+                          timing: This is most likely to show results during the Rahu Mahadasha, from
+                            9 December 2011 to 9 December 2029.
+                          source: Popular tradition (Shrapit dosha) · Saturn with Rahu
+                        note: A popular tradition rather than a classical yoga; read it as guidance.
+                        remedies:
+                        - Chanting the Shani mantra on Saturdays is traditionally suggested.
+                        - Donating black sesame on Saturdays is a traditional practice.
+                      - group: guru_chandal
+                        name: Guru Chandal Yoga
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: A popular tradition rather than a classical yoga; read it as guidance.
+                        remedies: []
+                      - group: angarak
+                        name: Angarak Yoga
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: A popular tradition rather than a classical yoga; read it as guidance.
+                        remedies: []
+                      - group: vish
+                        name: Vish Yoga
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: A popular tradition rather than a classical yoga; read it as guidance.
+                        remedies: []
+                      - group: gandmool
+                        name: Gandmool Dosha
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: Based on the Moon's nakshatra at birth. Tradition suggests a Shanti ritual;
+                          it is a custom, not a cause for worry.
+                        remedies: []
+                      - group: paap_kartari
+                        name: Paap Kartari Yoga
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: null
+                        remedies: []
+                      - group: kemadruma
+                        name: Kemadruma Yoga
+                        status: absent
+                        status_text: Not present
+                        details: []
+                        rules: []
+                        note: null
+                        remedies: []
+                      yogas:
+                      - group: raja
+                        name: Raja Yogas
+                        present: 2
+                        notable: 0
+                        rules:
+                        - rule_id: raja_yoga.lords_10_5
+                          name: Raja Yoga (kendra and trikona lords)
+                          strength: 0.65
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - mars
+                          reasons:
+                          - Mars rules both the 10th and 5th houses
+                          cancellations: []
+                          interpretation: Raja Yoga (kendra and trikona lords) is formed with moderate
+                            strength. The 10th lord and the 5th lord are connected, joining effort with
+                            good fortune. This supports recognition and progress in career and finances.
+                            Expect its support to build gradually.
+                          timing: This is most likely to show results during the Rahu–Mars Antardasha,
+                            from 20 November 2028 to 9 December 2029.
+                          source: BPHS · Raja yogas
+                        - rule_id: raja_yoga.lords_1_9
+                          name: Raja Yoga (kendra and trikona lords)
+                          strength: 0.525
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                            aspects it
+                          cancellations: []
+                          interpretation: Your chart holds Raja Yoga (kendra and trikona lords) in a balanced
+                            form. A link between the Lagna lord and the 9th lord forms a Raja yoga, which
+                            traditionally supports status, opportunity and progress in career and finances.
+                          timing: This is most likely to show results during the Rahu–Moon Antardasha,
+                            from 23 May 2027 to 20 November 2028.
+                          source: BPHS · Raja yogas
+                      - group: mahapurusha
+                        name: Pancha Mahapurusha Yogas
+                        present: 2
+                        notable: 1
+                        rules:
+                        - rule_id: yoga.sasa
+                          name: Sasa Yoga
+                          strength: 0.95
+                          strength_level: strong
+                          cancelled: false
+                          notable: true
+                          secondary: false
+                          planets:
+                          - saturn
+                          reasons:
+                          - Saturn is in Capricorn
+                          - Saturn is in the 7th house from the Lagna (Capricorn)
+                          cancellations: []
+                          interpretation: Sasa Yoga is clearly formed in your chart. Saturn is strong
+                            in an angular house, giving discipline, endurance and the capacity to manage
+                            people and resources.
+                          timing: This is most likely to show results during the Jupiter–Saturn Antardasha,
+                            from 27 January 2032 to 9 August 2034.
+                          source: BPHS; Phaladeepika · Pancha Mahapurusha yogas
+                        - rule_id: yoga.malavya_from_moon
+                          name: Malavya Yoga (from Moon)
+                          strength: 0.375
+                          strength_level: weak
+                          cancelled: false
+                          notable: false
+                          secondary: true
+                          planets:
+                          - moon
+                          - venus
+                          reasons:
+                          - Venus is in Pisces
+                          - Venus is in the 4th house from the Moon (Pisces)
+                          - it is not the case that Venus is in the 1st, 4th, 7th or 10th house from the
+                            Lagna
+                          - reported at 0.5 of full strength
+                          cancellations: []
+                          interpretation: A mild Malavya Yoga (from Moon) appears in your chart. Venus
+                            is strong in an angular house, supporting comfort, artistic taste and harmony
+                            in relationships. Think of it as a quiet support rather than a headline.
+                          timing: This is most likely to show results during the Rahu–Moon Antardasha,
+                            from 23 May 2027 to 20 November 2028.
+                          source: BPHS; Phaladeepika · Pancha Mahapurusha yogas (from the Moon)
+                      - group: dhana
+                        name: Dhana (wealth) Yogas
+                        present: 1
+                        notable: 0
+                        rules:
+                        - rule_id: dhana_yoga.lords_1_9
+                          name: Dhana Yoga
+                          strength: 0.525
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - the 1st lord Moon sits in Sagittarius, a sign of the 9th lord Jupiter, which
+                            aspects it
+                          cancellations: []
+                          interpretation: Dhana Yoga is present with moderate strength. This Dhana yoga
+                            supports income and savings, especially through steady effort and good judgement.
+                            Its results tend to come with steady effort.
+                          timing: This is most likely to show results during the Rahu–Moon Antardasha,
+                            from 23 May 2027 to 20 November 2028.
+                          source: BPHS · Dhana yogas
+                      - group: viparita
+                        name: Viparita Raja Yogas
+                        present: 1
+                        notable: 0
+                        rules:
+                        - rule_id: viparita_raja_yoga.harsha
+                          name: Harsha Viparita Raja Yoga
+                          strength: 0.3
+                          strength_level: weak
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          reasons:
+                          - the 6th lord Jupiter is in the 12th house from the Lagna
+                          - 'strength reduced by 0.25: Jupiter is aspected by Moon'
+                          cancellations: []
+                          interpretation: Harsha Viparita Raja Yoga is present in a mild form. This yoga
+                            helps you recover from setbacks and outlast rivals; difficulties often become
+                            stepping stones. Its effects may be subtle and grow with conscious effort.
+                          timing: This is most likely to show results during the Jupiter–Jupiter Antardasha,
+                            from 9 December 2029 to 27 January 2032.
+                          source: Phaladeepika · Yogas (Harsha)
+                      - group: neecha_bhanga
+                        name: Neecha Bhanga Raja Yogas
+                        present: 0
+                        notable: 0
+                        rules: []
+                      - group: parivartana
+                        name: Parivartana (sign exchange) Yogas
+                        present: 0
+                        notable: 0
+                        rules: []
+                      - group: lunar
+                        name: Moon-based Yogas
+                        present: 3
+                        notable: 1
+                        rules:
+                        - rule_id: yoga.sunapha
+                          name: Sunapha Yoga
+                          strength: 0.95
+                          strength_level: strong
+                          cancelled: false
+                          notable: true
+                          secondary: false
+                          planets:
+                          - saturn
+                          reasons:
+                          - Saturn in the 2nd (from the Moon)
+                          - the 12th house from the Moon is empty (ignoring Ketu, Rahu and Sun)
+                          cancellations: []
+                          interpretation: Sunapha Yoga stands out in your chart. This yoga supports building
+                            resources step by step.
+                          timing: This is most likely to show results during the Jupiter–Saturn Antardasha,
+                            from 27 January 2032 to 9 August 2034.
+                          source: BPHS; Phaladeepika · Lunar yogas (Sunapha)
+                        - rule_id: yoga.amala
+                          name: Amala Yoga
+                          strength: 0.65
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - mercury
+                          reasons:
+                          - Mercury in the 10th (from the Lagna)
+                          - it is not the case that the 10th house from the Lagna holds a malefic planet
+                          cancellations: []
+                          interpretation: Amala Yoga is present with moderate strength. Your public image
+                            tends to stay clean and respected. Its results tend to come with steady effort.
+                          timing: This is most likely to show results during the Jupiter–Mercury Antardasha,
+                            from 9 August 2034 to 14 November 2036.
+                          source: Phaladeepika · Yogas (Amala)
+                        - rule_id: yoga.gaja_kesari
+                          name: Gaja Kesari Yoga
+                          strength: 0.525
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - Jupiter is in the 7th house from the Moon (Gemini)
+                          cancellations: []
+                          interpretation: Gaja Kesari Yoga is present with moderate strength. Jupiter
+                            is in a kendra from the Moon, a well-known yoga for good reputation, wisdom
+                            and support from others. Its results tend to come with steady effort.
+                          timing: This is most likely to show results during the Rahu–Moon Antardasha,
+                            from 23 May 2027 to 20 November 2028.
+                          source: Phaladeepika; BPHS · Lunar yogas (Gaja Kesari)
+                      - group: other
+                        name: Other Yogas
+                        present: 0
+                        notable: 0
+                        rules: []
+                      sade_sati:
+                      - number: 1
+                        start: '1990-05-15'
+                        end: '1993-11-10'
+                        age_start: 0.0
+                        age_end: 3.49
+                        current: false
+                        past: true
+                        phases:
+                        - phase: 3
+                          start: '1990-05-15'
+                          end: '1993-11-10'
+                        - phase: 2
+                          start: '1990-06-20'
+                          end: '1990-12-15'
+                      - number: 2
+                        start: '2014-11-02'
+                        end: '2023-01-17'
+                        age_start: 24.47
+                        age_end: 32.68
+                        current: false
+                        past: true
+                        phases:
+                        - phase: 1
+                          start: '2014-11-02'
+                          end: '2017-10-26'
+                        - phase: 2
+                          start: '2017-01-26'
+                          end: '2020-01-24'
+                        - phase: 3
+                          start: '2020-01-24'
+                          end: '2023-01-17'
+                      - number: 3
+                        start: '2043-12-11'
+                        end: '2052-02-25'
+                        age_start: 53.58
+                        age_end: 61.78
+                        current: false
+                        past: false
+                        phases:
+                        - phase: 1
+                          start: '2043-12-11'
+                          end: '2046-12-08'
+                        - phase: 2
+                          start: '2046-12-08'
+                          end: '2049-12-04'
+                        - phase: 3
+                          start: '2049-03-06'
+                          end: '2052-02-25'
+                      - number: 4
+                        start: '2073-02-05'
+                        end: '2082-01-07'
+                        age_start: 82.73
+                        age_end: 91.65
+                        current: false
+                        past: false
+                        phases:
+                        - phase: 1
+                          start: '2073-02-05'
+                          end: '2076-10-11'
+                        - phase: 2
+                          start: '2076-01-16'
+                          end: '2079-01-15'
+                        - phase: 3
+                          start: '2079-01-15'
+                          end: '2082-01-07'
+                      dhaiya:
+                      - kind: kantaka
+                        name: Kantaka Shani (4th from Moon)
+                        start: '1995-06-02'
+                        end: '1998-04-17'
+                        age_start: 5.05
+                        current: false
+                      - kind: ashtama
+                        name: Ashtama Shani (8th from Moon)
+                        start: '2004-09-06'
+                        end: '2007-07-16'
+                        age_start: 14.31
+                        current: false
+                      key_events:
+                      - kind: maha_dasha
+                        title: Moon Maha dasha begins
+                        text: A new main dasha period of Moon begins, setting the tone for the years ahead.
+                        start: '1994-12-09'
+                        end: '2004-12-09'
+                        age: 4.57
+                        intensity: major
+                        past: true
+                      - kind: maha_dasha
+                        title: Mars Maha dasha begins
+                        text: A new main dasha period of Mars begins, setting the tone for the years ahead.
+                        start: '2004-12-09'
+                        end: '2011-12-10'
+                        age: 14.57
+                        intensity: major
+                        past: true
+                      - kind: nodes_return
+                        title: Rahu-Ketu return
+                        text: Rahu returns to its birth sign (Capricorn), traditionally a turning point
+                          in direction.
+                        start: '2008-04-30'
+                        end: null
+                        age: 17.96
+                        intensity: moderate
+                        past: true
+                      - kind: maha_dasha
+                        title: Rahu Maha dasha begins
+                        text: A new main dasha period of Rahu begins, setting the tone for the years ahead.
+                        start: '2011-12-10'
+                        end: '2029-12-09'
+                        age: 21.57
+                        intensity: major
+                        past: true
+                      - kind: sade_sati_start
+                        title: Sade Sati begins
+                        text: Saturn enters the sign before the natal Moon (Sagittarius), the start of
+                          a seven-and-a-half-year period of effort and growth.
+                        start: '2014-11-02'
+                        end: '2023-01-17'
+                        age: 24.47
+                        intensity: major
+                        past: true
+                      - kind: antar_dasha
+                        title: Rahu–Saturn Antar dasha begins
+                        text: A sub-period of Saturn begins within the main dasha.
+                        start: '2017-01-14'
+                        end: '2019-11-21'
+                        age: 26.67
+                        intensity: moderate
+                        past: true
+                      disclaimer: Astrological guidance only. This is not medical, legal or financial
+                        advice.
+                      remedies_disclaimer: Remedies are traditional suggestions for reflection and are
+                        optional. They are not a substitute for professional advice.
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      report_version: report-1
+                      language: hi
+                      as_of: '2026-11-10'
+                      summary:
+                        doshas_present: 1
+                        doshas_mild: 0
+                        doshas_cancelled: 1
+                        yogas_present: 9
+                        yogas_notable: 2
+                        sade_sati_now: false
+                        sade_sati_text: अभी साढ़े साती नहीं है; अगली 11 दिसंबर 2043 को आरंभ होगी (आयु
+                          54)।
+                        next_event: राहु-केतु की वापसी · 5 दिसंबर 2026
+                      doshas:
+                      - group: manglik
+                        name: मंगल दोष (मांगलिक)
+                        status: cancelled
+                        status_text: उपस्थित पर भंग
+                        details:
+                        - 'लग्न से: मंगल अष्टम भाव में है (मांगलिक भाव)'
+                        - 'चंद्र से: मंगल तृतीय भाव में है (मांगलिक भाव नहीं)'
+                        - 'शुक्र से: मंगल द्वादश भाव में है (मांगलिक भाव)'
+                        rules:
+                        - rule_id: dosha.manglik
+                          name: मांगलिक (मंगल की स्थिति)
+                          strength: 0.65
+                          strength_level: cancelled
+                          cancelled: true
+                          notable: false
+                          secondary: false
+                          planets:
+                          - mars
+                          reasons:
+                          - 'मंगल इनसे मांगलिक भाव में है: लग्न (भाव 8) और शुक्र (भाव 12)'
+                          cancellations:
+                          - मंगल सिंह या कुंभ राशि में है।
+                          - गुरु मंगल के साथ है या उस पर दृष्टि डालता है।
+                          interpretation: आपकी कुंडली में मांगलिक स्थिति निरस्त है (मंगल सिंह या कुंभ
+                            राशि में है और गुरु मंगल के साथ है या उस पर दृष्टि डालता है)। मिलान में इसके
+                            लिए विशेष चिंता की ज़रूरत नहीं।
+                          timing: इसका प्रभाव 20 नवंबर 2028 से 9 दिसंबर 2029 तक राहु–मंगल की अंतर्दशा
+                            में सबसे अधिक दिख सकता है।
+                          source: Popular tradition (Kuja dosha); B. V. Raman, Three Hundred Important
+                            Combinations · Kuja dosha
+                        note: लग्न, चंद्र और शुक्र से शास्त्रीय भावों 1, 4, 7, 8 और 12 में गिना गया। मांगलिक
+                          मुख्य रूप से विवाह मिलान में महत्व रखता है, और दोनों साथियों में होने पर सामान्यतः
+                          संतुलित माना जाता है।
+                        remedies: []
+                      - group: kaal_sarp
+                        name: काल सर्प दोष
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: एक लोकप्रिय आधुनिक परंपरा, प्रमुख शास्त्रीय ग्रंथों (बृहत् पाराशर होरा शास्त्र,
+                          फलदीपिका, सारावली) में वर्णित नहीं। केवल तब गिना जाता है जब सातों ग्रह राहु
+                          और केतु के बीच हों।
+                        remedies: []
+                      - group: kaal_amrit
+                        name: काल अमृत योग
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में
+                          पढ़ें।
+                        remedies: []
+                      - group: pitra
+                        name: पितृ दोष
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में
+                          पढ़ें।
+                        remedies: []
+                      - group: grahan
+                        name: ग्रहण दोष
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में
+                          पढ़ें।
+                        remedies: []
+                      - group: shrapit
+                        name: श्रापित दोष
+                        status: present
+                        status_text: उपस्थित
+                        details: []
+                        rules:
+                        - rule_id: dosha.shrapit
+                          name: श्रापित दोष
+                          strength: 0.725
+                          strength_level: strong
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - rahu
+                          - saturn
+                          reasons:
+                          - शनि और राहु मकर राशि में साथ हैं
+                          cancellations: []
+                          interpretation: यहाँ श्रापित दोष प्रमुख है। शनि और राहु साथ हैं, जिसे परंपरा
+                            ऐसी देरी से जोड़ती है जो धैर्य का फल देती है। इस स्थिति वाले बहुत से लोग इसे
+                            समझकर पूर्ण और सुखी जीवन जीते हैं।
+                          timing: इसका प्रभाव 9 दिसंबर 2011 से 9 दिसंबर 2029 तक राहु की महादशा में सबसे
+                            अधिक दिख सकता है।
+                          source: Popular tradition (Shrapit dosha) · Saturn with Rahu
+                        note: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में
+                          पढ़ें।
+                        remedies:
+                        - शनिवार को शनि मंत्र का जाप परंपरागत रूप से सुझाया जाता है।
+                        - शनिवार को काले तिल का दान एक पारंपरिक उपाय है।
+                      - group: guru_chandal
+                        name: गुरु चांडाल योग
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में
+                          पढ़ें।
+                        remedies: []
+                      - group: angarak
+                        name: अंगारक योग
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में
+                          पढ़ें।
+                        remedies: []
+                      - group: vish
+                        name: विष योग
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: यह शास्त्रीय योग नहीं, एक लोकप्रिय परंपरा है; इसे मार्गदर्शन के रूप में
+                          पढ़ें।
+                        remedies: []
+                      - group: gandmool
+                        name: गंडमूल दोष
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: जन्म के समय चंद्रमा के नक्षत्र पर आधारित। परंपरा शांति अनुष्ठान का सुझाव
+                          देती है; यह एक रीति है, चिंता का कारण नहीं।
+                        remedies: []
+                      - group: paap_kartari
+                        name: पाप कर्तरी योग
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: null
+                        remedies: []
+                      - group: kemadruma
+                        name: केमद्रुम योग
+                        status: absent
+                        status_text: उपस्थित नहीं
+                        details: []
+                        rules: []
+                        note: null
+                        remedies: []
+                      yogas:
+                      - group: raja
+                        name: राज योग
+                        present: 2
+                        notable: 0
+                        rules:
+                        - rule_id: raja_yoga.lords_10_5
+                          name: राज योग (केंद्र और त्रिकोण के स्वामी)
+                          strength: 0.65
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - mars
+                          reasons:
+                          - मंगल दशम और पंचम दोनों भावों का स्वामी है
+                          cancellations: []
+                          interpretation: राज योग (केंद्र और त्रिकोण के स्वामी) मध्यम बल का है। दशमेश
+                            और पंचमेश आपस में जुड़े हैं, जो प्रयास को भाग्य से जोड़ते हैं। यह करियर और
+                            आर्थिक स्थिति में पहचान और प्रगति का साथ देता है। इसका सहयोग धीरे-धीरे बढ़ता
+                            है।
+                          timing: इसका प्रभाव 20 नवंबर 2028 से 9 दिसंबर 2029 तक राहु–मंगल की अंतर्दशा
+                            में सबसे अधिक दिख सकता है।
+                          source: BPHS · Raja yogas
+                        - rule_id: raja_yoga.lords_1_9
+                          name: राज योग (केंद्र और त्रिकोण के स्वामी)
+                          strength: 0.525
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - लग्नेश चंद्र, नवमेश गुरु की राशि धनु में है, और गुरु की उस पर दृष्टि है
+                          cancellations: []
+                          interpretation: आपकी कुंडली में राज योग (केंद्र और त्रिकोण के स्वामी) संतुलित
+                            रूप में है। लग्नेश और नवमेश का संबंध राज योग बनाता है, जो परंपरा के अनुसार
+                            करियर और आर्थिक स्थिति में पद, अवसर और प्रगति का साथ देता है।
+                          timing: इसका प्रभाव 23 मई 2027 से 20 नवंबर 2028 तक राहु–चंद्र की अंतर्दशा में
+                            सबसे अधिक दिख सकता है।
+                          source: BPHS · Raja yogas
+                      - group: mahapurusha
+                        name: पंच महापुरुष योग
+                        present: 2
+                        notable: 1
+                        rules:
+                        - rule_id: yoga.sasa
+                          name: शश योग
+                          strength: 0.95
+                          strength_level: strong
+                          cancelled: false
+                          notable: true
+                          secondary: false
+                          planets:
+                          - saturn
+                          reasons:
+                          - शनि मकर राशि में है
+                          - शनि, लग्न से सप्तम भाव में है (मकर)
+                          cancellations: []
+                          interpretation: आपकी कुंडली में शश योग स्पष्ट रूप से उपस्थित है। शनि केंद्र
+                            में बलवान है, जो अनुशासन, सहनशक्ति और लोगों व संसाधनों को संभालने की क्षमता
+                            देता है।
+                          timing: इसका प्रभाव 27 जनवरी 2032 से 9 अगस्त 2034 तक गुरु–शनि की अंतर्दशा में
+                            सबसे अधिक दिख सकता है।
+                          source: BPHS; Phaladeepika · Pancha Mahapurusha yogas
+                        - rule_id: yoga.malavya_from_moon
+                          name: मालव्य योग (चंद्र से)
+                          strength: 0.375
+                          strength_level: weak
+                          cancelled: false
+                          notable: false
+                          secondary: true
+                          planets:
+                          - moon
+                          - venus
+                          reasons:
+                          - शुक्र मीन राशि में है
+                          - शुक्र, चंद्र से चतुर्थ भाव में है (मीन)
+                          - ऐसा नहीं है कि शुक्र, लग्न से प्रथम, चतुर्थ, सप्तम या दशम भाव में है
+                          - पूर्ण बल का 0.5 गुना माना गया
+                          cancellations: []
+                          interpretation: आपकी कुंडली में मालव्य योग (चंद्र से) हल्का है। शुक्र केंद्र
+                            में बलवान है, जो सुख-सुविधा, कलात्मक रुचि और संबंधों में सामंजस्य का साथ देता
+                            है। इसे किसी बड़ी घटना के बजाय एक शांत सहारे की तरह देखें।
+                          timing: इसका प्रभाव 23 मई 2027 से 20 नवंबर 2028 तक राहु–चंद्र की अंतर्दशा में
+                            सबसे अधिक दिख सकता है।
+                          source: BPHS; Phaladeepika · Pancha Mahapurusha yogas (from the Moon)
+                      - group: dhana
+                        name: धन योग
+                        present: 1
+                        notable: 0
+                        rules:
+                        - rule_id: dhana_yoga.lords_1_9
+                          name: धन योग
+                          strength: 0.525
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - लग्नेश चंद्र, नवमेश गुरु की राशि धनु में है, और गुरु की उस पर दृष्टि है
+                          cancellations: []
+                          interpretation: धन योग मध्यम बल के साथ उपस्थित है। यह धन योग आय और बचत का साथ
+                            देता है, विशेषकर निरंतर प्रयास और अच्छे विवेक से। इसके परिणाम निरंतर प्रयास
+                            से मिलते हैं।
+                          timing: इसका प्रभाव 23 मई 2027 से 20 नवंबर 2028 तक राहु–चंद्र की अंतर्दशा में
+                            सबसे अधिक दिख सकता है।
+                          source: BPHS · Dhana yogas
+                      - group: viparita
+                        name: विपरीत राज योग
+                        present: 1
+                        notable: 0
+                        rules:
+                        - rule_id: viparita_raja_yoga.harsha
+                          name: हर्ष विपरीत राज योग
+                          strength: 0.3
+                          strength_level: weak
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          reasons:
+                          - षष्ठेश गुरु, लग्न से द्वादश भाव में है
+                          - 'बल 0.25 कम हुआ: गुरु पर चंद्र की दृष्टि है'
+                          cancellations: []
+                          interpretation: हर्ष विपरीत राज योग हल्के रूप में उपस्थित है। यह योग असफलताओं
+                            से उबरने और प्रतिद्वंद्वियों से आगे निकलने में मदद करता है; कठिनाइयाँ अक्सर
+                            सीढ़ी बन जाती हैं। इसका प्रभाव सूक्ष्म हो सकता है और सचेत प्रयास से बढ़ता
+                            है।
+                          timing: इसका प्रभाव 9 दिसंबर 2029 से 27 जनवरी 2032 तक गुरु–गुरु की अंतर्दशा
+                            में सबसे अधिक दिख सकता है।
+                          source: Phaladeepika · Yogas (Harsha)
+                      - group: neecha_bhanga
+                        name: नीचभंग राज योग
+                        present: 0
+                        notable: 0
+                        rules: []
+                      - group: parivartana
+                        name: परिवर्तन (राशि परिवर्तन) योग
+                        present: 0
+                        notable: 0
+                        rules: []
+                      - group: lunar
+                        name: चंद्र आधारित योग
+                        present: 3
+                        notable: 1
+                        rules:
+                        - rule_id: yoga.sunapha
+                          name: सुनफा योग
+                          strength: 0.95
+                          strength_level: strong
+                          cancelled: false
+                          notable: true
+                          secondary: false
+                          planets:
+                          - saturn
+                          reasons:
+                          - शनि द्वितीय भाव में (चंद्र से)
+                          - चंद्र से द्वादश भाव खाली है (केतु, राहु और सूर्य को छोड़कर)
+                          cancellations: []
+                          interpretation: सुनफा योग आपकी कुंडली की एक विशेषता है। यह योग धीरे-धीरे संसाधन
+                            बनाने का साथ देता है।
+                          timing: इसका प्रभाव 27 जनवरी 2032 से 9 अगस्त 2034 तक गुरु–शनि की अंतर्दशा में
+                            सबसे अधिक दिख सकता है।
+                          source: BPHS; Phaladeepika · Lunar yogas (Sunapha)
+                        - rule_id: yoga.amala
+                          name: अमला योग
+                          strength: 0.65
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - mercury
+                          reasons:
+                          - बुध दशम भाव में (लग्न से)
+                          - ऐसा नहीं है कि लग्न से दशम भाव में कोई पाप ग्रह है
+                          cancellations: []
+                          interpretation: अमला योग मध्यम बल के साथ उपस्थित है। आपकी सार्वजनिक छवि साफ़
+                            और सम्मानित रहती है। इसके परिणाम निरंतर प्रयास से मिलते हैं।
+                          timing: इसका प्रभाव 9 अगस्त 2034 से 14 नवंबर 2036 तक गुरु–बुध की अंतर्दशा में
+                            सबसे अधिक दिख सकता है।
+                          source: Phaladeepika · Yogas (Amala)
+                        - rule_id: yoga.gaja_kesari
+                          name: गजकेसरी योग
+                          strength: 0.525
+                          strength_level: moderate
+                          cancelled: false
+                          notable: false
+                          secondary: false
+                          planets:
+                          - jupiter
+                          - moon
+                          reasons:
+                          - गुरु, चंद्र से सप्तम भाव में है (मिथुन)
+                          cancellations: []
+                          interpretation: गजकेसरी योग मध्यम बल के साथ उपस्थित है। गुरु चंद्र से केंद्र
+                            में है, जो अच्छी प्रतिष्ठा, ज्ञान और दूसरों के सहयोग का प्रसिद्ध योग है। इसके
+                            परिणाम निरंतर प्रयास से मिलते हैं।
+                          timing: इसका प्रभाव 23 मई 2027 से 20 नवंबर 2028 तक राहु–चंद्र की अंतर्दशा में
+                            सबसे अधिक दिख सकता है।
+                          source: Phaladeepika; BPHS · Lunar yogas (Gaja Kesari)
+                      - group: other
+                        name: अन्य योग
+                        present: 0
+                        notable: 0
+                        rules: []
+                      sade_sati:
+                      - number: 1
+                        start: '1990-05-15'
+                        end: '1993-11-10'
+                        age_start: 0.0
+                        age_end: 3.49
+                        current: false
+                        past: true
+                        phases:
+                        - phase: 3
+                          start: '1990-05-15'
+                          end: '1993-11-10'
+                        - phase: 2
+                          start: '1990-06-20'
+                          end: '1990-12-15'
+                      - number: 2
+                        start: '2014-11-02'
+                        end: '2023-01-17'
+                        age_start: 24.47
+                        age_end: 32.68
+                        current: false
+                        past: true
+                        phases:
+                        - phase: 1
+                          start: '2014-11-02'
+                          end: '2017-10-26'
+                        - phase: 2
+                          start: '2017-01-26'
+                          end: '2020-01-24'
+                        - phase: 3
+                          start: '2020-01-24'
+                          end: '2023-01-17'
+                      - number: 3
+                        start: '2043-12-11'
+                        end: '2052-02-25'
+                        age_start: 53.58
+                        age_end: 61.78
+                        current: false
+                        past: false
+                        phases:
+                        - phase: 1
+                          start: '2043-12-11'
+                          end: '2046-12-08'
+                        - phase: 2
+                          start: '2046-12-08'
+                          end: '2049-12-04'
+                        - phase: 3
+                          start: '2049-03-06'
+                          end: '2052-02-25'
+                      - number: 4
+                        start: '2073-02-05'
+                        end: '2082-01-07'
+                        age_start: 82.73
+                        age_end: 91.65
+                        current: false
+                        past: false
+                        phases:
+                        - phase: 1
+                          start: '2073-02-05'
+                          end: '2076-10-11'
+                        - phase: 2
+                          start: '2076-01-16'
+                          end: '2079-01-15'
+                        - phase: 3
+                          start: '2079-01-15'
+                          end: '2082-01-07'
+                      dhaiya:
+                      - kind: kantaka
+                        name: कंटक शनि (ढैया
+                        start: '1995-06-02'
+                        end: '1998-04-17'
+                        age_start: 5.05
+                        current: false
+                      - kind: ashtama
+                        name: अष्टम शनि (ढैया
+                        start: '2004-09-06'
+                        end: '2007-07-16'
+                        age_start: 14.31
+                        current: false
+                      key_events:
+                      - kind: maha_dasha
+                        title: चंद्र महादशा आरंभ
+                        text: चंद्र की नई महादशा आरंभ होती है, जो आने वाले वर्षों की दिशा तय करती है।
+                        start: '1994-12-09'
+                        end: '2004-12-09'
+                        age: 4.57
+                        intensity: major
+                        past: true
+                      - kind: maha_dasha
+                        title: मंगल महादशा आरंभ
+                        text: मंगल की नई महादशा आरंभ होती है, जो आने वाले वर्षों की दिशा तय करती है।
+                        start: '2004-12-09'
+                        end: '2011-12-10'
+                        age: 14.57
+                        intensity: major
+                        past: true
+                      - kind: nodes_return
+                        title: राहु-केतु की वापसी
+                        text: राहु अपनी जन्म राशि (मकर) में लौटता है, परंपरा अनुसार दिशा में एक मोड़।
+                        start: '2008-04-30'
+                        end: null
+                        age: 17.96
+                        intensity: moderate
+                        past: true
+                      - kind: maha_dasha
+                        title: राहु महादशा आरंभ
+                        text: राहु की नई महादशा आरंभ होती है, जो आने वाले वर्षों की दिशा तय करती है।
+                        start: '2011-12-10'
+                        end: '2029-12-09'
+                        age: 21.57
+                        intensity: major
+                        past: true
+                      - kind: sade_sati_start
+                        title: साढ़े साती आरंभ
+                        text: शनि जन्म चंद्र से पहले वाली राशि (धनु) में प्रवेश करता है, साढ़े सात वर्ष
+                          के परिश्रम और विकास के समय का आरंभ।
+                        start: '2014-11-02'
+                        end: '2023-01-17'
+                        age: 24.47
+                        intensity: major
+                        past: true
+                      - kind: antar_dasha
+                        title: राहु–शनि अंतर्दशा आरंभ
+                        text: महादशा के भीतर शनि की अंतर्दशा आरंभ होती है।
+                        start: '2017-01-14'
+                        end: '2019-11-21'
+                        age: 26.67
+                        intensity: moderate
+                        past: true
+                      disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
+                        है।
+                      remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ की
+                        सलाह का विकल्प नहीं हैं।
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -6588,12 +7686,12 @@ paths:
                         text: Donating black sesame on Saturdays is a traditional practice.
                         kind_name: Charity
                         for_text: for Shrapit Dosha
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
                         advice.
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -6644,12 +7742,12 @@ paths:
                         text: शनिवार को काले तिल का दान एक पारंपरिक उपाय है।
                         kind_name: दान
                         for_text: श्रापित दोष के लिए
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
                         है।
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -6808,7 +7906,7 @@ paths:
                       total: 337
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -6925,7 +8023,7 @@ paths:
                       total: 337
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -7193,7 +8291,7 @@ paths:
                             end: '2027-12-24T03:34:23.786553Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -7409,7 +8507,7 @@ paths:
                             end: '2027-12-24T03:34:23.786553Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -7774,7 +8872,7 @@ paths:
                       remedies_disclaimer: Remedies are traditional suggestions for reflection and are
                         optional. They are not a substitute for professional advice.
                       predictions:
-                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
+                      - prediction_id: b83085a7-4ecb-5a31-9894-bab9568d8b20
                         area: wealth
                         kind: positive
                         text: Expect money matters to move in your favour this week.
@@ -7801,7 +8899,7 @@ paths:
                       varshphal: null
                       versions:
                         engine_version: 0.4.0
-                        ruleset_version: 1.1.0
+                        ruleset_version: 1.2.0
                         template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
@@ -7809,7 +8907,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -8109,7 +9207,7 @@ paths:
                       remedies_disclaimer: उपाय पारंपरिक सुझाव हैं और वैकल्पिक हैं। ये किसी विशेषज्ञ की
                         सलाह का विकल्प नहीं हैं।
                       predictions:
-                      - prediction_id: 378f1820-c2ec-533c-bf8f-96dc98e43453
+                      - prediction_id: b83085a7-4ecb-5a31-9894-bab9568d8b20
                         area: wealth
                         kind: positive
                         text: इस सप्ताह पैसों के मामले आपके पक्ष में जा सकते हैं।
@@ -8136,7 +9234,7 @@ paths:
                       varshphal: null
                       versions:
                         engine_version: 0.4.0
-                        ruleset_version: 1.1.0
+                        ruleset_version: 1.2.0
                         template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
@@ -8144,7 +9242,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -8220,7 +9318,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
+                      question_id: 3c646dda-1d2b-5293-8605-dcdbc1eff710
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -8269,7 +9367,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 2nd house, counted from your Lagna
                             (double transit).
-                        prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
+                        prediction_id: d6d1f312-673f-5473-856f-eda1ede73849
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -8290,7 +9388,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 11th house, counted from your Lagna
                             (double transit).
-                        prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
+                        prediction_id: 28a31a73-a7f4-5aec-9fdc-d71f3d338203
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -8313,7 +9411,7 @@ paths:
                         - key: reason.dasha
                           text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                             of this topic.'
-                        prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
+                        prediction_id: 19bf5831-e7d8-5afd-895b-d9deba68eb57
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Saturn, lord of your 7th house, is with a malefic planet; results may take
@@ -8360,13 +9458,13 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - b3e09c26-bfba-5047-923c-d0c0280e0c68
-                      - ddc12887-9d80-5f45-8e49-adf758c1b720
-                      - c5c1d48e-980d-5062-9c09-725346f1d964
+                      - d6d1f312-673f-5473-856f-eda1ede73849
+                      - 28a31a73-a7f4-5aec-9fdc-d71f3d338203
+                      - 19bf5831-e7d8-5afd-895b-d9deba68eb57
                       working: null
                       versions:
                         engine_version: 0.4.0
-                        ruleset_version: 1.1.0
+                        ruleset_version: 1.2.0
                         template_version: 1.3.0
                         model_version: none
                         timing_version: timing-2
@@ -8377,7 +9475,7 @@ paths:
                       about: self
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -8386,7 +9484,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
+                      question_id: f8bf67c1-62f5-54df-998e-ee5c8b536010
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -8435,7 +9533,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                             गोचर)।
-                        prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
+                        prediction_id: d6d1f312-673f-5473-856f-eda1ede73849
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -8455,7 +9553,7 @@ paths:
                           text: आपकी कुंडली का मालव्य योग (चंद्र से) इस अवधि में सक्रिय है।
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा गोचर)।
-                        prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
+                        prediction_id: 28a31a73-a7f4-5aec-9fdc-d71f3d338203
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -8477,7 +9575,7 @@ paths:
                             गोचर)।
                         - key: reason.dasha
                           text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
+                        prediction_id: 19bf5831-e7d8-5afd-895b-d9deba68eb57
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -8524,13 +9622,13 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - b3e09c26-bfba-5047-923c-d0c0280e0c68
-                      - ddc12887-9d80-5f45-8e49-adf758c1b720
-                      - c5c1d48e-980d-5062-9c09-725346f1d964
+                      - d6d1f312-673f-5473-856f-eda1ede73849
+                      - 28a31a73-a7f4-5aec-9fdc-d71f3d338203
+                      - 19bf5831-e7d8-5afd-895b-d9deba68eb57
                       working: null
                       versions:
                         engine_version: 0.4.0
-                        ruleset_version: 1.1.0
+                        ruleset_version: 1.2.0
                         template_version: 1.3.0
                         model_version: none
                         timing_version: timing-2
@@ -8541,7 +9639,7 @@ paths:
                       about: self
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -8614,10 +9712,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
+                      - question_id: 3c646dda-1d2b-5293-8605-dcdbc1eff710
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
+                          question_id: 3c646dda-1d2b-5293-8605-dcdbc1eff710
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -8666,7 +9764,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
+                            prediction_id: d6d1f312-673f-5473-856f-eda1ede73849
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -8687,7 +9785,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
+                            prediction_id: 28a31a73-a7f4-5aec-9fdc-d71f3d338203
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -8710,7 +9808,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
+                            prediction_id: 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -8757,13 +9855,13 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
-                          - ddc12887-9d80-5f45-8e49-adf758c1b720
-                          - c5c1d48e-980d-5062-9c09-725346f1d964
+                          - d6d1f312-673f-5473-856f-eda1ede73849
+                          - 28a31a73-a7f4-5aec-9fdc-d71f3d338203
+                          - 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           working: null
                           versions:
                             engine_version: 0.4.0
-                            ruleset_version: 1.1.0
+                            ruleset_version: 1.2.0
                             template_version: 1.3.0
                             model_version: none
                             timing_version: timing-2
@@ -8775,7 +9873,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -8785,10 +9883,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
+                      - question_id: f8bf67c1-62f5-54df-998e-ee5c8b536010
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
+                          question_id: f8bf67c1-62f5-54df-998e-ee5c8b536010
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -8837,7 +9935,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
+                            prediction_id: d6d1f312-673f-5473-856f-eda1ede73849
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -8858,7 +9956,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
+                            prediction_id: 28a31a73-a7f4-5aec-9fdc-d71f3d338203
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -8880,7 +9978,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
+                            prediction_id: 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -8927,13 +10025,13 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
-                          - ddc12887-9d80-5f45-8e49-adf758c1b720
-                          - c5c1d48e-980d-5062-9c09-725346f1d964
+                          - d6d1f312-673f-5473-856f-eda1ede73849
+                          - 28a31a73-a7f4-5aec-9fdc-d71f3d338203
+                          - 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           working: null
                           versions:
                             engine_version: 0.4.0
-                            ruleset_version: 1.1.0
+                            ruleset_version: 1.2.0
                             template_version: 1.3.0
                             model_version: none
                             timing_version: timing-2
@@ -8945,7 +10043,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -9032,7 +10130,7 @@ paths:
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -9052,7 +10150,7 @@ paths:
                       created_at: '2026-11-01T09:20:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -9139,7 +10237,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -9161,7 +10259,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -9281,7 +10379,7 @@ paths:
                         created_at: '2026-11-01T09:20:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -9320,7 +10418,7 @@ paths:
                         created_at: '2026-11-01T09:20:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -9724,7 +10822,7 @@ paths:
                       varshphal: null
                       versions:
                         engine_version: 0.4.0
-                        ruleset_version: 1.1.0
+                        ruleset_version: 1.2.0
                         template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
@@ -9732,7 +10830,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -10020,7 +11118,7 @@ paths:
                       varshphal: null
                       versions:
                         engine_version: 0.4.0
-                        ruleset_version: 1.1.0
+                        ruleset_version: 1.2.0
                         template_version: 1.3.0
                         model_version: none
                         scoring_version: scoring-1
@@ -10028,7 +11126,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -10202,7 +11300,7 @@ paths:
                         end: '2026-11-10T05:29:44.297168+05:30'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -10303,7 +11401,7 @@ paths:
                         end: '2026-11-10T05:29:44.297168+05:30'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -10598,7 +11696,7 @@ paths:
                         advice.
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -10844,7 +11942,7 @@ paths:
                         है।
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -10926,7 +12024,7 @@ paths:
                       recorded_at: '2026-11-17T08:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -10941,7 +12039,7 @@ paths:
                       recorded_at: '2026-11-17T08:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11019,7 +12117,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11039,7 +12137,7 @@ paths:
                       next_cursor: null
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11112,7 +12210,7 @@ paths:
                       recorded_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11130,7 +12228,7 @@ paths:
                       recorded_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11198,7 +12296,7 @@ paths:
                       deletion_days: 30
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11227,7 +12325,7 @@ paths:
                       deletion_days: 30
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11278,7 +12376,7 @@ paths:
                       privacy_accepted_at: '2026-11-01T09:10:30Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11300,7 +12398,7 @@ paths:
                       privacy_accepted_at: '2026-11-01T09:10:30Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11347,7 +12445,7 @@ paths:
                       firebase_user_deleted: false
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11361,7 +12459,7 @@ paths:
                       firebase_user_deleted: false
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11428,7 +12526,7 @@ paths:
                       privacy_accepted_at: '2026-11-01T09:10:30Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11450,7 +12548,7 @@ paths:
                       privacy_accepted_at: '2026-11-01T09:10:30Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11498,7 +12596,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11512,7 +12610,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11576,7 +12674,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11590,7 +12688,7 @@ paths:
                       updated_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -11700,10 +12798,10 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
-                      - question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
+                      - question_id: 3c646dda-1d2b-5293-8605-dcdbc1eff710
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
+                          question_id: 3c646dda-1d2b-5293-8605-dcdbc1eff710
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -11752,7 +12850,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
+                            prediction_id: d6d1f312-673f-5473-856f-eda1ede73849
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -11773,7 +12871,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
+                            prediction_id: 28a31a73-a7f4-5aec-9fdc-d71f3d338203
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -11796,7 +12894,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
+                            prediction_id: 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -11843,13 +12941,13 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
-                          - ddc12887-9d80-5f45-8e49-adf758c1b720
-                          - c5c1d48e-980d-5062-9c09-725346f1d964
+                          - d6d1f312-673f-5473-856f-eda1ede73849
+                          - 28a31a73-a7f4-5aec-9fdc-d71f3d338203
+                          - 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           working: null
                           versions:
                             engine_version: 0.4.0
-                            ruleset_version: 1.1.0
+                            ruleset_version: 1.2.0
                             template_version: 1.3.0
                             model_version: none
                             timing_version: timing-2
@@ -11877,7 +12975,7 @@ paths:
                           version: 2026-11-v1
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -11949,10 +13047,10 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
-                      - question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
+                      - question_id: f8bf67c1-62f5-54df-998e-ee5c8b536010
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
+                          question_id: f8bf67c1-62f5-54df-998e-ee5c8b536010
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -12001,7 +13099,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
+                            prediction_id: d6d1f312-673f-5473-856f-eda1ede73849
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -12022,7 +13120,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
+                            prediction_id: 28a31a73-a7f4-5aec-9fdc-d71f3d338203
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -12044,7 +13142,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
+                            prediction_id: 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -12091,13 +13189,13 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
-                          - ddc12887-9d80-5f45-8e49-adf758c1b720
-                          - c5c1d48e-980d-5062-9c09-725346f1d964
+                          - d6d1f312-673f-5473-856f-eda1ede73849
+                          - 28a31a73-a7f4-5aec-9fdc-d71f3d338203
+                          - 19bf5831-e7d8-5afd-895b-d9deba68eb57
                           working: null
                           versions:
                             engine_version: 0.4.0
-                            ruleset_version: 1.1.0
+                            ruleset_version: 1.2.0
                             template_version: 1.3.0
                             model_version: none
                             timing_version: timing-2
@@ -12125,7 +13223,7 @@ paths:
                           version: 2026-11-v1
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -12170,7 +13268,7 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -12187,7 +13285,7 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -12253,7 +13351,7 @@ paths:
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: en
@@ -12269,7 +13367,7 @@ paths:
                       created_at: '2026-11-10T06:00:00Z'
                     meta:
                       engine_version: 0.4.0
-                      ruleset_version: 1.1.0
+                      ruleset_version: 1.2.0
                       template_version: 1.3.0
                       model_version: none
                       language: hi
@@ -12789,6 +13887,78 @@ components:
       - timezone
       title: BirthPlace
       description: Place of birth (from /v1/places/search, or entered manually).
+    BirthReport:
+      properties:
+        report_version:
+          type: string
+          title: Report Version
+        language:
+          type: string
+          title: Language
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        summary:
+          $ref: '#/components/schemas/ReportSummary'
+        doshas:
+          items:
+            $ref: '#/components/schemas/DoshaSection'
+          type: array
+          title: Doshas
+        yogas:
+          items:
+            $ref: '#/components/schemas/YogaSection'
+          type: array
+          title: Yogas
+        sade_sati:
+          items:
+            $ref: '#/components/schemas/SadeSatiOut'
+          type: array
+          title: Sade Sati
+        dhaiya:
+          items:
+            $ref: '#/components/schemas/DhaiyaOut'
+          type: array
+          title: Dhaiya
+        key_events:
+          items:
+            $ref: '#/components/schemas/KeyEventOut'
+          type: array
+          title: Key Events
+        disclaimer:
+          type: string
+          title: Disclaimer
+        remedies_disclaimer:
+          type: string
+          title: Remedies Disclaimer
+      additionalProperties: false
+      type: object
+      required:
+      - report_version
+      - language
+      - as_of
+      - summary
+      - doshas
+      - yogas
+      - sade_sati
+      - dhaiya
+      - key_events
+      - disclaimer
+      - remedies_disclaimer
+      title: BirthReport
+    BirthReportResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/BirthReport'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: BirthReportResponse
     BirthTimeAccuracy:
       type: string
       enum:
@@ -13377,6 +14547,41 @@ components:
       - meta
       - data
       title: DeviceResponse
+    DhaiyaOut:
+      properties:
+        kind:
+          type: string
+          enum:
+          - kantaka
+          - ashtama
+          title: Kind
+        name:
+          type: string
+          title: Name
+        start:
+          type: string
+          format: date
+          title: Start
+        end:
+          type: string
+          format: date
+          title: End
+        age_start:
+          type: number
+          title: Age Start
+        current:
+          type: boolean
+          title: Current
+      additionalProperties: false
+      type: object
+      required:
+      - kind
+      - name
+      - start
+      - end
+      - age_start
+      - current
+      title: DhaiyaOut
     Dignity:
       type: string
       enum:
@@ -13431,6 +14636,56 @@ components:
       - meta
       - data
       title: DoshaListResponse
+    DoshaSection:
+      properties:
+        group:
+          type: string
+          title: Group
+        name:
+          type: string
+          title: Name
+        status:
+          type: string
+          enum:
+          - present
+          - mild
+          - cancelled
+          - absent
+          title: Status
+        status_text:
+          type: string
+          title: Status Text
+        details:
+          items:
+            type: string
+          type: array
+          title: Details
+          description: Facts specific to this dosha (e.g. Mars per reference)
+        rules:
+          items:
+            $ref: '#/components/schemas/ReportRule'
+          type: array
+          title: Rules
+        note:
+          title: Note
+          type: string
+          nullable: true
+        remedies:
+          items:
+            type: string
+          type: array
+          title: Remedies
+      additionalProperties: false
+      type: object
+      required:
+      - group
+      - name
+      - status
+      - status_text
+      - details
+      - rules
+      - remedies
+      title: DoshaSection
     DoubleTransitOut:
       properties:
         month:
@@ -14121,6 +15376,51 @@ components:
       - kind
       - text
       title: KeyDateOut
+    KeyEventOut:
+      properties:
+        kind:
+          type: string
+          title: Kind
+        title:
+          type: string
+          title: Title
+        text:
+          type: string
+          title: Text
+        start:
+          type: string
+          format: date
+          title: Start
+        end:
+          title: End
+          type: string
+          format: date
+          nullable: true
+        age:
+          type: number
+          title: Age
+        intensity:
+          type: string
+          enum:
+          - major
+          - moderate
+          - minor
+          title: Intensity
+        past:
+          type: boolean
+          title: Past
+      additionalProperties: false
+      type: object
+      required:
+      - kind
+      - title
+      - text
+      - start
+      - end
+      - age
+      - intensity
+      - past
+      title: KeyEventOut
     KootaResult:
       properties:
         koota:
@@ -16343,6 +17643,116 @@ components:
       - planet
       - text
       title: RemedyOut
+    ReportRule:
+      properties:
+        rule_id:
+          type: string
+          title: Rule Id
+        name:
+          type: string
+          title: Name
+        strength:
+          type: number
+          maximum: 1.0
+          minimum: 0.0
+          title: Strength
+        strength_level:
+          type: string
+          title: Strength Level
+          description: strong / moderate / weak / cancelled
+        cancelled:
+          type: boolean
+          title: Cancelled
+        notable:
+          type: boolean
+          title: Notable
+        secondary:
+          type: boolean
+          title: Secondary
+          description: Shown, never notable (e.g. Mahapurusha from the Moon)
+        planets:
+          items:
+            type: string
+          type: array
+          title: Planets
+        reasons:
+          items:
+            type: string
+          type: array
+          title: Reasons
+        cancellations:
+          items:
+            type: string
+          type: array
+          title: Cancellations
+        interpretation:
+          type: string
+          title: Interpretation
+        timing:
+          title: Timing
+          description: Next activating dasha period, if any
+          type: string
+          nullable: true
+        source:
+          type: string
+          title: Source
+      additionalProperties: false
+      type: object
+      required:
+      - rule_id
+      - name
+      - strength
+      - strength_level
+      - cancelled
+      - notable
+      - secondary
+      - planets
+      - reasons
+      - cancellations
+      - interpretation
+      - timing
+      - source
+      title: ReportRule
+      description: One matched rule inside a section.
+    ReportSummary:
+      properties:
+        doshas_present:
+          type: integer
+          title: Doshas Present
+        doshas_mild:
+          type: integer
+          title: Doshas Mild
+        doshas_cancelled:
+          type: integer
+          title: Doshas Cancelled
+        yogas_present:
+          type: integer
+          title: Yogas Present
+        yogas_notable:
+          type: integer
+          title: Yogas Notable
+        sade_sati_now:
+          type: boolean
+          title: Sade Sati Now
+        sade_sati_text:
+          type: string
+          title: Sade Sati Text
+        next_event:
+          title: Next Event
+          type: string
+          nullable: true
+      additionalProperties: false
+      type: object
+      required:
+      - doshas_present
+      - doshas_mild
+      - doshas_cancelled
+      - yogas_present
+      - yogas_notable
+      - sade_sati_now
+      - sade_sati_text
+      - next_event
+      title: ReportSummary
     RoleOut:
       properties:
         kind:
@@ -16400,6 +17810,68 @@ components:
       type: object
       title: RuleSettings
       description: Switches for alternative definitions (ADR 0005).
+    SadeSatiOut:
+      properties:
+        number:
+          type: integer
+          title: Number
+        start:
+          type: string
+          format: date
+          title: Start
+        end:
+          type: string
+          format: date
+          title: End
+        age_start:
+          type: number
+          title: Age Start
+        age_end:
+          type: number
+          title: Age End
+        current:
+          type: boolean
+          title: Current
+        past:
+          type: boolean
+          title: Past
+        phases:
+          items:
+            $ref: '#/components/schemas/SadeSatiPhaseOut'
+          type: array
+          title: Phases
+      additionalProperties: false
+      type: object
+      required:
+      - number
+      - start
+      - end
+      - age_start
+      - age_end
+      - current
+      - past
+      - phases
+      title: SadeSatiOut
+    SadeSatiPhaseOut:
+      properties:
+        phase:
+          type: integer
+          title: Phase
+        start:
+          type: string
+          format: date
+          title: Start
+        end:
+          type: string
+          format: date
+          title: End
+      additionalProperties: false
+      type: object
+      required:
+      - phase
+      - start
+      - end
+      title: SadeSatiPhaseOut
     SaturnPhase:
       properties:
         kind:
@@ -17050,6 +18522,35 @@ components:
       - meta
       - data
       title: YogaListResponse
+    YogaSection:
+      properties:
+        group:
+          type: string
+          title: Group
+        name:
+          type: string
+          title: Name
+        present:
+          type: integer
+          title: Present
+        notable:
+          type: integer
+          title: Notable
+        rules:
+          items:
+            $ref: '#/components/schemas/ReportRule'
+          type: array
+          title: Rules
+          description: Strongest first; cancelled last
+      additionalProperties: false
+      type: object
+      required:
+      - group
+      - name
+      - present
+      - notable
+      - rules
+      title: YogaSection
     api__schemas__responses__Versions:
       properties:
         engine_version:

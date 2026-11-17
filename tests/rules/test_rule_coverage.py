@@ -58,7 +58,7 @@ def test_library_size() -> None:
     assert families.count("lordship") == 144
     assert families.count("placement") == 108
     assert sum(r.spec.id.startswith("dosha.kaal_sarp.") for r in LIB.rules) == 12
-    assert 300 <= len(LIB.rules) <= 330
+    assert 300 <= len(LIB.rules) <= 360
 
 
 @pytest.mark.parametrize("rule_id", sorted(WITNESSES))
