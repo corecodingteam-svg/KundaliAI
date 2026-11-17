@@ -8220,7 +8220,7 @@ paths:
                   summary: English
                   value:
                     data:
-                      question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
+                      question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
                       text: When will I get married?
                       language: en
                       as_of: '2026-11-10'
@@ -8242,11 +8242,11 @@ paths:
                       refusal: null
                       range_start: '2026-12-01'
                       range_end: '2031-11-30'
-                      summary: For marriage, December 2026 – January 2027 shows the best support in the
-                        range, though the indications are moderate.
+                      summary: Support for marriage is mild in this range. December 2026 – January 2027
+                        is the relatively better window.
                       likelihood:
-                        label: moderate
-                        text: Moderate supporting indicators
+                        label: weak
+                        text: Weak supporting indicators
                       windows:
                       - rank: 1
                         start: '2026-12-01'
@@ -8255,8 +8255,9 @@ paths:
                         end_month: 2027-01
                         period: December 2026 – January 2027
                         score: 73
-                        confidence: moderate
-                        confidence_label: Moderate indicators
+                        confidence: weak
+                        confidence_label: Weak indicators
+                        close_to_best: false
                         reasons:
                         - key: reason.dasha
                           text: 'Rahu–Sun dasha period: Sun is placed in your 11th house.'
@@ -8268,7 +8269,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 2nd house, counted from your Lagna
                             (double transit).
-                        prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
+                        prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -8276,8 +8277,9 @@ paths:
                         end_month: 2027-05
                         period: April 2027 – May 2027
                         score: 70
-                        confidence: moderate
-                        confidence_label: Moderate indicators
+                        confidence: weak
+                        confidence_label: Weak indicators
+                        close_to_best: false
                         reasons:
                         - key: reason.dasha
                           text: 'Rahu–Sun dasha period: Sun is placed in your 11th house.'
@@ -8288,7 +8290,7 @@ paths:
                         - key: reason.double_transit
                           text: Jupiter and Saturn both influence your 11th house, counted from your Lagna
                             (double transit).
-                        prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
+                        prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -8296,8 +8298,9 @@ paths:
                         end_month: 2031-05
                         period: March 2031 – May 2031
                         score: 66
-                        confidence: moderate
-                        confidence_label: Moderate indicators
+                        confidence: weak
+                        confidence_label: Weak indicators
+                        close_to_best: false
                         reasons:
                         - key: reason.bindus_high
                           text: Jupiter transits Sagittarius, a sign with 7 Ashtakavarga bindus in its
@@ -8310,7 +8313,7 @@ paths:
                         - key: reason.dasha
                           text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                             of this topic.'
-                        prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
+                        prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: Saturn, lord of your 7th house, is with a malefic planet; results may take
@@ -8357,16 +8360,16 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 32c27fb9-d963-5d8d-8909-641b188993c7
-                      - 882a72ee-ec41-51aa-8afb-0819b11f1878
-                      - 465e96da-96e7-53cb-b172-9f12c77d4461
+                      - b3e09c26-bfba-5047-923c-d0c0280e0c68
+                      - ddc12887-9d80-5f45-8e49-adf758c1b720
+                      - c5c1d48e-980d-5062-9c09-725346f1d964
                       working: null
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
                         template_version: 1.3.0
                         model_version: none
-                        timing_version: timing-1
+                        timing_version: timing-2
                         topics_version: 1.1.0
                         intake_version: intake-2
                       disclaimer: Astrological guidance only. This is not medical, legal or financial
@@ -8383,7 +8386,7 @@ paths:
                   summary: Hindi (हिन्दी)
                   value:
                     data:
-                      question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
+                      question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
                       text: मेरी शादी कब होगी?
                       language: hi
                       as_of: '2026-11-10'
@@ -8405,11 +8408,11 @@ paths:
                       refusal: null
                       range_start: '2026-12-01'
                       range_end: '2031-11-30'
-                      summary: मध्यम संकेत विवाह के लिए दिसंबर 2026 – जनवरी 2027 को अच्छी अवधि बताते हैं;
-                        अन्य अवधियाँ नीचे दी गई हैं।
+                      summary: इस अवधि में विवाह के लिए कोई मज़बूत समय नहीं दिखता; कमज़ोर अवधियों में
+                        दिसंबर 2026 – जनवरी 2027 सबसे सहायक है।
                       likelihood:
-                        label: moderate
-                        text: मध्यम सहायक संकेत
+                        label: weak
+                        text: कमज़ोर सहायक संकेत
                       windows:
                       - rank: 1
                         start: '2026-12-01'
@@ -8418,8 +8421,9 @@ paths:
                         end_month: 2027-01
                         period: दिसंबर 2026 – जनवरी 2027
                         score: 73
-                        confidence: moderate
-                        confidence_label: मध्यम संकेत
+                        confidence: weak
+                        confidence_label: कमज़ोर संकेत
+                        close_to_best: false
                         reasons:
                         - key: reason.dasha
                           text: राहु–सूर्य की दशा चलेगी; सूर्य आपके एकादश भाव में स्थित है।
@@ -8431,7 +8435,7 @@ paths:
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                             गोचर)।
-                        prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
+                        prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
                       - rank: 2
                         start: '2027-04-01'
                         end: '2027-05-31'
@@ -8439,8 +8443,9 @@ paths:
                         end_month: 2027-05
                         period: अप्रैल 2027 – मई 2027
                         score: 70
-                        confidence: moderate
-                        confidence_label: मध्यम संकेत
+                        confidence: weak
+                        confidence_label: कमज़ोर संकेत
+                        close_to_best: false
                         reasons:
                         - key: reason.dasha
                           text: राहु–सूर्य की दशा चलेगी; सूर्य आपके एकादश भाव में स्थित है।
@@ -8450,7 +8455,7 @@ paths:
                           text: आपकी कुंडली का मालव्य योग (चंद्र से) इस अवधि में सक्रिय है।
                         - key: reason.double_transit
                           text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा गोचर)।
-                        prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
+                        prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
                       - rank: 3
                         start: '2031-03-01'
                         end: '2031-05-31'
@@ -8458,8 +8463,9 @@ paths:
                         end_month: 2031-05
                         period: मार्च 2031 – मई 2031
                         score: 66
-                        confidence: moderate
-                        confidence_label: मध्यम संकेत
+                        confidence: weak
+                        confidence_label: कमज़ोर संकेत
+                        close_to_best: false
                         reasons:
                         - key: reason.bindus_high
                           text: गुरु धनु में गोचर करता है, जहाँ उसके अष्टकवर्ग में 7 बिंदु हैं, जो सहयोग
@@ -8471,7 +8477,7 @@ paths:
                             गोचर)।
                         - key: reason.dasha
                           text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                        prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
+                        prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
                       delaying_factors:
                       - key: delay.lord_afflicted
                         text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -8518,16 +8524,16 @@ paths:
                         score: 55
                         window: null
                       prediction_ids:
-                      - 32c27fb9-d963-5d8d-8909-641b188993c7
-                      - 882a72ee-ec41-51aa-8afb-0819b11f1878
-                      - 465e96da-96e7-53cb-b172-9f12c77d4461
+                      - b3e09c26-bfba-5047-923c-d0c0280e0c68
+                      - ddc12887-9d80-5f45-8e49-adf758c1b720
+                      - c5c1d48e-980d-5062-9c09-725346f1d964
                       working: null
                       versions:
                         engine_version: 0.4.0
                         ruleset_version: 1.1.0
                         template_version: 1.3.0
                         model_version: none
-                        timing_version: timing-1
+                        timing_version: timing-2
                         topics_version: 1.1.0
                         intake_version: intake-2
                       disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
@@ -8608,10 +8614,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
+                      - question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
+                          question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -8633,11 +8639,11 @@ paths:
                           refusal: null
                           range_start: '2026-12-01'
                           range_end: '2031-11-30'
-                          summary: For marriage, December 2026 – January 2027 shows the best support in
-                            the range, though the indications are moderate.
+                          summary: Support for marriage is mild in this range. December 2026 – January
+                            2027 is the relatively better window.
                           likelihood:
-                            label: moderate
-                            text: Moderate supporting indicators
+                            label: weak
+                            text: Weak supporting indicators
                           windows:
                           - rank: 1
                             start: '2026-12-01'
@@ -8646,8 +8652,9 @@ paths:
                             end_month: 2027-01
                             period: December 2026 – January 2027
                             score: 73
-                            confidence: moderate
-                            confidence_label: Moderate indicators
+                            confidence: weak
+                            confidence_label: Weak indicators
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: 'Rahu–Sun dasha period: Sun is placed in your 11th house.'
@@ -8659,7 +8666,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
+                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -8667,8 +8674,9 @@ paths:
                             end_month: 2027-05
                             period: April 2027 – May 2027
                             score: 70
-                            confidence: moderate
-                            confidence_label: Moderate indicators
+                            confidence: weak
+                            confidence_label: Weak indicators
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: 'Rahu–Sun dasha period: Sun is placed in your 11th house.'
@@ -8679,7 +8687,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
+                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -8687,8 +8695,9 @@ paths:
                             end_month: 2031-05
                             period: March 2031 – May 2031
                             score: 66
-                            confidence: moderate
-                            confidence_label: Moderate indicators
+                            confidence: weak
+                            confidence_label: Weak indicators
+                            close_to_best: false
                             reasons:
                             - key: reason.bindus_high
                               text: Jupiter transits Sagittarius, a sign with 7 Ashtakavarga bindus in
@@ -8701,7 +8710,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
+                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -8748,16 +8757,16 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 32c27fb9-d963-5d8d-8909-641b188993c7
-                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
-                          - 465e96da-96e7-53cb-b172-9f12c77d4461
+                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
+                          - ddc12887-9d80-5f45-8e49-adf758c1b720
+                          - c5c1d48e-980d-5062-9c09-725346f1d964
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
                             template_version: 1.3.0
                             model_version: none
-                            timing_version: timing-1
+                            timing_version: timing-2
                             topics_version: 1.1.0
                             intake_version: intake-2
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
@@ -8776,10 +8785,10 @@ paths:
                   value:
                     data:
                       items:
-                      - question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
+                      - question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
+                          question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -8801,11 +8810,11 @@ paths:
                           refusal: null
                           range_start: '2026-12-01'
                           range_end: '2031-11-30'
-                          summary: मध्यम संकेत विवाह के लिए दिसंबर 2026 – जनवरी 2027 को अच्छी अवधि बताते
-                            हैं; अन्य अवधियाँ नीचे दी गई हैं।
+                          summary: इस अवधि में विवाह के लिए कोई मज़बूत समय नहीं दिखता; कमज़ोर अवधियों
+                            में दिसंबर 2026 – जनवरी 2027 सबसे सहायक है।
                           likelihood:
-                            label: moderate
-                            text: मध्यम सहायक संकेत
+                            label: weak
+                            text: कमज़ोर सहायक संकेत
                           windows:
                           - rank: 1
                             start: '2026-12-01'
@@ -8814,8 +8823,9 @@ paths:
                             end_month: 2027-01
                             period: दिसंबर 2026 – जनवरी 2027
                             score: 73
-                            confidence: moderate
-                            confidence_label: मध्यम संकेत
+                            confidence: weak
+                            confidence_label: कमज़ोर संकेत
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: राहु–सूर्य की दशा चलेगी; सूर्य आपके एकादश भाव में स्थित है।
@@ -8827,7 +8837,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
+                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -8835,8 +8845,9 @@ paths:
                             end_month: 2027-05
                             period: अप्रैल 2027 – मई 2027
                             score: 70
-                            confidence: moderate
-                            confidence_label: मध्यम संकेत
+                            confidence: weak
+                            confidence_label: कमज़ोर संकेत
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: राहु–सूर्य की दशा चलेगी; सूर्य आपके एकादश भाव में स्थित है।
@@ -8847,7 +8858,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
+                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -8855,8 +8866,9 @@ paths:
                             end_month: 2031-05
                             period: मार्च 2031 – मई 2031
                             score: 66
-                            confidence: moderate
-                            confidence_label: मध्यम संकेत
+                            confidence: weak
+                            confidence_label: कमज़ोर संकेत
+                            close_to_best: false
                             reasons:
                             - key: reason.bindus_high
                               text: गुरु धनु में गोचर करता है, जहाँ उसके अष्टकवर्ग में 7 बिंदु हैं, जो
@@ -8868,7 +8880,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
+                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -8915,16 +8927,16 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 32c27fb9-d963-5d8d-8909-641b188993c7
-                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
-                          - 465e96da-96e7-53cb-b172-9f12c77d4461
+                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
+                          - ddc12887-9d80-5f45-8e49-adf758c1b720
+                          - c5c1d48e-980d-5062-9c09-725346f1d964
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
                             template_version: 1.3.0
                             model_version: none
-                            timing_version: timing-1
+                            timing_version: timing-2
                             topics_version: 1.1.0
                             intake_version: intake-2
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
@@ -11688,10 +11700,10 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
-                      - question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
+                      - question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 1be7c125-2275-56b5-bf91-6645ccc96966
+                          question_id: 7692f2ab-0cf5-5a24-9359-5b2cea068d70
                           text: When will I get married?
                           language: en
                           as_of: '2026-11-10'
@@ -11713,11 +11725,11 @@ paths:
                           refusal: null
                           range_start: '2026-12-01'
                           range_end: '2031-11-30'
-                          summary: For marriage, December 2026 – January 2027 shows the best support in
-                            the range, though the indications are moderate.
+                          summary: Support for marriage is mild in this range. December 2026 – January
+                            2027 is the relatively better window.
                           likelihood:
-                            label: moderate
-                            text: Moderate supporting indicators
+                            label: weak
+                            text: Weak supporting indicators
                           windows:
                           - rank: 1
                             start: '2026-12-01'
@@ -11726,8 +11738,9 @@ paths:
                             end_month: 2027-01
                             period: December 2026 – January 2027
                             score: 73
-                            confidence: moderate
-                            confidence_label: Moderate indicators
+                            confidence: weak
+                            confidence_label: Weak indicators
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: 'Rahu–Sun dasha period: Sun is placed in your 11th house.'
@@ -11739,7 +11752,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 2nd house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
+                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -11747,8 +11760,9 @@ paths:
                             end_month: 2027-05
                             period: April 2027 – May 2027
                             score: 70
-                            confidence: moderate
-                            confidence_label: Moderate indicators
+                            confidence: weak
+                            confidence_label: Weak indicators
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: 'Rahu–Sun dasha period: Sun is placed in your 11th house.'
@@ -11759,7 +11773,7 @@ paths:
                             - key: reason.double_transit
                               text: Jupiter and Saturn both influence your 11th house, counted from your
                                 Lagna (double transit).
-                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
+                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -11767,8 +11781,9 @@ paths:
                             end_month: 2031-05
                             period: March 2031 – May 2031
                             score: 66
-                            confidence: moderate
-                            confidence_label: Moderate indicators
+                            confidence: weak
+                            confidence_label: Weak indicators
+                            close_to_best: false
                             reasons:
                             - key: reason.bindus_high
                               text: Jupiter transits Sagittarius, a sign with 7 Ashtakavarga bindus in
@@ -11781,7 +11796,7 @@ paths:
                             - key: reason.dasha
                               text: 'Jupiter–Jupiter dasha period: Jupiter is natural significator (karaka)
                                 of this topic.'
-                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
+                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: Saturn, lord of your 7th house, is with a malefic planet; results may
@@ -11828,16 +11843,16 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 32c27fb9-d963-5d8d-8909-641b188993c7
-                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
-                          - 465e96da-96e7-53cb-b172-9f12c77d4461
+                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
+                          - ddc12887-9d80-5f45-8e49-adf758c1b720
+                          - c5c1d48e-980d-5062-9c09-725346f1d964
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
                             template_version: 1.3.0
                             model_version: none
-                            timing_version: timing-1
+                            timing_version: timing-2
                             topics_version: 1.1.0
                             intake_version: intake-2
                           disclaimer: Astrological guidance only. This is not medical, legal or financial
@@ -11934,10 +11949,10 @@ paths:
                         created_at: '2026-11-10T06:00:00Z'
                       feedback: []
                       questions:
-                      - question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
+                      - question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
                         created_at: '2026-11-10T06:00:00Z'
                         answer:
-                          question_id: 5f70fe0d-c7b5-53bb-aed4-97f7775b14f9
+                          question_id: 5d5f16e6-3986-5095-b42f-47428a0eae05
                           text: मेरी शादी कब होगी?
                           language: hi
                           as_of: '2026-11-10'
@@ -11959,11 +11974,11 @@ paths:
                           refusal: null
                           range_start: '2026-12-01'
                           range_end: '2031-11-30'
-                          summary: मध्यम संकेत विवाह के लिए दिसंबर 2026 – जनवरी 2027 को अच्छी अवधि बताते
-                            हैं; अन्य अवधियाँ नीचे दी गई हैं।
+                          summary: इस अवधि में विवाह के लिए कोई मज़बूत समय नहीं दिखता; कमज़ोर अवधियों
+                            में दिसंबर 2026 – जनवरी 2027 सबसे सहायक है।
                           likelihood:
-                            label: moderate
-                            text: मध्यम सहायक संकेत
+                            label: weak
+                            text: कमज़ोर सहायक संकेत
                           windows:
                           - rank: 1
                             start: '2026-12-01'
@@ -11972,8 +11987,9 @@ paths:
                             end_month: 2027-01
                             period: दिसंबर 2026 – जनवरी 2027
                             score: 73
-                            confidence: moderate
-                            confidence_label: मध्यम संकेत
+                            confidence: weak
+                            confidence_label: कमज़ोर संकेत
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: राहु–सूर्य की दशा चलेगी; सूर्य आपके एकादश भाव में स्थित है।
@@ -11985,7 +12001,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से द्वितीय भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 32c27fb9-d963-5d8d-8909-641b188993c7
+                            prediction_id: b3e09c26-bfba-5047-923c-d0c0280e0c68
                           - rank: 2
                             start: '2027-04-01'
                             end: '2027-05-31'
@@ -11993,8 +12009,9 @@ paths:
                             end_month: 2027-05
                             period: अप्रैल 2027 – मई 2027
                             score: 70
-                            confidence: moderate
-                            confidence_label: मध्यम संकेत
+                            confidence: weak
+                            confidence_label: कमज़ोर संकेत
+                            close_to_best: false
                             reasons:
                             - key: reason.dasha
                               text: राहु–सूर्य की दशा चलेगी; सूर्य आपके एकादश भाव में स्थित है।
@@ -12005,7 +12022,7 @@ paths:
                             - key: reason.double_transit
                               text: गुरु और शनि दोनों आपके लग्न से एकादश भाव को प्रभावित करते हैं (दोहरा
                                 गोचर)।
-                            prediction_id: 882a72ee-ec41-51aa-8afb-0819b11f1878
+                            prediction_id: ddc12887-9d80-5f45-8e49-adf758c1b720
                           - rank: 3
                             start: '2031-03-01'
                             end: '2031-05-31'
@@ -12013,8 +12030,9 @@ paths:
                             end_month: 2031-05
                             period: मार्च 2031 – मई 2031
                             score: 66
-                            confidence: moderate
-                            confidence_label: मध्यम संकेत
+                            confidence: weak
+                            confidence_label: कमज़ोर संकेत
+                            close_to_best: false
                             reasons:
                             - key: reason.bindus_high
                               text: गुरु धनु में गोचर करता है, जहाँ उसके अष्टकवर्ग में 7 बिंदु हैं, जो
@@ -12026,7 +12044,7 @@ paths:
                                 गोचर)।
                             - key: reason.dasha
                               text: गुरु–गुरु की दशा चलेगी; गुरु इस विषय का नैसर्गिक कारक है।
-                            prediction_id: 465e96da-96e7-53cb-b172-9f12c77d4461
+                            prediction_id: c5c1d48e-980d-5062-9c09-725346f1d964
                           delaying_factors:
                           - key: delay.lord_afflicted
                             text: सप्तम भाव का स्वामी शनि पाप ग्रह के साथ है; परिणाम में अधिक समय लग सकता
@@ -12073,16 +12091,16 @@ paths:
                             score: 55
                             window: null
                           prediction_ids:
-                          - 32c27fb9-d963-5d8d-8909-641b188993c7
-                          - 882a72ee-ec41-51aa-8afb-0819b11f1878
-                          - 465e96da-96e7-53cb-b172-9f12c77d4461
+                          - b3e09c26-bfba-5047-923c-d0c0280e0c68
+                          - ddc12887-9d80-5f45-8e49-adf758c1b720
+                          - c5c1d48e-980d-5062-9c09-725346f1d964
                           working: null
                           versions:
                             engine_version: 0.4.0
                             ruleset_version: 1.1.0
                             template_version: 1.3.0
                             model_version: none
-                            timing_version: timing-1
+                            timing_version: timing-2
                             topics_version: 1.1.0
                             intake_version: intake-2
                           disclaimer: केवल ज्योतिषीय मार्गदर्शन। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं
@@ -16896,6 +16914,11 @@ components:
         confidence_label:
           type: string
           title: Confidence Label
+        close_to_best:
+          type: boolean
+          title: Close To Best
+          description: 'Scores within the tie margin of window #1: the order is not meaningful'
+          default: false
         reasons:
           items:
             $ref: '#/components/schemas/ReasonOut'

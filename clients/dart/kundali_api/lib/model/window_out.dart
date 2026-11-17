@@ -22,6 +22,7 @@ class WindowOut {
     required this.score,
     required this.confidence,
     required this.confidenceLabel,
+    this.closeToBest = false,
     this.reasons = const [],
     required this.predictionId,
   });
@@ -52,6 +53,9 @@ class WindowOut {
 
   String confidenceLabel;
 
+  /// Scores within the tie margin of window #1: the order is not meaningful
+  bool closeToBest;
+
   List<ReasonOut> reasons;
 
   String predictionId;
@@ -67,6 +71,7 @@ class WindowOut {
     other.score == score &&
     other.confidence == confidence &&
     other.confidenceLabel == confidenceLabel &&
+    other.closeToBest == closeToBest &&
     _deepEquality.equals(other.reasons, reasons) &&
     other.predictionId == predictionId;
 
@@ -82,11 +87,12 @@ class WindowOut {
     (score.hashCode) +
     (confidence.hashCode) +
     (confidenceLabel.hashCode) +
+    (closeToBest.hashCode) +
     (reasons.hashCode) +
     (predictionId.hashCode);
 
   @override
-  String toString() => 'WindowOut[rank=$rank, start=$start, end=$end, startMonth=$startMonth, endMonth=$endMonth, period=$period, score=$score, confidence=$confidence, confidenceLabel=$confidenceLabel, reasons=$reasons, predictionId=$predictionId]';
+  String toString() => 'WindowOut[rank=$rank, start=$start, end=$end, startMonth=$startMonth, endMonth=$endMonth, period=$period, score=$score, confidence=$confidence, confidenceLabel=$confidenceLabel, closeToBest=$closeToBest, reasons=$reasons, predictionId=$predictionId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -99,6 +105,7 @@ class WindowOut {
       json[r'score'] = this.score;
       json[r'confidence'] = this.confidence;
       json[r'confidence_label'] = this.confidenceLabel;
+      json[r'close_to_best'] = this.closeToBest;
       json[r'reasons'] = this.reasons;
       json[r'prediction_id'] = this.predictionId;
     return json;
@@ -132,6 +139,7 @@ class WindowOut {
         score: mapValueOfType<int>(json, r'score')!,
         confidence: WindowOutConfidenceEnum.fromJson(json[r'confidence'])!,
         confidenceLabel: mapValueOfType<String>(json, r'confidence_label')!,
+        closeToBest: mapValueOfType<bool>(json, r'close_to_best') ?? false,
         reasons: ReasonOut.listFromJson(json[r'reasons']),
         predictionId: mapValueOfType<String>(json, r'prediction_id')!,
       );

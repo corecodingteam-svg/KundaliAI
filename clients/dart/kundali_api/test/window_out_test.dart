@@ -65,6 +65,12 @@ void main() {
       // TODO
     });
 
+    // Scores within the tie margin of window #1: the order is not meaningful
+    // bool closeToBest (default value: false)
+    test('to test the property `closeToBest`', () async {
+      // TODO
+    });
+
     // List<ReasonOut> reasons (default value: const [])
     test('to test the property `reasons`', () async {
       // TODO

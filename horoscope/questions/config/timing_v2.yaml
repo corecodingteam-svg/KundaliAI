@@ -1,0 +1,95 @@
+# Question timing weights (Stage 7A, ADR 0009). Versioned data, not code:
+# the Stage 7 learning layer may propose timing_v2.yaml with tuned factor
+# weights (shadow mode first, like scoring_v1.yaml). horoscope/questions/
+# timing.py loads the file named by KUNDALI_TIMING_CONFIG (default this one)
+# and every answer reports `timing_version`.
+version: timing-2
+# timing-2 (2026-11-17, docs/reports/prediction-audit.md): same weights as
+# timing-1; confidence labels recalibrated on 3,000 random births (seed
+# 424242, 44,666 windows) to ~20% strong / ~50% moderate / ~30% weak windows
+# (timing-1 gave 33% / 64% / 3%); labels capped by birth-time accuracy;
+# windows within 2 points of the best are marked close to the best (in 52%
+# of answers #1 and #2 differ by less than 2 points).
+
+# Range of months searched (from the month after "as of").
+range_months: {default: 60, max: 180, outlook_default: 12}
+# Dasha / transit samples per month (days of the month, at 12:00 IST).
+sample_days: [5, 15, 25]
+
+# Significators (ranked by strength). A planet's raw score is the sum of
+# role weight x house relevance over its roles, times (0.75 + 0.5 x
+# strength), strength 0-1 from dignity, combustion and Navamsa support
+# (rules.findings.planet_strength).
+significator_roles:
+  occupant: 1.0       # sits in a relevant house
+  lord: 1.0           # rules a relevant house
+  aspect: 0.5         # aspects a relevant house (Parashari sign aspects)
+  star_lord: 0.5      # nakshatra lord of an occupant or of the lord
+  karaka: 0.75        # natural significator of the topic
+  varga: 0.35         # lord / occupant of the primary house in the topic's varga
+  node_agent: 0.5     # Rahu/Ketu act for their sign lord when it is a significator
+
+# Afflicting planets: natural malefics occupying or aspecting the primary
+# house, or conjunct its lord. Their dashas pull the month down unless they
+# are also strong significators.
+malefics: [saturn, mars, rahu, ketu, sun]
+
+# Month score factors (each about -1..1; dasha, double_transit and bindus are
+# centred on their expected value for the chart, so a typical month is ~50)
+# and their weights:
+#   raw = sum(weight x factor); score = 50 + 50 tanh(raw / scale)
+factor_weight:
+  dasha: 1.0            # Maha / Antar / Pratyantar lords that are significators
+  double_transit: 0.8   # Jupiter and Saturn both on the house or its lord
+  bindus: 0.3           # Ashtakavarga bindus of the transiting planet's sign
+  rules: 0.4            # supporting / obstructing rules active in the month
+  prior: 0.3            # plausibility (age) prior, never decisive on its own
+scale: 1.2
+
+dasha:
+  level_weight: {1: 0.25, 2: 0.45, 3: 0.30}
+  affliction: 0.5       # afflicting lord: minus this x its affliction (0-1)
+  connection_bonus: 0.2 # Maha and Antar lords are both significators
+
+double_transit:
+  ref_weight: {lagna: 1.0, moon: 0.5}
+  both: 1.0
+  jupiter_only: 0.35
+  saturn_only: 0.2
+
+bindus:
+  planets: [jupiter, saturn]
+  sav_weight: 0.5       # (SAV of the sign - 28) / 12 x this, added
+
+rules:
+  listed_weight: 1.0    # rules named by the topic file
+  area_weight: 0.4      # other non-routine rules of the topic's life area
+
+# Windows: seed at the best month, grow while neighbours stay within
+# grow_delta points of the seed, up to max_months; then the next best ...
+windows:
+  count: 3
+  max_months: 6
+  grow_delta: 6
+  buffer_months: 1      # months kept free between windows
+  min_evidence: 0.15    # months whose score without the prior is below this are not window seeds
+confidence:
+  # Relative labels: "strong" = among the best-supported windows across many
+  # charts; never a probability. Recalibrate with
+  # `scripts/prediction_audit.py --calibrate` whenever weights change.
+  strong: {min_score: 81.2, min_dasha: 0.2, min_double_transit: 0.15}
+  moderate: {min_score: 74.5}
+  # Highest label per birth-time accuracy: a +-15 min shift changes 12-19% of
+  # labels and moves the best window by over a year in 25-29% of answers.
+  time_cap: {exact: strong, approx_15min: moderate, approx_1hr: weak, unknown: weak}
+  tie_margin: 2.0
+# "Will" questions and period outlooks: label from the best window.
+
+# Backtest (scripts/run_backtest.py, console Backtest page).
+backtest:
+  years_before: [2, 5]
+  range_factor: 2         # search range = range_factor x years_before (event mid-range)
+  min_reliable: 30        # fewer events: "not yet reliable"
+  bootstrap: 1000
+  seed: 7
+  confidence: 0.95

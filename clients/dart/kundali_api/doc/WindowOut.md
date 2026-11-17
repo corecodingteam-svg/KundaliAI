@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **score** | **int** | Relative score (50 = a typical month) | 
 **confidence** | **String** |  | 
 **confidenceLabel** | **String** |  | 
+**closeToBest** | **bool** | Scores within the tie margin of window #1: the order is not meaningful | [optional] [default to false]
 **reasons** | [**List<ReasonOut>**](ReasonOut.md) |  | [default to const []]
 **predictionId** | **String** |  | 
 

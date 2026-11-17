@@ -74,6 +74,10 @@ class WindowOut(_Out):
     score: int = Field(ge=0, le=100, description="Relative score (50 = a typical month)")
     confidence: Label
     confidence_label: str
+    close_to_best: bool = Field(
+        default=False,
+        description="Scores within the tie margin of window #1: the order is not meaningful",
+    )
     reasons: list[ReasonOut]
     prediction_id: UUID
 

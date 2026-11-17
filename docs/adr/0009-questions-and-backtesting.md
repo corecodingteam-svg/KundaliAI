@@ -314,3 +314,23 @@ Method:
 - Importer errors are codes with English and Hindi messages
   (`import_error.*`); the command line prints the English.
 
+## Addendum (2026-11-17): timing-2 after the prediction audit
+
+`scripts/prediction_audit.py` (no ground truth, 10,000 random births;
+findings in `docs/reports/prediction-audit-findings.md`) showed inflated
+labels, strong sensitivity to the birth time, and near-equal top windows.
+timing-2 keeps every timing-1 weight and changes only the labels:
+
+- Cut-offs recalibrated (seed 424242, 3,000 births, 44,666 windows) to
+  20% strong / 50% moderate / 30% weak windows: strong ≥ 81.2 (with the
+  dasha and double-transit conditions), moderate ≥ 74.5. Labels are
+  relative ("among the best-supported windows across many charts"), never
+  probabilities. Recalibrate with `--calibrate` whenever weights change.
+- `confidence.time_cap`: highest label per birth-time accuracy (exact:
+  strong; ±15 min: moderate; ±1 hour / unknown: weak); the answer adds a
+  sentence saying why.
+- `confidence.tie_margin: 2.0`: windows within 2 points of #1 get
+  `close_to_best`, and the answer says their order means little.
+- No yoga definitions changed; prevalence questions are listed for the
+  astrologer (classical sources disagree; CLAUDE.md rule 2).
+

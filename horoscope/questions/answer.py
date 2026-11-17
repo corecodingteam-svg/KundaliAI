@@ -241,6 +241,7 @@ def answer(
                 score=round(w.score),
                 confidence=w.confidence,
                 confidence_label=t(f"question.confidence.{w.confidence}", lang),
+                close_to_best=w.close_to_best,
                 reasons=[ReasonOut(key=f.key, text=_fact_text(f, tx, topic)) for f in w.reasons],
                 prediction_id=pid,
             )
@@ -250,6 +251,12 @@ def answer(
     key = "summary.health" if topic == HEALTH else f"summary.{intake.question_type}"
     summary = tx.q(key, res.likelihood, topic=t(
         f"question.topic_lower.{topic}", lang), period=period, months=t("question.months", lang, n=months))  # fmt: skip
+    close = [w for w in res.windows if w.close_to_best]
+    if close:  # the order of near-equal windows is not meaningful
+        summary = f"{summary} {t('question.close_windows', lang, n=close[-1].rank)}"
+    cap = str(res.extra.get("time_cap", "strong"))
+    if cap != "strong" and windows:
+        summary = f"{summary} {t(f'question.time_capped.{cap}', lang)}"
     if topic == HEALTH:  # gentle, non-diagnostic; always point to a doctor
         summary = f"{summary} {t('question.health_note', lang)}"
     likelihood = LikelihoodOut(

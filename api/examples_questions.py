@@ -20,6 +20,7 @@ from api.examples import (
     OpExamples,
     _json,
 )
+from horoscope.questions.config import load_timing
 
 LANGS = ("en", "hi")
 AS_OF = date(2026, 11, 10)
@@ -108,7 +109,7 @@ def _run(detail: bool) -> dict[str, Any]:
         "params": {"years_before": 5, "topic": None, "include_undocumented_times": False},
         "skipped": {"before_birth": 1, "not_eligible:time_accuracy_too_low": 3},
         "versions": {"engine_version": "0.4.0", "model_version": "none",
-                     "ruleset_version": "1.1.0", "timing_version": "timing-1",
+                     "ruleset_version": "1.1.0", "timing_version": load_timing().version,
                      "topics_version": "1.0.0"},  # fmt: skip
         "summary": {
             "overall": g,

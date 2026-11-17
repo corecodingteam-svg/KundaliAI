@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = Path(__file__).resolve().parent / "config"
-DEFAULT_TIMING = CONFIG_DIR / "timing_v1.yaml"
+DEFAULT_TIMING = CONFIG_DIR / "timing_v2.yaml"
 TOPICS_DIR = ROOT / "rules" / "library" / "questions"
 
 TOPICS = (
@@ -178,9 +178,28 @@ class ModerateCut(_Strict):
     min_score: float
 
 
+CapLabel = Literal["strong", "moderate", "weak"]
+
+
+def _no_cap() -> dict[str, CapLabel]:
+    return {
+        "exact": "strong",
+        "approx_15min": "strong",
+        "approx_1hr": "strong",
+        "unknown": "strong",
+    }
+
+
 class Confidence(_Strict):
     strong: StrongCut
     moderate: ModerateCut
+    # Highest label allowed for each birth-time accuracy (timing-2: a +-15
+    # minute shift changes the label of 12-19% of answers and moves the best
+    # window by more than a year in 25-29%; docs/reports/prediction-audit.md).
+    time_cap: dict[str, CapLabel] = Field(default_factory=_no_cap)
+    # Windows scoring within this many points of the best are "close to the
+    # best": their order is not meaningful (timing-2: 0 = off).
+    tie_margin: float = Field(default=0.0, ge=0)
 
 
 class BacktestSettings(_Strict):

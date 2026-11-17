@@ -1,6 +1,10 @@
 # Question answering and backtesting (Stage 7A). Answer sentences are in
 # content/templates/<lang>/questions.yaml; these are labels and messages.
 question:
+  close_windows: "Windows #1 to #{n} are about equally supported, so their order means little."
+  time_capped:
+    moderate: Because the birth time is known only to within about 15 minutes, no window is marked strong.
+    weak: Because the birth time is uncertain, every window is marked weak.
   topic:
     marriage: Marriage
     career_job: Job and career

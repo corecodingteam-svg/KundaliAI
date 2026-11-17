@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, time, timedelta
 from functools import lru_cache
 
@@ -130,6 +130,7 @@ class Window:
     contributions: dict[str, float]  # mean weighted contribution per factor
     reasons: tuple[Fact, ...]
     peak: int
+    close_to_best: bool = False  # within the tie margin of the best window
 
 
 @dataclass(frozen=True)
@@ -589,6 +590,14 @@ def _windows(months: list[Month], cfg: TimingConfig) -> list[tuple[int, int]]:
     return out
 
 
+LABEL_ORDER = ("strong", "moderate", "weak")
+
+
+def _capped(label: str, cap: str) -> str:
+    """The lower of the label and the birth-time cap."""
+    return LABEL_ORDER[max(LABEL_ORDER.index(label), LABEL_ORDER.index(cap))]
+
+
 def _confidence(ms: list[Month], cfg: TimingConfig) -> str:
     c = cfg.confidence
     mean = _mean([m.score for m in ms])
@@ -680,6 +689,7 @@ def time_question(
     start = first_month(as_of)
     rows = [scorer.month(month_add(start, i)) for i in range(months)]
     by_planet = {s.planet: s for s in sigs}
+    cap = cfg.confidence.time_cap.get(chart.birth.accuracy.value, "strong")
     windows = []
     for rank, (lo, hi) in enumerate(
         sorted(
@@ -696,7 +706,7 @@ def time_question(
                 end=month_last(ms[-1].month),
                 months=tuple(range(lo, hi + 1)),
                 score=round(_mean([m.score for m in ms]), 4),
-                confidence=_confidence(ms, cfg),
+                confidence=_capped(_confidence(ms, cfg), cap),
                 contributions={
                     k: round(_mean([m.contributions[k] for m in ms]), 6) for k in cfg.factor_weight
                 },
@@ -704,6 +714,12 @@ def time_question(
                 peak=max(range(lo, hi + 1), key=lambda i: (rows[i].score, -i)),
             )
         )
+    if windows and cfg.confidence.tie_margin > 0:
+        best = windows[0].score
+        windows = [
+            replace(w, close_to_best=w.rank > 1 and best - w.score < cfg.confidence.tie_margin)
+            for w in windows
+        ]
     delays = _delays(chart, ctx, topic, karakas, findings, cfg)
     if windows and rows:
         first_year = rows[: min(12, len(rows))]
@@ -728,6 +744,7 @@ def time_question(
     ]
     order = {"strong": 0, "moderate": 1, "weak": 2}
     likelihood = min((w.confidence for w in windows), key=order.__getitem__, default="weak")
+    extra: dict[str, object] = {"time_cap": cap}
     return TimingResult(
         topic=topic_id,
         as_of=as_of,
@@ -746,4 +763,5 @@ def time_question(
         karakas=karakas,
         timing_version=cfg.version,
         topics_version=topics.version,
+        extra=extra,
     )

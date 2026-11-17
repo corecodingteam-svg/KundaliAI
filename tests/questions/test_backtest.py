@@ -50,7 +50,7 @@ def test_random_events_show_no_improvement(null: dict[str, Any]) -> None:
 
 def test_summary_groups(planted: dict[str, Any]) -> None:
     assert set(planted["by_topic"]) == {"marriage"}
-    assert list(planted["by_version"]) == ["test/timing-1/1.1.0/none"]
+    assert list(planted["by_version"]) == ["test/timing-2/1.1.0/none"]
     assert planted["min_reliable"] == 30
 
 

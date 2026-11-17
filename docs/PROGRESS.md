@@ -49,6 +49,28 @@ quoted until it is measured.
    with the same scorecard. Step 4 (blind astrologer) after launch unless
    time allows.
 
+
+---
+
+## Accuracy plan, days 1-2: prediction audit and timing-2 (2026-11-17)
+
+**Done.** `scripts/prediction_audit.py` (10,000 random births, 1,000 deep;
+`horoscope/questions/audit.py`). Findings: `docs/reports/prediction-audit-findings.md`.
+
+- Sound: answers are not just the age guess; dasha and the double transit
+  drive them; house placements are even; no dead rules; daily horoscopes
+  vary and are repeatable.
+- Fixed in **timing-2** (weights unchanged): labels recalibrated (were 33%
+  strong / 3% weak windows; now 20% / 30%); labels capped by birth-time
+  accuracy (±15 min moves the best window by over a year in 25–29% of
+  answers); windows within 2 points of the best are marked `close_to_best`
+  (52% of answers), with a sentence in the answer (en + hi).
+- For the astrologer: 98% of charts have a Dhana yoga, 87% a Raja yoga,
+  52% a Pancha Mahapurusha yoga (counted from the Moon too); no definition
+  changed.
+- Tests: 1,466 passed (10 new audit tests). Spec, Dart SDK and Bruno
+  regenerated (`close_to_best` on answer windows).
+
 ---
 
 ## Accuracy programme, Step 2: data collection (2026-11-16)
