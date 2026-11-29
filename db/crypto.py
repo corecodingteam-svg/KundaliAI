@@ -144,8 +144,9 @@ def _previous_keys(raw: str | None) -> dict[int, str]:
 
 @lru_cache(maxsize=1)
 def get_cipher() -> FieldCipher:
-    """Process-wide cipher. staging/prod: KMS envelope keys (required).
-    dev/test: KMS when configured, else the local key, else the dev key."""
+    """Process-wide cipher. staging/prod: KMS envelope keys, or the local key when
+    ``allow_local_field_key`` is set (self-hosted, no AWS). dev/test: KMS when configured, else the
+    local key, else the dev key."""
     s = get_settings()
     if s.kms_data_key:
         if not s.kms_key_id:
@@ -158,9 +159,12 @@ def get_cipher() -> FieldCipher:
         }
         return FieldCipher(current, s.field_encryption_key_id, previous)
     if s.env not in ("dev", "test"):
+        if s.allow_local_field_key and s.field_encryption_key:
+            return FieldCipher(base64.b64decode(s.field_encryption_key), s.field_encryption_key_id)
         raise RuntimeError(
             "staging/prod need AWS KMS envelope encryption: set KUNDALI_KMS_KEY_ID and "
-            "KUNDALI_KMS_DATA_KEY (scripts/kms_data_key.py)"
+            "KUNDALI_KMS_DATA_KEY (scripts/kms_data_key.py), or on a self-hosted server "
+            "KUNDALI_ALLOW_LOCAL_FIELD_KEY=true with KUNDALI_FIELD_ENCRYPTION_KEY"
         )
     if s.field_encryption_key:
         return FieldCipher(base64.b64decode(s.field_encryption_key), s.field_encryption_key_id)

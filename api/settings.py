@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     # ``kms_key_id``. dev/test: a local base64 key, else the built-in dev key.
     field_encryption_key: str | None = None
     field_encryption_key_id: int = 1
+    # Self-hosted staging/prod without AWS: an explicit opt-in to use ``field_encryption_key`` (32 bytes,
+    # base64) instead of KMS. Off by default, so a missing KMS configuration still stops start-up.
+    allow_local_field_key: bool = False
     kms_key_id: str | None = None
     kms_data_key: str | None = None
     # Older data keys still needed to read existing rows after a rotation:

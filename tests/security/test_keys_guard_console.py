@@ -111,6 +111,17 @@ def test_staging_and_prod_require_kms(monkeypatch: pytest.MonkeyPatch) -> None:
         _cipher(monkeypatch, env="dev", kms_data_key="abc")
 
 
+def test_prod_local_key_needs_explicit_opt_in(monkeypatch: pytest.MonkeyPatch) -> None:
+    key = crypto.generate_key()
+    with pytest.raises(RuntimeError, match="KMS"):  # the opt-in alone is not enough
+        _cipher(monkeypatch, env="prod", allow_local_field_key=True)
+    c = _cipher(monkeypatch, env="prod", allow_local_field_key=True, field_encryption_key=key,
+                field_encryption_key_id=3)  # fmt: skip
+    ct = c.encrypt("Asha Verma", "birth_profiles.name")
+    assert b"Asha" not in ct and c.decrypt(ct, "birth_profiles.name") == "Asha Verma"
+    assert ct[1] == 3
+
+
 def test_dev_falls_back_to_local_key(monkeypatch: pytest.MonkeyPatch) -> None:
     key = crypto.generate_key()
     c = _cipher(monkeypatch, env="dev", field_encryption_key=key, field_encryption_key_id=5)
