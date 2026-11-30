@@ -19,10 +19,11 @@ browser ──► console (Streamlit, :8501) ──► API (:8000)  POST /v1/cha
 
 - The console **never imports engine code**. Every chart, panchang, dasha,
   finding and match comes from the API, so each check also tests the API path.
-- **Staging (Stage 8):** testers sign in with their **Firebase account**
-  (email + password, project `kundalipro`). The console sends the Firebase
-  ID token to the API, which requires the `tester` or `admin` custom claim
-  (`scripts/set_role.py`). Tokens are refreshed 5 minutes before they expire.
+- **Staging and production:** testers sign in with their **account** (email +
+  password, `POST /v1/auth/login`). The console sends the access token to the
+  API, which requires the `tester` or `admin` role (`scripts/set_role.py`).
+  Tokens are refreshed 2 minutes before they expire. In production the API
+  serves the console's endpoints only with `KUNDALI_INTERNAL_ENDPOINTS_IN_PROD=true`.
 - **Local development:** username/password logins from `KUNDALI_CONSOLE_USERS`
   and the shared secret `X-Console-Token` (`KUNDALI_CONSOLE_API_TOKEN`). The
   API accepts the token **only with `KUNDALI_ENV=dev`**.
@@ -48,25 +49,24 @@ uv run streamlit run tools/console/app.py
 | Variable | Meaning |
 | --- | --- |
 | `KUNDALI_API_URL` | API base URL (compose: `http://api:8000`) |
-| `KUNDALI_CONSOLE_AUTH` | `firebase` or `env` (default: `env` in dev, `firebase` elsewhere; `env` is refused outside dev) |
-| `KUNDALI_FIREBASE_WEB_API_KEY` | Firebase Web API key (firebase mode; a public identifier from the Firebase console) |
+| `KUNDALI_CONSOLE_AUTH` | `account` or `env` (default: `env` in dev, `account` elsewhere; `env` is refused outside dev) |
 | `KUNDALI_CONSOLE_API_TOKEN` | env mode: shared secret; must match the API's value |
 | `KUNDALI_CONSOLE_USERS` | env mode: `name:hash;name2:hash` (PBKDF2-SHA256) |
-| `KUNDALI_ENV` | `dev` or `staging` only |
+| `KUNDALI_ENV` | `dev` or `staging`; `prod` with account sign-in only |
 | `KUNDALI_DATABASE_URL` | For test profiles, verdicts, golden runs |
 | `KUNDALI_GOLDEN_DIR` | Golden folder ("Add to golden set" writes here) |
 
 ## Log in
 
-**Staging: Firebase.** Sign in with your Firebase email and password. An
-account needs the tester (or admin) role, granted once by the owner:
+**Staging and production: accounts.** Sign in with your email and password.
+An account needs the tester (or admin) role, granted once by the owner:
 
 ```bash
-export KUNDALI_FIREBASE_CREDENTIALS=~/secrets/firebase-kundali.json   # outside the repo
-uv run python scripts/set_role.py tester@example.com tester          # or admin / none
+uv run python scripts/set_role.py tester@example.com tester            # or admin / none
+uv run python scripts/set_role.py owner@example.com admin --create     # new account (password asked)
 ```
 
-The role applies at the next sign-in. Without it the console shows "This
+The role applies at the next sign-in (or token refresh). Without it the console shows "This
 account does not have the tester or admin role".
 
 **Local development login** (docker-compose default, dev only):
@@ -364,8 +364,8 @@ Promotion is an admin action (`docs/LEARNING.md`).
   **Matching**) is saved to *your* list automatically. Computing the same
   birth again does not add a copy; giving it a name renames it.
 - **Private per tester:** each login sees only its own saved births. Give
-  every tester their own login (`scripts/console_user.py` locally; Firebase
-  account + `scripts/set_role.py` on staging).
+  every tester their own login (`scripts/console_user.py` locally; an account
+  + `scripts/set_role.py` on staging and production).
 - **Samples:** nine shared sample births (`tools/console/samples.yaml`,
   marked "(sample)") are added automatically for everyone: the golden-test
   births A-E, Bombay Time with a fixed offset, a birth with unknown time and a
@@ -469,12 +469,15 @@ The browser smoke test skips itself when nothing listens on
 `KUNDALI_CONSOLE_TEST_USER` / `KUNDALI_CONSOLE_TEST_PASSWORD` for non-default
 logins, and `KUNDALI_CONSOLE_SHOTS=<dir>` to keep a screenshot on failure.
 
-## Deploying (staging only)
+## Deploying
 
-- Run the console as its own ECS service in the staging VPC only. Use no public
-  load balancer: reach it via VPN or an IP allowlist.
-- Set `KUNDALI_CONSOLE_AUTH=firebase` and `KUNDALI_FIREBASE_WEB_API_KEY`;
-  the database URL and KMS settings come from Secrets Manager. No console
-  token and no env logins in staging.
-- Internal endpoints (`/v1/*/preview`, `/v1/console/*`) do not exist on the
-  production API (404).
+- Staging (AWS design): run the console as its own service in the staging VPC
+  only, with no public load balancer (VPN or an IP allowlist).
+- Self-hosted (kundlipro.advaitamaa.com VPS): the console runs next to the
+  production API behind a web-server password (Caddy basic auth) **and** the
+  account sign-in with the tester/admin role; the API has
+  `KUNDALI_INTERNAL_ENDPOINTS_IN_PROD=true`.
+- `KUNDALI_CONSOLE_AUTH=account` (the default outside dev). No console token
+  and no env logins outside dev.
+- Without `KUNDALI_INTERNAL_ENDPOINTS_IN_PROD`, internal endpoints
+  (`/v1/*/preview`, `/v1/console/*`) do not exist on the production API (404).

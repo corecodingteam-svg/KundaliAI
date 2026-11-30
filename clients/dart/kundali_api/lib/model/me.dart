@@ -14,6 +14,7 @@ class Me {
   /// Returns a new [Me] instance.
   Me({
     required this.userId,
+    this.email,
     required this.role,
     required this.language,
     required this.createdAt,
@@ -24,6 +25,9 @@ class Me {
   });
 
   String userId;
+
+  /// The account's sign-in email (yours only)
+  String? email;
 
   MeRoleEnum role;
 
@@ -42,6 +46,7 @@ class Me {
   @override
   bool operator ==(Object other) => identical(this, other) || other is Me &&
     other.userId == userId &&
+    other.email == email &&
     other.role == role &&
     other.language == language &&
     other.createdAt == createdAt &&
@@ -54,6 +59,7 @@ class Me {
   int get hashCode =>
     // ignore: unnecessary_parenthesis
     (userId.hashCode) +
+    (email == null ? 0 : email!.hashCode) +
     (role.hashCode) +
     (language.hashCode) +
     (createdAt.hashCode) +
@@ -63,11 +69,16 @@ class Me {
     (privacyAcceptedAt == null ? 0 : privacyAcceptedAt!.hashCode);
 
   @override
-  String toString() => 'Me[userId=$userId, role=$role, language=$language, createdAt=$createdAt, profiles=$profiles, consent=$consent, privacyNoticeVersion=$privacyNoticeVersion, privacyAcceptedAt=$privacyAcceptedAt]';
+  String toString() => 'Me[userId=$userId, email=$email, role=$role, language=$language, createdAt=$createdAt, profiles=$profiles, consent=$consent, privacyNoticeVersion=$privacyNoticeVersion, privacyAcceptedAt=$privacyAcceptedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'user_id'] = this.userId;
+    if (this.email != null) {
+      json[r'email'] = this.email;
+    } else {
+      json[r'email'] = null;
+    }
       json[r'role'] = this.role;
       json[r'language'] = this.language;
       json[r'created_at'] = this.createdAt.toUtc().toIso8601String();
@@ -110,6 +121,7 @@ class Me {
 
       return Me(
         userId: mapValueOfType<String>(json, r'user_id')!,
+        email: mapValueOfType<String>(json, r'email'),
         role: MeRoleEnum.fromJson(json[r'role'])!,
         language: mapValueOfType<String>(json, r'language')!,
         createdAt: mapDateTime(json, r'created_at', r'')!,

@@ -21,6 +21,12 @@ void main() {
       // TODO
     });
 
+    // The account's sign-in email (yours only)
+    // String email
+    test('to test the property `email`', () async {
+      // TODO
+    });
+
     // String role
     test('to test the property `role`', () async {
       // TODO

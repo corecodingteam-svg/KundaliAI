@@ -29,7 +29,7 @@ class ApiError(Exception):
 
 
 class ApiClient:
-    """Calls the API with the tester's Firebase ID token (staging) or the
+    """Calls the API with the tester's access token (staging/prod) or the
     console token (local dev) and the chosen language."""
 
     def __init__(
@@ -90,7 +90,7 @@ class ApiClient:
         return list(self._send("GET", "/v1/places/search", params=params)["data"]["items"])
 
     def me(self) -> dict[str, Any]:
-        """The signed-in account (role from the Firebase claim)."""
+        """The signed-in account (role stored on the account)."""
         return dict(self._send("GET", "/v1/me")["data"])
 
     def chart_preview(self, body: dict[str, Any]) -> dict[str, Any]:

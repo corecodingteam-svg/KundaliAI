@@ -14,53 +14,65 @@ are marked `x-internal` and are **not** in the SDK or the Bruno collection.
 
 ---
 
-## 1. Signing in (Firebase)
+## 1. Signing in (email + password)
 
-The API never issues credentials. The app signs the user in with **Firebase
-Auth** (project **`kundalipro`**) and sends the Firebase **ID token** on
-every call:
+The API has its own accounts: an email and a password (at least 10
+characters). Sign-up and sign-in return a **session**: an access token
+(15 minutes) and a refresh token (30 days). Send the access token on every
+call:
 
 ```text
-Authorization: Bearer <Firebase ID token>
+Authorization: Bearer <access token>
 ```
 
 ```dart
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:kundali_api/api.dart';
 
-final auth = HttpBearerAuth()
-  ..accessToken = () => _cachedIdToken;   // String or String Function()
-final client = ApiClient(basePath: 'https://api.staging.example', authentication: auth)
+final auth = HttpBearerAuth()..accessToken = () => _session?.accessToken ?? '';
+final client = ApiClient(basePath: 'https://kundlipro.advaitamaa.com', authentication: auth)
   ..addDefaultHeader('Accept-Language', 'hi');
+final authApi = AuthApi(client);
 
-// Before calls (and on every refresh): the SDK reads the token synchronously.
-_cachedIdToken = await FirebaseAuth.instance.currentUser!.getIdToken();
+// Sign up (201) or sign in (200): both return the same Session.
+_session = (await authApi.register(RegisterIn(email: email, password: password, language: 'hi')))!.data;
+_session = (await authApi.login(LoginIn(email: email, password: password)))!.data;
+
+// Before the access token runs out (expiresIn seconds), or after a 401 token_expired:
+_session = (await authApi.refresh(RefreshIn(refreshToken: _session!.refreshToken)))!.data;
 ```
 
-- **Token lifetime:** an ID token lasts 1 hour. `getIdToken()` refreshes it
-  automatically when needed. Listen to `FirebaseAuth.instance.idTokenChanges()`
-  to keep `_cachedIdToken` current.
+| Operation | What it does |
+| --- | --- |
+| `POST /v1/auth/register` | New account; `409 email_taken` if the email has one, `422 invalid_email` / `password_too_short` |
+| `POST /v1/auth/login` | `401 invalid_credentials` for a wrong email **or** password (the same answer either way) |
+| `POST /v1/auth/refresh` | New access + refresh token pair |
+| `POST /v1/auth/logout` | Signs out on **every** device (all refresh tokens stop working) |
+| `POST /v1/auth/password` | Change password: signs out every other device, returns new tokens for this one |
+
+- **Store the refresh token securely** (Keychain / Keystore, e.g.
+  `flutter_secure_storage`), never in plain preferences. Keep the access token
+  in memory.
 - **On `401`:** look at `code`:
-  - `token_expired` / `token_revoked` / `invalid_token`: call
-    `getIdToken(true)` and retry **once**; if it fails again, sign the user out.
-  - `user_disabled`: show "account disabled".
-  - `unauthorized`: no token was sent.
-- **`503 auth_unavailable`:** Google's key service could not be reached; retry with back-off.
-- **First call creates the account.** There is no sign-up endpoint: the first
-  authenticated request creates the internal user. `GET /v1/me` is a good
-  first call. Only the Firebase uid is stored; the API never reads the
-  user's email, phone or display name from the token.
-- **Roles:** the custom claim `role` (`tester`, `admin`) grants internal
-  access. Normal users have none. `GET /v1/me` shows the role.
+  - `token_expired`: refresh, then retry **once**.
+  - `token_revoked` (from refresh): the user signed out elsewhere or changed the
+    password: show the sign-in screen.
+  - `invalid_token` / `unauthorized`: sign the user out.
+- **`503 auth_unavailable`:** the server's sign-in keys are not configured; retry later.
+- **Privacy:** the email is stored encrypted and looked up through a keyed hash;
+  the password only as a PBKDF2 hash. `GET /v1/me` shows your own email.
+- **Roles:** `user`, `tester` or `admin`, stored on the account (set by the
+  backend team with `scripts/set_role.py`) and carried in the access token; a
+  change applies at the next refresh. `GET /v1/me` shows the role.
+- **No password reset by email yet:** a forgotten password is reset by the
+  backend team (`scripts/set_role.py <email> user --password`).
 
 ### Signing in during development
 
 | Situation | How |
 | --- | --- |
-| Local API (`docker compose up api`, `KUNDALI_ENV=dev`) without Firebase | Send `X-Dev-User: <any name>` instead of a token, e.g. `X-Dev-User: priya-test`. Each name is a separate test user. Add `X-Dev-Role: tester` or `admin` for internal endpoints. **These headers are ignored in staging and prod.** The Bruno `local` environment already does this. |
-| Local API with real sign-in | Create test accounts in the Firebase console (project `kundalipro`, Authentication → Users, Email/Password provider enabled) and sign in from the app. The local API verifies real tokens from that project. |
-| Firebase Auth Emulator | Start the emulator and set `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099` for the API (dev only; any other environment refuses all tokens while that variable is set). |
-| Staging | Real Firebase accounts only. Testers get the `tester` role with `scripts/set_role.py` (backend team). |
+| Local API (`docker compose up api`, `KUNDALI_ENV=dev`) without an account | Send `X-Dev-User: <any name>` instead of a token, e.g. `X-Dev-User: priya-test`. Each name is a separate test user. Add `X-Dev-Role: tester` or `admin` for internal endpoints. **These headers are ignored in staging and prod.** The Bruno `local` environment already does this. |
+| Local API with real sign-in | `POST /v1/auth/register` against the local API (dev uses built-in signing keys), or `scripts/set_role.py you@example.com admin --create`. |
+| Staging / production | Real accounts only. Testers get the `tester` role with `scripts/set_role.py` (backend team). |
 
 ---
 
@@ -87,10 +99,9 @@ _cachedIdToken = await FirebaseAuth.instance.currentUser!.getIdToken();
 ```mermaid
 sequenceDiagram
   participant App
-  participant Firebase
   participant API
-  App->>Firebase: sign in (phone / Google / email)
   App->>API: GET /v1/notices (public)
+  App->>API: POST /v1/auth/register (or /login)
   App->>App: show privacy notice
   App->>API: PUT /v1/me/privacy {privacy_notice_version}
   App->>API: GET /v1/places/search?q=…
@@ -102,7 +113,7 @@ sequenceDiagram
   App->>API: GET /v1/profiles/{id}/horoscope?period=daily
 ```
 
-1. **Sign in** with Firebase, then `GET /v1/me` (creates the account).
+1. **Sign up or sign in** (`POST /v1/auth/register` / `login`), then `GET /v1/me`.
 2. **Privacy notice:** `GET /v1/notices` returns the current privacy notice
    and training-consent notice in the user's language, with their versions.
    Show the privacy notice and record acceptance with
@@ -158,7 +169,7 @@ Questions about a family member ("When will my son marry?") must be asked on
 
 ## 4. Endpoints with examples
 
-`$T` is a Firebase ID token; `$P` a profile id. Full request and response
+`$T` is an access token from `POST /v1/auth/login`; `$P` a profile id. Full request and response
 examples (en + hi) for every operation are in the spec and in Bruno.
 
 ### Meta, notices, places (public except search)
@@ -330,8 +341,11 @@ account signs in on the same phone). Tokens are encrypted and never returned.
 | --- | --- | --- | --- |
 | 400 | `bad_request` | Body is not valid JSON | Bug: fix the request |
 | 401 | `unauthorized` | No token | Sign in |
-| 401 | `invalid_token`, `token_expired`, `token_revoked` | Token rejected | `getIdToken(true)` and retry once |
-| 401 | `user_disabled` | Firebase account disabled | Explain, sign out |
+| 401 | `token_expired` | Access token ran out | `POST /v1/auth/refresh`, retry once |
+| 401 | `invalid_token`, `token_revoked` | Token rejected, or signed out elsewhere | Show sign-in |
+| 401 | `invalid_credentials` | Wrong email or password | Explain |
+| 409 | `email_taken` | Email already has an account | Offer sign-in |
+| 422 | `invalid_email`, `password_too_short`, `password_too_long` | Sign-up input | Explain |
 | 403 | `forbidden` | Role missing (internal endpoints) | — |
 | 404 | `not_found` | Unknown id, or not yours | Refresh the list |
 | 409 | `self_profile_exists`, `profile_limit` | One `self` profile; max 20 | Explain |
@@ -373,8 +387,8 @@ questions, matching and PNG). On `429` wait `Retry-After` seconds.
   **training-consent** notice as a separate, optional choice (both from
   `GET /v1/notices`, versioned, en + hi).
 - Offer **Download my data** (`GET /v1/me/export`, JSON) and **Delete my
-  account** (`DELETE /v1/me`). Deletion is immediate. If the response says
-  `firebase_user_deleted: false`, also call `FirebaseAuth.instance.currentUser!.delete()`.
+  account** (`DELETE /v1/me`). Deletion is immediate and includes the sign-in
+  email and password; then clear the stored tokens.
   Encrypted backups expire by `backups_purged_by` (30 days).
 - Never log birth details, names, notes or tokens in app analytics or crash
   reports.

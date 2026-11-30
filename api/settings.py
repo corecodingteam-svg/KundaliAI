@@ -1,7 +1,7 @@
 """Runtime configuration, read from environment variables (12-factor).
 
 Shared by the API and the Celery workers. Defaults suit local docker-compose;
-production values come from AWS Secrets Manager via the task environment.
+production values come from the server's environment (deploy/.env on the VPS).
 """
 
 from functools import lru_cache
@@ -45,21 +45,23 @@ class Settings(BaseSettings):
     kms_endpoint_url: str | None = None  # local KMS mock only
     chart_cache_ttl_seconds: int = 30 * 24 * 3600
 
-    # ---- auth (Firebase) ----
-    firebase_project_id: str = "kundalipro"
-    # Path to the service-account JSON, read from the environment only
-    # (KUNDALI_FIREBASE_CREDENTIALS); never stored in the repository. Needed
-    # only for scripts/set_role.py, revocation checks and deleting the
-    # Firebase user on account deletion. Token verification needs none.
-    firebase_credentials: str | None = None
-    firebase_check_revoked: bool = False
-    # Firebase Web API key (public identifier, not a secret) for the console's
-    # email/password sign-in in staging.
-    firebase_web_api_key: str | None = None
+    # ---- auth (own email + password accounts; api.accounts) ----
+    # HMAC-SHA256 key that signs access and refresh tokens (32+ random bytes, base64 or hex).
+    # Required outside dev/test; changing it signs everyone out.
+    auth_secret: str | None = None
+    # HMAC key for the email lookup index: emails are stored encrypted, found by this keyed hash.
+    # Required outside dev/test; changing it makes existing accounts unfindable, so never rotate it casually.
+    email_index_key: str | None = None
+    access_token_minutes: int = 15
+    refresh_token_days: int = 30
+    password_min_length: int = 10
 
     # Shared secret the Test & Validation Console sends as X-Console-Token
-    # (tester role). Local development only (env=dev); staging uses Firebase.
+    # (tester role). Local development only (env=dev); elsewhere the console signs in with an account.
     console_api_token: str | None = None
+    # Tester endpoints (console previews, collection, questions) exist in dev and staging only;
+    # true also serves them in prod, still behind the tester/admin role (self-hosted console).
+    internal_endpoints_in_prod: bool = False
 
     # ---- HTTP hardening ----
     cors_origins: list[str] = Field(

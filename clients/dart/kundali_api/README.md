@@ -7,11 +7,13 @@ Private REST API for the Astro app (Android, iOS, web).
   localised `title`.
 * **Language:** send `Accept-Language: hi` or `en` (fallback `en`). In the mock
   server, add `Prefer: example=hi` to get the Hindi example.
-* **Auth:** Firebase ID token as `Authorization: Bearer <token>` on every
-  operation except health, version, notices, generic horoscope and panchang.
-  The account is created on the first call. Roles come from the `role`
-  custom claim (`tester`, `admin`). Tester endpoints (`x-internal`) exist in
-  dev and staging only.
+* **Auth:** email + password accounts. `POST /v1/auth/register` or `/login`
+  returns an access token (15 minutes) and a refresh token (30 days); send the
+  access token as `Authorization: Bearer <token>` on every operation except
+  health, version, notices, generic horoscope, panchang and the auth
+  operations, and renew the pair with `POST /v1/auth/refresh`. Roles (`user`,
+  `tester`, `admin`) are stored on the account. Tester endpoints (`x-internal`)
+  exist in dev and staging only.
 * **Ownership:** a profile, event, question or prediction of another user
   answers 404, never 403.
 * **Caching:** cacheable GETs send `ETag` and `Cache-Control`; send
@@ -63,12 +65,12 @@ Please follow the [installation procedure](#installation--usage) and then run th
 ```dart
 import 'package:kundali_api/api.dart';
 
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
 final privacyAcceptIn = PrivacyAcceptIn(); // PrivacyAcceptIn | 
@@ -96,6 +98,11 @@ Class | Method | HTTP request | Description
 *AccountApi* | [**getMe**](doc//AccountApi.md#getme) | **GET** /v1/me | Get Me
 *AccountApi* | [**getNotices**](doc//AccountApi.md#getnotices) | **GET** /v1/notices | Get Notices
 *AccountApi* | [**updateConsent**](doc//AccountApi.md#updateconsent) | **PUT** /v1/me/consent | Update Consent
+*AuthApi* | [**changePassword**](doc//AuthApi.md#changepassword) | **POST** /v1/auth/password | Change Password
+*AuthApi* | [**login**](doc//AuthApi.md#login) | **POST** /v1/auth/login | Login
+*AuthApi* | [**logout**](doc//AuthApi.md#logout) | **POST** /v1/auth/logout | Logout
+*AuthApi* | [**refresh**](doc//AuthApi.md#refresh) | **POST** /v1/auth/refresh | Refresh
+*AuthApi* | [**register**](doc//AuthApi.md#register) | **POST** /v1/auth/register | Register
 *ChartsApi* | [**getKundali**](doc//ChartsApi.md#getkundali) | **GET** /v1/profiles/{profile_id}/kundali | Get Kundali
 *ChartsApi* | [**getVargaChart**](doc//ChartsApi.md#getvargachart) | **GET** /v1/profiles/{profile_id}/charts/{varga} | Get Varga Chart
 *ChartsApi* | [**getVargaChartImage**](doc//ChartsApi.md#getvargachartimage) | **GET** /v1/profiles/{profile_id}/charts/{varga}/image | Get Varga Chart Image
@@ -223,6 +230,7 @@ Class | Method | HTTP request | Description
  - [LocalizedManglik](doc//LocalizedManglik.md)
  - [LocalizedRemedy](doc//LocalizedRemedy.md)
  - [LocalizedRule](doc//LocalizedRule.md)
+ - [LoginIn](doc//LoginIn.md)
  - [LuckyOut](doc//LuckyOut.md)
  - [LunarMonth](doc//LunarMonth.md)
  - [ManglikResult](doc//ManglikResult.md)
@@ -247,6 +255,7 @@ Class | Method | HTTP request | Description
  - [PanchangResponse](doc//PanchangResponse.md)
  - [PanchangSettings](doc//PanchangSettings.md)
  - [PanchangSpan](doc//PanchangSpan.md)
+ - [PasswordChangeIn](doc//PasswordChangeIn.md)
  - [PendingFeedback](doc//PendingFeedback.md)
  - [PendingFeedbackPage](doc//PendingFeedbackPage.md)
  - [PendingFeedbackPageResponse](doc//PendingFeedbackPageResponse.md)
@@ -274,6 +283,8 @@ Class | Method | HTTP request | Description
  - [ReactionIn](doc//ReactionIn.md)
  - [ReactionResponse](doc//ReactionResponse.md)
  - [ReasonOut](doc//ReasonOut.md)
+ - [RefreshIn](doc//RefreshIn.md)
+ - [RegisterIn](doc//RegisterIn.md)
  - [Relation](doc//Relation.md)
  - [Relationship](doc//Relationship.md)
  - [RemedyOut](doc//RemedyOut.md)
@@ -286,6 +297,8 @@ Class | Method | HTTP request | Description
  - [SaturnPhase](doc//SaturnPhase.md)
  - [SaturnSegment](doc//SaturnSegment.md)
  - [SaturnStatus](doc//SaturnStatus.md)
+ - [Session](doc//Session.md)
+ - [SessionResponse](doc//SessionResponse.md)
  - [SignKey](doc//SignKey.md)
  - [SignificatorOut](doc//SignificatorOut.md)
  - [StoredQuestion](doc//StoredQuestion.md)
@@ -312,7 +325,7 @@ Class | Method | HTTP request | Description
 
 
 Authentication schemes defined for the API:
-### firebase
+### bearer
 
 - **Type**: HTTP Bearer authentication
 

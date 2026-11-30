@@ -1,6 +1,6 @@
 """Stage 7A console endpoints (tester role, Test Console only): questions
 for console subjects (stored as predictions) and backtests. The user-facing
-``/v1/profiles/{id}/questions`` endpoints go live with Firebase auth in
+``/v1/profiles/{id}/questions`` endpoints went live with account sign-in in
 Stage 8 and use the same services."""
 
 from __future__ import annotations

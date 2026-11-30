@@ -1,6 +1,6 @@
 # ADR 0010: API v1, authentication, security and privacy
 
-- Status: accepted (Stage 8, 2026-11-11)
+- Status: accepted (Stage 8, 2026-11-11); decisions 1, 2, 3 and 5 superseded by ADR 0012 (own accounts, 2026-11-30)
 - Context: CLAUDE.md Steps 14-15; `docs/prompts/stage-8.md`.
 
 ## Decisions

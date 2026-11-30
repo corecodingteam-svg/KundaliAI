@@ -52,7 +52,7 @@ Use exactly this stack. Pin all versions in `pyproject.toml`.
 | LLM (optional) | Claude API, used only to rephrase engine facts or classify question topics; can be switched off by config |
 | Chart images | Server-side SVG generation (no external renderer); optional PNG via CairoSVG |
 | Test console | Streamlit (internal only, never public) |
-| Auth | Firebase Auth on the app; API verifies Firebase ID tokens and issues nothing itself |
+| Auth | Own email + password accounts: the API issues short-lived access tokens and revocable refresh tokens (owner decision 2026-11-30, ADR 0012; replaced Firebase Auth) |
 | Testing | pytest, hypothesis (property tests), pytest-benchmark, Schemathesis (API contract tests), Playwright (console smoke tests), k6 (load) |
 | Quality | ruff, black, mypy, pre-commit |
 | Ops | Docker, docker-compose (local), GitHub Actions CI, Terraform, AWS ap-south-1 (ECS Fargate, RDS, ElastiCache, S3, CloudFront, KMS, Secrets Manager), Sentry, Prometheus + Grafana, structured JSON logs |
@@ -286,7 +286,7 @@ Versioned under `/v1`, JSON, OpenAPI 3 spec committed at `openapi/openapi-v1.yam
 
 ### Step 15 — Security and privacy
 
-- Verify Firebase ID tokens on every request; map to internal user id; role claims for admin and tester.
+- Verify the API's own access tokens on every request; map to internal user id; roles (user, tester, admin) stored on the account.
 - Users can only access their own data; rate limiting per user and per IP in Redis; request size limits; strict CORS.
 - Field-level encryption (AES-256-GCM, key in AWS KMS) for names, birth date/time, birth place and life-event notes.
 - Never log PII; scrub Sentry events.

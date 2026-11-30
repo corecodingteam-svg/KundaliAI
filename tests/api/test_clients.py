@@ -28,7 +28,7 @@ def test_bruno_collection_covers_every_app_operation_in_en_and_hi() -> None:
     assert len(requests) == 2 * len(APP_OPS)
     text = "\n".join(f.read_text("utf-8") for f in requests)
     assert text.count("Accept-Language: hi") == len(APP_OPS) == text.count("Accept-Language: en")
-    assert "{{idToken}}" in text and "X-Dev-User: {{devUser}}" in text
+    assert "{{accessToken}}" in text and "X-Dev-User: {{devUser}}" in text
     assert not any("/v1/console/" in t or "/v1/admin/" in t for t in text.splitlines())
     meta = json.loads((ROOT / "clients" / "bruno" / "bruno.json").read_text())
     assert meta["type"] == "collection"

@@ -118,9 +118,8 @@ def get_notices(lang: Lang, request: Request, response: Response) -> NoticesResp
 
 @router.get("/v1/me", response_model=MeResponse, tags=["account"])
 def get_me(caller: AuthCaller, session: DbSession, user: CurrentUser, lang: Lang) -> MeResponse:
-    """The signed-in account: internal id, role (from the Firebase ``role``
-    claim), consent and privacy-notice state. Creates the account on the
-    first call."""
+    """The signed-in account: internal id, sign-in email, role, consent and
+    privacy-notice state."""
     return MeResponse(data=acct.me(session, user, caller), meta=build_meta(lang))
 
 
@@ -173,8 +172,8 @@ def delete_my_account(
 ) -> DeletionResponse:
     """Delete your account and all your data now (hard delete). You are
     removed from all later training runs; encrypted backups expire by
-    ``backups_purged_by``. If ``firebase_user_deleted`` is false, the app
-    also deletes the Firebase account (``user.delete()``)."""
+    ``backups_purged_by``. The sign-in email and password are deleted with
+    the account."""
     return DeletionResponse(data=acct.delete_account(session, user, caller), meta=build_meta(lang))
 
 

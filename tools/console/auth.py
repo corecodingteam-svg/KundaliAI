@@ -1,7 +1,7 @@
 """Tester login for the console (PBKDF2-SHA256 password hashes, stdlib only).
 
-Local development only since Stage 8: staging signs testers in with Firebase
-(tools/console/firebase_auth.py and the tester/admin claim).
+Local development only: staging and prod sign testers in with an account
+(tools/console/account_auth.py and the tester/admin role).
 """
 
 from __future__ import annotations

@@ -170,7 +170,7 @@ def test_console_endpoints_need_tester_and_never_touch_app_users(
     from db.session import session_scope
 
     with session_scope(db_url) as s:
-        user = UserRepo(s).get_or_create("firebase-real-user")
+        user = UserRepo(s).get_or_create("u_real_app_user")
         p = ProfileRepo(s).create(
             user, relation="self", name="Real", birth_date="1990-01-01", birth_time="10:00:00",
             place_name="Pune", latitude=18.5, longitude=73.8, tz_name="Asia/Kolkata",
@@ -296,9 +296,7 @@ def test_import_is_idempotent_and_withdraws(db_url: str) -> None:
             and bp.rodden_rating == "AA"
             and bp.birth_time_source == "birth_certificate"
         )
-        uids = [
-            u.firebase_uid for u in s.scalars(select(User)) if u.firebase_uid.startswith("import:")
-        ]
+        uids = [u.uid for u in s.scalars(select(User)) if u.uid.startswith("import:")]
         assert uids and all("P0001" not in u for u in uids)  # private id hashed
     withdrawn = sheet.replace(",yes,beta_user", ",no,beta_user")
     with session_scope(db_url) as s:

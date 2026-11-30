@@ -9,6 +9,7 @@ import 'package:kundali_api/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **userId** | **String** |  | 
+**email** | **String** | The account's sign-in email (yours only) | [optional] 
 **role** | **String** |  | 
 **language** | **String** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 

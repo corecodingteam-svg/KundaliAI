@@ -358,6 +358,8 @@ class ApiClient {
           return LocalizedRemedy.fromJson(value);
         case 'LocalizedRule':
           return LocalizedRule.fromJson(value);
+        case 'LoginIn':
+          return LoginIn.fromJson(value);
         case 'LuckyOut':
           return LuckyOut.fromJson(value);
         case 'LunarMonth':
@@ -406,6 +408,8 @@ class ApiClient {
           return PanchangSettings.fromJson(value);
         case 'PanchangSpan':
           return PanchangSpan.fromJson(value);
+        case 'PasswordChangeIn':
+          return PasswordChangeIn.fromJson(value);
         case 'PendingFeedback':
           return PendingFeedback.fromJson(value);
         case 'PendingFeedbackPage':
@@ -460,6 +464,10 @@ class ApiClient {
           return ReactionResponse.fromJson(value);
         case 'ReasonOut':
           return ReasonOut.fromJson(value);
+        case 'RefreshIn':
+          return RefreshIn.fromJson(value);
+        case 'RegisterIn':
+          return RegisterIn.fromJson(value);
         case 'Relation':
           return RelationTypeTransformer().decode(value);
         case 'Relationship':
@@ -484,6 +492,10 @@ class ApiClient {
           return SaturnSegment.fromJson(value);
         case 'SaturnStatus':
           return SaturnStatus.fromJson(value);
+        case 'Session':
+          return Session.fromJson(value);
+        case 'SessionResponse':
+          return SessionResponse.fromJson(value);
         case 'SignKey':
           return SignKeyTypeTransformer().decode(value);
         case 'SignificatorOut':

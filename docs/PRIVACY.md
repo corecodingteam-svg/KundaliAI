@@ -11,7 +11,9 @@
 
 | Data | Where | Protection |
 | --- | --- | --- |
-| Firebase uid (pseudonymous account id) | `users.firebase_uid` | Never logged. No email, phone or name is read from the token or stored. |
+| Account id (random, pseudonymous) | `users.uid` | Never logged. |
+| Sign-in email | `users.email` (+ `users.email_index`) | AES-256-GCM field encryption; looked up only through a keyed HMAC-SHA256 hash (`KUNDALI_EMAIL_INDEX_KEY`). Never logged. Shown only to its owner (`GET /v1/me`, export). |
+| Password | `users.password_hash` | Only a PBKDF2-HMAC-SHA256 hash (600 000 iterations, random salt); the password itself is never stored or logged. |
 | Profile names, birth date and time, birth place name | `birth_profiles` | AES-256-GCM field encryption (column-bound). |
 | Birth coordinates, time zone | `birth_profiles.latitude/longitude/tz_name` | Plain columns (needed to compute; not identifying on their own). Never logged (SQL parameter logging is off; `hide_parameters`). |
 | Life events (type, date) and notes | `life_events` | Notes encrypted. |
@@ -53,16 +55,16 @@ at `/p/<link>` (English or Hindi). Before sending:
 | 3 | **Withdraw consent** as easily as given | ✅ built | Same endpoint with `training_consent: false`; the next and every later training run excludes the user (tested in Stage 7). |
 | 4 | **Consent records** | ✅ built | Version + timestamp on the user; every change in `audit_log` (`consent.training`, `notice.privacy`) and in the user's export (`consent_history`). |
 | 5 | **Purpose limitation** | ✅ built | Birth data is used to compute the user's own charts, horoscopes and answers. Training uses only consented, pseudonymised records. No advertising, no sale, no sharing. |
-| 6 | **Data minimisation** | ✅ built | No email/phone/name from Firebase is stored; gender optional; notes optional; place rounded to district for training. |
+| 6 | **Data minimisation** | ✅ built | Only the sign-in email is kept (encrypted; no phone or name); gender optional; notes optional; place rounded to district for training. |
 | 7 | **Right to access** (summary of data and processing) | ✅ built | `GET /v1/me/export`: one JSON document with account, decrypted profiles, events, predictions, check-ins, questions, reactions, devices (no tokens), consent and its history. Audit-logged (`data.export`). |
 | 8 | **Right to correction** | ✅ built | `PUT /v1/profiles/{id}`, event delete + re-add, consent updates. |
-| 9 | **Right to erasure** | ✅ built | `DELETE /v1/me`: hard delete **immediately** (database cascades: profiles, events, questions, predictions, check-ins, reactions, devices; Redis caches dropped). Firebase account deleted too when the service account is configured; otherwise the app calls `user.delete()`. Profile deletion likewise. |
+| 9 | **Right to erasure** | ✅ built | `DELETE /v1/me`: hard delete **immediately** (database cascades: profiles, events, questions, predictions, check-ins, reactions, devices; Redis caches dropped). The sign-in email and password hash go with the account row. Profile deletion likewise. |
 | 10 | **Erasure from backups and derived data within 30 days** | ✅ built / ⚠️ Stage 9 | Training snapshots older than 30 days are pruned by the nightly export job. RDS backups: 30-day retention (Stage 9 Terraform) so deleted data disappears from backups by `backups_purged_by` (returned by `DELETE /v1/me`). Learned models keep only aggregate weights, never personal rows. |
 | 11 | **Grievance redressal** contact | ⚠️ owner | Shown in the privacy notice and `GET /v1/notices` (`grievance_contact`, setting `KUNDALI_GRIEVANCE_CONTACT`). **Placeholder** `grievance@example.invalid` until the owner names the officer and address. |
-| 12 | **Reasonable security safeguards** | ✅ built | Field encryption + KMS, TLS (Stage 9 load balancer), Firebase token verification, per-user ownership checks, rate limits, no PII in logs or Sentry, audit log. See `docs/SECURITY.md`. |
+| 12 | **Reasonable security safeguards** | ✅ built | Field encryption, TLS, signed short-lived access tokens with revocable refresh tokens, hashed passwords, per-user ownership checks, rate limits, no PII in logs or Sentry, audit log. See `docs/SECURITY.md`. |
 | 13 | **Breach process** | ⚠️ owner + Stage 9 | Process below; alerting wired in Stage 9 (Sentry, CloudWatch). Lawyer to confirm the notification timelines and the format for the Board and affected users. |
 | 14 | **Children's data** (verifiable parental consent for under-18s) | ⚠️ owner decision | The app lets adults save family profiles, including children's birth details, entered by the parent. Whether this needs verifiable parental consent under the DPDP Rules, and whether under-18 users may sign up at all, is for the lawyer. Engineering option: an age gate at sign-up (not built). |
-| 15 | **Data localisation / transfer** | ✅ design | Stored in AWS Mumbai. Sub-processors: Google Firebase Auth (uid only), Sentry (scrubbed errors; choose the EU/US region consciously or self-host), AWS. Optional Claude API (LLM) is **off** by default and, if enabled, receives only engine facts or question text, never names or birth details. Owner to list sub-processors in the notice. |
+| 15 | **Data localisation / transfer** | ✅ design | Stored in AWS Mumbai. Sign-in is in-house (no outside identity provider). Sub-processors: Sentry (scrubbed errors; choose the EU/US region consciously or self-host), AWS. Optional Claude API (LLM) is **off** by default and, if enabled, receives only engine facts or question text, never names or birth details. Owner to list sub-processors in the notice. |
 | 16 | **Retention** | ✅ built | Data kept while the account exists; deleted on request; snapshots 30 days; caches until period end; logs carry no personal data. |
 | 17 | **Significant Data Fiduciary** duties (DPIA, audits) | ⚠️ owner | Probably not applicable at launch scale; lawyer to confirm. |
 
@@ -70,7 +72,7 @@ at `/p/<link>` (English or Hindi). Before sending:
 
 1. **Detect:** Sentry/CloudWatch alert, user report, or audit-log anomaly.
 2. **Contain** within hours: revoke credentials (KMS key grants, database
-   passwords, Firebase service account), block the source, preserve logs.
+   passwords, `KUNDALI_AUTH_SECRET` (rotating it signs everyone out)), block the source, preserve logs.
 3. **Assess:** what data, how many users, whether encrypted columns were
    exposed together with the KMS key.
 4. **Notify:** the Data Protection Board of India and affected users in the

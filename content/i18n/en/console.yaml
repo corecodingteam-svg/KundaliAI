@@ -61,10 +61,9 @@ console:
   info:
     fallback: This page is not translated yet; showing English.
   email: Email
-  login_firebase_hint: Internal tool. Sign in with the Firebase account that has the tester or admin role.
+  login_account_hint: Internal tool. Sign in with an account that has the tester or admin role.
   login_no_role: This account does not have the tester or admin role (scripts/set_role.py).
-  firebase_not_configured: Firebase sign-in is not configured (KUNDALI_FIREBASE_WEB_API_KEY).
-  env_login_dev_only: Username/password logins work only in local development; staging uses Firebase sign-in.
+  env_login_dev_only: Username/password logins work only in local development; staging and production use account sign-in.
   session_expired: Your session expired. Please sign in again.
   language: Language / भाषा
   compute: Compute chart

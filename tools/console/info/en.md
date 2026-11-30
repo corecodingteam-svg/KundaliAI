@@ -136,7 +136,7 @@ for checking that work.
   yogas/doshas, transits, horoscopes, questions, panchang, matching,
   events, check-ins, consent, data export, account deletion, push devices,
   and admin tools.
-- Firebase sign-in (project `kundalipro`), tester/admin roles.
+- Email + password accounts (own sign-in, no outside provider), tester/admin roles.
 - Rate limits, encryption keys in AWS KMS, logs without personal data,
   immediate account deletion, full data download, privacy notice and
   consent in English and Hindi.
@@ -168,8 +168,7 @@ for checking that work.
 | **Independent golden charts** (50 charts from Jagannatha Hora / Drik Panchang / AstroSage) | Owner | Today only 5 self-generated charts check our code. Independent references prove the calculations. |
 | **Astrologer review** of rules, horoscopes and question topics | Astrologer | Confirms interpretations and timing logic before users see them. |
 | **Native Hindi review** of all texts | Hindi reviewer | Natural, respectful wording. |
-| **Enable Firebase Authentication** and sign-in methods | Owner | Nobody can sign in until it is on. |
-| **Firebase Web API key** and tester emails | Owner | Console sign-in on staging; tester roles. |
+| **Tester and admin accounts** (`scripts/set_role.py <email> admin --create`) | Owner | Nobody can use the console until one exists. |
 | **Grievance officer contact** and **lawyer review** of the privacy and consent notices | Owner + lawyer | DPDP Act obligations. |
 | **Real life events** with documented birth times | Owner / beta users | Backtests and learning need real data. |
 | **Swiss Ephemeris licence** (AGPL or commercial) | Owner | Legal use of the ephemeris. |

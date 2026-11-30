@@ -22,12 +22,12 @@ Place autocomplete in English or Hindi (or any indexed language), ranked exact m
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = PlacesApi();
 final q = Mumbai; // String | Name or prefix, any script
@@ -58,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 

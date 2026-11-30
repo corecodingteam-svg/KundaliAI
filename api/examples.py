@@ -303,6 +303,7 @@ USER_ID = "9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d"
 def _me(lang: str) -> dict[str, Any]:
     return {
         "user_id": USER_ID,
+        "email": "asha@example.com",
         "role": "user",
         "language": lang,
         "created_at": "2026-11-01T09:10:00Z",
@@ -551,7 +552,6 @@ def operation_examples() -> dict[str, OpExamples]:
                 {
                     "deleted_at": GENERATED_AT,
                     "backups_purged_by": "2026-12-10T06:00:00Z",
-                    "firebase_user_deleted": False,
                 }
             ),
         ),
@@ -639,6 +639,49 @@ def operation_examples() -> dict[str, OpExamples]:
     from api.examples_learning import learning_examples
     from api.examples_questions import question_examples
 
+    session = {
+        "access_token": "eyJhbGciOiJIUzI1NiJ9.access.example",
+        "refresh_token": "eyJhbGciOiJIUzI1NiJ9.refresh.example",
+        "token_type": "bearer",
+        "expires_in": 900,
+        "user_id": USER_ID,
+        "role": "user",
+    }
+    ex.update(
+        {
+            "register": OpExamples(
+                201,
+                _same(session),
+                request={
+                    lang: {
+                        "email": "asha@example.com",
+                        "password": "a long passphrase",
+                        "language": lang,
+                    }
+                    for lang in ("en", "hi")
+                },
+            ),
+            "login": OpExamples(
+                200,
+                _same(session),
+                request=_same({"email": "asha@example.com", "password": "a long passphrase"}),
+            ),
+            "refresh": OpExamples(
+                200, _same(session), request=_same({"refresh_token": session["refresh_token"]})
+            ),
+            "logout": OpExamples(204, None),
+            "change_password": OpExamples(
+                200,
+                _same(session),
+                request=_same(
+                    {
+                        "current_password": "a long passphrase",
+                        "new_password": "a new long passphrase",
+                    }
+                ),
+            ),
+        }
+    )
     ex.update(learning_examples(c))
     ex.update(question_examples())
     ex.update(collect_examples())

@@ -121,7 +121,7 @@ def test_preview_validation_and_roles(api: TestClient) -> None:
     assert r.status_code in (401, 403)
     r = api.post("/v1/profiles/3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01/questions",
                  json={"text": "When will I get married?"})  # fmt: skip
-    assert r.status_code == 401  # user endpoint: Firebase token required (Stage 8)
+    assert r.status_code == 401  # user endpoint: access token required
 
 
 # ---------------------------------------------------------------- database

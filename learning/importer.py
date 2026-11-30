@@ -413,13 +413,13 @@ def apply_plan(
     out = Summary()
     users = UserRepo(session)
     for p in plan.withdrawn():
-        u = session.scalar(select(User).where(User.firebase_uid == uid_for(p.ref)))
+        u = session.scalar(select(User).where(User.uid == uid_for(p.ref)))
         if u is not None and u.training_consent:
             users.set_training_consent(u, False, IMPORT_CONSENT_VERSION)
             out.consent_withdrawn += 1
     for p in plan.consented():
         uid = uid_for(p.ref)
-        existing = session.scalar(select(User).where(User.firebase_uid == uid))
+        existing = session.scalar(select(User).where(User.uid == uid))
         user = existing or users.get_or_create(uid)
         user.roles = ["import"]
         profile = session.scalar(select(BirthProfile).where(BirthProfile.user_id == user.id))

@@ -123,11 +123,20 @@ def _ok(at: AppTest) -> None:
     assert not at.error, [e.value for e in at.error]
 
 
-def test_console_refuses_prod(monkeypatch: pytest.MonkeyPatch, env: str) -> None:
+def test_console_refuses_env_logins_in_prod(monkeypatch: pytest.MonkeyPatch, env: str) -> None:
     monkeypatch.setenv("KUNDALI_ENV", "prod")
+    monkeypatch.setenv("KUNDALI_CONSOLE_AUTH", "env")
     at = AppTest.from_file(APP, default_timeout=60).run()
     assert "runs only in dev, staging" in at.error[0].value
     assert not at.text_input
+
+
+def test_console_in_prod_asks_for_an_account(monkeypatch: pytest.MonkeyPatch, env: str) -> None:
+    monkeypatch.setenv("KUNDALI_ENV", "prod")
+    monkeypatch.delenv("KUNDALI_CONSOLE_AUTH", raising=False)  # default outside dev: account
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert not at.error, [e.value for e in at.error]
+    assert [w.label for w in at.text_input] == ["Email", "Password"]
 
 
 def test_env_logins_refused_in_staging(monkeypatch: pytest.MonkeyPatch, env: str) -> None:

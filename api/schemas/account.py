@@ -179,9 +179,10 @@ class Notices(ApiModel):
 
 
 class Me(ApiModel):
-    """The signed-in user (no personal details: those live in profiles)."""
+    """The signed-in user (birth details live in profiles)."""
 
     user_id: UUID
+    email: str | None = Field(default=None, description="The account's sign-in email (yours only)")
     role: Literal["user", "tester", "admin"]
     language: str
     created_at: dt.datetime
@@ -264,9 +265,6 @@ class AccountDeleted(ApiModel):
 
     deleted_at: dt.datetime
     backups_purged_by: dt.datetime
-    firebase_user_deleted: bool = Field(
-        description="false: the app must also delete the Firebase account (user.delete())"
-    )
 
 
 # ---------------------------------------------------------------- admin

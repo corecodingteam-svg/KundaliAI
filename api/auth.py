@@ -1,36 +1,27 @@
-"""Authentication and roles (Stage 8).
+"""Authentication and roles.
 
 Every non-public endpoint needs a caller:
 
-* **Firebase ID token** (all environments): ``Authorization: Bearer <token>``,
-  verified with firebase-admin against project ``KUNDALI_FIREBASE_PROJECT_ID``
-  (signature from Google's public keys, expiry, audience, issuer). The role
-  comes from the ``role`` custom claim (``tester`` | ``admin``; set with
-  ``scripts/set_role.py``); anything else is a plain user.
-* **Firebase Auth Emulator** (local only): with ``FIREBASE_AUTH_EMULATOR_HOST``
-  set, firebase-admin accepts the emulator's unsigned tokens. Outside dev
-  that variable makes every token fail (503), never pass.
+* **Access token** (all environments): ``Authorization: Bearer <token>``, issued by
+  ``POST /v1/auth/login`` / ``register`` / ``refresh`` (api.accounts: HS256, 15 minutes). The role
+  (``user`` | ``tester`` | ``admin``) is in the token; it is stored on the account and changed with
+  ``scripts/set_role.py``, taking effect at the next refresh.
 * **Local development only** (``KUNDALI_ENV=dev``):
   ``X-Console-Token`` (the console's shared secret, tester role) and
   ``X-Dev-User`` / ``X-Dev-Role`` (any uid and role, no token). They are
   ignored in staging and prod.
 
-Tester endpoints (console, previews) exist only in dev and staging; in prod
-they answer 404. Admin endpoints work everywhere with the admin claim.
-
-The internal user row is created on the first authenticated call. The
-Firebase uid is stored; no email, name or phone number is ever read or kept.
+Tester endpoints marked ``internal`` exist only in dev and staging; in prod
+they answer 404 unless ``KUNDALI_INTERNAL_ENDPOINTS_IN_PROD`` is set. Admin
+endpoints work everywhere with the admin role.
 """
 
 from __future__ import annotations
 
-import contextlib
 import hmac
 import logging
-import os
 from dataclasses import dataclass, field
 from enum import StrEnum
-from functools import lru_cache
 from typing import TYPE_CHECKING, Annotated, Any, Literal
 
 from fastapi import Depends, Request
@@ -47,15 +38,11 @@ logger = logging.getLogger(__name__)
 
 INTERNAL_ENVS = ("dev", "staging")
 BEARER = "bearer"
-CLOCK_SKEW_SECONDS = 10
-UID_MAX = 128
-# Internal (non-Firebase) users: console subjects, imported cases, dev callers.
-RESERVED_UIDS = ("console:", "import:", "dev:")
 DEV_HEADERS = ("x-console-token", "x-dev-user", "x-dev-role")
 
 
 class Role(StrEnum):
-    """Caller roles (Firebase custom claim ``role``)."""
+    """Caller roles (stored on the account, carried in the access token)."""
 
     USER = "user"
     TESTER = "tester"
@@ -71,102 +58,33 @@ class Caller:
 
     uid: str
     role: Role
-    via: Literal["firebase", "console", "dev"]
+    via: Literal["account", "console", "dev"]
     claims: dict[str, Any] = field(default_factory=dict, repr=False)
 
 
 def role_from_claims(claims: dict[str, Any]) -> Role:
-    """``role`` custom claim -> Role (unknown values are plain users)."""
+    """``role`` claim -> Role (unknown values are plain users)."""
     value = claims.get("role")
     if value in (Role.TESTER.value, Role.ADMIN.value):
         return Role(value)
     return Role.USER
 
 
-# ---------------------------------------------------------------- Firebase
-
-
-@lru_cache(maxsize=1)
-def firebase_app() -> Any:
-    """The firebase-admin app for this process (named, so tests can reset it).
-
-    The service account (``KUNDALI_FIREBASE_CREDENTIALS``) is optional: ID
-    token verification needs only the project id and Google's public keys.
-    """
-    import firebase_admin
-    from firebase_admin import credentials
-
-    class _Anonymous(credentials.Base):
-        """No service account: enough for ID token verification (public keys)."""
-
-        def get_credential(self) -> Any:
-            from google.auth.credentials import AnonymousCredentials
-
-            return AnonymousCredentials()
-
-    s = get_settings()
-    cred = (
-        credentials.Certificate(s.firebase_credentials) if s.firebase_credentials else _Anonymous()
-    )
-    return firebase_admin.initialize_app(
-        cred, options={"projectId": s.firebase_project_id}, name="kundali"
-    )
-
-
-def reset_firebase_app() -> None:
-    """Drop the cached app (tests and settings changes)."""
-    import firebase_admin
-
-    if firebase_app.cache_info().currsize:
-        with contextlib.suppress(ValueError):
-            firebase_admin.delete_app(firebase_app())
-    firebase_app.cache_clear()
-
-
 def _unauthorized(code: str) -> ApiError:
     return ApiError(401, code, headers={"WWW-Authenticate": 'Bearer realm="kundali"'})
 
 
-def verify_firebase_token(token: str) -> dict[str, Any]:
-    """Verified claims of a Firebase ID token, or a 401/503 problem.
+def verify_access_token(token: str) -> dict[str, Any]:
+    """Verified claims of an access token, or a 401/503 problem."""
+    from api.accounts import AuthConfigError, InvalidTokenError, verify_token
 
-    Error messages from the library are never echoed: they may contain the
-    token or its claims.
-    """
-    from firebase_admin import auth
-
-    s = get_settings()
-    if os.environ.get("FIREBASE_AUTH_EMULATOR_HOST") and s.env != "dev":
-        # firebase-admin accepts unsigned emulator tokens when this is set.
-        logger.error("FIREBASE_AUTH_EMULATOR_HOST is set outside dev: refusing all tokens")
-        raise ApiError(503, "auth_unavailable")
     try:
-        claims: dict[str, Any] = auth.verify_id_token(
-            token,
-            app=firebase_app(),
-            check_revoked=s.firebase_check_revoked,
-            clock_skew_seconds=CLOCK_SKEW_SECONDS,
-        )
-    except auth.ExpiredIdTokenError as exc:
-        raise _unauthorized("token_expired") from exc
-    except auth.RevokedIdTokenError as exc:
-        raise _unauthorized("token_revoked") from exc
-    except auth.UserDisabledError as exc:
-        raise _unauthorized("user_disabled") from exc
-    except auth.CertificateFetchError as exc:
-        logger.warning("firebase public keys unavailable")
+        return verify_token(token, "access")
+    except InvalidTokenError as exc:
+        raise _unauthorized(exc.code) from exc
+    except AuthConfigError as exc:
+        logger.error("auth keys not configured: %s", exc)
         raise ApiError(503, "auth_unavailable") from exc
-    except (auth.InvalidIdTokenError, ValueError) as exc:
-        raise _unauthorized("invalid_token") from exc
-    uid = claims.get("uid") or claims.get("sub")
-    if (
-        not isinstance(uid, str)
-        or not 0 < len(uid) <= UID_MAX
-        or uid == "console"
-        or uid.startswith(RESERVED_UIDS)
-    ):
-        raise _unauthorized("invalid_token")
-    return claims
 
 
 # ---------------------------------------------------------------- resolution
@@ -207,12 +125,9 @@ def resolve_caller(request: Request) -> Caller:
         scheme, _, token = header.partition(" ")
         if scheme.lower() != BEARER or not token.strip():
             raise _unauthorized("invalid_token")
-        claims = verify_firebase_token(token.strip())
+        claims = verify_access_token(token.strip())
         caller = Caller(
-            uid=str(claims.get("uid") or claims["sub"]),
-            role=role_from_claims(claims),
-            via="firebase",
-            claims=claims,
+            uid=str(claims["sub"]), role=role_from_claims(claims), via="account", claims=claims
         )
     elif dev:
         caller = _dev_caller(request)
@@ -238,7 +153,8 @@ def require_role(minimum: Role, *, internal: bool = False) -> Any:
     previews) exist only in dev and staging: 404 elsewhere, before auth."""
 
     def check(request: Request) -> Role:
-        if internal and get_settings().env not in INTERNAL_ENVS:
+        s = get_settings()
+        if internal and s.env not in INTERNAL_ENVS and not s.internal_endpoints_in_prod:
             raise ApiError(404, "not_found")
         caller = resolve_caller(request)
         if RANK[caller.role] < RANK[minimum]:
@@ -259,10 +175,20 @@ def heavy(request: Request) -> None:
 
 
 def user_for(session: Session, caller: Caller, language: str) -> User:
-    """The internal user for a caller, created on the first call. The role
-    column mirrors the custom claim (the claim stays the source of truth)."""
+    """The internal user for a caller. Accounts exist already (registered); console and dev
+    callers get an internal user on first use. For accounts the stored role is the source of
+    truth (the token's copy can be up to 15 minutes old); dev/console callers set theirs."""
+    from sqlalchemy import select
+
+    from db.models import User as UserModel
     from db.repositories import UserRepo
 
+    if caller.via == "account":
+        # Never re-create an account from a token: a deleted account stays deleted.
+        found = session.scalar(select(UserModel).where(UserModel.uid == caller.uid))
+        if found is None:
+            raise _unauthorized("invalid_token")
+        return found
     user = UserRepo(session).get_or_create(caller.uid, language)
     if user.roles != [caller.role.value]:
         user.roles = [caller.role.value]

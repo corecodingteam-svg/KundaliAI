@@ -28,12 +28,12 @@ Record that the user accepted this privacy-notice version (sign-up, and again wh
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
 final privacyAcceptIn = PrivacyAcceptIn(); // PrivacyAcceptIn | 
@@ -60,7 +60,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -74,17 +74,17 @@ Name | Type | Description  | Notes
 
 Delete My Account
 
-Delete your account and all your data now (hard delete). You are removed from all later training runs; encrypted backups expire by ``backups_purged_by``. If ``firebase_user_deleted`` is false, the app also deletes the Firebase account (``user.delete()``).
+Delete your account and all your data now (hard delete). You are removed from all later training runs; encrypted backups expire by ``backups_purged_by``. The sign-in email and password are deleted with the account.
 
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
 final acceptLanguage = hi; // String | Response language: en or hi (fallback en)
@@ -109,7 +109,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -128,12 +128,12 @@ Everything stored about you as one JSON document: account, profiles (decrypted),
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
 final acceptLanguage = hi; // String | Response language: en or hi (fallback en)
@@ -158,7 +158,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -177,12 +177,12 @@ Your training-consent decision (404 until you have made one).
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
 final acceptLanguage = hi; // String | Response language: en or hi (fallback en)
@@ -207,7 +207,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -221,17 +221,17 @@ Name | Type | Description  | Notes
 
 Get Me
 
-The signed-in account: internal id, role (from the Firebase ``role`` claim), consent and privacy-notice state. Creates the account on the first call.
+The signed-in account: internal id, sign-in email, role, consent and privacy-notice state.
 
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
 final acceptLanguage = hi; // String | Response language: en or hi (fallback en)
@@ -256,7 +256,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -318,12 +318,12 @@ Grant or withdraw consent to use your data (without your name, place rounded to 
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = AccountApi();
 final consentIn = ConsentIn(); // ConsentIn | 
@@ -350,7 +350,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 

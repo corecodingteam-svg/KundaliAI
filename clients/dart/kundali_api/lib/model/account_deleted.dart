@@ -15,37 +15,30 @@ class AccountDeleted {
   AccountDeleted({
     required this.deletedAt,
     required this.backupsPurgedBy,
-    required this.firebaseUserDeleted,
   });
 
   DateTime deletedAt;
 
   DateTime backupsPurgedBy;
 
-  /// false: the app must also delete the Firebase account (user.delete())
-  bool firebaseUserDeleted;
-
   @override
   bool operator ==(Object other) => identical(this, other) || other is AccountDeleted &&
     other.deletedAt == deletedAt &&
-    other.backupsPurgedBy == backupsPurgedBy &&
-    other.firebaseUserDeleted == firebaseUserDeleted;
+    other.backupsPurgedBy == backupsPurgedBy;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
     (deletedAt.hashCode) +
-    (backupsPurgedBy.hashCode) +
-    (firebaseUserDeleted.hashCode);
+    (backupsPurgedBy.hashCode);
 
   @override
-  String toString() => 'AccountDeleted[deletedAt=$deletedAt, backupsPurgedBy=$backupsPurgedBy, firebaseUserDeleted=$firebaseUserDeleted]';
+  String toString() => 'AccountDeleted[deletedAt=$deletedAt, backupsPurgedBy=$backupsPurgedBy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'deleted_at'] = this.deletedAt.toUtc().toIso8601String();
       json[r'backups_purged_by'] = this.backupsPurgedBy.toUtc().toIso8601String();
-      json[r'firebase_user_deleted'] = this.firebaseUserDeleted;
     return json;
   }
 
@@ -70,7 +63,6 @@ class AccountDeleted {
       return AccountDeleted(
         deletedAt: mapDateTime(json, r'deleted_at', r'')!,
         backupsPurgedBy: mapDateTime(json, r'backups_purged_by', r'')!,
-        firebaseUserDeleted: mapValueOfType<bool>(json, r'firebase_user_deleted')!,
       );
     }
     return null;
@@ -120,7 +112,6 @@ class AccountDeleted {
   static const requiredKeys = <String>{
     'deleted_at',
     'backups_purged_by',
-    'firebase_user_deleted',
   };
 }
 

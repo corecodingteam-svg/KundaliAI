@@ -2,7 +2,7 @@
 authorization between users on every endpoint, export and deletion, and
 the HTTP hardening (rate limits, body size, CORS, compression, ETags).
 
-Users A and B sign in with (mocked) Firebase ID tokens. Needs
+Users A and B sign in with access tokens (tests.security.account_tokens). Needs
 KUNDALI_TEST_DATABASE_URL like tests/db (skipped without a server).
 """
 
@@ -31,7 +31,7 @@ from engine.geo import PlaceIndex, search_places
 from horoscope.periods import IST
 from learning.live import STATE_CACHE
 from tests.db.test_database import ADMIN_URL, _alembic, _reachable
-from tests.security.firebase_tokens import Tokens, firebase  # noqa: F401 (fixture)
+from tests.security.account_tokens import Tokens, accounts_tokens  # noqa: F401 (fixture)
 from tests.settings_patch import use_settings
 
 pytestmark = [
@@ -89,7 +89,8 @@ def settings(db_url: str, monkeypatch: pytest.MonkeyPatch) -> Settings:
 
 
 @pytest.fixture
-def client(settings: Settings, firebase: Tokens) -> TestClient:
+def client(settings: Settings, accounts_tokens: Tokens) -> TestClient:
+    accounts_tokens.db_url = settings.database_url  # tokens' accounts exist, as after sign-up
     return TestClient(app)
 
 
@@ -114,8 +115,8 @@ def _ok(r: Any, status: int = 200) -> dict[str, Any]:
 # ---------------------------------------------------------------- profiles
 
 
-def test_profile_crud_limit_and_single_self(client: TestClient, firebase: Tokens) -> None:
-    a = _user(firebase, "crud")
+def test_profile_crud_limit_and_single_self(client: TestClient, accounts_tokens: Tokens) -> None:
+    a = _user(accounts_tokens, "crud")
     me = _ok(client.get("/v1/me", headers=a))
     assert me["role"] == "user" and me["profiles"] == 0
     p = _ok(client.post("/v1/profiles", json=profile_body(), headers=a), 201)
@@ -153,8 +154,8 @@ def test_profile_crud_limit_and_single_self(client: TestClient, firebase: Tokens
     assert client.get(f"/v1/profiles/{p['id']}", headers=a).status_code == 404
 
 
-def test_profile_validation(client: TestClient, firebase: Tokens) -> None:
-    a = _user(firebase, "val")
+def test_profile_validation(client: TestClient, accounts_tokens: Tokens) -> None:
+    a = _user(accounts_tokens, "val")
     bad = profile_body()
     bad["birth"] = {**BIRTH, "place": {**BIRTH["place"], "timezone": "Mars/Base"}}
     assert client.post("/v1/profiles", json=bad, headers=a).status_code == 422
@@ -168,8 +169,8 @@ def test_profile_validation(client: TestClient, firebase: Tokens) -> None:
 # ---------------------------------------------------------------- charts & interpretation
 
 
-def test_chart_endpoints(client: TestClient, firebase: Tokens) -> None:
-    a = _user(firebase, "charts")
+def test_chart_endpoints(client: TestClient, accounts_tokens: Tokens) -> None:
+    a = _user(accounts_tokens, "charts")
     pid = _ok(client.post("/v1/profiles", json=profile_body(), headers=a), 201)["id"]
     base = f"/v1/profiles/{pid}"
     k = _ok(client.get(f"{base}/kundali", headers=a))
@@ -226,9 +227,9 @@ def test_chart_endpoints(client: TestClient, firebase: Tokens) -> None:
 
 
 def test_personal_horoscope_cached_stored_and_guarded(
-    client: TestClient, firebase: Tokens, session: Session
+    client: TestClient, accounts_tokens: Tokens, session: Session
 ) -> None:
-    a = _user(firebase, "horo")
+    a = _user(accounts_tokens, "horo")
     pid = _ok(client.post("/v1/profiles", json=profile_body(), headers=a), 201)["id"]
     for lang in ("en", "hi"):
         h = _ok(
@@ -266,8 +267,8 @@ def test_panchang_by_coordinates_and_place(client: TestClient) -> None:
     assert client.get("/v1/panchang", params={"place_id": 1}).status_code == 404
 
 
-def test_matching_own_profiles_only(client: TestClient, firebase: Tokens) -> None:
-    a, b = _user(firebase, "matchA"), _user(firebase, "matchB")
+def test_matching_own_profiles_only(client: TestClient, accounts_tokens: Tokens) -> None:
+    a, b = _user(accounts_tokens, "matchA"), _user(accounts_tokens, "matchB")
     p1 = _ok(client.post("/v1/profiles", json=profile_body(), headers=a), 201)["id"]
     other = {**profile_body("Ravi", "spouse"), "gender": "male"}
     other["birth"] = {**BIRTH, "date": "1988-02-11"}
@@ -287,8 +288,8 @@ def test_matching_own_profiles_only(client: TestClient, firebase: Tokens) -> Non
 # ---------------------------------------------------------------- questions
 
 
-def test_questions_self_family_and_health(client: TestClient, firebase: Tokens) -> None:
-    a = _user(firebase, "q")
+def test_questions_self_family_and_health(client: TestClient, accounts_tokens: Tokens) -> None:
+    a = _user(accounts_tokens, "q")
     me = _ok(client.post("/v1/profiles", json=profile_body(), headers=a), 201)["id"]
     son = _ok(client.post("/v1/profiles", json=profile_body("Son", "child"), headers=a), 201)["id"]
     ans = _ok(
@@ -328,9 +329,9 @@ def test_questions_self_family_and_health(client: TestClient, firebase: Tokens) 
 
 
 def test_events_feedback_and_reactions(
-    client: TestClient, firebase: Tokens, session: Session
+    client: TestClient, accounts_tokens: Tokens, session: Session
 ) -> None:
-    a = _user(firebase, "ev")
+    a = _user(accounts_tokens, "ev")
     pid = _ok(client.post("/v1/profiles", json=profile_body(), headers=a), 201)["id"]
     batch = {
         "events": [
@@ -396,9 +397,9 @@ def test_events_feedback_and_reactions(
 
 
 def test_consent_privacy_notices_devices(
-    client: TestClient, firebase: Tokens, session: Session
+    client: TestClient, accounts_tokens: Tokens, session: Session
 ) -> None:
-    a = _user(firebase, "consent")
+    a = _user(accounts_tokens, "consent")
     n_hi = _ok(client.get("/v1/notices", headers={"Accept-Language": "hi"}))
     n_en = _ok(client.get("/v1/notices"))
     assert n_hi["privacy"]["version"] == n_en["privacy"]["version"] == "2026-11-v1"
@@ -450,9 +451,9 @@ def test_consent_privacy_notices_devices(
 
 
 def test_export_then_delete_end_to_end(
-    client: TestClient, firebase: Tokens, session: Session, db_url: str
+    client: TestClient, accounts_tokens: Tokens, session: Session, db_url: str
 ) -> None:
-    a = _user(firebase, "rights")
+    a = _user(accounts_tokens, "rights")
     pid = _ok(client.post("/v1/profiles", json=profile_body("Meera"), headers=a), 201)["id"]
     _ok(client.post(f"/v1/profiles/{pid}/events", json={"type": "first_job", "date": "2012-07-01",
                                                         "note": "Bank in Pune"}, headers=a), 201)  # fmt: skip
@@ -487,7 +488,7 @@ def test_export_then_delete_end_to_end(
     assert datetime.fromisoformat(gone["backups_purged_by"]) - datetime.fromisoformat(
         gone["deleted_at"]
     ) == timedelta(days=30)
-    assert gone["firebase_user_deleted"] is False  # no service account in tests
+    assert set(gone) == {"deleted_at", "backups_purged_by"}
     for table, col in (
         ("users", "id"), ("birth_profiles", "user_id"), ("devices", "user_id"),
         ("prediction_feedback", "user_id"), ("horoscope_reactions", "user_id"),
@@ -499,8 +500,9 @@ def test_export_then_delete_end_to_end(
         assert n.scalar() == 0, table
     audit = session.scalars(select(m.AuditLog.action).where(m.AuditLog.entity_id == user_id)).all()
     assert "account.delete" in audit and "data.export" in audit
-    # the same Firebase account starts from scratch afterwards
-    assert _ok(client.get("/v1/me", headers=a))["profiles"] == 0
+    # a deleted account stays deleted: its still-valid access token is refused
+    r = client.get("/v1/me", headers=a)
+    assert r.status_code == 401 and r.json()["code"] == "invalid_token"
 
 
 # ---------------------------------------------------------------- authorization: every endpoint
@@ -554,9 +556,9 @@ def test_every_user_endpoint_is_covered() -> None:
 
 
 def test_user_b_can_never_read_or_change_user_a_data(
-    client: TestClient, firebase: Tokens, session: Session
+    client: TestClient, accounts_tokens: Tokens, session: Session
 ) -> None:
-    a, b = _user(firebase, "ownerA"), _user(firebase, "intruderB")
+    a, b = _user(accounts_tokens, "ownerA"), _user(accounts_tokens, "intruderB")
     ids = _owned_ids(client, a, session)
     _ok(client.post("/v1/profiles", json=profile_body("B self"), headers=b), 201)
     checked = []
@@ -600,9 +602,9 @@ def test_user_endpoints_need_a_token(client: TestClient) -> None:
 
 
 @pytest.mark.live_learning  # reads the admin rule edits from this database
-def test_admin_rules_and_templates(client: TestClient, firebase: Tokens) -> None:
-    admin = firebase.bearer("admin-1", role="admin")
-    user = _user(firebase, "plain")
+def test_admin_rules_and_templates(client: TestClient, accounts_tokens: Tokens) -> None:
+    admin = accounts_tokens.bearer("admin-1", role="admin")
+    user = _user(accounts_tokens, "plain")
     assert client.get("/v1/admin/rules", headers=user).status_code == 403
     page = _ok(client.get("/v1/admin/rules", params={"family": "yoga", "limit": 5}, headers=admin))
     assert len(page["items"]) == 5 and page["next_cursor"]
@@ -641,12 +643,12 @@ def test_admin_rules_and_templates(client: TestClient, firebase: Tokens) -> None
 
 def test_rate_limits(
     client: TestClient,
-    firebase: Tokens,
+    accounts_tokens: Tokens,
     monkeypatch: pytest.MonkeyPatch,
     settings: Settings,
 ) -> None:
     use_settings(monkeypatch, settings.model_copy(update={"rate_limit_user_per_minute": 3}))
-    a = _user(firebase, "rl")
+    a = _user(accounts_tokens, "rl")
     codes = [client.get("/v1/me", headers=a).status_code for _ in range(5)]
     assert codes[:3] == [200, 200, 200] and codes[3:] == [429, 429]
     r = client.get("/v1/me", headers=a)
@@ -659,8 +661,8 @@ def test_rate_limits(
     assert ip == [200, 200, 429]
 
 
-def test_body_size_limit(client: TestClient, firebase: Tokens) -> None:
-    a = _user(firebase, "big")
+def test_body_size_limit(client: TestClient, accounts_tokens: Tokens) -> None:
+    a = _user(accounts_tokens, "big")
     big = profile_body(name="x" * 80, extra="y" * 70_000)
     r = client.post("/v1/profiles", json=big, headers=a)
     assert r.status_code == 413 and r.json()["code"] == "payload_too_large"
@@ -680,8 +682,8 @@ def test_cors_allows_only_configured_origins(client: TestClient) -> None:
     assert "access-control-allow-origin" not in bad.headers
 
 
-def test_compression_and_security_headers(client: TestClient, firebase: Tokens) -> None:
-    a = _user(firebase, "zip")
+def test_compression_and_security_headers(client: TestClient, accounts_tokens: Tokens) -> None:
+    a = _user(accounts_tokens, "zip")
     for enc in ("br", "gzip"):
         r = client.get("/v1/notices", headers={"Accept-Encoding": enc})
         assert r.headers["content-encoding"] == enc and "Accept-Encoding" in r.headers["vary"]

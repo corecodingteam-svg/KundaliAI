@@ -34,7 +34,7 @@ SENSITIVE_KEYS = frozenset(
         "note", "notes", "comment", "text", "question", "inputs", "chart_input",
         "token", "id_token", "idtoken", "refresh_token", "access_token", "authorization",
         "cookie", "set-cookie", "password", "secret", "api_key", "x-console-token",
-        "query_string", "query", "body", "data", "request_body", "firebase_uid", "uid",
+        "query_string", "query", "body", "data", "request_body", "uid", "password_hash", "email_index",
         "ip", "client_ip", "remote_addr", "x-forwarded-for",
     }
 )  # fmt: skip

@@ -20,10 +20,8 @@ htmlcov/
 *.pem
 *.key
 *.p12
-# Firebase / Google service-account keys: load from KUNDALI_FIREBASE_CREDENTIALS,
-# never commit (tests/security/test_gitignore.py checks these patterns).
-*-adminsdk-*.json
-*firebase*.json
+# Service-account and other credential files: never commit
+# (tests/security/test_keys_guard_console.py checks these patterns).
 *service-account*.json
 *service_account*.json
 *serviceAccount*.json

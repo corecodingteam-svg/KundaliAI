@@ -1,6 +1,6 @@
 """KMS envelope encryption (local mock), credential .gitignore patterns,
 the output guard (banned phrases / health wording on API output), the
-console's Firebase sign-in, and scripts/set_role.py (Stage 8)."""
+console's account sign-in, and scripts/set_role.py."""
 
 from __future__ import annotations
 
@@ -149,8 +149,6 @@ needs_git = pytest.mark.skipif(not (ROOT / ".git").exists(), reason="not a git c
 @pytest.mark.parametrize(
     "path",
     [
-        "kundalipro-firebase-adminsdk-ab12c-0123456789.json",
-        "firebase-kundali.json",
         "config/service-account.json",
         "gcp_credentials.json",
         "secrets/anything.json",
@@ -210,47 +208,54 @@ def test_guard_middleware_rewrites_a_bad_horoscope(monkeypatch: pytest.MonkeyPat
     assert "x-content-guard" not in clean.headers
 
 
-# ---------------------------------------------------------------- console Firebase sign-in
+# ---------------------------------------------------------------- console account sign-in
 
 
 def _transport(handler: Any) -> httpx.Client:
     return httpx.Client(transport=httpx.MockTransport(handler))
 
 
-def test_console_firebase_sign_in_refresh_and_errors() -> None:
-    from tools.console import firebase_auth as fa
+def _session_body(n: int) -> dict[str, Any]:
+    return {"data": {"access_token": f"a{n}", "refresh_token": f"r{n}", "token_type": "bearer",
+                     "expires_in": 900, "user_id": "x", "role": "tester"}, "meta": {}}  # fmt: skip
+
+
+def test_console_account_sign_in_refresh_and_errors() -> None:
+    from tools.console import account_auth as aa
 
     def ok(request: httpx.Request) -> httpx.Response:
-        if "signInWithPassword" in str(request.url):
+        if request.url.path == "/v1/auth/login":
             body = json.loads(request.content)
             if body["password"] != "right":
-                return httpx.Response(400, json={"error": {"message": "INVALID_LOGIN_CREDENTIALS"}})
-            return httpx.Response(200, json={"idToken": "id1", "refreshToken": "r1",
-                                             "expiresIn": "3600", "email": body["email"]})  # fmt: skip
-        return httpx.Response(
-            200, json={"id_token": "id2", "refresh_token": "r2", "expires_in": "3600"}
-        )
+                return httpx.Response(401, json={"code": "invalid_credentials"})
+            return httpx.Response(200, json=_session_body(1))
+        assert request.url.path == "/v1/auth/refresh"
+        return httpx.Response(200, json=_session_body(2))
 
     http = _transport(ok)
-    assert fa.sign_in("t@x.in", "wrong", "key", http) is None
-    s = fa.sign_in("t@x.in", "right", "key", http, now=1000.0)
-    assert s is not None and s.id_token == "id1" and "id1" not in repr(s)
-    assert fa.fresh(s, "key", http, now=1000.0 + 600) is s  # not near expiry
-    s2 = fa.fresh(s, "key", http, now=1000.0 + 3400)  # within 5 minutes: refreshed
-    assert s2.id_token == "id2" and s2.refresh_token == "r2"
+    assert aa.sign_in("http://api", "t@x.in", "wrong", http) is None
+    s = aa.sign_in("http://api", "T@x.in ", "right", http, now=1000.0)
+    assert s is not None and s.access_token == "a1" and s.role == "tester"
+    assert s.email == "t@x.in" and "a1" not in repr(s) and "r1" not in repr(s)
+    assert aa.fresh("http://api", s, http, now=1000.0 + 600) is s  # not near expiry
+    s2 = aa.fresh("http://api", s, http, now=1000.0 + 800)  # within 2 minutes: refreshed
+    assert s2.access_token == "a2" and s2.refresh_token == "r2"
     down = _transport(lambda r: httpx.Response(503))
-    with pytest.raises(fa.FirebaseAuthError):
-        fa.sign_in("t@x.in", "right", "key", down)
+    with pytest.raises(aa.AccountAuthError):
+        aa.sign_in("http://api", "t@x.in", "right", down)
+    with pytest.raises(aa.AccountAuthError):
+        aa.refresh("http://api", s, _transport(lambda r: httpx.Response(401)))
 
 
 def test_console_config_modes(monkeypatch: pytest.MonkeyPatch) -> None:
-    from tools.console.config import load_config
+    from tools.console.config import ACCOUNT_ENVS, ALLOWED_ENVS, load_config
 
     monkeypatch.setenv("KUNDALI_ENV", "staging")
     monkeypatch.delenv("KUNDALI_CONSOLE_AUTH", raising=False)
-    assert load_config().auth_mode == "firebase"
+    assert load_config().auth_mode == "account"
     monkeypatch.setenv("KUNDALI_ENV", "dev")
     assert load_config().auth_mode == "env"
+    assert "prod" in ACCOUNT_ENVS and "prod" not in ALLOWED_ENVS  # env logins never in prod
 
 
 def test_console_client_sends_bearer() -> None:
@@ -266,48 +271,6 @@ def test_console_client_sends_bearer() -> None:
         "role": "tester"
     }
     assert seen["authorization"] == "Bearer tok" and "x-console-token" not in seen
-
-
-# ---------------------------------------------------------------- scripts/set_role.py
-
-
-class _FakeAuth:
-    def __init__(self) -> None:
-        self.claims: dict[str, dict[str, Any] | None] = {"uid-1": {"plan": "x"}}
-
-    def get_user_by_email(self, email: str, app: Any = None) -> Any:
-        assert email == "tester@example.com"
-        return type("U", (), {"uid": "uid-1"})()
-
-    def get_user(self, uid: str, app: Any = None) -> Any:
-        return type("U", (), {"uid": uid, "custom_claims": self.claims.get(uid)})()
-
-    def set_custom_user_claims(self, uid: str, claims: Any, app: Any = None) -> None:
-        self.claims[uid] = claims
-
-
-def test_set_role_script(monkeypatch: pytest.MonkeyPatch) -> None:
-    sys.path.insert(0, str(ROOT))
-    from scripts import set_role
-
-    monkeypatch.setattr(set_role, "_audit", lambda uid, role: None)
-    fake = _FakeAuth()
-    assert set_role.main(["tester@example.com", "tester"], auth=fake, app=None) == 0
-    assert fake.claims["uid-1"] == {"plan": "x", "role": "tester"}  # other claims kept
-    assert set_role.main(["uid-1", "admin"], auth=fake, app=None) == 0
-    assert fake.claims["uid-1"]["role"] == "admin"
-    assert set_role.main(["uid-1", "none"], auth=fake, app=None) == 0
-    assert fake.claims["uid-1"] == {"plan": "x"}
-    with pytest.raises(SystemExit):
-        set_role.main(["uid-1", "superuser"], auth=fake, app=None)
-
-
-def test_set_role_needs_the_credentials_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    sys.path.insert(0, str(ROOT))
-    from scripts import set_role
-
-    use_settings(monkeypatch, Settings(firebase_credentials=None))
-    assert set_role.main(["uid-1", "tester"]) == 2
 
 
 # ---------------------------------------------------------------- database outage

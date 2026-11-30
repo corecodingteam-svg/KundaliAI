@@ -78,12 +78,23 @@ VERSION_COLUMNS = ("engine_version", "ruleset_version", "template_version", "mod
 
 
 class User(TimestampMixin, Base):
-    """An app user (identity is Firebase; we store only the uid)."""
+    """An app user. App accounts sign in with email + password (api.accounts): the email is stored
+    encrypted and found through a keyed hash (``email_index``); the password only as a PBKDF2 hash.
+    Internal users (console subjects, imports, dev callers) have a prefixed ``uid`` and no login."""
 
     __tablename__ = "users"
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
-    firebase_uid: Mapped[str] = mapped_column(String(128), unique=True)
+    uid: Mapped[str] = mapped_column(String(128), unique=True)
+    email_index: Mapped[str | None] = mapped_column(
+        String(64), unique=True, comment="HMAC-SHA256 of the normalised email (lookup only)"
+    )
+    email: Mapped[str | None] = mapped_column(EncryptedText("users.email"))
+    password_hash: Mapped[str | None] = mapped_column(String(160))
+    token_version: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", comment="Bumped on logout/password change"
+    )
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     language: Mapped[str] = mapped_column(String(8), default="en")
     roles: Mapped[list[Any]] = mapped_column(default=list)
     training_consent: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -564,7 +575,7 @@ class TestProfile(TimestampMixin, Base):
     last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     birth_key: Mapped[str | None] = mapped_column(String(64))
     # Stage 7: life events, predictions and consent need a birth profile;
-    # created on demand under an internal (non-Firebase) user.
+    # created on demand under an internal (non-account) user.
     birth_profile_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("birth_profiles.id", ondelete="SET NULL"), index=True
     )

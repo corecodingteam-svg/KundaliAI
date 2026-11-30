@@ -61,10 +61,9 @@ console:
   info:
     fallback: यह पेज अभी अनुवादित नहीं है; अंग्रेज़ी में दिखाया जा रहा है।
   email: ईमेल
-  login_firebase_hint: आंतरिक टूल। टेस्टर या एडमिन भूमिका वाले Firebase खाते से साइन इन करें।
+  login_account_hint: आंतरिक टूल। टेस्टर या एडमिन भूमिका वाले खाते से साइन इन करें।
   login_no_role: इस खाते के पास टेस्टर या एडमिन भूमिका नहीं है (scripts/set_role.py)।
-  firebase_not_configured: Firebase साइन-इन सेट नहीं है (KUNDALI_FIREBASE_WEB_API_KEY)।
-  env_login_dev_only: उपयोगकर्ता नाम/पासवर्ड से लॉगिन केवल लोकल डेवलपमेंट में होता है; स्टेजिंग में Firebase साइन-इन है।
+  env_login_dev_only: उपयोगकर्ता नाम/पासवर्ड से लॉगिन केवल लोकल डेवलपमेंट में होता है; स्टेजिंग और प्रोडक्शन में खाते से साइन-इन होता है।
   session_expired: आपका सत्र समाप्त हो गया। कृपया फिर से साइन इन करें।
   language: Language / भाषा
   compute: कुंडली बनाएँ

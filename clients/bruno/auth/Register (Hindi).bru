@@ -1,0 +1,29 @@
+meta {
+  name: Register (Hindi)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Accept-Language: hi
+  Accept-Encoding: gzip, br
+}
+
+body:json {
+  {
+    "email": "asha@example.com",
+    "password": "a long passphrase",
+    "language": "hi"
+  }
+}
+
+docs {
+  Create an account with email and password (at least 10 characters) and sign in.
+  409 ``email_taken`` if the email already has an account.
+}

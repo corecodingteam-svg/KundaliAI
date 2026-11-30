@@ -82,7 +82,7 @@ def test_console_token_grants_tester_in_dev_only(monkeypatch: pytest.MonkeyPatch
         http.post("/v1/charts/preview", json=BODY, headers={"X-Console-Token": "nope"}).status_code
         == 401
     )
-    # staging: Firebase sign-in only; the console token and X-Dev-Role are ignored
+    # staging: account sign-in only; the console token and X-Dev-Role are ignored
     _settings(monkeypatch, env="staging", console_api_token="s3cret")
     for headers in ({"X-Console-Token": "s3cret"}, {"X-Dev-Role": "tester"}):
         assert http.post("/v1/charts/preview", json=BODY, headers=headers).status_code == 401

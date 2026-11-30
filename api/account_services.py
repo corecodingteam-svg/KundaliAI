@@ -3,7 +3,7 @@ users (Stage 8). DPDP Act readiness: versioned notices (en + hi), audit-
 logged consent changes, a full JSON export, and hard deletion.
 
 Audit-log entries name the internal user id only (a random UUID), never
-the Firebase uid, a name or birth details.
+the account uid or email, a name or birth details.
 """
 
 from __future__ import annotations
@@ -96,9 +96,12 @@ def notices(lang: str) -> Notices:
 
 
 def me(session: Session, user: m.User, caller: Caller) -> Me:
+    from api.auth_services import role_of
+
     return Me(
         user_id=user.id,
-        role=caller.role.value,
+        email=user.email if caller.via == "account" else None,
+        role=role_of(user) if caller.via == "account" else caller.role.value,
         language=user.language,
         created_at=user.created_at,
         profiles=len(ProfileRepo(session).list_for(user)),
@@ -322,22 +325,6 @@ def export(session: Session, user: m.User, caller: Caller) -> DataExport:
     )
 
 
-def _delete_firebase_user(caller: Caller) -> bool:
-    """Delete the Firebase account too, when a service account is configured."""
-    if caller.via != "firebase" or not get_settings().firebase_credentials:
-        return False
-    from firebase_admin import auth
-
-    from api.auth import firebase_app
-
-    try:
-        auth.delete_user(caller.uid, app=firebase_app())
-    except Exception as exc:  # the app falls back to user.delete()
-        logger.warning("firebase user deletion failed: %s", type(exc).__name__)
-        return False
-    return True
-
-
 def delete_account(session: Session, user: m.User, caller: Caller) -> AccountDeleted:
     """Hard-delete the user and everything derived from them, now.
 
@@ -363,5 +350,4 @@ def delete_account(session: Session, user: m.User, caller: Caller) -> AccountDel
     return AccountDeleted(
         deleted_at=now,
         backups_purged_by=now + dt.timedelta(days=s.deletion_backup_days),
-        firebase_user_deleted=_delete_firebase_user(caller),
     )

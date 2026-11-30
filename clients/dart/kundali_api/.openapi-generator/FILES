@@ -13,6 +13,7 @@ doc/AreaOut.md
 doc/ArgsValue.md
 doc/Ashtakavarga.md
 doc/AshtakavargaResponse.md
+doc/AuthApi.md
 doc/Ayanamsa.md
 doc/BirthDetails.md
 doc/BirthInput.md
@@ -99,6 +100,7 @@ doc/LocalizedKoota.md
 doc/LocalizedManglik.md
 doc/LocalizedRemedy.md
 doc/LocalizedRule.md
+doc/LoginIn.md
 doc/LuckyOut.md
 doc/LunarMonth.md
 doc/ManglikResult.md
@@ -126,6 +128,7 @@ doc/PanchangApi.md
 doc/PanchangResponse.md
 doc/PanchangSettings.md
 doc/PanchangSpan.md
+doc/PasswordChangeIn.md
 doc/PendingFeedback.md
 doc/PendingFeedbackPage.md
 doc/PendingFeedbackPageResponse.md
@@ -156,6 +159,8 @@ doc/Reaction.md
 doc/ReactionIn.md
 doc/ReactionResponse.md
 doc/ReasonOut.md
+doc/RefreshIn.md
+doc/RegisterIn.md
 doc/Relation.md
 doc/Relationship.md
 doc/RemedyOut.md
@@ -168,6 +173,8 @@ doc/SadeSatiPhaseOut.md
 doc/SaturnPhase.md
 doc/SaturnSegment.md
 doc/SaturnStatus.md
+doc/Session.md
+doc/SessionResponse.md
 doc/SignKey.md
 doc/SignificatorOut.md
 doc/StoredQuestion.md
@@ -192,6 +199,7 @@ doc/YogaSection.md
 git_push.sh
 lib/api.dart
 lib/api/account_api.dart
+lib/api/auth_api.dart
 lib/api/charts_api.dart
 lib/api/dasha_api.dart
 lib/api/devices_api.dart
@@ -302,6 +310,7 @@ lib/model/localized_koota.dart
 lib/model/localized_manglik.dart
 lib/model/localized_remedy.dart
 lib/model/localized_rule.dart
+lib/model/login_in.dart
 lib/model/lucky_out.dart
 lib/model/lunar_month.dart
 lib/model/manglik_result.dart
@@ -326,6 +335,7 @@ lib/model/panchang.dart
 lib/model/panchang_response.dart
 lib/model/panchang_settings.dart
 lib/model/panchang_span.dart
+lib/model/password_change_in.dart
 lib/model/pending_feedback.dart
 lib/model/pending_feedback_page.dart
 lib/model/pending_feedback_page_response.dart
@@ -353,6 +363,8 @@ lib/model/reaction.dart
 lib/model/reaction_in.dart
 lib/model/reaction_response.dart
 lib/model/reason_out.dart
+lib/model/refresh_in.dart
+lib/model/register_in.dart
 lib/model/relation.dart
 lib/model/relationship.dart
 lib/model/remedy_out.dart
@@ -365,6 +377,8 @@ lib/model/sade_sati_phase_out.dart
 lib/model/saturn_phase.dart
 lib/model/saturn_segment.dart
 lib/model/saturn_status.dart
+lib/model/session.dart
+lib/model/session_response.dart
 lib/model/sign_key.dart
 lib/model/significator_out.dart
 lib/model/stored_question.dart
@@ -396,6 +410,7 @@ test/area_out_test.dart
 test/args_value_test.dart
 test/ashtakavarga_response_test.dart
 test/ashtakavarga_test.dart
+test/auth_api_test.dart
 test/ayanamsa_test.dart
 test/birth_details_test.dart
 test/birth_input_test.dart
@@ -482,6 +497,7 @@ test/localized_koota_test.dart
 test/localized_manglik_test.dart
 test/localized_remedy_test.dart
 test/localized_rule_test.dart
+test/login_in_test.dart
 test/lucky_out_test.dart
 test/lunar_month_test.dart
 test/manglik_result_test.dart
@@ -509,6 +525,7 @@ test/panchang_response_test.dart
 test/panchang_settings_test.dart
 test/panchang_span_test.dart
 test/panchang_test.dart
+test/password_change_in_test.dart
 test/pending_feedback_page_response_test.dart
 test/pending_feedback_page_test.dart
 test/pending_feedback_test.dart
@@ -539,6 +556,8 @@ test/reaction_in_test.dart
 test/reaction_response_test.dart
 test/reaction_test.dart
 test/reason_out_test.dart
+test/refresh_in_test.dart
+test/register_in_test.dart
 test/relation_test.dart
 test/relationship_test.dart
 test/remedy_out_test.dart
@@ -551,6 +570,8 @@ test/sade_sati_phase_out_test.dart
 test/saturn_phase_test.dart
 test/saturn_segment_test.dart
 test/saturn_status_test.dart
+test/session_response_test.dart
+test/session_test.dart
 test/sign_key_test.dart
 test/significator_out_test.dart
 test/stored_question_test.dart

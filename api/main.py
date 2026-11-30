@@ -16,6 +16,7 @@ from api.output_guard import OutputGuard
 from api.problems import install_handlers
 from api.routers import (
     account,
+    auth,
     charts,
     collect,
     learning,
@@ -75,6 +76,7 @@ def create_app() -> FastAPI:
     install_handlers(app)
     for router in (
         meta.router,
+        auth.router,
         places.router,
         charts.router,
         profiles.router,

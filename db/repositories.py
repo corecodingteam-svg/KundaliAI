@@ -70,25 +70,23 @@ class AuditRepo:
 
 
 class UserRepo:
-    """Users keyed by Firebase uid."""
+    """Users keyed by uid (app accounts: a random id; internal users: a prefixed id)."""
 
     def __init__(self, session: Session) -> None:
         self.s = session
 
-    def get_or_create(self, firebase_uid: str, language: str = "en") -> User:
+    def get_or_create(self, uid: str, language: str = "en") -> User:
         """The user for a uid; created atomically on first use (an app sends
         several requests at once on first launch). Retries when a concurrent
         account deletion removes the row between the insert and the read."""
         for _ in range(3):
-            user = self.s.scalar(select(User).where(User.firebase_uid == firebase_uid))
+            user = self.s.scalar(select(User).where(User.uid == uid))
             if user is not None:
                 return user
             self.s.execute(
                 pg_insert(User)
-                .values(
-                    id=uuid.uuid4(), firebase_uid=firebase_uid, language=language, roles=["user"]
-                )
-                .on_conflict_do_nothing(index_elements=["firebase_uid"])
+                .values(id=uuid.uuid4(), uid=uid, language=language, roles=["user"])
+                .on_conflict_do_nothing(index_elements=["uid"])
             )
         raise RuntimeError("user row could not be created (concurrent deletion)")
 
@@ -899,7 +897,7 @@ IMPORT_UID_PREFIX = "import:"
 
 class SubjectRepo:
     """Console test profiles backed by a birth profile under an internal
-    (non-Firebase) user, so life events, predictions and consent work for
+    (non-account) user, so life events, predictions and consent work for
     them exactly as for app users."""
 
     def __init__(self, session: Session) -> None:
@@ -957,7 +955,7 @@ class SubjectRepo:
         if p is None:
             return None
         uid = self.s.get(User, p.user_id)
-        if uid is None or not uid.firebase_uid.startswith((CONSOLE_UID_PREFIX, IMPORT_UID_PREFIX)):
+        if uid is None or not uid.uid.startswith((CONSOLE_UID_PREFIX, IMPORT_UID_PREFIX)):
             return None
         return p
 
@@ -1536,8 +1534,6 @@ class CollectRepo:
         self.s.delete(tp)
         if bp is not None:
             self.s.delete(bp)
-        if user is not None and user.firebase_uid.startswith(
-            (CONSOLE_UID_PREFIX, IMPORT_UID_PREFIX)
-        ):
+        if user is not None and user.uid.startswith((CONSOLE_UID_PREFIX, IMPORT_UID_PREFIX)):
             self.s.delete(user)
         self.s.flush()

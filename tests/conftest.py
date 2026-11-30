@@ -12,10 +12,13 @@ if TYPE_CHECKING:
 
 
 @pytest.fixture(autouse=True)
-def no_real_firebase(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Tests never use the developer's service account (.env): no call may
-    reach the real Firebase project."""
-    monkeypatch.setenv("KUNDALI_FIREBASE_CREDENTIALS", "")
+def fresh_auth_keys() -> Iterator[None]:
+    """Each test reads the auth keys from its own settings (never a cached key of another)."""
+    from api.accounts import reset_keys
+
+    reset_keys()
+    yield
+    reset_keys()
 
 
 @pytest.fixture(autouse=True)

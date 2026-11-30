@@ -26,12 +26,12 @@ Create a birth profile: yourself (``relation: self``, at most one) or a family m
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ProfilesApi();
 final profileIn = ProfileIn(); // ProfileIn | 
@@ -58,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -77,12 +77,12 @@ Delete a profile and everything derived from it (events, questions, predictions,
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ProfilesApi();
 final profileId = 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01; // String | Profile id (yours; others answer 404)
@@ -108,7 +108,7 @@ void (empty response body)
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -127,12 +127,12 @@ One profile (ETag: revalidate with If-None-Match).
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ProfilesApi();
 final profileId = 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01; // String | Profile id (yours; others answer 404)
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -178,12 +178,12 @@ Your profiles, oldest first.
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ProfilesApi();
 final cursor = cursor_example; // String | next_cursor from the previous page
@@ -212,7 +212,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -231,12 +231,12 @@ Replace a profile. Its cached charts and horoscopes are dropped.
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = ProfilesApi();
 final profileId = 3f1c2a9e-8b7d-4c21-9a1e-5d6f7a8b9c01; // String | Profile id (yours; others answer 404)
@@ -265,7 +265,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 

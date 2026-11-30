@@ -5,17 +5,19 @@ info:
     \ success response is `{\"data\": ..., \"meta\": {...}}`;\n  `meta` carries engine/ruleset/template/model\
     \ versions, language and timestamp.\n* **Errors:** RFC 9457 `application/problem+json` with a stable\
     \ `code` and a\n  localised `title`.\n* **Language:** send `Accept-Language: hi` or `en` (fallback\
-    \ `en`). In the mock\n  server, add `Prefer: example=hi` to get the Hindi example.\n* **Auth:** Firebase\
-    \ ID token as `Authorization: Bearer <token>` on every\n  operation except health, version, notices,\
-    \ generic horoscope and panchang.\n  The account is created on the first call. Roles come from the\
-    \ `role`\n  custom claim (`tester`, `admin`). Tester endpoints (`x-internal`) exist in\n  dev and\
-    \ staging only.\n* **Ownership:** a profile, event, question or prediction of another user\n  answers\
-    \ 404, never 403.\n* **Caching:** cacheable GETs send `ETag` and `Cache-Control`; send\n  `If-None-Match`\
-    \ to get `304 Not Modified`. Responses are gzip/brotli\n  compressed when you send `Accept-Encoding`.\n\
-    * **Pagination:** list responses carry `next_cursor`; pass it as `?cursor=`.\n* **Limits:** generous\
-    \ per-user and per-IP rate limits (429 with\n  `Retry-After`); request bodies up to 64 KB (413).\n\
-    * All engine identifiers (planets, signs 1-12, nakshatras 1-27) are\n  language-neutral keys; display\
-    \ names come from the app's i18n packs.\n"
+    \ `en`). In the mock\n  server, add `Prefer: example=hi` to get the Hindi example.\n* **Auth:** email\
+    \ + password accounts. `POST /v1/auth/register` or `/login`\n  returns an access token (15 minutes)\
+    \ and a refresh token (30 days); send the\n  access token as `Authorization: Bearer <token>` on every\
+    \ operation except\n  health, version, notices, generic horoscope, panchang and the auth\n  operations,\
+    \ and renew the pair with `POST /v1/auth/refresh`. Roles (`user`,\n  `tester`, `admin`) are stored\
+    \ on the account. Tester endpoints (`x-internal`)\n  exist in dev and staging only.\n* **Ownership:**\
+    \ a profile, event, question or prediction of another user\n  answers 404, never 403.\n* **Caching:**\
+    \ cacheable GETs send `ETag` and `Cache-Control`; send\n  `If-None-Match` to get `304 Not Modified`.\
+    \ Responses are gzip/brotli\n  compressed when you send `Accept-Encoding`.\n* **Pagination:** list\
+    \ responses carry `next_cursor`; pass it as `?cursor=`.\n* **Limits:** generous per-user and per-IP\
+    \ rate limits (429 with\n  `Retry-After`); request bodies up to 64 KB (413).\n* All engine identifiers\
+    \ (planets, signs 1-12, nakshatras 1-27) are\n  language-neutral keys; display names come from the\
+    \ app's i18n packs.\n"
   license:
     name: Proprietary
   version: 1.0.0
@@ -130,6 +132,368 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security: []
+      x-status: live
+  /v1/auth/register:
+    post:
+      tags:
+      - auth
+      summary: Register
+      description: 'Create an account with email and password (at least 10 characters) and sign in.
+
+        409 ``email_taken`` if the email already has an account.'
+      operationId: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  email: asha@example.com
+                  password: a long passphrase
+                  language: en
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  email: asha@example.com
+                  password: a long passphrase
+                  language: hi
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security: []
+      x-status: live
+  /v1/auth/login:
+    post:
+      tags:
+      - auth
+      summary: Login
+      description: 'Sign in. 401 ``invalid_credentials`` for a wrong email or password (the same answer
+
+        either way).'
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  email: asha@example.com
+                  password: a long passphrase
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  email: asha@example.com
+                  password: a long passphrase
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security: []
+      x-status: live
+  /v1/auth/refresh:
+    post:
+      tags:
+      - auth
+      summary: Refresh
+      description: 'A new access + refresh token pair. 401 ``token_revoked`` after a sign-out or password
+
+        change, ``token_expired`` after 30 days.'
+      operationId: refresh
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security: []
+      x-status: live
+  /v1/auth/logout:
+    post:
+      tags:
+      - auth
+      summary: Logout
+      description: 'Sign out on every device: all refresh tokens stop working (access tokens expire within
+
+        15 minutes).'
+      operationId: logout
+      responses:
+        '204':
+          description: Successful Response
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - bearer: []
+      x-status: live
+  /v1/auth/password:
+    post:
+      tags:
+      - auth
+      summary: Change Password
+      description: Change the password. Signs out every other device and returns new tokens for this one.
+      operationId: change_password
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordChangeIn'
+            examples:
+              en:
+                summary: English
+                value:
+                  current_password: a long passphrase
+                  new_password: a new long passphrase
+              hi:
+                summary: Hindi (हिन्दी)
+                value:
+                  current_password: a long passphrase
+                  new_password: a new long passphrase
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+              examples:
+                en:
+                  summary: English
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: en
+                      generated_at: '2026-11-10T06:00:00Z'
+                hi:
+                  summary: Hindi (हिन्दी)
+                  value:
+                    data:
+                      access_token: eyJhbGciOiJIUzI1NiJ9.access.example
+                      refresh_token: eyJhbGciOiJIUzI1NiJ9.refresh.example
+                      token_type: bearer
+                      expires_in: 900
+                      user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      role: user
+                    meta:
+                      engine_version: 0.4.0
+                      ruleset_version: 1.2.0
+                      template_version: 1.3.0
+                      model_version: none
+                      language: hi
+                      generated_at: '2026-11-10T06:00:00Z'
+        '400':
+          $ref: '#/components/responses/Problem400'
+        '401':
+          $ref: '#/components/responses/Problem401'
+        '413':
+          $ref: '#/components/responses/Problem413'
+        '422':
+          $ref: '#/components/responses/Problem422'
+        '429':
+          $ref: '#/components/responses/Problem429'
+        '500':
+          $ref: '#/components/responses/Problem500'
+        '503':
+          $ref: '#/components/responses/Problem503'
+      parameters:
+      - $ref: '#/components/parameters/AcceptLanguage'
+      security:
+      - bearer: []
       x-status: live
   /v1/places/search:
     get:
@@ -285,7 +649,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles:
     post:
@@ -470,7 +834,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     get:
       tags:
@@ -601,7 +965,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}:
     get:
@@ -723,7 +1087,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     put:
       tags:
@@ -915,7 +1279,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     delete:
       tags:
@@ -953,7 +1317,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/kundali:
     get:
@@ -2087,7 +2451,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/charts/{varga}:
     get:
@@ -2267,7 +2631,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/charts/{varga}/image:
     get:
@@ -2440,7 +2804,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/dasha:
     get:
@@ -2641,7 +3005,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/dasha/current:
     get:
@@ -2840,7 +3204,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/findings:
     get:
@@ -4954,7 +5318,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/yogas:
     get:
@@ -6511,7 +6875,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/report:
     get:
@@ -7609,7 +7973,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/doshas:
     get:
@@ -7765,7 +8129,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/ashtakavarga:
     get:
@@ -8041,7 +8405,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/transits:
     get:
@@ -8525,7 +8889,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/horoscope:
     get:
@@ -9260,7 +9624,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/questions:
     post:
@@ -9661,7 +10025,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     get:
       tags:
@@ -10061,7 +10425,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/events:
     post:
@@ -10174,7 +10538,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     get:
       tags:
@@ -10277,7 +10641,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/events/batch:
     post:
@@ -10442,7 +10806,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/profiles/{profile_id}/events/{event_id}:
     delete:
@@ -10489,7 +10853,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/horoscope/{moon_sign}:
     get:
@@ -11966,7 +12330,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/predictions/{prediction_id}/feedback:
     post:
@@ -12063,7 +12427,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/feedback/pending:
     get:
@@ -12153,7 +12517,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/horoscope/reactions:
     post:
@@ -12252,7 +12616,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/notices:
     get:
@@ -12345,11 +12709,9 @@ paths:
       tags:
       - account
       summary: Get Me
-      description: 'The signed-in account: internal id, role (from the Firebase ``role``
+      description: 'The signed-in account: internal id, sign-in email, role, consent and
 
-        claim), consent and privacy-notice state. Creates the account on the
-
-        first call.'
+        privacy-notice state.'
       operationId: get_me
       responses:
         '200':
@@ -12364,6 +12726,7 @@ paths:
                   value:
                     data:
                       user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      email: asha@example.com
                       role: user
                       language: en
                       created_at: '2026-11-01T09:10:00Z'
@@ -12386,6 +12749,7 @@ paths:
                   value:
                     data:
                       user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      email: asha@example.com
                       role: user
                       language: hi
                       created_at: '2026-11-01T09:10:00Z'
@@ -12414,7 +12778,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     delete:
       tags:
@@ -12424,9 +12788,9 @@ paths:
 
         removed from all later training runs; encrypted backups expire by
 
-        ``backups_purged_by``. If ``firebase_user_deleted`` is false, the app
+        ``backups_purged_by``. The sign-in email and password are deleted with
 
-        also deletes the Firebase account (``user.delete()``).'
+        the account.'
       operationId: delete_my_account
       responses:
         '200':
@@ -12442,7 +12806,6 @@ paths:
                     data:
                       deleted_at: '2026-11-10T06:00:00Z'
                       backups_purged_by: '2026-12-10T06:00:00Z'
-                      firebase_user_deleted: false
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.2.0
@@ -12456,7 +12819,6 @@ paths:
                     data:
                       deleted_at: '2026-11-10T06:00:00Z'
                       backups_purged_by: '2026-12-10T06:00:00Z'
-                      firebase_user_deleted: false
                     meta:
                       engine_version: 0.4.0
                       ruleset_version: 1.2.0
@@ -12475,7 +12837,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/me/privacy:
     put:
@@ -12514,6 +12876,7 @@ paths:
                   value:
                     data:
                       user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      email: asha@example.com
                       role: user
                       language: en
                       created_at: '2026-11-01T09:10:00Z'
@@ -12536,6 +12899,7 @@ paths:
                   value:
                     data:
                       user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                      email: asha@example.com
                       role: user
                       language: hi
                       created_at: '2026-11-01T09:10:00Z'
@@ -12570,7 +12934,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/me/consent:
     get:
@@ -12626,7 +12990,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     put:
       tags:
@@ -12710,7 +13074,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/me/export:
     get:
@@ -12738,6 +13102,7 @@ paths:
                       generated_at: '2026-11-10T06:00:00Z'
                       account:
                         user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                        email: asha@example.com
                         role: user
                         language: en
                         created_at: '2026-11-01T09:10:00Z'
@@ -12987,6 +13352,7 @@ paths:
                       generated_at: '2026-11-10T06:00:00Z'
                       account:
                         user_id: 9c8b7a6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+                        email: asha@example.com
                         role: user
                         language: hi
                         created_at: '2026-11-01T09:10:00Z'
@@ -13239,7 +13605,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/devices:
     get:
@@ -13301,7 +13667,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
     post:
       tags:
@@ -13389,7 +13755,7 @@ paths:
       parameters:
       - $ref: '#/components/parameters/AcceptLanguage'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
   /v1/devices/{device_id}:
     delete:
@@ -13426,7 +13792,7 @@ paths:
         '503':
           $ref: '#/components/responses/Problem503'
       security:
-      - firebase: []
+      - bearer: []
       x-status: live
 components:
   schemas:
@@ -13440,16 +13806,11 @@ components:
           type: string
           format: date-time
           title: Backups Purged By
-        firebase_user_deleted:
-          type: boolean
-          title: Firebase User Deleted
-          description: 'false: the app must also delete the Firebase account (user.delete())'
       additionalProperties: false
       type: object
       required:
       - deleted_at
       - backups_purged_by
-      - firebase_user_deleted
       title: AccountDeleted
       description: 'The account and all its data were deleted. Encrypted database
 
@@ -15952,6 +16313,27 @@ components:
       - cancellation_texts
       title: LocalizedRule
       description: A matched rule with its text in the response language.
+    LoginIn:
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          minLength: 3
+          title: Email
+          example: asha@example.com
+        password:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: Password
+          description: Never logged or stored in plain text
+      additionalProperties: false
+      type: object
+      required:
+      - email
+      - password
+      title: LoginIn
+      description: Email and password of an existing account.
     LuckyOut:
       properties:
         date:
@@ -16295,6 +16677,11 @@ components:
           type: string
           format: uuid
           title: User Id
+        email:
+          title: Email
+          description: The account's sign-in email (yours only)
+          type: string
+          nullable: true
         role:
           type: string
           enum:
@@ -16337,7 +16724,7 @@ components:
       - privacy_notice_version
       - privacy_accepted_at
       title: Me
-      description: 'The signed-in user (no personal details: those live in profiles).'
+      description: The signed-in user (birth details live in profiles).
     MeResponse:
       properties:
         meta:
@@ -16819,6 +17206,27 @@ components:
       - end
       title: PanchangSpan
       description: One tithi / nakshatra / yoga / karana and when it runs (local time).
+    PasswordChangeIn:
+      properties:
+        current_password:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: Current Password
+          description: Never logged or stored in plain text
+        new_password:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: New Password
+          description: At least 10 characters
+      additionalProperties: false
+      type: object
+      required:
+      - current_password
+      - new_password
+      title: PasswordChangeIn
+      description: Change the password; every other signed-in device is signed out.
     PendingFeedback:
       properties:
         prediction_id:
@@ -17595,6 +18003,47 @@ components:
       - key
       - text
       title: ReasonOut
+    RefreshIn:
+      properties:
+        refresh_token:
+          type: string
+          maxLength: 4096
+          minLength: 10
+          title: Refresh Token
+      additionalProperties: false
+      type: object
+      required:
+      - refresh_token
+      title: RefreshIn
+      description: A refresh token from register, login or an earlier refresh.
+    RegisterIn:
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          minLength: 3
+          title: Email
+          example: asha@example.com
+        password:
+          type: string
+          maxLength: 256
+          minLength: 1
+          title: Password
+          description: At least 10 characters
+          example: a long passphrase
+        language:
+          type: string
+          pattern: ^[a-z]{2,3}$
+          title: Language
+          description: Preferred language
+          default: en
+      additionalProperties: false
+      type: object
+      required:
+      - email
+      - password
+      title: RegisterIn
+      description: A new account. The email is stored encrypted; the password only as a hash.
     Relation:
       type: string
       enum:
@@ -18002,6 +18451,59 @@ components:
       - dhaiya
       title: SaturnStatus
       description: Sade Sati and Dhaiya at an instant.
+    Session:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        refresh_token:
+          type: string
+          title: Refresh Token
+        token_type:
+          type: string
+          title: Token Type
+          enum:
+          - bearer
+        expires_in:
+          type: integer
+          title: Expires In
+          description: Access token lifetime in seconds
+          example: 900
+        user_id:
+          type: string
+          format: uuid
+          title: User Id
+        role:
+          type: string
+          enum:
+          - user
+          - tester
+          - admin
+          title: Role
+      additionalProperties: false
+      type: object
+      required:
+      - access_token
+      - refresh_token
+      - expires_in
+      - user_id
+      - role
+      title: Session
+      description: 'Tokens for the account. Send ``access_token`` as ``Authorization: Bearer``; when it
+
+        expires (``expires_in`` seconds), get a new pair from ``POST /v1/auth/refresh``.'
+    SessionResponse:
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/Session'
+      additionalProperties: false
+      type: object
+      required:
+      - meta
+      - data
+      title: SessionResponse
     SignKey:
       type: string
       enum:
@@ -18659,11 +19161,11 @@ components:
       title: Problem
       type: object
   securitySchemes:
-    firebase:
+    bearer:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: Firebase ID token from the app's Firebase Auth session
+      description: Access token from POST /v1/auth/login, /register or /refresh
   parameters:
     AcceptLanguage:
       name: Accept-Language

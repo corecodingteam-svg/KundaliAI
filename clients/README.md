@@ -26,7 +26,7 @@ dependencies:
 ```dart
 import 'package:kundali_api/api.dart';
 
-final auth = HttpBearerAuth()..accessToken = () => idToken;  // Firebase ID token
+final auth = HttpBearerAuth()..accessToken = () => accessToken;  // from AuthApi.login / refresh
 final client = ApiClient(basePath: 'https://api.staging.example', authentication: auth)
   ..addDefaultHeader('Accept-Language', 'hi');
 

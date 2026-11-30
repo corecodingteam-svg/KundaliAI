@@ -24,12 +24,12 @@ Predictions across your profiles whose window has ended and that await a check-i
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = FeedbackApi();
 final cursor = cursor_example; // String | next_cursor from the previous page
@@ -58,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -77,12 +77,12 @@ Thumbs up/down on a horoscope (one per horoscope; the last one counts). Engageme
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = FeedbackApi();
 final reactionIn = ReactionIn(); // ReactionIn | 
@@ -109,7 +109,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 
@@ -128,12 +128,12 @@ Did it happen? Allowed once the prediction window has ended (409 ``feedback_not_
 ### Example
 ```dart
 import 'package:kundali_api/api.dart';
-// TODO Configure HTTP Bearer authorization: firebase
+// TODO Configure HTTP Bearer authorization: bearer
 // Case 1. Use String Token
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken('YOUR_ACCESS_TOKEN');
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken('YOUR_ACCESS_TOKEN');
 // Case 2. Use Function which generate token.
 // String yourTokenGeneratorFunction() { ... }
-//defaultApiClient.getAuthentication<HttpBearerAuth>('firebase').setAccessToken(yourTokenGeneratorFunction);
+//defaultApiClient.getAuthentication<HttpBearerAuth>('bearer').setAccessToken(yourTokenGeneratorFunction);
 
 final api_instance = FeedbackApi();
 final predictionId = c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f; // String | From a horoscope or question answer
@@ -162,7 +162,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[firebase](../README.md#firebase)
+[bearer](../README.md#bearer)
 
 ### HTTP request headers
 

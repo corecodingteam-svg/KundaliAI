@@ -17,12 +17,12 @@ headers {
 }
 
 auth:bearer {
-  token: {{idToken}}
+  token: {{accessToken}}
 }
 
 docs {
   Delete your account and all your data now (hard delete). You are
   removed from all later training runs; encrypted backups expire by
-  ``backups_purged_by``. If ``firebase_user_deleted`` is false, the app
-  also deletes the Firebase account (``user.delete()``).
+  ``backups_purged_by``. The sign-in email and password are deleted with
+  the account.
 }

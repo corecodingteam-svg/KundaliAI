@@ -7,7 +7,7 @@ One folder per tag; every app operation (internal console/admin operations
 excluded) as two requests, English and Hindi, with ``Accept-Language`` and
 the request body example of that language from the spec. Environments:
 ``local`` (docker compose; dev headers instead of a token) and ``staging``
-(paste a Firebase ID token into ``idToken``). Path ids come from
+(paste the access token from POST /v1/auth/login into ``accessToken``). Path ids come from
 environment variables (``profileId``, ``eventId``, ...).
 """
 
@@ -93,7 +93,7 @@ def _bru(method: str, path: str, op: dict[str, Any], lang: str, seq: int) -> str
         lines += ["  X-Dev-User: {{devUser}}"]
     lines += ["}", ""]
     if not public:
-        lines += ["auth:bearer {", "  token: {{idToken}}", "}", ""]
+        lines += ["auth:bearer {", "  token: {{accessToken}}", "}", ""]
     if body is not None:
         text = json.dumps(body, ensure_ascii=False, indent=2)
         lines += ["body:json {", *["  " + ln for ln in text.splitlines()], "}", ""]
@@ -128,8 +128,8 @@ def main() -> int:
         "deviceId": "<id from POST /v1/devices>",
     }
     envs = {
-        "local": {"baseUrl": "http://127.0.0.1:8000", "idToken": "", "devUser": "bruno-dev", **ids},
-        "staging": {"baseUrl": "https://api.staging.example", "idToken": "<Firebase ID token>",
+        "local": {"baseUrl": "http://127.0.0.1:8000", "accessToken": "", "devUser": "bruno-dev", **ids},
+        "staging": {"baseUrl": "https://api.staging.example", "accessToken": "<access token from /v1/auth/login>",
                     "devUser": "", **ids},  # fmt: skip
     }
     for name, values in envs.items():

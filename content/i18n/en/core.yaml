@@ -28,6 +28,11 @@ errors:
   user_disabled: This account is disabled
   invalid_token: Please sign in again
   auth_unavailable: Sign-in checks are temporarily unavailable
+  invalid_credentials: Email or password is incorrect
+  email_taken: An account with this email already exists
+  invalid_email: Please enter a valid email address
+  password_too_short: The password must be at least 10 characters
+  password_too_long: The password is too long
   invalid_cursor: This page link is invalid, please start again
   self_profile_exists: You already have a profile for yourself
   profile_limit: You can save up to 20 profiles

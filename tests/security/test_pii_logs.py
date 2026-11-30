@@ -29,7 +29,7 @@ from api.routers import places
 from api.settings import Settings
 from engine.geo import PlaceIndex, search_places
 from tests.db.test_database import ADMIN_URL, _alembic, _reachable
-from tests.security.firebase_tokens import Tokens, firebase  # noqa: F401 (fixture)
+from tests.security.account_tokens import Tokens, accounts_tokens  # noqa: F401 (fixture)
 from tests.settings_patch import use_settings
 
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "places_sample.jsonl.gz"
@@ -163,12 +163,13 @@ def db_url() -> Iterator[str]:
 def test_full_request_set_logs_no_pii(
     db_url: str,
     logs: io.StringIO,
-    firebase: Tokens,
+    accounts_tokens: Tokens,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     use_settings(monkeypatch, Settings(env="dev", database_url=db_url, log_level="DEBUG"))
     monkeypatch.setattr(places, "engine_search", partial(search_places, index=PlaceIndex(FIXTURE)))
-    token = firebase.make("pii-user")
+    accounts_tokens.db_url = db_url
+    token = accounts_tokens.make("pii-user")
     h = {"Authorization": f"Bearer {token}", "Accept-Encoding": "gzip"}
     with TestClient(app, raise_server_exceptions=False) as c:  # runs the lifespan too
         configure_logging("DEBUG", json_logs=True, stream=logs)  # lifespan reconfigured it
@@ -198,7 +199,9 @@ def test_full_request_set_logs_no_pii(
         bad = {**body, "birth": {**_birth(), "date": "31-02-1987"}}
         c.post("/v1/profiles", json=bad, headers=h)
         c.post("/v1/profiles", json={**body, "birth": {**_birth(), "place": {**_birth()["place"], "timezone": "Nowhere/Zone"}}}, headers=h)  # fmt: skip
-        c.get("/v1/me", headers={"Authorization": f"Bearer {firebase.make('x', project='other')}"})
+        c.get(
+            "/v1/me", headers={"Authorization": f"Bearer {accounts_tokens.make('x', forged=True)}"}
+        )
         c.get("/v1/me/export", headers=h)
         c.delete("/v1/me", headers=h)
     out = logs.getvalue()

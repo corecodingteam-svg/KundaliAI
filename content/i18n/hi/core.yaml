@@ -28,6 +28,11 @@ errors:
   user_disabled: यह खाता निष्क्रिय है
   invalid_token: कृपया फिर से साइन इन करें
   auth_unavailable: साइन-इन जाँच अभी उपलब्ध नहीं है
+  invalid_credentials: ईमेल या पासवर्ड ग़लत है
+  email_taken: इस ईमेल से खाता पहले से मौजूद है
+  invalid_email: कृपया सही ईमेल पता लिखें
+  password_too_short: पासवर्ड कम से कम 10 अक्षरों का होना चाहिए
+  password_too_long: पासवर्ड बहुत लंबा है
   invalid_cursor: यह पेज लिंक मान्य नहीं है, कृपया फिर से शुरू करें
   self_profile_exists: आपकी अपनी प्रोफ़ाइल पहले से मौजूद है
   profile_limit: आप अधिकतम 20 प्रोफ़ाइल सहेज सकते हैं

@@ -2,7 +2,7 @@
 
 The committed ``openapi/openapi-v1.yaml`` is produced by
 ``scripts/export_openapi.py`` from this function, and a test fails if they
-drift. On top of FastAPI's output this adds: Firebase bearer security,
+drift. On top of FastAPI's output this adds: bearer token security,
 Accept-Language, RFC 9457 problem responses, English + Hindi examples for
 every operation, path-parameter examples (for the Prism mock) and
 ``x-status: live`` / ``x-internal`` markers.
@@ -25,10 +25,13 @@ from engine import __version__ as engine_version
 
 API_VERSION = "1.0.0"
 # Operations without authentication (non-personal, CDN-cacheable or shown
-# before sign-up). Everything else needs a Firebase ID token.
+# before sign-up, or signing in). Everything else needs an access token.
 PUBLIC_OPERATIONS = frozenset(
-    {"health", "version", "get_notices", "get_generic_horoscope", "get_panchang"}
-)
+    {
+        "health", "version", "get_notices", "get_generic_horoscope", "get_panchang",
+        "register", "login", "refresh",
+    }
+)  # fmt: skip
 # Operations that answer 409 (duplicate event, check-in before the window
 # ends, flag on without a live model, promoting a non-promotable model).
 CONFLICT_OPERATIONS = frozenset(
@@ -68,11 +71,13 @@ Private REST API for the Astro app (Android, iOS, web).
   localised `title`.
 * **Language:** send `Accept-Language: hi` or `en` (fallback `en`). In the mock
   server, add `Prefer: example=hi` to get the Hindi example.
-* **Auth:** Firebase ID token as `Authorization: Bearer <token>` on every
-  operation except health, version, notices, generic horoscope and panchang.
-  The account is created on the first call. Roles come from the `role`
-  custom claim (`tester`, `admin`). Tester endpoints (`x-internal`) exist in
-  dev and staging only.
+* **Auth:** email + password accounts. `POST /v1/auth/register` or `/login`
+  returns an access token (15 minutes) and a refresh token (30 days); send the
+  access token as `Authorization: Bearer <token>` on every operation except
+  health, version, notices, generic horoscope, panchang and the auth
+  operations, and renew the pair with `POST /v1/auth/refresh`. Roles (`user`,
+  `tester`, `admin`) are stored on the account. Tester endpoints (`x-internal`)
+  exist in dev and staging only.
 * **Ownership:** a profile, event, question or prediction of another user
   answers 404, never 403.
 * **Caching:** cacheable GETs send `ETag` and `Cache-Control`; send
@@ -199,11 +204,11 @@ def _components(spec: dict[str, Any]) -> None:
     schemas["Problem"] = problem
 
     comps["securitySchemes"] = {
-        "firebase": {
+        "bearer": {
             "type": "http",
             "scheme": "bearer",
             "bearerFormat": "JWT",
-            "description": "Firebase ID token from the app's Firebase Auth session",
+            "description": "Access token from POST /v1/auth/login, /register or /refresh",
         }
     }
     comps["parameters"] = {
@@ -239,7 +244,7 @@ def _components(spec: dict[str, Any]) -> None:
 def _error_codes(path: str, op: dict[str, Any], *, has_inputs: bool) -> list[int]:
     """Problem responses that apply to an operation."""
     oid = op["operationId"]
-    codes = {429, 500, 503}  # 503: ephemeris, place index or Firebase keys unavailable
+    codes = {429, 500, 503}  # 503: ephemeris, place index or auth keys unavailable
     if oid not in PUBLIC_OPERATIONS:
         codes.add(401)
     if op.get("x-internal") or oid.startswith("admin_"):
@@ -265,7 +270,7 @@ def _operation(path: str, op: dict[str, Any], examples: dict[str, Any]) -> None:
             p["example"] = QUERY_EXAMPLES[p["name"]]  # the mock server needs a value
     params.append({"$ref": "#/components/parameters/AcceptLanguage"})
 
-    op["security"] = [] if oid in PUBLIC_OPERATIONS else [{"firebase": []}]
+    op["security"] = [] if oid in PUBLIC_OPERATIONS else [{"bearer": []}]
     op["x-status"] = "live"
     if oid in INTERNAL_OPERATIONS or oid.startswith("admin_") or path.startswith("/v1/console/"):
         op["x-internal"] = True

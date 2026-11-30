@@ -10,14 +10,12 @@ x-app-env: &app-env
   KUNDALI_MLFLOW_TRACKING_URI: http://mlflow:5000
   KUNDALI_DATA_DIR: /app/data
   # Shared secret the Test Console sends as X-Console-Token (local dev only;
-  # staging uses Firebase sign-in with the tester/admin claim).
+  # staging and prod sign testers in with an account that has the tester/admin role).
   KUNDALI_CONSOLE_API_TOKEN: ${CONSOLE_API_TOKEN:-dev-console-token}
-  # Firebase: tokens are verified against this project. The service-account
-  # JSON is optional locally (only scripts/set_role.py and Firebase-user
-  # deletion need it); mount it read-only and point this variable at it.
-  KUNDALI_FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-kundalipro}
-  KUNDALI_FIREBASE_CREDENTIALS: ${FIREBASE_CREDENTIALS_IN_CONTAINER:-}
-  KUNDALI_FIREBASE_WEB_API_KEY: ${FIREBASE_WEB_API_KEY:-}
+  # Account sign-in keys. Empty in dev = built-in dev keys; required in staging/prod
+  # (openssl rand -base64 32 each).
+  KUNDALI_AUTH_SECRET: ${AUTH_SECRET:-}
+  KUNDALI_EMAIL_INDEX_KEY: ${EMAIL_INDEX_KEY:-}
   # Generous local limits so contract and load tests are not throttled.
   KUNDALI_RATE_LIMIT_IP_PER_MINUTE: ${RATE_LIMIT_IP_PER_MINUTE:-6000}
   KUNDALI_RATE_LIMIT_USER_PER_MINUTE: ${RATE_LIMIT_USER_PER_MINUTE:-6000}

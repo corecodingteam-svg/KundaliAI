@@ -28,7 +28,7 @@ void main() {
 
     // Delete My Account
     //
-    // Delete your account and all your data now (hard delete). You are removed from all later training runs; encrypted backups expire by ``backups_purged_by``. If ``firebase_user_deleted`` is false, the app also deletes the Firebase account (``user.delete()``).
+    // Delete your account and all your data now (hard delete). You are removed from all later training runs; encrypted backups expire by ``backups_purged_by``. The sign-in email and password are deleted with the account.
     //
     //Future<DeletionResponse> deleteMyAccount({ String acceptLanguage }) async
     test('test deleteMyAccount', () async {
@@ -55,7 +55,7 @@ void main() {
 
     // Get Me
     //
-    // The signed-in account: internal id, role (from the Firebase ``role`` claim), consent and privacy-notice state. Creates the account on the first call.
+    // The signed-in account: internal id, sign-in email, role, consent and privacy-notice state.
     //
     //Future<MeResponse> getMe({ String acceptLanguage }) async
     test('test getMe', () async {

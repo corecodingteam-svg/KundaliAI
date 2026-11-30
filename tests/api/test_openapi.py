@@ -129,7 +129,7 @@ def test_operation_has_en_and_hi_examples_and_problems(oid: str) -> None:
     if oid in PUBLIC_OPERATIONS:
         assert op["security"] == [] and "401" not in op["responses"]
     else:
-        assert op["security"] == [{"firebase": []}] and "401" in op["responses"]
+        assert op["security"] == [{"bearer": []}] and "401" in op["responses"]
     if "requestBody" in op:
         assert "413" in op["responses"]
     for p in op["parameters"]:

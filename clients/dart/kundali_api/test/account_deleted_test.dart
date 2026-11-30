@@ -26,12 +26,6 @@ void main() {
       // TODO
     });
 
-    // false: the app must also delete the Firebase account (user.delete())
-    // bool firebaseUserDeleted
-    test('to test the property `firebaseUserDeleted`', () async {
-      // TODO
-    });
-
 
   });
 

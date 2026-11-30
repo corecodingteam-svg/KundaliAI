@@ -1633,3 +1633,25 @@ Yogini dashas, draft OpenAPI spec and mock server.
 **Stage 1 (Steps 1–2):** `engine/geo.py` (place search in en/hi, historical
 time zones, pre-1955 India offsets) and the D1 chart (`engine/ephemeris.py`,
 `engine/chart.py`), validated against 50 golden charts.
+
+## 2026-11-30: Firebase removed, own email + password accounts (ADR 0012)
+
+Owner decision: no Firebase anywhere. The API now issues its own tokens.
+
+- **API:** `POST /v1/auth/register | login | refresh | logout | password`
+  (`api/accounts.py`, `api/auth_services.py`, `api/routers/auth.py`). Access tokens 15 min,
+  refresh tokens 30 days, revoked by sign-out and password change. Passwords PBKDF2-SHA256
+  (600 000 iterations); emails encrypted and found by an HMAC index. New settings
+  `KUNDALI_AUTH_SECRET`, `KUNDALI_EMAIL_INDEX_KEY` (required outside dev), and
+  `KUNDALI_INTERNAL_ENDPOINTS_IN_PROD` (self-hosted console).
+- **Database:** migration `b2c3d4e5f6a7`: `users.firebase_uid` -> `users.uid`; new `email`,
+  `email_index`, `password_hash`, `token_version`, `last_login_at`.
+- **Removed:** firebase-admin (and its Google dependencies), Firebase settings, Firebase token
+  checks, Firebase-user deletion (`AccountDeleted.firebase_user_deleted` is gone from the API).
+- **Console:** account sign-in (`tools/console/account_auth.py`) instead of Firebase.
+- **scripts/set_role.py:** sets roles by email; `--create` makes an account, `--password`
+  resets one.
+- **Clients:** OpenAPI spec, Dart SDK (new `AuthApi`) and Bruno collection regenerated.
+- **Tests:** Firebase token tests replaced by `tests/security/test_account_auth.py` and
+  `tests/api/test_auth_db.py`.
+- Earlier entries in this file that mention Firebase describe the system as it was then.

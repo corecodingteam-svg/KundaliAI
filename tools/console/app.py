@@ -38,8 +38,8 @@ from tests.golden.schema import (  # noqa: E402
     save_panchang_cases,
 )
 from tools.console import (  # noqa: E402
+    account_auth,
     collect_pages,
-    firebase_auth,
     learning_pages,
     question_pages,
     report_pages,
@@ -58,7 +58,12 @@ from tools.console.accuracy import (  # noqa: E402
 )
 from tools.console.api_client import ApiClient, ApiError  # noqa: E402
 from tools.console.auth import authenticate  # noqa: E402
-from tools.console.config import ALLOWED_ENVS, ConsoleConfig, load_config  # noqa: E402
+from tools.console.config import (  # noqa: E402
+    ACCOUNT_ENVS,
+    ALLOWED_ENVS,
+    ConsoleConfig,
+    load_config,
+)
 
 DIVISIONS = (1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60)
 ACCURACY = ("exact", "approx_15min", "approx_1hr", "unknown")
@@ -103,66 +108,58 @@ def choose(
 
 def client(cfg: ConsoleConfig) -> ApiClient:
     lang = st.session_state.get("lang", "en")
-    if cfg.auth_mode != "firebase":
+    if cfg.auth_mode != "account":
         return ApiClient(cfg.api_url, cfg.api_token, lang)
-    session = st.session_state.get("fb_session")
-    if session is not None and cfg.firebase_web_api_key:
+    session = st.session_state.get("account_session")
+    if session is not None:
         try:
-            session = firebase_auth.fresh(session, cfg.firebase_web_api_key, httpx.Client())
-        except firebase_auth.FirebaseAuthError:
-            st.session_state.pop("fb_session", None)
+            session = account_auth.fresh(cfg.api_url, session, httpx.Client())
+        except account_auth.AccountAuthError:
+            st.session_state.pop("account_session", None)
             st.session_state.pop("user", None)
             st.error(L("console.session_expired"))
             st.stop()
-        st.session_state.fb_session = session
-    return ApiClient(cfg.api_url, None, lang, bearer=session.id_token if session else None)
+        st.session_state.account_session = session
+    return ApiClient(cfg.api_url, None, lang, bearer=session.access_token if session else None)
 
 
 # ---------------------------------------------------------------- login
 
 
-def _firebase_login(cfg: ConsoleConfig, email: str, password: str) -> str | None:
-    """Sign in with Firebase and require the tester/admin claim; returns an
+def _account_login(cfg: ConsoleConfig, email: str, password: str) -> str | None:
+    """Sign in with an account and require the tester/admin role; returns an
     error message key, or None on success."""
-    if not cfg.firebase_web_api_key:
-        return "console.firebase_not_configured"
+    lang = st.session_state.get("lang", "en")
     try:
-        session = firebase_auth.sign_in(
-            email.strip(), password, cfg.firebase_web_api_key, httpx.Client()
-        )
-    except firebase_auth.FirebaseAuthError:
+        session = account_auth.sign_in(cfg.api_url, email.strip(), password, httpx.Client(), lang)
+    except account_auth.AccountAuthError:
         return "console.login_failed"
     if session is None:
         return "console.login_failed"
-    lang = st.session_state.get("lang", "en")
-    try:
-        role = ApiClient(cfg.api_url, None, lang, bearer=session.id_token).me()["role"]
-    except ApiError:
-        return "console.login_failed"
-    if role not in ("tester", "admin"):
+    if session.role not in ("tester", "admin"):
         return "console.login_no_role"
-    st.session_state.fb_session = session
+    st.session_state.account_session = session
     return None
 
 
 def login(cfg: ConsoleConfig) -> bool:
     """Login gate. The form lives in a placeholder that is cleared on success.
-    Staging: Firebase account with the tester/admin claim. Local dev: the
+    Staging/prod: an account with the tester/admin role. Local dev: the
     KUNDALI_CONSOLE_USERS logins."""
     if st.session_state.get("user"):
         return True
-    firebase = cfg.auth_mode == "firebase"
+    account = cfg.auth_mode == "account"
     box = st.empty()
     with box.container(), st.columns([1, 1.3, 1])[1]:
         theme.login_header(
             L("console.title"),
-            L("console.login_firebase_hint" if firebase else "console.login_hint"),
+            L("console.login_account_hint" if account else "console.login_hint"),
         )
         if st.session_state.get("failures", 0) >= MAX_LOGIN_FAILURES:
             st.error(L("console.login_locked"))
             return False
         with st.form("login"):
-            label = "console.email" if firebase else "console.username"
+            label = "console.email" if account else "console.username"
             name = st.text_input(L(label), key="login_user")
             password = st.text_input(L("console.password"), type="password", key="login_pw")
             submitted = st.form_submit_button(
@@ -170,8 +167,8 @@ def login(cfg: ConsoleConfig) -> bool:
             )
         if not submitted:
             return False
-        if firebase:
-            error = _firebase_login(cfg, name, password)
+        if account:
+            error = _account_login(cfg, name, password)
         else:
             error = None if authenticate(cfg.users, name, password) else "console.login_failed"
         if error is not None:
@@ -1606,10 +1603,11 @@ def main() -> None:
     cfg = load_config()
     st.session_state.setdefault("lang", "en")
     theme.inject(_accent())
-    if cfg.env not in ALLOWED_ENVS:
-        st.error(L("console.env_refused", envs=", ".join(ALLOWED_ENVS), env=cfg.env))
+    allowed = ACCOUNT_ENVS if cfg.auth_mode == "account" else ALLOWED_ENVS
+    if cfg.env not in allowed:
+        st.error(L("console.env_refused", envs=", ".join(allowed), env=cfg.env))
         st.stop()
-    if cfg.auth_mode != "firebase":
+    if cfg.auth_mode != "account":
         if cfg.env != "dev":
             st.error(L("console.env_login_dev_only"))
             st.stop()

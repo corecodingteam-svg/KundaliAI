@@ -17,11 +17,10 @@ headers {
 }
 
 auth:bearer {
-  token: {{idToken}}
+  token: {{accessToken}}
 }
 
 docs {
-  The signed-in account: internal id, role (from the Firebase ``role``
-  claim), consent and privacy-notice state. Creates the account on the
-  first call.
+  The signed-in account: internal id, sign-in email, role, consent and
+  privacy-notice state.
 }
