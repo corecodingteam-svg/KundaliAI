@@ -1,0 +1,97 @@
+# Production stack on the GrahVarta VPS (/opt/kundlipro).
+#   cd /opt/kundlipro && docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
+#
+# Internal only: no port is published. The GrahVarta backend reaches the API
+# over the shared docker network as http://kundlipro:8000 (KUNDLI_PRO_URL).
+# Secrets live in deploy/.env on the server (see deploy/env.example), never in git.
+name: kundlipro
+
+x-app-env: &app-env
+  KUNDALI_ENV: prod
+  KUNDALI_DATABASE_URL: postgresql+psycopg://kundali:${POSTGRES_PASSWORD:?set in deploy/.env}@postgres:5432/kundali
+  KUNDALI_REDIS_URL: redis://redis:6379/0
+  KUNDALI_DATA_DIR: /app/data
+  KUNDALI_AUTH_SECRET: ${AUTH_SECRET:?set in deploy/.env}
+  KUNDALI_EMAIL_INDEX_KEY: ${EMAIL_INDEX_KEY:?set in deploy/.env}
+  # Self-hosted, no AWS KMS: explicit opt-in to a local field-encryption key.
+  KUNDALI_ALLOW_LOCAL_FIELD_KEY: "true"
+  KUNDALI_FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?set in deploy/.env}
+  KUNDALI_DB_POOL_SIZE: "5"
+  KUNDALI_DB_MAX_OVERFLOW: "5"
+  # One client app (GrahVarta) calls from one backend IP, so allow its full traffic.
+  KUNDALI_RATE_LIMIT_IP_PER_MINUTE: "6000"
+  KUNDALI_RATE_LIMIT_USER_PER_MINUTE: "3000"
+  KUNDALI_RATE_LIMIT_HEAVY_PER_MINUTE: "600"
+
+services:
+  postgres:
+    image: postgres:16.9-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kundali
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: kundali
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=40"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kundali -d kundali"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7.4.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: kundali-api:prod
+    build:
+      context: ..
+      args:
+        EXTRAS: "--extra render"
+    environment: *app-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    image: kundali-api:prod
+    build:
+      context: ..
+      args:
+        EXTRAS: "--extra render"
+    restart: unless-stopped
+    environment: *app-env
+    volumes: ["../data:/app/data:ro"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    networks:
+      default: {}
+      grahvarta:
+        aliases: [kundlipro]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+networks:
+  default: {}
+  grahvarta:
+    external: true
+    name: grahvarta_default
+
+volumes:
+  pgdata:
+  redisdata:
