@@ -26,6 +26,7 @@ from api.routers import (
     profiles,
     public,
     questions,
+    tenant,
 )
 
 
@@ -88,6 +89,7 @@ def create_app() -> FastAPI:
         questions.router,
         collect.router,
         participant.router,
+        tenant.router,
     ):
         app.include_router(router)
     app.add_middleware(OutputGuard)  # innermost: sees the uncompressed JSON

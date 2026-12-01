@@ -1,0 +1,25 @@
+meta {
+  name: Tenant Me (English)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/tenant/me
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Which tenant the API key belongs to (a connection check).
+}

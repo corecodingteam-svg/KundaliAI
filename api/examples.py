@@ -373,6 +373,32 @@ def operation_examples() -> dict[str, OpExamples]:
             c["preview"],
             request={"en": _json(preview_req), "hi": _json(preview_req_hi)},
         ),
+        "tenant_me": OpExamples(
+            200, _same({"slug": "grahvarta", "uid": "tenant:grahvarta:user-42", "role": "user"})
+        ),
+        "tenant_kundli": OpExamples(
+            200,
+            {
+                lang: {"chart": c["preview"][lang], "report": c["report"][lang]}
+                for lang in ("en", "hi")
+            },
+            request={"en": _json(preview_req), "hi": _json(preview_req_hi)},
+        ),
+        "tenant_kundli_image": OpExamples(
+            200,
+            None,
+            request={
+                lang: {
+                    "birth": _json(SAMPLE_BIRTH if lang == "en" else SAMPLE_BIRTH_HI),
+                    "division": 1,
+                    "style": "north",
+                    "theme": "light",
+                    "format": "svg",
+                }
+                for lang in ("en", "hi")
+            },
+            media={"image/svg+xml": c["svg"]},
+        ),
         "create_profile": OpExamples(
             201,
             {lang: _profile(lang) for lang in ("en", "hi")},

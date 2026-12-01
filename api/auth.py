@@ -58,8 +58,10 @@ class Caller:
 
     uid: str
     role: Role
-    via: Literal["account", "console", "dev"]
+    via: Literal["account", "console", "dev", "tenant"]
     claims: dict[str, Any] = field(default_factory=dict, repr=False)
+    tenant_id: Any = None  # uuid.UUID for tenant callers (api.tenants)
+    tenant_slug: str | None = None
 
 
 def role_from_claims(claims: dict[str, Any]) -> Role:
@@ -111,15 +113,46 @@ def _dev_caller(request: Request) -> Caller | None:
     return Caller(uid=f"dev:{name}", role=r, via="dev")
 
 
+def _tenant_caller(request: Request, api_key: str) -> Caller:
+    """A tenant application calling with its API key (api.tenants), acting for one of its users
+    (``X-Tenant-User``) or for itself."""
+    from api import tenants
+    from api.ratelimit import hit
+
+    info = tenants.lookup(api_key.strip())
+    if info is None:
+        raise _unauthorized("invalid_api_key")
+    tenant_user = request.headers.get("x-tenant-user")
+    if tenant_user is not None and not tenants.TENANT_USER_RE.match(tenant_user):
+        raise ApiError(400, "invalid_tenant_user")
+    hit("tenant", info.slug, info.rate_limit_per_minute)
+    try:
+        role = Role(info.role)
+    except ValueError:
+        role = Role.USER
+    if role is Role.ADMIN:  # a tenant key never carries admin rights
+        role = Role.TESTER
+    return Caller(
+        uid=tenants.tenant_uid(info.slug, tenant_user),
+        role=role,
+        via="tenant",
+        tenant_id=info.id,
+        tenant_slug=info.slug,
+    )
+
+
 def resolve_caller(request: Request) -> Caller:
     """The caller of this request (cached on ``request.state``), or 401."""
     cached = getattr(request.state, "caller", None)
     if isinstance(cached, Caller):
         return cached
     header = request.headers.get("authorization")
+    api_key = request.headers.get("x-api-key")
     caller: Caller | None = None
     dev = get_settings().env == "dev"
-    if dev and any(request.headers.get(h) for h in DEV_HEADERS):
+    if api_key:
+        caller = _tenant_caller(request, api_key)
+    elif dev and any(request.headers.get(h) for h in DEV_HEADERS):
         caller = _dev_caller(request)  # explicit dev headers win locally (contract tests)
     elif header:
         scheme, _, token = header.partition(" ")
@@ -146,6 +179,14 @@ def authenticated(request: Request) -> Caller:
 
 
 AuthCaller = Annotated[Caller, Depends(authenticated)]
+
+
+def require_tenant(request: Request) -> Caller:
+    """Dependency: a tenant application (API key), or an admin trying the endpoint out."""
+    caller = resolve_caller(request)
+    if caller.via != "tenant" and caller.role is not Role.ADMIN:
+        raise ApiError(403, "tenant_key_required")
+    return caller
 
 
 def require_role(minimum: Role, *, internal: bool = False) -> Any:
@@ -190,6 +231,11 @@ def user_for(session: Session, caller: Caller, language: str) -> User:
             raise _unauthorized("invalid_token")
         return found
     user = UserRepo(session).get_or_create(caller.uid, language)
+    if caller.via == "tenant" and user.tenant_id is None:
+        from api.tenants import ensure_user_tenant
+
+        ensure_user_tenant(session, user.id, caller.tenant_id)
+        session.refresh(user)
     if user.roles != [caller.role.value]:
         user.roles = [caller.role.value]
         session.flush()

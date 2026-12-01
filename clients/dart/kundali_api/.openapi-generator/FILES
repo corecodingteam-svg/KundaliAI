@@ -23,6 +23,9 @@ doc/BirthReport.md
 doc/BirthReportResponse.md
 doc/BirthTimeAccuracy.md
 doc/Chart.md
+doc/ChartImagePreviewIn.md
+doc/ChartPreview.md
+doc/ChartPreviewIn.md
 doc/ChartResponse.md
 doc/ChartSettings.md
 doc/ChartsApi.md
@@ -34,8 +37,11 @@ doc/ConsentResponse.md
 doc/CurrentDasha.md
 doc/CurrentDashaResponse.md
 doc/DashaApi.md
+doc/DashaBlock.md
+doc/DashaNode.md
 doc/DashaOut.md
 doc/DashaPeriod.md
+doc/DashaSettings.md
 doc/DashaSystem.md
 doc/DashaTimeline.md
 doc/DashaTimelineResponse.md
@@ -96,6 +102,7 @@ doc/LifeEventPageResponse.md
 doc/LifeEventResponse.md
 doc/LikelihoodOut.md
 doc/LocalizedDosha.md
+doc/LocalizedFindings.md
 doc/LocalizedKoota.md
 doc/LocalizedManglik.md
 doc/LocalizedRemedy.md
@@ -178,6 +185,11 @@ doc/SessionResponse.md
 doc/SignKey.md
 doc/SignificatorOut.md
 doc/StoredQuestion.md
+doc/TenantApi.md
+doc/TenantKundli.md
+doc/TenantKundliResponse.md
+doc/TenantMe.md
+doc/TenantMeResponse.md
 doc/TimeWindow.md
 doc/TimeWindowOut.md
 doc/TopicChoice.md
@@ -186,6 +198,7 @@ doc/TransitsApi.md
 doc/TransitsResponse.md
 doc/VargaChart.md
 doc/VargaChartResponse.md
+doc/VargaMethods.md
 doc/VargaPlacement.md
 doc/VargaPlanet.md
 doc/VarshphalOut.md
@@ -213,6 +226,7 @@ lib/api/panchang_api.dart
 lib/api/places_api.dart
 lib/api/profiles_api.dart
 lib/api/questions_api.dart
+lib/api/tenant_api.dart
 lib/api/transits_api.dart
 lib/api_client.dart
 lib/api_exception.dart
@@ -240,6 +254,9 @@ lib/model/birth_report.dart
 lib/model/birth_report_response.dart
 lib/model/birth_time_accuracy.dart
 lib/model/chart.dart
+lib/model/chart_image_preview_in.dart
+lib/model/chart_preview.dart
+lib/model/chart_preview_in.dart
 lib/model/chart_response.dart
 lib/model/chart_settings.dart
 lib/model/conjunction.dart
@@ -249,8 +266,11 @@ lib/model/consent_in.dart
 lib/model/consent_response.dart
 lib/model/current_dasha.dart
 lib/model/current_dasha_response.dart
+lib/model/dasha_block.dart
+lib/model/dasha_node.dart
 lib/model/dasha_out.dart
 lib/model/dasha_period.dart
+lib/model/dasha_settings.dart
 lib/model/dasha_system.dart
 lib/model/dasha_timeline.dart
 lib/model/dasha_timeline_response.dart
@@ -306,6 +326,7 @@ lib/model/life_event_page_response.dart
 lib/model/life_event_response.dart
 lib/model/likelihood_out.dart
 lib/model/localized_dosha.dart
+lib/model/localized_findings.dart
 lib/model/localized_koota.dart
 lib/model/localized_manglik.dart
 lib/model/localized_remedy.dart
@@ -382,6 +403,10 @@ lib/model/session_response.dart
 lib/model/sign_key.dart
 lib/model/significator_out.dart
 lib/model/stored_question.dart
+lib/model/tenant_kundli.dart
+lib/model/tenant_kundli_response.dart
+lib/model/tenant_me.dart
+lib/model/tenant_me_response.dart
 lib/model/time_window.dart
 lib/model/time_window_out.dart
 lib/model/topic_choice.dart
@@ -389,6 +414,7 @@ lib/model/transit_report.dart
 lib/model/transits_response.dart
 lib/model/varga_chart.dart
 lib/model/varga_chart_response.dart
+lib/model/varga_methods.dart
 lib/model/varga_placement.dart
 lib/model/varga_planet.dart
 lib/model/varshphal_out.dart
@@ -419,6 +445,9 @@ test/birth_place_test.dart
 test/birth_report_response_test.dart
 test/birth_report_test.dart
 test/birth_time_accuracy_test.dart
+test/chart_image_preview_in_test.dart
+test/chart_preview_in_test.dart
+test/chart_preview_test.dart
 test/chart_response_test.dart
 test/chart_settings_test.dart
 test/chart_test.dart
@@ -431,8 +460,11 @@ test/consent_test.dart
 test/current_dasha_response_test.dart
 test/current_dasha_test.dart
 test/dasha_api_test.dart
+test/dasha_block_test.dart
+test/dasha_node_test.dart
 test/dasha_out_test.dart
 test/dasha_period_test.dart
+test/dasha_settings_test.dart
 test/dasha_system_test.dart
 test/dasha_timeline_response_test.dart
 test/dasha_timeline_test.dart
@@ -493,6 +525,7 @@ test/life_event_response_test.dart
 test/life_event_test.dart
 test/likelihood_out_test.dart
 test/localized_dosha_test.dart
+test/localized_findings_test.dart
 test/localized_koota_test.dart
 test/localized_manglik_test.dart
 test/localized_remedy_test.dart
@@ -575,6 +608,11 @@ test/session_test.dart
 test/sign_key_test.dart
 test/significator_out_test.dart
 test/stored_question_test.dart
+test/tenant_api_test.dart
+test/tenant_kundli_response_test.dart
+test/tenant_kundli_test.dart
+test/tenant_me_response_test.dart
+test/tenant_me_test.dart
 test/time_window_out_test.dart
 test/time_window_test.dart
 test/topic_choice_test.dart
@@ -583,6 +621,7 @@ test/transits_api_test.dart
 test/transits_response_test.dart
 test/varga_chart_response_test.dart
 test/varga_chart_test.dart
+test/varga_methods_test.dart
 test/varga_placement_test.dart
 test/varga_planet_test.dart
 test/varshphal_out_test.dart

@@ -1,0 +1,74 @@
+meta {
+  name: Tenant Kundli (English)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/tenant/kundli
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "birth": {
+      "date": "1990-05-15",
+      "time": "10:30:00",
+      "time_accuracy": "exact",
+      "place": {
+        "geoname_id": 1264733,
+        "name": "Lucknow, Uttar Pradesh, India",
+        "latitude": 26.8467,
+        "longitude": 80.9462,
+        "timezone": "Asia/Kolkata",
+        "region": "IN.36"
+      },
+      "utc_offset": null
+    },
+    "settings": {
+      "ayanamsa": "lahiri",
+      "house_system": "whole_sign",
+      "node_type": "mean",
+      "include_outer_planets": false,
+      "node_aspects": [
+        5,
+        7,
+        9
+      ],
+      "node_exaltation": "taurus"
+    },
+    "varga_methods": {
+      "d2": "parashari",
+      "d3": "parashari",
+      "d30": "parashari"
+    },
+    "dasha_settings": {
+      "year_days": 365.25
+    },
+    "panchang_settings": {
+      "ayanamsa": "lahiri",
+      "sunrise": "upper_limb",
+      "month_system": "auto",
+      "abhijit_wednesday_exception": true
+    },
+    "include_dasha_tree": false,
+    "at": "2026-11-10T06:00:00Z"
+  }
+}
+
+docs {
+  The complete kundli for birth details in one call: D1 chart, all 16 vargas, Vimshottari and
+  Yogini dashas, panchang at birth, transits (Sade Sati / Dhaiya), Ashtakavarga, rule findings
+  with remedies, and the birth report (doshas, yogas, key events). **Nothing is stored.**
+}

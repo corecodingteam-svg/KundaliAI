@@ -77,6 +77,28 @@ class TimestampMixin:
 VERSION_COLUMNS = ("engine_version", "ruleset_version", "template_version", "model_version")
 
 
+class Tenant(TimestampMixin, Base):
+    """A client application that calls the API server-to-server with its own API key (multi-tenant
+    mode). Only a SHA-256 hash of the key is stored; ``key_prefix`` identifies it in listings.
+    Users created through a tenant key carry its ``tenant_id`` and a ``tenant:<slug>:`` uid prefix,
+    so profiles, charts and predictions of different tenants never mix."""
+
+    __tablename__ = "tenants"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=_uuid)
+    slug: Mapped[str] = mapped_column(String(40), unique=True)
+    name: Mapped[str] = mapped_column(String(120))
+    key_hash: Mapped[str] = mapped_column(String(64), unique=True, comment="SHA-256 of the API key")
+    key_prefix: Mapped[str] = mapped_column(String(16))
+    role: Mapped[str] = mapped_column(String(16), default="user", server_default="user")
+    rate_limit_per_minute: Mapped[int] = mapped_column(Integer, default=600, server_default="600")
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    key_rotated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
 class User(TimestampMixin, Base):
     """An app user. App accounts sign in with email + password (api.accounts): the email is stored
     encrypted and found through a keyed hash (``email_index``); the password only as a PBKDF2 hash.
@@ -103,6 +125,11 @@ class User(TimestampMixin, Base):
     terms_version: Mapped[str | None] = mapped_column(String(32))
     terms_accepted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     deletion_requested_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("tenants.id", ondelete="CASCADE"),
+        index=True,
+        comment="Owning tenant (NULL = own app accounts and internal users)",
+    )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

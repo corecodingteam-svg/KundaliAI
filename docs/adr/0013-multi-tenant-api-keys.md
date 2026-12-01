@@ -1,0 +1,38 @@
+# ADR 0013: Multi-tenant API keys
+
+Date: 2026-12-01 · Status: accepted (owner request)
+
+## Context
+
+The engine was built for one app. The owner now wants other applications (first: the GrahVarta
+backend, to show a client's full kundli to an astrologer during a chat) to use it, each with its
+own data kept apart.
+
+## Decision
+
+* A **tenant** is a client application with its own API key (`tenants` table). Only the SHA-256
+  of the key is stored; `scripts/tenant.py` creates, lists, rotates, disables and enables tenants
+  and records each change in the audit log.
+* Tenants call server-to-server with `X-Api-Key: kp_<prefix>_<secret>` and may act for one of
+  their users with `X-Tenant-User: <their user id>` (default `service`). The caller's uid becomes
+  `tenant:<slug>:<user>`, and the user row carries `tenant_id`. So stored profiles, charts,
+  predictions and feedback of one tenant are never visible to another tenant or to own-app
+  accounts. Existing endpoints work unchanged for tenant users.
+* A tenant key carries the `user` role (or `tester` if set); it never grants `admin`.
+* Each tenant has a per-minute rate limit (`rate_limit_per_minute`, default 600) on top of the
+  per-user limits. Keys are looked up through a 30-second cache, so a rotated or disabled key
+  stops working within 30 seconds.
+* `X-Api-Key` is deliberately **not** in the CORS allow-list: keys are server secrets and must
+  never be shipped in a browser or mobile app.
+* New stateless endpoints for tenants: `GET /v1/tenant/me`, `POST /v1/tenant/kundli` (chart,
+  vargas, dashas, panchang at birth, transits, Ashtakavarga, findings and the birth report in one
+  call; nothing stored) and `POST /v1/tenant/kundli/image`.
+
+## Setup
+
+```bash
+uv run alembic upgrade head
+uv run python scripts/tenant.py create grahvarta "GrahVarta"   # key printed once
+```
+
+Give the key to the tenant as a secret (GrahVarta: `KUNDLI_PRO_API_KEY` in `backend/.env`).

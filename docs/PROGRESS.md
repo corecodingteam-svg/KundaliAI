@@ -1655,3 +1655,21 @@ Owner decision: no Firebase anywhere. The API now issues its own tokens.
 - **Tests:** Firebase token tests replaced by `tests/security/test_account_auth.py` and
   `tests/api/test_auth_db.py`.
 - Earlier entries in this file that mention Firebase describe the system as it was then.
+
+## 2026-12-01: Multi-tenant API keys (ADR 0013)
+
+Owner request: other applications (first the GrahVarta backend, for "Open Kundli" in astrologer
+chats) use the engine with their own data kept apart.
+
+- **Tenants:** `tenants` table (migration `c3d4e5f6a7b8`), SHA-256-hashed API keys,
+  `scripts/tenant.py create | list | rotate | disable | enable` (audit-logged).
+- **Auth:** `X-Api-Key` (+ optional `X-Tenant-User`) → caller `tenant:<slug>:<user>`, role
+  `user`/`tester` (never admin), per-tenant rate limit; `users.tenant_id` set on first use, so
+  stored profiles/charts are separate per tenant and from own-app accounts. Key not in CORS.
+- **Endpoints:** `GET /v1/tenant/me`, `POST /v1/tenant/kundli` (chart, vargas, dashas, panchang,
+  transits, Ashtakavarga, findings + birth report; nothing stored), `POST /v1/tenant/kundli/image`.
+- **Clients:** OpenAPI spec, Dart SDK (`TenantApi`) and Bruno collection regenerated.
+- **Tests:** `tests/api/test_tenants.py` (11 pass). `tests/api` 249 pass; the 2 failures
+  (`test_chart_image_preview[en|hi]`) are the local `uharfbuzz` import missing from this
+  machine's environment, unrelated to this change. Isolation was also checked against a live
+  Postgres (two tenant users and an own-app user see only their own profiles).

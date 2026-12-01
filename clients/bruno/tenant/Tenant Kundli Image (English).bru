@@ -1,0 +1,48 @@
+meta {
+  name: Tenant Kundli Image (English)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v1/tenant/kundli/image
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Dev-User: {{devUser}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "birth": {
+      "date": "1990-05-15",
+      "time": "10:30:00",
+      "time_accuracy": "exact",
+      "place": {
+        "geoname_id": 1264733,
+        "name": "Lucknow, Uttar Pradesh, India",
+        "latitude": 26.8467,
+        "longitude": 80.9462,
+        "timezone": "Asia/Kolkata",
+        "region": "IN.36"
+      },
+      "utc_offset": null
+    },
+    "division": 1,
+    "style": "north",
+    "theme": "light",
+    "format": "svg"
+  }
+}
+
+docs {
+  North/South Indian chart image for any varga. **Nothing is stored.**
+}

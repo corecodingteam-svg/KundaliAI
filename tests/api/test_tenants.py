@@ -1,0 +1,108 @@
+"""Multi-tenant API keys (api.tenants): key handling, caller resolution and the tenant endpoints.
+The tenant table is replaced by an in-memory stand-in, so no database is needed."""
+
+from __future__ import annotations
+
+import uuid
+from collections.abc import Iterator
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+
+from api import tenants
+from api.main import app
+from tests.api.test_api_live import LUCKNOW_BODY
+
+KEY, _ = tenants.new_key()
+OTHER_KEY, _ = tenants.new_key()
+TENANT = tenants.TenantInfo(uuid.uuid4(), "grahvarta", "user", 600)
+OTHER = tenants.TenantInfo(uuid.uuid4(), "partner", "admin", 2)
+
+
+@pytest.fixture(autouse=True)
+def fake_tenants(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    table = {tenants.hash_key(KEY): TENANT, tenants.hash_key(OTHER_KEY): OTHER}
+    monkeypatch.setattr(tenants, "_load", lambda h: table.get(h))
+    tenants.clear_cache()
+    yield
+    tenants.clear_cache()
+
+
+client = TestClient(app)
+
+
+def test_key_format_and_hash() -> None:
+    key, prefix = tenants.new_key()
+    assert key.startswith(prefix + "_") and prefix.startswith("kp_")
+    assert tenants.hash_key(key) != tenants.hash_key(KEY)
+    assert len(tenants.hash_key(key)) == 64
+
+
+def test_slug_rules() -> None:
+    assert tenants.valid_slug("grahvarta")
+    assert tenants.valid_slug("my-app-2")
+    assert not tenants.valid_slug("UPPER")
+    assert not tenants.valid_slug("-x-")
+    assert not tenants.valid_slug("ab")
+
+
+def test_tenant_users_are_namespaced() -> None:
+    assert tenants.tenant_uid("grahvarta", "42") == "tenant:grahvarta:42"
+    assert tenants.tenant_uid("grahvarta", None) == "tenant:grahvarta:service"
+    assert tenants.tenant_uid("a", "42") != tenants.tenant_uid("b", "42")
+
+
+def test_me_with_key_and_tenant_user() -> None:
+    r = client.get("/v1/tenant/me", headers={"X-Api-Key": KEY, "X-Tenant-User": "user-7"})
+    assert r.status_code == 200, r.text
+    data = r.json()["data"]
+    assert data == {"slug": "grahvarta", "uid": "tenant:grahvarta:user-7", "role": "user"}
+
+
+def test_unknown_or_malformed_key_is_401() -> None:
+    for key in ("kp_deadbeef_nope", "not-a-key", "kp_" + "x" * 300):
+        r = client.get("/v1/tenant/me", headers={"X-Api-Key": key})
+        assert r.status_code == 401
+        assert r.json()["code"] == "invalid_api_key"
+
+
+def test_bad_tenant_user_is_400() -> None:
+    r = client.get("/v1/tenant/me", headers={"X-Api-Key": KEY, "X-Tenant-User": "a b/c"})
+    assert r.status_code == 400
+    assert r.json()["code"] == "invalid_tenant_user"
+
+
+def test_tenant_key_never_grants_admin() -> None:
+    r = client.get("/v1/tenant/me", headers={"X-Api-Key": OTHER_KEY})
+    assert r.json()["data"]["role"] == "tester"
+
+
+def test_tenant_rate_limit() -> None:
+    codes = [
+        client.get("/v1/tenant/me", headers={"X-Api-Key": OTHER_KEY}).status_code for _ in range(3)
+    ]
+    assert codes[:2] == [200, 200] and codes[2] == 429
+
+
+def test_tenant_endpoints_refuse_non_tenant_users() -> None:
+    r = client.get("/v1/tenant/me", headers={"X-Dev-User": "plain"})
+    assert r.status_code == 403
+    assert r.json()["code"] == "tenant_key_required"
+
+
+def test_full_kundli() -> None:
+    r = client.post("/v1/tenant/kundli", json=LUCKNOW_BODY, headers={"X-Api-Key": KEY})
+    assert r.status_code == 200, r.text
+    data: dict[str, Any] = r.json()["data"]
+    assert data["chart"]["chart"]["lagna"]
+    assert len(data["chart"]["vargas"]) >= 16
+    assert data["chart"]["dasha"]
+    assert data.get("report")
+
+
+def test_kundli_image_svg() -> None:
+    body = {"birth": LUCKNOW_BODY["birth"], "style": "north"}
+    r = client.post("/v1/tenant/kundli/image", json=body, headers={"X-Api-Key": KEY})
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("image/svg+xml")

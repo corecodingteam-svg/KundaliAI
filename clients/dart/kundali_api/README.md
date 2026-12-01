@@ -137,6 +137,9 @@ Class | Method | HTTP request | Description
 *ProfilesApi* | [**updateProfile**](doc//ProfilesApi.md#updateprofile) | **PUT** /v1/profiles/{profile_id} | Update Profile
 *QuestionsApi* | [**askQuestion**](doc//QuestionsApi.md#askquestion) | **POST** /v1/profiles/{profile_id}/questions | Ask Question
 *QuestionsApi* | [**listQuestions**](doc//QuestionsApi.md#listquestions) | **GET** /v1/profiles/{profile_id}/questions | List Questions
+*TenantApi* | [**tenantKundli**](doc//TenantApi.md#tenantkundli) | **POST** /v1/tenant/kundli | Tenant Kundli
+*TenantApi* | [**tenantKundliImage**](doc//TenantApi.md#tenantkundliimage) | **POST** /v1/tenant/kundli/image | Tenant Kundli Image
+*TenantApi* | [**tenantMe**](doc//TenantApi.md#tenantme) | **GET** /v1/tenant/me | Tenant Me
 *TransitsApi* | [**getTransits**](doc//TransitsApi.md#gettransits) | **GET** /v1/profiles/{profile_id}/transits | Get Transits
 
 
@@ -160,6 +163,9 @@ Class | Method | HTTP request | Description
  - [BirthReportResponse](doc//BirthReportResponse.md)
  - [BirthTimeAccuracy](doc//BirthTimeAccuracy.md)
  - [Chart](doc//Chart.md)
+ - [ChartImagePreviewIn](doc//ChartImagePreviewIn.md)
+ - [ChartPreview](doc//ChartPreview.md)
+ - [ChartPreviewIn](doc//ChartPreviewIn.md)
  - [ChartResponse](doc//ChartResponse.md)
  - [ChartSettings](doc//ChartSettings.md)
  - [Conjunction](doc//Conjunction.md)
@@ -169,8 +175,11 @@ Class | Method | HTTP request | Description
  - [ConsentResponse](doc//ConsentResponse.md)
  - [CurrentDasha](doc//CurrentDasha.md)
  - [CurrentDashaResponse](doc//CurrentDashaResponse.md)
+ - [DashaBlock](doc//DashaBlock.md)
+ - [DashaNode](doc//DashaNode.md)
  - [DashaOut](doc//DashaOut.md)
  - [DashaPeriod](doc//DashaPeriod.md)
+ - [DashaSettings](doc//DashaSettings.md)
  - [DashaSystem](doc//DashaSystem.md)
  - [DashaTimeline](doc//DashaTimeline.md)
  - [DashaTimelineResponse](doc//DashaTimelineResponse.md)
@@ -226,6 +235,7 @@ Class | Method | HTTP request | Description
  - [LifeEventResponse](doc//LifeEventResponse.md)
  - [LikelihoodOut](doc//LikelihoodOut.md)
  - [LocalizedDosha](doc//LocalizedDosha.md)
+ - [LocalizedFindings](doc//LocalizedFindings.md)
  - [LocalizedKoota](doc//LocalizedKoota.md)
  - [LocalizedManglik](doc//LocalizedManglik.md)
  - [LocalizedRemedy](doc//LocalizedRemedy.md)
@@ -302,6 +312,10 @@ Class | Method | HTTP request | Description
  - [SignKey](doc//SignKey.md)
  - [SignificatorOut](doc//SignificatorOut.md)
  - [StoredQuestion](doc//StoredQuestion.md)
+ - [TenantKundli](doc//TenantKundli.md)
+ - [TenantKundliResponse](doc//TenantKundliResponse.md)
+ - [TenantMe](doc//TenantMe.md)
+ - [TenantMeResponse](doc//TenantMeResponse.md)
  - [TimeWindow](doc//TimeWindow.md)
  - [TimeWindowOut](doc//TimeWindowOut.md)
  - [TopicChoice](doc//TopicChoice.md)
@@ -309,6 +323,7 @@ Class | Method | HTTP request | Description
  - [TransitsResponse](doc//TransitsResponse.md)
  - [VargaChart](doc//VargaChart.md)
  - [VargaChartResponse](doc//VargaChartResponse.md)
+ - [VargaMethods](doc//VargaMethods.md)
  - [VargaPlacement](doc//VargaPlacement.md)
  - [VargaPlanet](doc//VargaPlanet.md)
  - [VarshphalOut](doc//VarshphalOut.md)

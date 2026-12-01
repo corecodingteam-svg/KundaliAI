@@ -218,6 +218,12 @@ class ApiClient {
           return BirthTimeAccuracyTypeTransformer().decode(value);
         case 'Chart':
           return Chart.fromJson(value);
+        case 'ChartImagePreviewIn':
+          return ChartImagePreviewIn.fromJson(value);
+        case 'ChartPreview':
+          return ChartPreview.fromJson(value);
+        case 'ChartPreviewIn':
+          return ChartPreviewIn.fromJson(value);
         case 'ChartResponse':
           return ChartResponse.fromJson(value);
         case 'ChartSettings':
@@ -236,10 +242,16 @@ class ApiClient {
           return CurrentDasha.fromJson(value);
         case 'CurrentDashaResponse':
           return CurrentDashaResponse.fromJson(value);
+        case 'DashaBlock':
+          return DashaBlock.fromJson(value);
+        case 'DashaNode':
+          return DashaNode.fromJson(value);
         case 'DashaOut':
           return DashaOut.fromJson(value);
         case 'DashaPeriod':
           return DashaPeriod.fromJson(value);
+        case 'DashaSettings':
+          return DashaSettings.fromJson(value);
         case 'DashaSystem':
           return DashaSystemTypeTransformer().decode(value);
         case 'DashaTimeline':
@@ -350,6 +362,8 @@ class ApiClient {
           return LikelihoodOut.fromJson(value);
         case 'LocalizedDosha':
           return LocalizedDosha.fromJson(value);
+        case 'LocalizedFindings':
+          return LocalizedFindings.fromJson(value);
         case 'LocalizedKoota':
           return LocalizedKoota.fromJson(value);
         case 'LocalizedManglik':
@@ -502,6 +516,14 @@ class ApiClient {
           return SignificatorOut.fromJson(value);
         case 'StoredQuestion':
           return StoredQuestion.fromJson(value);
+        case 'TenantKundli':
+          return TenantKundli.fromJson(value);
+        case 'TenantKundliResponse':
+          return TenantKundliResponse.fromJson(value);
+        case 'TenantMe':
+          return TenantMe.fromJson(value);
+        case 'TenantMeResponse':
+          return TenantMeResponse.fromJson(value);
         case 'TimeWindow':
           return TimeWindow.fromJson(value);
         case 'TimeWindowOut':
@@ -516,6 +538,8 @@ class ApiClient {
           return VargaChart.fromJson(value);
         case 'VargaChartResponse':
           return VargaChartResponse.fromJson(value);
+        case 'VargaMethods':
+          return VargaMethods.fromJson(value);
         case 'VargaPlacement':
           return VargaPlacement.fromJson(value);
         case 'VargaPlanet':
