@@ -48,3 +48,14 @@ rate limit, user count; never secrets), enable/disable API access, change name, 
 pair is the old key format `kp_<prefix>_<secret>`, so existing tenants kept working without a
 migration; the Client ID is the stored `key_prefix`. Changes are audit-logged with the admin's uid
 and reach every API process within the 30-second cache.
+
+## Update 2026-12-01: usage analytics
+
+Every call made with a tenant's credentials (including ones refused by its rate limit) is counted
+in `tenant_usage` (migration `d4e5f6a7b8c9`) per India-time hour, method, route template and status
+code, with the total and slowest duration (`api/tenant_usage.py`). Counts are buffered in memory
+and upserted at most every 10 seconds off the event loop, so calls never wait on the database;
+a crash loses at most those seconds. No tenant user ids, paths or bodies are stored. Admins see it
+in the console's Tenants > API usage tab (`GET /v1/admin/tenants/usage`,
+`GET /v1/admin/tenants/{slug}/usage`, `days` = 1-366). Rows are small (one per tenant, hour, route
+and status); no retention job yet.

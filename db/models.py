@@ -99,6 +99,28 @@ class Tenant(TimestampMixin, Base):
     )
 
 
+class TenantUsage(Base):
+    """API calls of one tenant, aggregated per hour (India time), method, route template and
+    status code (api.tenant_usage). No user ids, paths, query strings or bodies."""
+
+    __tablename__ = "tenant_usage"
+
+    tenant_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tenants.id", ondelete="CASCADE"), primary_key=True
+    )
+    hour: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), primary_key=True, comment="Start of the hour, Asia/Kolkata"
+    )
+    method: Mapped[str] = mapped_column(String(8), primary_key=True)
+    route: Mapped[str] = mapped_column(String(120), primary_key=True, comment="Route template")
+    status: Mapped[int] = mapped_column(Integer, primary_key=True)
+    calls: Mapped[int] = mapped_column(BigInteger, default=0)
+    total_ms: Mapped[float] = mapped_column(Float, default=0.0)
+    max_ms: Mapped[float] = mapped_column(Float, default=0.0)
+
+    __table_args__ = (Index("ix_tenant_usage_hour", "hour"),)
+
+
 class User(TimestampMixin, Base):
     """An app user. App accounts sign in with email + password (api.accounts): the email is stored
     encrypted and found through a keyed hash (``email_index``); the password only as a PBKDF2 hash.

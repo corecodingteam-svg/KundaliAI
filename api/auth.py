@@ -126,6 +126,7 @@ def _tenant_caller(request: Request, api_key: str) -> Caller:
     tenant_user = request.headers.get("x-tenant-user")
     if tenant_user is not None and not tenants.TENANT_USER_RE.match(tenant_user):
         raise ApiError(400, "invalid_tenant_user")
+    request.state.tenant_id = info.id  # usage is counted even when the rate limit refuses it
     hit("tenant", info.slug, info.rate_limit_per_minute)
     try:
         role = Role(info.role)

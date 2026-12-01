@@ -40,3 +40,31 @@ console_tenants:
   no_changes: कुछ नहीं बदला।
   connect_title: टेनेंट कैसे जुड़ता है
   connect_body: "कॉल केवल सर्वर-से-सर्वर होती हैं: Client Secret को कभी ब्राउज़र या मोबाइल ऐप में न रखें। `X-Tenant-User` वैकल्पिक है और टेनेंट के हर उपयोगकर्ता को अलग रखता है।"
+  tab_manage: टेनेंट
+  tab_usage: API उपयोग
+  usage:
+    period: अवधि
+    days_1: आज
+    days_7: पिछले 7 दिन
+    days_30: पिछले 30 दिन
+    days_90: पिछले 90 दिन
+    refresh: ताज़ा करें
+    since: "{since} से (भारतीय समय)"
+    calls: कॉल
+    successful: सफल
+    success_rate: सफलता दर
+    errors: त्रुटियाँ
+    client_errors: अनुरोध त्रुटियाँ (4xx)
+    server_errors: सर्वर त्रुटियाँ (5xx)
+    rate_limited: दर सीमा से अधिक
+    avg_ms: औसत समय (ms)
+    max_ms: सबसे धीमी (ms)
+    last_used: अंतिम कॉल
+    one_tenant: एक टेनेंट का उपयोग
+    no_calls: इस अवधि में कोई कॉल नहीं।
+    per_day: प्रति दिन कॉल
+    per_endpoint: API के अनुसार
+    endpoint: API एंडपॉइंट
+    per_status: स्टेटस कोड के अनुसार
+    status: स्टेटस
+    note: टेनेंट के Client ID और Client Secret से की गई हर कॉल भारतीय समय में घंटे के हिसाब से गिनी जाती है। ग़लत क्रेडेंशियल और निष्क्रिय टेनेंट की कॉल नहीं गिनी जातीं। पिछले कुछ सेकंड की कॉल अभी न दिखें, ऐसा हो सकता है।

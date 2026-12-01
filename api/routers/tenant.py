@@ -9,7 +9,7 @@ those profiles belong to that tenant only.
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Response, status
+from fastapi import APIRouter, Depends, Query, Response, status
 
 from api import tenant_admin
 from api.auth import AuthCaller, Caller, require_tenant
@@ -28,6 +28,8 @@ from api.schemas.tenant import (
     TenantMeResponse,
     TenantPatch,
     TenantResponse,
+    TenantUsageDetailResponse,
+    TenantUsageOverviewResponse,
 )
 from api.services import chart_image_preview, chart_preview, matching_preview, report_preview
 
@@ -101,6 +103,32 @@ def admin_list_tenants(session: DbSession, lang: Lang) -> TenantListResponse:
     """Every tenant with its Client ID, state, rate limit and user count (no secrets)."""
     return TenantListResponse(
         data=TenantList(items=tenant_admin.list_tenants(session)), meta=build_meta(lang)
+    )
+
+
+UsageDays = Annotated[
+    int, Query(ge=1, le=366, description="Last N India-time days, today included")
+]
+
+
+@admin.get("/v1/admin/tenants/usage", response_model=TenantUsageOverviewResponse)
+def admin_tenant_usage_overview(
+    session: DbSession, lang: Lang, days: UsageDays = 30
+) -> TenantUsageOverviewResponse:
+    """API usage of every tenant: calls, successful, errors, rate-limited, response times and the
+    last call. Busiest first."""
+    return TenantUsageOverviewResponse(
+        data=tenant_admin.usage_overview(session, days), meta=build_meta(lang)
+    )
+
+
+@admin.get("/v1/admin/tenants/{slug}/usage", response_model=TenantUsageDetailResponse)
+def admin_tenant_usage(
+    slug: str, session: DbSession, lang: Lang, days: UsageDays = 30
+) -> TenantUsageDetailResponse:
+    """One tenant's usage: totals, calls per day, per endpoint and per status code."""
+    return TenantUsageDetailResponse(
+        data=tenant_admin.usage_detail(session, slug, days), meta=build_meta(lang)
     )
 
 

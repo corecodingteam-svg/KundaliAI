@@ -11,6 +11,7 @@ import gzip
 import logging
 import time
 import uuid
+from typing import Any
 
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
@@ -84,6 +85,12 @@ class RequestLog:
             template = getattr(route, "path", None) or "unmatched"
             state = scope.get("state") or {}
             caller = state.get("caller") if isinstance(state, dict) else None
+            duration_ms = (time.perf_counter() - start) * 1000
+            tenant_id = state.get("tenant_id") if isinstance(state, dict) else None
+            if tenant_id is not None:
+                await _count_tenant_call(
+                    tenant_id, scope.get("method") or "", template, status, duration_ms
+                )
             logger.info(
                 "request",
                 extra={
@@ -91,10 +98,25 @@ class RequestLog:
                     "method": scope.get("method"),
                     "route": template,
                     "status": status,
-                    "duration_ms": round((time.perf_counter() - start) * 1000, 1),
+                    "duration_ms": round(duration_ms, 1),
                     "role": getattr(caller, "role", None),
                 },
             )
+
+
+async def _count_tenant_call(
+    tenant_id: Any, method: str, route: str, status: int, ms: float
+) -> None:
+    """Count a tenant call (api.tenant_usage); write the buffer off the event loop when due."""
+    from api import tenant_usage
+
+    try:
+        if tenant_usage.record(tenant_id, method, route, status, ms):
+            import anyio
+
+            await anyio.to_thread.run_sync(tenant_usage.flush)
+    except Exception:
+        logger.warning("tenant usage: count failed", exc_info=True)
 
 
 class SecurityHeaders:

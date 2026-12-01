@@ -121,6 +121,15 @@ TENANT_EXAMPLE: dict[str, Any] = {
     "created_at": "2026-12-01T08:00:00Z",
     "key_rotated_at": None,
 }
+USAGE_TOTALS_EXAMPLE: dict[str, Any] = {
+    "calls": 1204,
+    "successful": 1180,
+    "client_errors": 20,
+    "server_errors": 0,
+    "rate_limited": 4,
+    "avg_ms": 182.4,
+    "max_ms": 1630.2,
+}
 TENANT_CREATE_EXAMPLE: dict[str, Any] = {
     "slug": "grahvarta",
     "name": "GrahVarta",
@@ -632,6 +641,53 @@ def operation_examples() -> dict[str, OpExamples]:
         ),
         "get_consent": OpExamples(200, _same(CONSENT)),
         "get_notices": OpExamples(200, {lang: _notices(lang) for lang in ("en", "hi")}),
+        "admin_tenant_usage_overview": OpExamples(
+            200,
+            _same(
+                {
+                    "days": 30,
+                    "since": "2026-11-02T00:00:00+05:30",
+                    "items": [
+                        {
+                            **USAGE_TOTALS_EXAMPLE,
+                            "slug": "grahvarta",
+                            "name": "GrahVarta",
+                            "client_id": "kp_1a2b3c4d",
+                            "is_active": True,
+                            "last_used_at": "2026-12-01T21:00:00+05:30",
+                        }
+                    ],
+                }
+            ),
+        ),
+        "admin_tenant_usage": OpExamples(
+            200,
+            _same(
+                {
+                    "slug": "grahvarta",
+                    "name": "GrahVarta",
+                    "days": 30,
+                    "since": "2026-11-02T00:00:00+05:30",
+                    "totals": USAGE_TOTALS_EXAMPLE,
+                    "daily": [{"day": "2026-12-01", "successful": 1180, "errors": 24}],
+                    "endpoints": [
+                        {
+                            "method": "POST",
+                            "route": "/v1/tenant/kundli",
+                            "calls": 1204,
+                            "errors": 24,
+                            "avg_ms": 182.4,
+                            "max_ms": 1630.2,
+                        }
+                    ],
+                    "statuses": [
+                        {"status": 200, "calls": 1180},
+                        {"status": 422, "calls": 20},
+                        {"status": 429, "calls": 4},
+                    ],
+                }
+            ),
+        ),
         "admin_list_tenants": OpExamples(200, _same({"items": [TENANT_EXAMPLE]})),
         "admin_register_tenant": OpExamples(
             201,

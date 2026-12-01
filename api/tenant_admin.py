@@ -12,9 +12,19 @@ from datetime import UTC, datetime
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from api import tenant_usage as usage
 from api import tenants as t
 from api.problems import ApiError
-from api.schemas.tenant import TenantAdmin, TenantCreateIn, TenantCredentials, TenantPatch
+from api.schemas.tenant import (
+    TenantAdmin,
+    TenantCreateIn,
+    TenantCredentials,
+    TenantPatch,
+    TenantUsageDetail,
+    TenantUsageOverview,
+    TenantUsageSummary,
+    UsageTotals,
+)
 from db.models import Tenant, User
 from db.repositories import AuditRepo
 
@@ -97,3 +107,44 @@ def update(s: Session, slug: str, body: TenantPatch, actor: str) -> TenantAdmin:
         actor, action, "tenant", str(row.id), {"slug": row.slug, "fields": sorted(changes)}
     )
     return _out(s, row)
+
+
+def usage_overview(s: Session, days: int) -> TenantUsageOverview:
+    """Calls, errors and response times of every tenant over the last ``days`` days."""
+    usage.flush()  # this process's latest counts
+    w = usage.window(days)
+    stats = usage.summary(s, w)
+    items = []
+    for row in s.scalars(select(Tenant).order_by(Tenant.slug)):
+        st = dict(stats.get(row.id) or usage._empty())
+        last = st.pop("last_used_hour", None)
+        items.append(
+            TenantUsageSummary(
+                slug=row.slug,
+                name=row.name,
+                client_id=row.key_prefix,
+                is_active=row.is_active,
+                last_used_at=last,
+                **st,
+            )
+        )
+    items.sort(key=lambda x: -x.calls)
+    return TenantUsageOverview(days=days, since=w.start, items=items)
+
+
+def usage_detail(s: Session, slug: str, days: int) -> TenantUsageDetail:
+    """One tenant: totals, calls per day, per endpoint and per status code."""
+    usage.flush()
+    row = _get(s, slug)
+    w = usage.window(days)
+    d = usage.detail(s, row.id, w)
+    return TenantUsageDetail(
+        slug=row.slug,
+        name=row.name,
+        days=days,
+        since=w.start,
+        totals=UsageTotals(**d["totals"]),
+        daily=d["daily"],
+        endpoints=d["endpoints"],
+        statuses=d["statuses"],
+    )

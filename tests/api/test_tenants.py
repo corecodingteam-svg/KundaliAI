@@ -150,3 +150,30 @@ def test_matching() -> None:
 def test_matching_needs_a_tenant_key() -> None:
     r = client.post("/v1/tenant/matching", json={}, headers={"X-Dev-User": "plain"})
     assert r.status_code == 403
+
+
+def test_usage_hour_bucket_is_india_time() -> None:
+    from datetime import UTC, datetime
+
+    from api import tenant_usage
+
+    b = tenant_usage.hour_bucket(datetime(2026, 12, 1, 18, 45, tzinfo=UTC))  # 00:15 IST, 2 Dec
+    assert (b.date().isoformat(), b.hour, b.minute) == ("2026-12-02", 0, 0)
+    w = tenant_usage.window(7, today=b.date())
+    assert w.start.isoformat() == "2026-11-26T00:00:00+05:30"
+
+
+def test_usage_counts_tenant_calls_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    from api import tenant_usage
+
+    tenant_usage.clear()
+    monkeypatch.setattr(tenant_usage, "flush", lambda *a, **k: 0)
+    client.get("/v1/tenant/me", headers=creds(KEY))
+    client.get("/v1/tenant/me", headers=creds(KEY))
+    client.get("/v1/tenant/me", headers={"X-Client-Id": "kp_deadbeef", "X-Client-Secret": "x"})
+    client.get("/v1/tenant/me", headers={"X-Dev-User": "plain"})
+    rows = tenant_usage._take()
+    assert len(rows) == 1
+    (tid, _, method, route, status), (calls, total_ms, max_ms) = next(iter(rows.items()))
+    assert (tid, method, route, status, calls) == (TENANT.id, "GET", "/v1/tenant/me", 200, 2)
+    assert 0 < max_ms <= total_ms

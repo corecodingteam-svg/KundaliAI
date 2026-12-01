@@ -144,3 +144,49 @@ def test_admins_only(client: TestClient) -> None:
         assert client.get("/v1/admin/tenants", headers=headers).status_code == 403
         r = client.post("/v1/admin/tenants", json={"slug": "x-y-z", "name": "X"}, headers=headers)
         assert r.status_code == 403
+
+
+def test_usage_reports(client: TestClient) -> None:
+    from api import tenant_usage
+
+    tenant_usage.clear()
+    data = _register(client, "partner-usage")
+    other = _register(client, "partner-idle")
+    for _ in range(3):
+        assert client.get("/v1/tenant/me", headers=_creds(data)).status_code == 200
+    bad = client.post("/v1/tenant/kundli", json={}, headers=_creds(data))
+    assert bad.status_code == 422
+    client.get("/v1/tenant/me", headers={**_creds(data), "X-Client-Secret": "wrong"})  # not counted
+    tenant_usage.flush()
+
+    r = client.get("/v1/admin/tenants/usage", params={"days": 7}, headers=ADMIN)
+    assert r.status_code == 200, r.text
+    items = {i["slug"]: i for i in r.json()["data"]["items"]}
+    u = items["partner-usage"]
+    assert (u["calls"], u["successful"], u["client_errors"], u["server_errors"]) == (4, 3, 1, 0)
+    assert u["client_id"] == data["client_id"] and u["last_used_at"] and u["avg_ms"] > 0
+    assert items["partner-idle"]["calls"] == 0 and items["partner-idle"]["last_used_at"] is None
+    assert other["client_id"] != data["client_id"]
+
+    r = client.get("/v1/admin/tenants/partner-usage/usage", params={"days": 7}, headers=ADMIN)
+    assert r.status_code == 200, r.text
+    d = r.json()["data"]
+    assert len(d["daily"]) == 7 and d["daily"][-1] == {
+        "day": d["daily"][-1]["day"],
+        "successful": 3,
+        "errors": 1,
+    }
+    routes = {(e["method"], e["route"]): e for e in d["endpoints"]}
+    assert routes[("GET", "/v1/tenant/me")]["calls"] == 3
+    assert routes[("POST", "/v1/tenant/kundli")]["errors"] == 1
+    assert {s["status"]: s["calls"] for s in d["statuses"]} == {200: 3, 422: 1}
+
+    # a second flush adds to the same hourly rows (several API processes)
+    client.get("/v1/tenant/me", headers=_creds(data))
+    tenant_usage.flush()
+    again = client.get("/v1/admin/tenants/partner-usage/usage", headers=ADMIN).json()["data"]
+    assert again["totals"]["calls"] == 5
+
+    for path in ("/v1/admin/tenants/usage", "/v1/admin/tenants/partner-usage/usage"):
+        assert client.get(path, headers=_creds(data)).status_code == 403
+    assert client.get("/v1/admin/tenants/nobody/usage", headers=ADMIN).status_code == 404

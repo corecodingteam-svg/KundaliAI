@@ -189,6 +189,137 @@ def _manage(api: ApiClient, rows: list[dict[str, Any]]) -> None:
                 st.rerun()
 
 
+PERIODS = (1, 7, 30, 90)
+
+
+def _pct(part: int, whole: int) -> str:
+    return f"{100 * part / whole:.1f}%" if whole else "—"
+
+
+def _usage(api: ApiClient) -> None:
+    c1, c2 = st.columns([3, 1])
+    days = c1.radio(
+        L("console_tenants.usage.period"),
+        PERIODS,
+        index=2,
+        horizontal=True,
+        format_func=lambda d: L(f"console_tenants.usage.days_{d}"),
+        key="usage_days",
+    )
+    c2.button(L("console_tenants.usage.refresh"), key="usage_refresh", use_container_width=True)
+    try:
+        overview = api.tenant_usage_overview(int(days))
+    except ApiError as exc:
+        _err(exc)
+        return
+    items = overview["items"]
+    st.caption(L("console_tenants.usage.since", since=_when(overview["since"])))
+    total = sum(i["calls"] for i in items)
+    ok = sum(i["successful"] for i in items)
+    m = st.columns(4)
+    m[0].metric(L("console_tenants.usage.calls"), f"{total:,}")
+    m[1].metric(L("console_tenants.usage.success_rate"), _pct(ok, total))
+    m[2].metric(
+        L("console_tenants.usage.errors"),
+        f"{sum(i['client_errors'] + i['server_errors'] for i in items):,}",
+    )
+    m[3].metric(
+        L("console_tenants.usage.rate_limited"), f"{sum(i['rate_limited'] for i in items):,}"
+    )
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    L("console_tenants.name"): i["name"],
+                    L("console_tenants.client_id"): i["client_id"],
+                    L("console_tenants.api_access"): L(
+                        "console_tenants.state_on"
+                        if i["is_active"]
+                        else "console_tenants.state_off"
+                    ),
+                    L("console_tenants.usage.calls"): i["calls"],
+                    L("console_tenants.usage.success_rate"): _pct(i["successful"], i["calls"]),
+                    L("console_tenants.usage.client_errors"): i["client_errors"],
+                    L("console_tenants.usage.server_errors"): i["server_errors"],
+                    L("console_tenants.usage.rate_limited"): i["rate_limited"],
+                    L("console_tenants.usage.avg_ms"): i["avg_ms"],
+                    L("console_tenants.usage.max_ms"): i["max_ms"],
+                    L("console_tenants.usage.last_used"): _when(i.get("last_used_at")),
+                }
+                for i in items
+            ]
+        ),
+        hide_index=True,
+        use_container_width=True,
+    )
+    if not items:
+        return
+    st.subheader(L("console_tenants.usage.one_tenant"))
+    names = {i["slug"]: i["name"] for i in items}
+    slug = st.selectbox(
+        L("console_tenants.pick"),
+        list(names),
+        format_func=lambda s: f"{names[s]} ({s})",
+        key="usage_pick",
+    )
+    try:
+        d = api.tenant_usage(slug, int(days))
+    except ApiError as exc:
+        _err(exc)
+        return
+    t = d["totals"]
+    if not t["calls"]:
+        st.info(L("console_tenants.usage.no_calls"))
+        return
+    t5 = st.columns(5)
+    t5[0].metric(L("console_tenants.usage.calls"), f"{t['calls']:,}")
+    t5[1].metric(L("console_tenants.usage.success_rate"), _pct(t["successful"], t["calls"]))
+    t5[2].metric(L("console_tenants.usage.client_errors"), f"{t['client_errors']:,}")
+    t5[3].metric(L("console_tenants.usage.server_errors"), f"{t['server_errors']:,}")
+    t5[4].metric(L("console_tenants.usage.avg_ms"), f"{t['avg_ms']:,.0f} ms")
+    ok_label, err_label = L("console_tenants.usage.successful"), L("console_tenants.usage.errors")
+    daily = pd.DataFrame(
+        [{"day": x["day"], ok_label: x["successful"], err_label: x["errors"]} for x in d["daily"]]
+    ).set_index("day")
+    st.markdown(f"**{L('console_tenants.usage.per_day')}**")
+    st.bar_chart(daily, color=["#2e7d32", "#c62828"])
+    left, right = st.columns([2, 1])
+    with left:
+        st.markdown(f"**{L('console_tenants.usage.per_endpoint')}**")
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {
+                        L("console_tenants.usage.endpoint"): f"{e['method']} {e['route']}",
+                        L("console_tenants.usage.calls"): e["calls"],
+                        L("console_tenants.usage.errors"): e["errors"],
+                        L("console_tenants.usage.avg_ms"): e["avg_ms"],
+                        L("console_tenants.usage.max_ms"): e["max_ms"],
+                    }
+                    for e in d["endpoints"]
+                ]
+            ),
+            hide_index=True,
+            use_container_width=True,
+        )
+    with right:
+        st.markdown(f"**{L('console_tenants.usage.per_status')}**")
+        st.dataframe(
+            pd.DataFrame(
+                [
+                    {
+                        L("console_tenants.usage.status"): x["status"],
+                        L("console_tenants.usage.calls"): x["calls"],
+                    }
+                    for x in d["statuses"]
+                ]
+            ),
+            hide_index=True,
+            use_container_width=True,
+        )
+    st.caption(L("console_tenants.usage.note"))
+
+
 def tenants_page(api: ApiClient, role: str | None) -> None:
     st.title(L("console.page.tenants"))
     st.caption(L("console_tenants.intro"))
@@ -196,24 +327,30 @@ def tenants_page(api: ApiClient, role: str | None) -> None:
         st.error(L("console_tenants.admin_only"))
         return
     _credentials_box()
-    _register(api)
-    try:
-        rows = api.tenants()
-    except ApiError as exc:
-        _err(exc)
-        return
-    if not rows:
-        st.info(L("console_tenants.none"))
-        return
-    _table(rows)
-    _manage(api, rows)
-    with st.expander(L("console_tenants.connect_title")):
-        st.markdown(L("console_tenants.connect_body"))
-        st.code(
-            "curl -X POST https://<kundlipro-host>/v1/tenant/kundli \\\n"  # i18n: ignore (code)
-            '  -H "X-Client-Id: kp_xxxxxxxx" \\\n'
-            '  -H "X-Client-Secret: <client secret>" \\\n'
-            '  -H "X-Tenant-User: <your user id>" \\\n'
-            '  -H "Content-Type: application/json" -d @birth.json',
-            language="bash",
-        )
+    manage_tab, usage_tab = st.tabs(
+        [L("console_tenants.tab_manage"), L("console_tenants.tab_usage")]
+    )
+    with usage_tab:
+        _usage(api)
+    with manage_tab:
+        _register(api)
+        try:
+            rows = api.tenants()
+        except ApiError as exc:
+            _err(exc)
+            return
+        if not rows:
+            st.info(L("console_tenants.none"))
+            return
+        _table(rows)
+        _manage(api, rows)
+        with st.expander(L("console_tenants.connect_title")):
+            st.markdown(L("console_tenants.connect_body"))
+            st.code(
+                "curl -X POST https://<kundlipro-host>/v1/tenant/kundli \\\n"  # i18n: ignore (code)
+                '  -H "X-Client-Id: kp_xxxxxxxx" \\\n'
+                '  -H "X-Client-Secret: <client secret>" \\\n'
+                '  -H "X-Tenant-User: <your user id>" \\\n'
+                '  -H "Content-Type: application/json" -d @birth.json',
+                language="bash",
+            )

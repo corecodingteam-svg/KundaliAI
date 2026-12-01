@@ -108,6 +108,13 @@ class ApiClient:
     def update_tenant(self, slug: str, changes: dict[str, Any]) -> dict[str, Any]:
         return dict(self._send("PATCH", f"/v1/admin/tenants/{slug}", json=changes)["data"])
 
+    def tenant_usage_overview(self, days: int) -> dict[str, Any]:
+        return dict(self._send("GET", "/v1/admin/tenants/usage", params={"days": days})["data"])
+
+    def tenant_usage(self, slug: str, days: int) -> dict[str, Any]:
+        path = f"/v1/admin/tenants/{slug}/usage"
+        return dict(self._send("GET", path, params={"days": days})["data"])
+
     def chart_preview(self, body: dict[str, Any]) -> dict[str, Any]:
         """Full response {data, meta}."""
         return self._send("POST", "/v1/charts/preview", json=body)

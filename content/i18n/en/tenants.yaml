@@ -40,3 +40,31 @@ console_tenants:
   no_changes: Nothing changed.
   connect_title: How a tenant connects
   connect_body: "Calls are server-to-server only: the Client Secret must never be put in a browser or mobile app. `X-Tenant-User` is optional and keeps each of the tenant's users separate."
+  tab_manage: Tenants
+  tab_usage: API usage
+  usage:
+    period: Period
+    days_1: Today
+    days_7: Last 7 days
+    days_30: Last 30 days
+    days_90: Last 90 days
+    refresh: Refresh
+    since: "Since {since} (India time)"
+    calls: Calls
+    successful: Successful
+    success_rate: Success rate
+    errors: Errors
+    client_errors: Request errors (4xx)
+    server_errors: Server errors (5xx)
+    rate_limited: Over rate limit
+    avg_ms: Avg time (ms)
+    max_ms: Slowest (ms)
+    last_used: Last call
+    one_tenant: Usage of one tenant
+    no_calls: No calls in this period.
+    per_day: Calls per day
+    per_endpoint: By API
+    endpoint: API
+    per_status: By status code
+    status: Status
+    note: Counted per call made with the tenant's Client ID and Client Secret, by hour in India time. Wrong credentials and disabled tenants are not counted. The latest few seconds may not be shown yet.

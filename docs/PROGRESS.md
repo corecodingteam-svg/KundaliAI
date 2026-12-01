@@ -1687,3 +1687,8 @@ enable/disable a tenant's API access, register tenants; drop `X-Api-Key`.
   the secret is shown once after register/rotate. Strings in `content/i18n/{en,hi}/tenants.yaml`.
 - **CLI:** `scripts/tenant.py` prints Client ID + Client Secret.
 - **Tests:** `tests/api/test_tenants.py` (15) and `tests/api/test_tenant_admin_db.py` (6, Postgres).
+- **Usage analytics (same day):** `tenant_usage` table (migration `d4e5f6a7b8c9`), counted in the
+  request-log middleware, buffered and upserted every 10 s; admin endpoints
+  `/v1/admin/tenants/usage` and `/v1/admin/tenants/{slug}/usage`; console Tenants > **API usage**
+  tab (calls, success rate, 4xx/5xx, rate-limited, response times, calls per day, per API, per
+  status). Tests: 17 in `test_tenants.py`, 7 in `test_tenant_admin_db.py`.
