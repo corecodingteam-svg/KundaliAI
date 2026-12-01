@@ -93,6 +93,21 @@ class ApiClient:
         """The signed-in account (role stored on the account)."""
         return dict(self._send("GET", "/v1/me")["data"])
 
+    # Tenant administration (admin role): /v1/admin/tenants.
+
+    def tenants(self) -> list[dict[str, Any]]:
+        return list(self._send("GET", "/v1/admin/tenants")["data"]["items"])
+
+    def register_tenant(self, body: dict[str, Any]) -> dict[str, Any]:
+        """{tenant, client_id, client_secret}: the secret is shown only in this response."""
+        return dict(self._send("POST", "/v1/admin/tenants", json=body)["data"])
+
+    def rotate_tenant(self, slug: str) -> dict[str, Any]:
+        return dict(self._send("POST", f"/v1/admin/tenants/{slug}/rotate")["data"])
+
+    def update_tenant(self, slug: str, changes: dict[str, Any]) -> dict[str, Any]:
+        return dict(self._send("PATCH", f"/v1/admin/tenants/{slug}", json=changes)["data"])
+
     def chart_preview(self, body: dict[str, Any]) -> dict[str, Any]:
         """Full response {data, meta}."""
         return self._send("POST", "/v1/charts/preview", json=body)

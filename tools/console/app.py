@@ -44,6 +44,7 @@ from tools.console import (  # noqa: E402
     question_pages,
     report_pages,
     store,
+    tenant_pages,
     theme,
     views,
 )
@@ -1622,6 +1623,20 @@ def main() -> None:
         L("console.banner_sub"),
         [cfg.env.upper(), st.session_state.get("user", ""), catalog().info(lang()).native_name],
     )
+    account = st.session_state.get("account_session")
+    role = account.role if account is not None else None
+    admin_pages = (
+        [
+            st.Page(
+                lambda: tenant_pages.tenants_page(client(cfg), role),
+                title=L("console.page.tenants"),
+                icon=":material/key:",
+                url_path="tenants",
+            )
+        ]
+        if role == "admin"
+        else []
+    )
     page = st.navigation(
         [
             st.Page(
@@ -1667,6 +1682,7 @@ def main() -> None:
                 icon=":material/history:",
                 url_path="backtest",
             ),
+            *admin_pages,
             st.Page(
                 info_page, title=L("console.page.info"), url_path="info", icon=":material/info:"
             ),

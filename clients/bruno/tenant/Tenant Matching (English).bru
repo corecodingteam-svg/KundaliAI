@@ -1,0 +1,100 @@
+meta {
+  name: Tenant Matching (English)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/v1/tenant/matching
+  body: json
+  auth: none
+}
+
+headers {
+  Accept-Language: en
+  Accept-Encoding: gzip, br
+  X-Client-Id: {{clientId}}
+  X-Client-Secret: {{clientSecret}}
+}
+
+body:json {
+  {
+    "bride": {
+      "date": "1992-08-21",
+      "time": "07:15:00",
+      "time_accuracy": "exact",
+      "place": {
+        "geoname_id": 1275339,
+        "name": "Mumbai, Maharashtra, India",
+        "latitude": 19.0728,
+        "longitude": 72.8826,
+        "timezone": "Asia/Kolkata",
+        "region": "IN.16"
+      },
+      "utc_offset": null
+    },
+    "groom": {
+      "date": "1990-05-15",
+      "time": "10:30:00",
+      "time_accuracy": "exact",
+      "place": {
+        "geoname_id": 1264733,
+        "name": "Lucknow, Uttar Pradesh, India",
+        "latitude": 26.8467,
+        "longitude": 80.9462,
+        "timezone": "Asia/Kolkata",
+        "region": "IN.36"
+      },
+      "utc_offset": null
+    },
+    "settings": {
+      "ayanamsa": "lahiri",
+      "house_system": "whole_sign",
+      "node_type": "mean",
+      "include_outer_planets": false,
+      "node_aspects": [
+        5,
+        7,
+        9
+      ],
+      "node_exaltation": "taurus"
+    },
+    "matching": {
+      "nadi_cancellations": [
+        "same_nakshatra_different_sign",
+        "same_sign_different_nakshatra",
+        "different_pada"
+      ],
+      "bhakoot_cancellations": [
+        "same_sign_lord",
+        "friendly_sign_lords"
+      ],
+      "display_score": "raw",
+      "manglik_houses": [
+        1,
+        2,
+        4,
+        7,
+        8,
+        12
+      ],
+      "manglik_references": [
+        "lagna",
+        "moon",
+        "venus"
+      ],
+      "manglik_cancellations": [
+        "own_or_exalted_sign",
+        "leo_or_aquarius",
+        "house_specific_sign",
+        "jupiter_conjunct_or_aspect"
+      ],
+      "cancel_manglik_if_both": true
+    }
+  }
+}
+
+docs {
+  Kundli matching for two births: Ashtakoota Guna Milan (36 points, eight kootas with
+  explanations), the verdict, dosha flags and the Manglik check. **Nothing is stored.**
+}

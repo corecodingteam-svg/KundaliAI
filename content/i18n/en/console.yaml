@@ -2,7 +2,7 @@
 console:
   title: Kundali Test & Validation Console
   page_title: Kundali Console
-  page: {kundali: Kundali, golden: Golden suite, dashboard: Accuracy dashboard, events: Events & feedback, learning: Learning, backtest: Backtest, info: Project info, collect: Data collection}
+  page: {kundali: Kundali, golden: Golden suite, dashboard: Accuracy dashboard, events: Events & feedback, learning: Learning, backtest: Backtest, info: Project info, collect: Data collection, tenants: Tenants}
   login: Sign in
   username: Username
   password: Password

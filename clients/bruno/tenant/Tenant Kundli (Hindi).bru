@@ -7,17 +7,14 @@ meta {
 post {
   url: {{baseUrl}}/v1/tenant/kundli
   body: json
-  auth: bearer
+  auth: none
 }
 
 headers {
   Accept-Language: hi
   Accept-Encoding: gzip, br
-  X-Dev-User: {{devUser}}
-}
-
-auth:bearer {
-  token: {{accessToken}}
+  X-Client-Id: {{clientId}}
+  X-Client-Secret: {{clientSecret}}
 }
 
 body:json {

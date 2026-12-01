@@ -114,7 +114,8 @@ def _dev_caller(request: Request) -> Caller | None:
 
 
 def _tenant_caller(request: Request, api_key: str) -> Caller:
-    """A tenant application calling with its API key (api.tenants), acting for one of its users
+    """A tenant application calling with its Client ID + Client Secret (joined into ``api_key``,
+    api.tenants), acting for one of its users
     (``X-Tenant-User``) or for itself."""
     from api import tenants
     from api.ratelimit import hit
@@ -147,7 +148,17 @@ def resolve_caller(request: Request) -> Caller:
     if isinstance(cached, Caller):
         return cached
     header = request.headers.get("authorization")
-    api_key = request.headers.get("x-api-key")
+    client_id, client_secret = (
+        request.headers.get("x-client-id"),
+        request.headers.get("x-client-secret"),
+    )
+    api_key: str | None = None
+    if client_id or client_secret:
+        from api.tenants import join_key
+
+        api_key = join_key(client_id or "", client_secret or "")
+        if api_key is None:
+            raise _unauthorized("invalid_api_key")
     caller: Caller | None = None
     dev = get_settings().env == "dev"
     if api_key:

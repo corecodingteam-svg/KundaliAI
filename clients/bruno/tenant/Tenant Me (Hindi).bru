@@ -7,19 +7,16 @@ meta {
 get {
   url: {{baseUrl}}/v1/tenant/me
   body: none
-  auth: bearer
+  auth: none
 }
 
 headers {
   Accept-Language: hi
   Accept-Encoding: gzip, br
-  X-Dev-User: {{devUser}}
-}
-
-auth:bearer {
-  token: {{accessToken}}
+  X-Client-Id: {{clientId}}
+  X-Client-Secret: {{clientSecret}}
 }
 
 docs {
-  Which tenant the API key belongs to (a connection check).
+  Which tenant the Client ID + Client Secret belong to (a connection check).
 }

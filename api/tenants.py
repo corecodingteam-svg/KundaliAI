@@ -3,13 +3,16 @@
 A tenant is a client application (for example the GrahVarta backend) that calls this API
 server-to-server. It sends::
 
-    X-Api-Key: kp_<prefix>_<secret>          (required)
+    X-Client-Id: kp_<prefix>                  (required, with X-Client-Secret)
+    X-Client-Secret: <secret>
     X-Tenant-User: <its own user id>          (optional; default "service")
+
+Internally the pair is one key, ``kp_<prefix>_<secret>``, and only its SHA-256 is stored.
 
 Only the SHA-256 of the key is stored (``tenants.key_hash``). The caller becomes
 ``tenant:<slug>:<tenant user>``, so every tenant's users, profiles and charts are separate from
-other tenants and from the app's own accounts. Keys are created, rotated and revoked with
-``scripts/tenant.py``.
+other tenants and from the app's own accounts. Tenants are registered, rotated, enabled and disabled
+in the console's Tenants page (admin role, ``/v1/admin/tenants``) or with ``scripts/tenant.py``.
 """
 
 from __future__ import annotations
@@ -26,8 +29,9 @@ if TYPE_CHECKING:
     from sqlalchemy.orm import Session
 
 KEY_PREFIX = "kp_"
+CLIENT_ID_RE = re.compile(r"^kp_[0-9a-f]{8}$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$")
-TENANT_USER_RE = re.compile(r"^[A-Za-z0-9_.:@-]{1,64}$")
+TENANT_USER_RE = re.compile(r"^[A-Za-z0-9_.:@-]{1,64}$")  # i18n: ignore (pattern)
 CACHE_SECONDS = 30.0
 
 
@@ -49,6 +53,23 @@ def new_key() -> tuple[str, str]:
     """A fresh API key and its display prefix (``kp_ab12cd34``)."""
     prefix = secrets.token_hex(4)
     return f"{KEY_PREFIX}{prefix}_{secrets.token_urlsafe(32)}", f"{KEY_PREFIX}{prefix}"
+
+
+def split_key(key: str) -> tuple[str, str]:
+    """A key as the Client ID (``kp_<prefix>``, public) and the Client Secret (shown once)."""
+    # kp_<prefix>_<secret>: the secret itself may contain "_" (urlsafe base64), so split after
+    # the prefix rather than at the last underscore.
+    head, _, rest = key.partition("_")
+    prefix, _, secret = rest.partition("_")
+    return f"{head}_{prefix}", secret
+
+
+def join_key(client_id: str, client_secret: str) -> str | None:
+    """The API key for a Client ID + Client Secret pair (None when the Client ID is malformed)."""
+    client_id, client_secret = client_id.strip(), client_secret.strip()
+    if not CLIENT_ID_RE.match(client_id) or not client_secret or len(client_secret) > 120:
+        return None
+    return f"{client_id}_{client_secret}"
 
 
 def valid_slug(slug: str) -> bool:

@@ -27,9 +27,12 @@ errors:
   token_revoked: आपका सत्र समाप्त हो गया है, कृपया फिर से साइन इन करें
   user_disabled: यह खाता निष्क्रिय है
   invalid_token: कृपया फिर से साइन इन करें
-  invalid_api_key: API कुंजी मान्य नहीं है या रद्द कर दी गई है
+  invalid_api_key: Client ID या Client Secret मान्य नहीं है, या टेनेंट निष्क्रिय है
   invalid_tenant_user: X-Tenant-User हेडर मान्य नहीं है
-  tenant_key_required: इस एंडपॉइंट के लिए टेनेंट API कुंजी चाहिए
+  tenant_key_required: इस एंडपॉइंट के लिए टेनेंट का Client ID और Client Secret चाहिए
+  tenant_not_found: इस नाम का कोई टेनेंट नहीं है
+  tenant_exists: इस नाम का टेनेंट पहले से मौजूद है
+  invalid_tenant_slug: "टेनेंट का नाम 3-40 छोटे अक्षरों, अंकों और डैश का होना चाहिए"
   auth_unavailable: साइन-इन जाँच अभी उपलब्ध नहीं है
   invalid_credentials: ईमेल या पासवर्ड ग़लत है
   email_taken: इस ईमेल से खाता पहले से मौजूद है

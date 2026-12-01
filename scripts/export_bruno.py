@@ -71,6 +71,7 @@ def _bru(method: str, path: str, op: dict[str, Any], lang: str, seq: int) -> str
     if rb:
         ex = rb.get("examples", {}).get(lang) or next(iter(rb.get("examples", {}).values()), None)
         body = ex["value"] if ex else {}
+    tenant = path.startswith("/v1/tenant/")  # Client ID + Client Secret, no token
     lines = [
         "meta {",
         f"  name: {_title(op)} ({LANG_NAMES[lang]})",
@@ -81,7 +82,7 @@ def _bru(method: str, path: str, op: dict[str, Any], lang: str, seq: int) -> str
         f"{method} {{",
         f"  url: {_url(path, op)}",
         f"  body: {'json' if body is not None else 'none'}",
-        f"  auth: {'none' if public else 'bearer'}",
+        f"  auth: {'none' if public or tenant else 'bearer'}",
         "}",
         "",
     ]
@@ -89,10 +90,12 @@ def _bru(method: str, path: str, op: dict[str, Any], lang: str, seq: int) -> str
     if query:
         lines += ["params:query {", *[f"  {k}: {v}" for k, v in query.items()], "}", ""]
     lines += ["headers {", f"  Accept-Language: {lang}", "  Accept-Encoding: gzip, br"]
-    if not public:
+    if tenant:
+        lines += ["  X-Client-Id: {{clientId}}", "  X-Client-Secret: {{clientSecret}}"]
+    elif not public:
         lines += ["  X-Dev-User: {{devUser}}"]
     lines += ["}", ""]
-    if not public:
+    if not public and not tenant:
         lines += ["auth:bearer {", "  token: {{accessToken}}", "}", ""]
     if body is not None:
         text = json.dumps(body, ensure_ascii=False, indent=2)
@@ -126,6 +129,8 @@ def main() -> int:
         "eventId": "<id from POST /v1/profiles/{profileId}/events>",
         "predictionId": "<id from a horoscope or question answer>",
         "deviceId": "<id from POST /v1/devices>",
+        "clientId": "<tenant Client ID from the console's Tenants page>",
+        "clientSecret": "<tenant Client Secret (shown once)>",
     }
     envs = {
         "local": {"baseUrl": "http://127.0.0.1:8000", "accessToken": "", "devUser": "bruno-dev", **ids},

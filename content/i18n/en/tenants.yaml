@@ -1,0 +1,42 @@
+# Console: tenant management (admin role).
+console_tenants:
+  intro: Client applications that use this API. Each gets a Client ID and a Client Secret, which it sends with every call.
+  admin_only: Only admins can manage tenants. Ask the owner for the admin role.
+  register: Register a tenant
+  register_button: Register and create credentials
+  name: Name
+  slug: Short name
+  slug_help: "3-40 lowercase letters, digits and dashes, e.g. partner-app. It cannot be changed later."
+  role: Access level
+  roles: {user: Standard, tester: Tester}
+  rate: Requests per minute
+  users: Users
+  created: Registered
+  rotated: Credentials renewed
+  client_id: Client ID
+  client_secret: Client Secret
+  api_access: API access
+  state_on: Enabled
+  state_off: Disabled
+  need_name: Enter a name and a short name.
+  none: No tenants yet. Register the first one above.
+  new_title: "Credentials for {name}"
+  new_warning: Copy the Client Secret now and give it to the tenant securely. It is shown only once and cannot be recovered; if it is lost, renew the credentials.
+  how_to_use: The tenant sends both headers on every server-to-server call.
+  saved_it: I have saved the credentials
+  manage: Manage a tenant
+  pick: Tenant
+  access_on: API access is enabled.
+  access_off: API access is disabled. Every call with this tenant's credentials is refused.
+  enable: Enable API access
+  disable: Disable API access
+  access_note: Takes effect within about 30 seconds. Stored data is kept.
+  rotate_title: Renew credentials
+  rotate_note: Creates a new Client ID and Client Secret. The old ones stop working within about 30 seconds, so the tenant must update its settings straight away.
+  rotate_confirm: I understand the current credentials will stop working
+  rotate: Renew credentials
+  edit: Edit details
+  save: Save changes
+  no_changes: Nothing changed.
+  connect_title: How a tenant connects
+  connect_body: "Calls are server-to-server only: the Client Secret must never be put in a browser or mobile app. `X-Tenant-User` is optional and keeps each of the tenant's users separate."

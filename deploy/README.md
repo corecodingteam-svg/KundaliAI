@@ -16,13 +16,15 @@ cd /opt/kundlipro
 cp deploy/env.example deploy/.env && chmod 600 deploy/.env   # fill with openssl rand -base64 32
 docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
 
-# one tenant key per client app (shown once)
+# one Client ID + Client Secret per client app (the secret is shown once)
 docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env run --rm api \
   python scripts/tenant.py create grahvarta "GrahVarta"
 ```
 
-Put the key in `/opt/grahvarta/backend/.env` as `KUNDLI_PRO_API_KEY`, with
-`KUNDLI_PRO_URL=http://kundlipro:8000`, then recreate the GrahVarta backend.
+Tenants can also be registered, enabled/disabled and rotated in the console's **Tenants** page
+(admin accounts only). Put the credentials in `/opt/grahvarta/backend/.env` as
+`KUNDLI_PRO_CLIENT_ID` and `KUNDLI_PRO_CLIENT_SECRET`, with `KUNDLI_PRO_URL=http://kundlipro:8000`,
+then recreate the GrahVarta backend.
 
 ## Update
 

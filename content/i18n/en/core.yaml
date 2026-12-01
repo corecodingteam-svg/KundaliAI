@@ -27,9 +27,12 @@ errors:
   token_revoked: Your session has ended, please sign in again
   user_disabled: This account is disabled
   invalid_token: Please sign in again
-  invalid_api_key: The API key is not valid or has been revoked
+  invalid_api_key: The Client ID or Client Secret is not valid, or the tenant is disabled
   invalid_tenant_user: The X-Tenant-User header is not valid
-  tenant_key_required: This endpoint needs a tenant API key
+  tenant_key_required: This endpoint needs a tenant Client ID and Client Secret
+  tenant_not_found: No tenant with this name
+  tenant_exists: A tenant with this name already exists
+  invalid_tenant_slug: "The tenant name must be 3-40 lowercase letters, digits and dashes"
   auth_unavailable: Sign-in checks are temporarily unavailable
   invalid_credentials: Email or password is incorrect
   email_taken: An account with this email already exists

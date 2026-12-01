@@ -33,7 +33,7 @@ SENSITIVE_KEYS = frozenset(
         "place", "place_name", "birth_place", "latitude", "longitude", "lat", "lng", "lon",
         "note", "notes", "comment", "text", "question", "inputs", "chart_input",
         "token", "id_token", "idtoken", "refresh_token", "access_token", "authorization",
-        "cookie", "set-cookie", "password", "secret", "api_key", "x-console-token",
+        "cookie", "set-cookie", "password", "secret", "api_key", "x-client-secret", "x-console-token",
         "query_string", "query", "body", "data", "request_body", "uid", "password_hash", "email_index",
         "ip", "client_ip", "remote_addr", "x-forwarded-for",
     }

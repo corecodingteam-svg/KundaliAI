@@ -128,6 +128,9 @@ def test_operation_has_en_and_hi_examples_and_problems(oid: str) -> None:
     assert "500" in op["responses"]
     if oid in PUBLIC_OPERATIONS:
         assert op["security"] == [] and "401" not in op["responses"]
+    elif oid.startswith("tenant_"):  # Client ID + Client Secret, or an admin's token
+        assert op["security"] == [{"clientId": [], "clientSecret": []}, {"bearer": []}]
+        assert "401" in op["responses"]
     else:
         assert op["security"] == [{"bearer": []}] and "401" in op["responses"]
     if "requestBody" in op:

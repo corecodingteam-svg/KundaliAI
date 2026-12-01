@@ -90,6 +90,7 @@ def create_app() -> FastAPI:
         collect.router,
         participant.router,
         tenant.router,
+        tenant.admin,
     ):
         app.include_router(router)
     app.add_middleware(OutputGuard)  # innermost: sees the uncompressed JSON

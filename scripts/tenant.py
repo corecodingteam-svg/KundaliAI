@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Manage tenants: client applications that call the API with their own API key.
+"""Manage tenants: client applications that call the API with their own Client ID + Client Secret.
+The console's Tenants page (admin role) does the same in the browser.
 
-    uv run python scripts/tenant.py create grahvarta "GrahVarta"          # prints the key ONCE
+    uv run python scripts/tenant.py create grahvarta "GrahVarta"          # prints the secret ONCE
     uv run python scripts/tenant.py create partner "Partner" --role tester --rate 300
     uv run python scripts/tenant.py list
-    uv run python scripts/tenant.py rotate grahvarta                      # new key, old one stops
+    uv run python scripts/tenant.py rotate grahvarta                      # new credentials
     uv run python scripts/tenant.py disable grahvarta | enable grahvarta
 
-Only a SHA-256 hash of each key is stored, so a lost key cannot be recovered: rotate it. A rotated
-or disabled key stops working within about 30 seconds (per-process cache). Every change is
+Only a SHA-256 hash is stored, so a lost Client Secret cannot be recovered: rotate it. Rotated or
+disabled credentials stop working within about 30 seconds (per-process cache). Every change is
 recorded in the audit log.
 """
 
@@ -20,6 +21,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+
+def _show(title: str, key: str) -> None:
+    from api.tenants import split_key
+
+    client_id, secret = split_key(key)
+    print(f"{title} The Client Secret is shown only once; store it as a server secret.")
+    print(f"Client ID:     {client_id}\nClient Secret: {secret}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -65,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
             s.add(row)
             s.flush()
             AuditRepo(s).record("cli", "tenant_create", "tenant", str(row.id), {"slug": args.slug})
-            print(f"Tenant {args.slug} created. API key (shown once, store it as a secret):\n{key}")
+            _show(f"Tenant {args.slug} created.", key)
             return 0
         row = s.scalar(select(Tenant).where(Tenant.slug == args.slug))
         if row is None:
@@ -79,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
                 datetime.now(UTC),
             )
             AuditRepo(s).record("cli", "tenant_rotate", "tenant", str(row.id), {"slug": row.slug})
-            print(f"New API key for {row.slug} (the old key stops working):\n{key}")
+            _show(f"New credentials for {row.slug} (the old ones stop working).", key)
         else:
             row.is_active = args.cmd == "enable"
             AuditRepo(s).record(

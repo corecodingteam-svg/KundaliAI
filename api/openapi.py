@@ -209,7 +209,20 @@ def _components(spec: dict[str, Any]) -> None:
             "scheme": "bearer",
             "bearerFormat": "JWT",
             "description": "Access token from POST /v1/auth/login, /register or /refresh",
-        }
+        },
+        "clientId": {
+            "type": "apiKey",
+            "in": "header",
+            "name": "X-Client-Id",
+            "description": "Tenant Client ID (kp_<prefix>), from the console's Tenants page",
+        },
+        "clientSecret": {
+            "type": "apiKey",
+            "in": "header",
+            "name": "X-Client-Secret",
+            "description": "Tenant Client Secret (shown once when the tenant is registered or "
+            "rotated). Server-side only: never ship it in a browser or mobile app",
+        },
     }
     comps["parameters"] = {
         "AcceptLanguage": {
@@ -270,7 +283,12 @@ def _operation(path: str, op: dict[str, Any], examples: dict[str, Any]) -> None:
             p["example"] = QUERY_EXAMPLES[p["name"]]  # the mock server needs a value
     params.append({"$ref": "#/components/parameters/AcceptLanguage"})
 
-    op["security"] = [] if oid in PUBLIC_OPERATIONS else [{"bearer": []}]
+    if oid in PUBLIC_OPERATIONS:
+        op["security"] = []
+    elif path.startswith("/v1/tenant/"):  # tenants; an admin may also try them with a token
+        op["security"] = [{"clientId": [], "clientSecret": []}, {"bearer": []}]
+    else:
+        op["security"] = [{"bearer": []}]
     op["x-status"] = "live"
     if oid in INTERNAL_OPERATIONS or oid.startswith("admin_") or path.startswith("/v1/console/"):
         op["x-internal"] = True

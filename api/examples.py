@@ -54,6 +54,7 @@ PARAM_EXAMPLES: dict[str, Any] = {
     "event_id": EVENT_ID,
     "prediction_id": PREDICTION_ID,
     "rule_id": "yoga.gaja_kesari",
+    "slug": "grahvarta",
     "varga": "D9",
     "moon_sign": "sagittarius",
     "test_profile_id": TEST_PROFILE_ID,
@@ -107,6 +108,30 @@ class OpExamples:
     response: dict[str, Any] | None  # {"en": data, "hi": data}
     request: dict[str, Any] | None = None  # {"en": body, "hi": body}
     media: dict[str, dict[str, str]] = field(default_factory=dict)  # media type -> {lang: body}
+
+
+TENANT_EXAMPLE: dict[str, Any] = {
+    "slug": "grahvarta",
+    "name": "GrahVarta",
+    "client_id": "kp_1a2b3c4d",
+    "role": "user",
+    "rate_limit_per_minute": 600,
+    "is_active": True,
+    "users": 12,
+    "created_at": "2026-12-01T08:00:00Z",
+    "key_rotated_at": None,
+}
+TENANT_CREATE_EXAMPLE: dict[str, Any] = {
+    "slug": "grahvarta",
+    "name": "GrahVarta",
+    "role": "user",
+    "rate_limit_per_minute": 600,
+}
+TENANT_CREDENTIALS_EXAMPLE: dict[str, Any] = {
+    "tenant": TENANT_EXAMPLE,
+    "client_id": "kp_1a2b3c4d",
+    "client_secret": "example-secret-shown-only-once",
+}
 
 
 def _json(model: Any) -> Any:
@@ -384,6 +409,7 @@ def operation_examples() -> dict[str, OpExamples]:
             },
             request={"en": _json(preview_req), "hi": _json(preview_req_hi)},
         ),
+        "tenant_matching": OpExamples(200, c["matching"], request=match_req),
         "tenant_kundli_image": OpExamples(
             200,
             None,
@@ -606,6 +632,16 @@ def operation_examples() -> dict[str, OpExamples]:
         ),
         "get_consent": OpExamples(200, _same(CONSENT)),
         "get_notices": OpExamples(200, {lang: _notices(lang) for lang in ("en", "hi")}),
+        "admin_list_tenants": OpExamples(200, _same({"items": [TENANT_EXAMPLE]})),
+        "admin_register_tenant": OpExamples(
+            201,
+            _same(TENANT_CREDENTIALS_EXAMPLE),
+            request=_same(TENANT_CREATE_EXAMPLE),
+        ),
+        "admin_rotate_tenant_secret": OpExamples(200, _same(TENANT_CREDENTIALS_EXAMPLE)),
+        "admin_update_tenant": OpExamples(
+            200, _same({**TENANT_EXAMPLE, "is_active": False}), request=_same({"is_active": False})
+        ),
         "admin_list_rules": OpExamples(
             200,
             {

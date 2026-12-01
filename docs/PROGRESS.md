@@ -1673,3 +1673,17 @@ chats) use the engine with their own data kept apart.
   (`test_chart_image_preview[en|hi]`) are the local `uharfbuzz` import missing from this
   machine's environment, unrelated to this change. Isolation was also checked against a live
   Postgres (two tenant users and an own-app user see only their own profiles).
+
+## 2026-12-01: Tenants page in the console, Client ID + Client Secret
+
+Owner request: manage tenants from console-kundlipro, hand out a Client ID and Client Secret,
+enable/disable a tenant's API access, register tenants; drop `X-Api-Key`.
+
+- **API:** `GET/POST /v1/admin/tenants`, `PATCH /v1/admin/tenants/{slug}` (enable/disable, name,
+  role, rate limit), `POST /v1/admin/tenants/{slug}/rotate` (admin role, audit-logged;
+  `api/tenant_admin.py`). Tenants authenticate with `X-Client-Id` + `X-Client-Secret`; `X-Api-Key`
+  is no longer read. No migration: the Client ID is the stored key prefix.
+- **Console:** `tools/console/tenant_pages.py`, a **Tenants** page in the left menu for admins only;
+  the secret is shown once after register/rotate. Strings in `content/i18n/{en,hi}/tenants.yaml`.
+- **CLI:** `scripts/tenant.py` prints Client ID + Client Secret.
+- **Tests:** `tests/api/test_tenants.py` (15) and `tests/api/test_tenant_admin_db.py` (6, Postgres).
