@@ -3,8 +3,9 @@
 Every call made with a tenant's Client ID + Client Secret (including ones refused by its rate
 limit) is counted by the request-log middleware under (tenant, hour in India time, method, route
 template, status code), with the total and the slowest duration. Counts collect in memory and
-are written in one upsert at most every ``FLUSH_SECONDS`` (or ``FLUSH_ROWS`` buckets), off the
-event loop, so a call never waits for the database. Several API processes add to the same rows.
+are written in one upsert every ``FLUSH_SECONDS`` by a timer thread in each API process (and
+sooner when ``FLUSH_ROWS`` buckets collect), off the event loop, so a call never waits for the
+database. Several API processes add to the same rows.
 Nothing personal is stored: no tenant user ids, paths, query strings or bodies.
 
 A crash loses at most the last few seconds of counts. Recording never fails a request: database
@@ -109,6 +110,41 @@ def flush(database_url: str | None = None) -> int:
         logger.warning("tenant usage: could not write %d rows", len(values), exc_info=True)
         return 0
     return len(values)
+
+
+_stop = threading.Event()
+_flusher: threading.Thread | None = None
+
+
+def _run_flusher(interval: float) -> None:
+    while not _stop.wait(interval):
+        with _lock:
+            pending = bool(_buffer)
+        if pending:
+            flush()
+
+
+def start_flusher(interval: float = FLUSH_SECONDS) -> None:
+    """Write buffered counts every ``interval`` seconds in this process (API start-up). Without
+    it, counts of a quiet worker would wait for its next tenant call."""
+    global _flusher  # noqa: PLW0603 (one flusher per process)
+    if _flusher is not None and _flusher.is_alive():
+        return
+    _stop.clear()
+    _flusher = threading.Thread(
+        target=_run_flusher, args=(interval,), name="tenant-usage", daemon=True
+    )
+    _flusher.start()
+
+
+def stop_flusher() -> None:
+    """Stop the timer and write what is left (API shutdown)."""
+    global _flusher  # noqa: PLW0603
+    _stop.set()
+    if _flusher is not None:
+        _flusher.join(timeout=5)
+        _flusher = None
+    flush()
 
 
 def clear() -> None:

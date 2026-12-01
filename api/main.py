@@ -59,10 +59,11 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     # event loop, before taking traffic: building it on the first request
     # blocked the loop long enough for gunicorn to kill the worker.
     await anyio.to_thread.run_sync(app.openapi)
-    yield
     from api import tenant_usage
 
-    await anyio.to_thread.run_sync(tenant_usage.flush)  # last buffered tenant-usage counts
+    tenant_usage.start_flusher()  # writes tenant-usage counts every 10 s in this worker
+    yield
+    await anyio.to_thread.run_sync(tenant_usage.stop_flusher)  # and the last ones
 
 
 def create_app() -> FastAPI:

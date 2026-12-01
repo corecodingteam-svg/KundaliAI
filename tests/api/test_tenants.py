@@ -177,3 +177,24 @@ def test_usage_counts_tenant_calls_only(monkeypatch: pytest.MonkeyPatch) -> None
     (tid, _, method, route, status), (calls, total_ms, max_ms) = next(iter(rows.items()))
     assert (tid, method, route, status, calls) == (TENANT.id, "GET", "/v1/tenant/me", 200, 2)
     assert 0 < max_ms <= total_ms
+
+
+def test_usage_timer_writes_counts_of_a_quiet_process(monkeypatch: pytest.MonkeyPatch) -> None:
+    import time
+
+    from api import tenant_usage
+
+    tenant_usage.clear()
+    written: list[int] = []
+    monkeypatch.setattr(
+        tenant_usage, "flush", lambda *a, **k: written.append(len(tenant_usage._take())) or 1
+    )
+    tenant_usage.record(TENANT.id, "GET", "/v1/tenant/me", 200, 5.0)
+    tenant_usage.start_flusher(interval=0.05)
+    try:
+        deadline = time.monotonic() + 2
+        while not written and time.monotonic() < deadline:
+            time.sleep(0.02)
+    finally:
+        tenant_usage.stop_flusher()
+    assert written and written[0] == 1  # flushed by the timer, with no further calls
